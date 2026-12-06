@@ -3,7 +3,7 @@
   "competition_fa": "لیگ یک فرانسه",
   "competition_slug": "french-ligue-1",
   "competition_logo": "https://img.thesports.com/football/competition/cf612a87b09f469ebb367da53e07a45f.png",
-  "updated": "2026-12-06T21:28:17.396354+00:00",
+  "updated": "2026-12-06T22:26:45.598323+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=french-ligue-1",
   "teams": [
@@ -27,6 +27,24 @@
     },
     {
       "pos": 2,
+      "team": "Marseille",
+      "team_logo": "https://img.thesports.com/football/team/bf38710e138f43618dac312e088195bd.png",
+      "team_slug": "marseille",
+      "team_url": "/football/team/marseille/",
+      "p": 13,
+      "w": 8,
+      "d": 0,
+      "l": 5,
+      "gf": 27,
+      "ga": 17,
+      "gd": 10,
+      "pts": 24,
+      "promo_color": "#fa8072",
+      "promo_name": "Champions League league stage",
+      "form": "WWLWW"
+    },
+    {
+      "pos": 3,
       "team": "Paris FC",
       "team_logo": "https://img.thesports.com/football/team/2687f671f7874ff6b42f079842b73d9f.png",
       "team_slug": "paris-fc",
@@ -44,7 +62,7 @@
       "form": "WWWLD"
     },
     {
-      "pos": 3,
+      "pos": 4,
       "team": "Lyon",
       "team_logo": "https://img.thesports.com/football/team/aa3497ccbc2348199cbfcf3c9f9d9dec.png",
       "team_slug": "lyon",
@@ -57,12 +75,12 @@
       "ga": 13,
       "gd": 6,
       "pts": 23,
-      "promo_color": "#fa8072",
-      "promo_name": "Champions League league stage",
+      "promo_color": "#00D200",
+      "promo_name": "UEFA  qualifying",
       "form": "WLWLW"
     },
     {
-      "pos": 4,
+      "pos": 5,
       "team": "AS Monaco",
       "team_logo": "https://img.thesports.com/football/team/ef6e6571516e4389acafc239e71462bf.png",
       "team_slug": "as-monaco",
@@ -75,12 +93,12 @@
       "ga": 14,
       "gd": 5,
       "pts": 23,
-      "promo_color": "#00D200",
-      "promo_name": "UEFA  qualifying",
+      "promo_color": "#41c3ff",
+      "promo_name": "Europa League league stage",
       "form": "LDDWW"
     },
     {
-      "pos": 5,
+      "pos": 6,
       "team": "LOSC Lille",
       "team_logo": "https://img.thesports.com/football/team/88276c7b79264337a84f3996acb57233.png",
       "team_slug": "losc-lille",
@@ -93,27 +111,9 @@
       "ga": 11,
       "gd": 5,
       "pts": 22,
-      "promo_color": "#41c3ff",
-      "promo_name": "Europa League league stage",
-      "form": "WWLLD"
-    },
-    {
-      "pos": 6,
-      "team": "Marseille",
-      "team_logo": "https://img.thesports.com/football/team/bf38710e138f43618dac312e088195bd.png",
-      "team_slug": "marseille",
-      "team_url": "/football/team/marseille/",
-      "p": 12,
-      "w": 7,
-      "d": 0,
-      "l": 5,
-      "gf": 26,
-      "ga": 17,
-      "gd": 9,
-      "pts": 21,
       "promo_color": "#65D82F",
       "promo_name": "UEFA ECL play-offs",
-      "form": "WWWLW"
+      "form": "WWLLD"
     },
     {
       "pos": 7,
@@ -139,17 +139,17 @@
       "team_logo": "https://img.thesports.com/football/team/a18b42e31dcc4a75b28663a3ea5998f5.png",
       "team_slug": "ogc-nice",
       "team_url": "/football/team/ogc-nice/",
-      "p": 12,
+      "p": 13,
       "w": 6,
       "d": 2,
-      "l": 4,
+      "l": 5,
       "gf": 21,
-      "ga": 16,
-      "gd": 5,
+      "ga": 17,
+      "gd": 4,
       "pts": 20,
       "promo_color": "",
       "promo_name": "",
-      "form": "WWWLW"
+      "form": "WWLWL"
     },
     {
       "pos": 9,
