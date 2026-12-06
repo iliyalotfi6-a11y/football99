@@ -2,7 +2,8 @@
   "competition": "Bundesliga",
   "competition_fa": "بوندسلیگا آلمان",
   "competition_slug": "bundesliga",
-  "updated": "2026-12-06T18:23:01.102551+00:00",
+  "competition_logo": "https://img.thesports.com/football/competition/94e565f0182c459ab1d76bc2c67ba277.png",
+  "updated": "2026-12-06T19:38:11.537093+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=bundesliga",
   "teams": [
@@ -170,6 +171,24 @@
     },
     {
       "pos": 10,
+      "team": "SV 07 Elversberg",
+      "team_logo": "https://img.thesports.com/football/team/177a253775bc4daa93ea802a574055d3.png",
+      "team_slug": "sv-07-elversberg",
+      "team_url": "/football/team/sv-07-elversberg/",
+      "p": 12,
+      "w": 5,
+      "d": 1,
+      "l": 6,
+      "gf": 22,
+      "ga": 26,
+      "gd": -4,
+      "pts": 16,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "WLLLW"
+    },
+    {
+      "pos": 11,
       "team": "Hamburger SV",
       "team_logo": "https://img.thesports.com/football/team/f37d116acc7e493fbe5145834a7d1b07.png",
       "team_slug": "hamburger-sv",
@@ -187,25 +206,25 @@
       "form": "LWLDW"
     },
     {
-      "pos": 11,
+      "pos": 12,
       "team": "VfB Stuttgart",
       "team_logo": "https://img.thesports.com/football/team/58d10af2e12e4ed18ee9de02c0c4235e.png",
       "team_slug": "vfb-stuttgart",
       "team_url": "/football/team/vfb-stuttgart/",
-      "p": 11,
+      "p": 12,
       "w": 4,
       "d": 2,
-      "l": 5,
-      "gf": 17,
-      "ga": 17,
-      "gd": 0,
+      "l": 6,
+      "gf": 19,
+      "ga": 22,
+      "gd": -3,
       "pts": 14,
       "promo_color": "",
       "promo_name": "",
-      "form": "LWWDD"
+      "form": "WWDDL"
     },
     {
-      "pos": 12,
+      "pos": 13,
       "team": "FC Köln",
       "team_logo": "https://img.thesports.com/football/team/8820980d12a844e7a76ceac3b6e67730.png",
       "team_slug": "fc-koln",
@@ -223,7 +242,7 @@
       "form": "DLDWL"
     },
     {
-      "pos": 13,
+      "pos": 14,
       "team": "SC Paderborn 07",
       "team_logo": "https://img.thesports.com/football/team/c0875bca20634bb99a6b74840da8c021.png",
       "team_slug": "sc-paderborn-07",
@@ -241,7 +260,7 @@
       "form": "DDLWL"
     },
     {
-      "pos": 14,
+      "pos": 15,
       "team": "TSG Hoffenheim",
       "team_logo": "https://img.thesports.com/football/team/b8e6ee09d2414834b547c3a955dab99b.png",
       "team_slug": "tsg-hoffenheim",
@@ -257,24 +276,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "LWLLD"
-    },
-    {
-      "pos": 15,
-      "team": "SV 07 Elversberg",
-      "team_logo": "https://img.thesports.com/football/team/177a253775bc4daa93ea802a574055d3.png",
-      "team_slug": "sv-07-elversberg",
-      "team_url": "/football/team/sv-07-elversberg/",
-      "p": 11,
-      "w": 4,
-      "d": 1,
-      "l": 6,
-      "gf": 17,
-      "ga": 24,
-      "gd": -7,
-      "pts": 13,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "LWLLL"
     },
     {
       "pos": 16,

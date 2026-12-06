@@ -2,7 +2,8 @@
   "competition": "Iran Pro League",
   "competition_fa": "لیگ برتر ایران",
   "competition_slug": "iran-pro-league",
-  "updated": "2026-12-06T18:23:00.793451+00:00",
+  "competition_logo": "https://img.thesports.com/football/competition/613992f25f20f204d13e4b690e25d840.png",
+  "updated": "2026-12-06T19:38:11.246013+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=iran-pro-league",
   "teams": [
