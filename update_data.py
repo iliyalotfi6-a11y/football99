@@ -1,89 +1,137 @@
 import json
+import sys
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import quote
 
 LEAGUES = {
-    "iran-pro-league": "لیگ برتر ایران",
-    "english-premier-league": "لیگ برتر انگلیس",
-    "spanish-la-liga": "لالیگا اسپانیا",
-    "bundesliga": "بوندسلیگا آلمان",
-    "italian-serie-a": "سری آ ایتالیا",
-    "french-ligue-1": "لیگ یک فرانسه",
-    "uefa-champions-league": "لیگ قهرمانان اروپا",
+"iran-pro-league": "لیگ برتر ایران",
+"english-premier-league": "لیگ برتر انگلیس",
+"spanish-la-liga": "لالیگا اسپانیا",
+"bundesliga": "بوندسلیگا آلمان",
+"italian-serie-a": "سری آ ایتالیا",
+"french-ligue-1": "لیگ یک فرانسه",
+"uefa-champions-league": "لیگ قهرمانان اروپا",
 }
 
-output_dir = Path("data/standings")
-output_dir.mkdir(parents=True, exist_ok=True)
+OUTPUT_DIR = Path("data/standings")
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
-report = []
-success_count = 0
+REPORT = []
+SUCCESS_COUNT = 0
+
+def fetch_json(url):
+request = urllib.request.Request(
+url,
+headers={
+"User-Agent": "Mozilla/5.0 Football99/2.0",
+"Accept": "application/json",
+},
+)
+
+with urllib.request.urlopen(request, timeout=30) as response:
+    if response.status != 200:
+        raise RuntimeError(f"HTTP {response.status}")
+
+    return json.loads(response.read().decode("utf-8"))
+
+def validate_rows(rows):
+if not isinstance(rows, list) or not rows:
+raise ValueError("جدول خالی است")
+
+required = ["pos", "team", "p", "w", "d", "l", "gf", "ga", "gd", "pts"]
+
+for row in rows:
+    if not isinstance(row, dict):
+        raise ValueError("ساختار یکی از تیم‌ها نامعتبر است")
+
+    missing = [key for key in required if key not in row]
+    if missing:
+        raise ValueError(
+            "فیلدهای ضروری وجود ندارند: " + ", ".join(missing)
+        )
+
+    if not isinstance(row["team"], str) or not row["team"].strip():
+        raise ValueError("نام تیم نامعتبر است")
+
+def save_json(path, data):
+temporary = path.with_suffix(".json.tmp")
+temporary.write_text(
+json.dumps(data, ensure_ascii=False, indent=2),
+encoding="utf-8",
+)
+temporary.replace(path)
 
 print("شروع به‌روزرسانی فوتبال ۹۹...", flush=True)
 
 for slug, persian_name in LEAGUES.items():
-    url = (
-        "https://sportscore.com/api/widget/standings/"
-        f"?sport=football&slug={slug}"
-    )
+url = (
+"https://sportscore.com/api/widget/standings/"
+f"?sport=football&slug={quote(slug)}"
+)
 
-    try:
-        request = urllib.request.Request(
-            url,
-            headers={"User-Agent": "Football99/1.0"}
-        )
+try:
+    result = fetch_json(url)
 
-        with urllib.request.urlopen(request, timeout=30) as response:
-            result = json.loads(
-                response.read().decode("utf-8")
-            )
+    if not isinstance(result, dict):
+        raise ValueError("پاسخ API معتبر نیست")
 
-        if result.get("error"):
-            raise ValueError(result["error"])
+    if result.get("error"):
+        raise ValueError(str(result["error"]))
 
-        tables = result.get("tables") or []
+    if result.get("competition_slug") != slug:
+        raise ValueError("شناسه لیگ با پاسخ دریافتی مطابقت ندارد")
 
-        rows = []
-        for table in tables:
-            rows.extend(table.get("rows") or [])
+    tables = result.get("tables")
 
-        if not rows:
-            raise ValueError("جدول خالی است")
+    if not isinstance(tables, list) or not tables:
+        raise ValueError("بخش tables وجود ندارد یا خالی است")
 
-        data = {
-            "competition": result.get("competition", persian_name),
-            "competition_fa": persian_name,
-            "competition_slug": slug,
-            "updated": datetime.now(timezone.utc).isoformat(),
-            "provider": "SportScore",
-            "source": url,
-            "teams": rows
-        }
+    rows = []
 
-        file_path = output_dir / f"{slug}.json"
+    for table in tables:
+        if isinstance(table, dict):
+            table_rows = table.get("rows", [])
+            if isinstance(table_rows, list):
+                rows.extend(table_rows)
 
-        file_path.write_text(
-            json.dumps(data, ensure_ascii=False, indent=2),
-            encoding="utf-8"
-        )
+    validate_rows(rows)
 
-        message = f"OK: {persian_name} - {len(rows)} تیم"
-        print(message, flush=True)
-        report.append(message)
-        success_count += 1
+    data = {
+        "competition": result.get("competition", persian_name),
+        "competition_fa": persian_name,
+        "competition_slug": slug,
+        "competition_logo": result.get("competition_logo", ""),
+        "updated": datetime.now(timezone.utc).isoformat(),
+        "provider": "SportScore",
+        "source": url,
+        "teams": rows,
+    }
 
-    except Exception as error:
-        message = f"WARNING: {persian_name} - {error}"
-        print(message, flush=True)
-        report.append(message)
+    file_path = OUTPUT_DIR / f"{slug}.json"
+    save_json(file_path, data)
 
-report.append(
-    f"\nنتیجه: {success_count} از {len(LEAGUES)} لیگ موفق شدند."
+    message = f"OK: {persian_name} - {len(rows)} تیم"
+    SUCCESS_COUNT += 1
+
+except Exception as error:
+    message = f"ERROR: {persian_name} - {error}"
+
+print(message, flush=True)
+REPORT.append(message)
+
+REPORT.append(
+f"\nنتیجه: {SUCCESS_COUNT} از {len(LEAGUES)} لیگ موفق شدند."
 )
 
 Path("data/update-report.txt").write_text(
-    "\n".join(report),
-    encoding="utf-8"
+"\n".join(REPORT),
+encoding="utf-8",
 )
 
-print(report[-1], flush=True)
+print(REPORT[-1], flush=True)
+
+if SUCCESS_COUNT == 0:
+print("هیچ جدولی به‌روزرسانی نشد.", file=sys.stderr)
+sys.exit(1)
