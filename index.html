@@ -135,6 +135,25 @@ tr:nth-child(even) { background: #f4f8fc; }
 
 .table-wrap { overflow-x: auto; }
 
+/* لوگوی تیم‌ها در جدول */
+.team-cell {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 9px;
+    min-width: 125px;
+    text-align: right;
+}
+
+.table-team-logo {
+    width: 29px;
+    height: 29px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: white;
+    border-radius: 50%;
+}
+
 .team-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(130px,1fr));
@@ -387,7 +406,7 @@ async function loadNews() {
     }
 }
 
-/* جدول‌های دریافت‌شده توسط ربات */
+/* اطلاعات جدول */
 
 function getValue(row, names) {
     for (const name of names) {
@@ -397,6 +416,8 @@ function getValue(row, names) {
     }
     return "-";
 }
+
+/* استخراج نام تیم */
 
 function getTeamName(row) {
     const team = row.team || row.name || row.participant;
@@ -412,6 +433,86 @@ function getTeamName(row) {
 
     return row.team_name || row.teamName || "تیم";
 }
+
+/* استخراج لوگوی تیم از ساختارهای مختلف اطلاعات */
+
+function getTeamLogo(row) {
+    const team = row.team || row.participant || {};
+
+    const candidates = [
+        row.team_logo,
+        row.teamLogo,
+        row.logo,
+        row.image,
+        row.badge,
+        row.crest,
+        row.logo_url,
+        row.logoUrl,
+        row.image_url,
+        row.imageUrl,
+        typeof team === "object" ? team.logo : null,
+        typeof team === "object" ? team.image : null,
+        typeof team === "object" ? team.badge : null,
+        typeof team === "object" ? team.crest : null,
+        typeof team === "object" ? team.logo_url : null,
+        typeof team === "object" ? team.image_url : null
+    ];
+
+    for (const candidate of candidates) {
+        if (typeof candidate === "string" && candidate.trim()) {
+            return candidate.trim();
+        }
+
+        if (candidate && typeof candidate === "object") {
+            const url =
+                candidate.url ||
+                candidate.src ||
+                candidate.href ||
+                candidate.image;
+
+            if (typeof url === "string" && url.trim()) {
+                return url.trim();
+            }
+        }
+    }
+
+    return "";
+}
+
+/* ساخت خانه نام تیم همراه با لوگو */
+
+function createTeamCell(team) {
+    const td = document.createElement("td");
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "team-cell";
+
+    const logoUrl = getTeamLogo(team);
+
+    if (logoUrl) {
+        const img = document.createElement("img");
+        img.className = "table-team-logo";
+        img.src = logoUrl;
+        img.alt = "لوگوی " + getTeamName(team);
+        img.loading = "lazy";
+
+        img.onerror = function() {
+            this.remove();
+        };
+
+        wrapper.appendChild(img);
+    }
+
+    const name = document.createElement("span");
+    name.textContent = getTeamName(team);
+
+    wrapper.appendChild(name);
+    td.appendChild(wrapper);
+
+    return td;
+}
+
+/* دریافت جدول لیگ */
 
 async function loadStandings() {
     const league = document.getElementById("leagueSelect").value;
@@ -444,24 +545,27 @@ async function loadStandings() {
         teams.forEach((team,index) => {
             const tr = document.createElement("tr");
 
-            const values = [
-                getValue(team, ["pos","position","rank"]) === "-"
-                    ? index + 1
-                    : getValue(team, ["pos","position","rank"]),
+            const position = document.createElement("td");
+            const pos = getValue(team, ["pos","position","rank"]);
+            position.textContent = pos === "-" ? index + 1 : pos;
+            tr.appendChild(position);
 
-                getTeamName(team),
-                getValue(team, ["p","played","gamesPlayed","matches"]),
-                getValue(team, ["w","won","wins"]),
-                getValue(team, ["d","drawn","draws"]),
-                getValue(team, ["l","lost","losses"]),
-                getValue(team, ["gf","goalsFor"]),
-                getValue(team, ["ga","goalsAgainst"]),
-                getValue(team, ["pts","points"])
+            /* نام تیم و لوگوی آن */
+            tr.appendChild(createTeamCell(team));
+
+            const fields = [
+                ["p","played","gamesPlayed","matches"],
+                ["w","won","wins"],
+                ["d","drawn","draws"],
+                ["l","lost","losses"],
+                ["gf","goalsFor"],
+                ["ga","goalsAgainst"],
+                ["pts","points"]
             ];
 
-            values.forEach(value => {
+            fields.forEach(names => {
                 const td = document.createElement("td");
-                td.textContent = value;
+                td.textContent = getValue(team,names);
                 tr.appendChild(td);
             });
 
@@ -482,7 +586,7 @@ async function loadStandings() {
     }
 }
 
-/* مسابقات فعلی */
+/* مسابقات */
 
 async function loadMatches() {
     const league = document.getElementById("matchLeague").value;
