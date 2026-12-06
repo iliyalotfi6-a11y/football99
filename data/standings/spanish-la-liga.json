@@ -2,7 +2,7 @@
   "competition": "Spanish La Liga",
   "competition_fa": "لالیگا اسپانیا",
   "competition_slug": "spanish-la-liga",
-  "updated": "2026-12-06T18:11:40.828514+00:00",
+  "updated": "2026-12-06T18:23:00.990030+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=spanish-la-liga",
   "teams": [

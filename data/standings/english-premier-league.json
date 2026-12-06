@@ -2,7 +2,7 @@
   "competition": "English Premier League",
   "competition_fa": "لیگ برتر انگلیس",
   "competition_slug": "english-premier-league",
-  "updated": "2026-12-06T18:11:40.652348+00:00",
+  "updated": "2026-12-06T18:23:00.890156+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=english-premier-league",
   "teams": [

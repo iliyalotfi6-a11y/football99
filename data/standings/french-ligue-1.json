@@ -2,7 +2,7 @@
   "competition": "French Ligue 1",
   "competition_fa": "لیگ یک فرانسه",
   "competition_slug": "french-ligue-1",
-  "updated": "2026-12-06T18:11:41.469282+00:00",
+  "updated": "2026-12-06T18:23:01.331831+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=french-ligue-1",
   "teams": [
@@ -120,17 +120,17 @@
       "team_logo": "https://img.thesports.com/football/team/e40b3120486c4355aac5561e8f9c0a1e.png",
       "team_slug": "stade-brestois-29",
       "team_url": "/football/team/stade-brestois-29/",
-      "p": 12,
+      "p": 13,
       "w": 6,
       "d": 3,
-      "l": 3,
-      "gf": 20,
-      "ga": 12,
-      "gd": 8,
+      "l": 4,
+      "gf": 23,
+      "ga": 16,
+      "gd": 7,
       "pts": 21,
       "promo_color": "",
       "promo_name": "",
-      "form": "LWWWW"
+      "form": "WWWWL"
     },
     {
       "pos": 8,
@@ -152,6 +152,24 @@
     },
     {
       "pos": 9,
+      "team": "Stade Rennais FC",
+      "team_logo": "https://img.thesports.com/football/team/d845beab75524154b179cfb4f70da4e5.png",
+      "team_slug": "stade-rennais-fc",
+      "team_url": "/football/team/stade-rennais-fc/",
+      "p": 13,
+      "w": 6,
+      "d": 2,
+      "l": 5,
+      "gf": 28,
+      "ga": 28,
+      "gd": 0,
+      "pts": 20,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "LLDLW"
+    },
+    {
+      "pos": 10,
       "team": "Lorient",
       "team_logo": "https://img.thesports.com/football/team/49f9b4c22a774fb7a506f50996b6942e.png",
       "team_slug": "lorient",
@@ -169,7 +187,7 @@
       "form": "LWDLW"
     },
     {
-      "pos": 10,
+      "pos": 11,
       "team": "RC Lens",
       "team_logo": "https://img.thesports.com/football/team/3a5b0e69dab94560a31b0d2ff025eab9.png",
       "team_slug": "rc-lens",
@@ -187,7 +205,7 @@
       "form": "LLDWL"
     },
     {
-      "pos": 11,
+      "pos": 12,
       "team": "Toulouse FC",
       "team_logo": "https://img.thesports.com/football/team/ffedc80007e84cc7a80f4e483952bcea.png",
       "team_slug": "toulouse-fc",
@@ -203,24 +221,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "LWDWL"
-    },
-    {
-      "pos": 12,
-      "team": "Stade Rennais FC",
-      "team_logo": "https://img.thesports.com/football/team/d845beab75524154b179cfb4f70da4e5.png",
-      "team_slug": "stade-rennais-fc",
-      "team_url": "/football/team/stade-rennais-fc/",
-      "p": 12,
-      "w": 5,
-      "d": 2,
-      "l": 5,
-      "gf": 24,
-      "ga": 25,
-      "gd": -1,
-      "pts": 17,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "WLLDL"
     },
     {
       "pos": 13,

@@ -2,7 +2,7 @@
   "competition": "UEFA Champions League",
   "competition_fa": "لیگ قهرمانان اروپا",
   "competition_slug": "uefa-champions-league",
-  "updated": "2026-12-06T18:11:41.643811+00:00",
+  "updated": "2026-12-06T18:23:01.432535+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=uefa-champions-league",
   "teams": [

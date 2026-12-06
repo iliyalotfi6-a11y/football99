@@ -2,7 +2,7 @@
   "competition": "Italian Serie A",
   "competition_fa": "سری آ ایتالیا",
   "competition_slug": "italian-serie-a",
-  "updated": "2026-12-06T18:11:41.291680+00:00",
+  "updated": "2026-12-06T18:23:01.214759+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=italian-serie-a",
   "teams": [
