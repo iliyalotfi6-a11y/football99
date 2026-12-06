@@ -2,7 +2,7 @@
   "competition": "French Ligue 1",
   "competition_fa": "لیگ یک فرانسه",
   "competition_slug": "french-ligue-1",
-  "updated": "2026-12-06T17:26:17.993890+00:00",
+  "updated": "2026-12-06T18:11:41.469282+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=french-ligue-1",
   "teams": [

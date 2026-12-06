@@ -2,7 +2,7 @@
   "competition": "Bundesliga",
   "competition_fa": "بوندسلیگا آلمان",
   "competition_slug": "bundesliga",
-  "updated": "2026-12-06T17:26:17.766617+00:00",
+  "updated": "2026-12-06T18:11:41.116938+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=bundesliga",
   "teams": [
