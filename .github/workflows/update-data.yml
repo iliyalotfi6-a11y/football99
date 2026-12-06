@@ -21,8 +21,12 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Update football data
+      - name: Update league standings
         run: python update_data.py
+
+      - name: Update football news
+        run: |
+          python update_news.py || echo "News update failed; keeping existing news."
 
       - name: Save updated data
         run: |
@@ -32,6 +36,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to save."
           else
-            git commit -m "Update all football league tables"
+            git commit -m "Update football data and news"
             git push
           fi
