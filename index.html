@@ -1,2 +1,421 @@
-<h1>فوتبال ۹۹ ⚽</h1>
-<p>سایت فوتبال من با موفقیت ساخته شد!</p>
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فوتبال ۹۹ | اخبار و نتایج فوتبال</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: #f0f4fa;
+    color: #17243b;
+    line-height: 1.8;
+}
+
+header {
+    background: linear-gradient(135deg,#071d49,#0875d1);
+    color: white;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+header p {
+    margin-top: 5px;
+    color: #d7eaff;
+}
+
+nav {
+    background: #092957;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 15px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    background: #0875d1;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px;
+}
+
+section {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+    box-shadow: 0 3px 12px #0000000c;
+}
+
+h2 {
+    color: #0756a5;
+    border-right: 4px solid #0875d1;
+    padding-right: 10px;
+    margin-bottom: 15px;
+}
+
+button, select {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+button {
+    background: #0875d1;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #064e91;
+}
+
+select {
+    background: #eaf2fc;
+    color: #17243b;
+    margin: 5px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+    gap: 12px;
+}
+
+.card {
+    background: #f5f8fc;
+    border: 1px solid #e1eaf5;
+    padding: 13px;
+    border-radius: 9px;
+}
+
+.card h3 {
+    color: #123b70;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #52647a;
+}
+
+.card a {
+    color: #0875d1;
+    text-decoration: none;
+}
+
+.meta {
+    font-size: 11px;
+    color: #8492a5;
+    margin-bottom: 7px;
+}
+
+.status {
+    color: #66758a;
+    padding: 12px;
+    font-size: 13px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 450px;
+}
+
+th, td {
+    border-bottom: 1px solid #e5eaf0;
+    padding: 10px;
+    text-align: center;
+    font-size: 13px;
+}
+
+th {
+    background: #eaf2fc;
+    color: #0756a5;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.teams {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+    gap: 12px;
+}
+
+.team {
+    background: #edf4fc;
+    padding: 18px 8px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: bold;
+}
+
+footer {
+    background: #092957;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+    font-size: 13px;
+}
+
+small {
+    color: #8492a5;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>فوتبال ۹۹ ⚽</h1>
+    <p>مرجع اخبار، نتایج و جدول فوتبال ایران و جهان</p>
+</header>
+
+<nav>
+    <a href="#news">اخبار</a>
+    <a href="#tables">جدول لیگ‌ها</a>
+    <a href="#matches">مسابقات</a>
+    <a href="#teams">تیم‌ها</a>
+    <a href="#sources">منابع</a>
+</nav>
+
+<div class="container">
+
+<section id="news">
+    <h2>📰 آخرین اخبار فوتبال</h2>
+    <button onclick="loadNews()">به‌روزرسانی اخبار</button>
+    <div id="newsStatus" class="status">در حال دریافت اخبار...</div>
+    <div id="newsList" class="news-grid"></div>
+</section>
+
+<section id="tables">
+    <h2>🏆 جدول لیگ‌ها</h2>
+
+    <select id="league">
+        <option value="eng.1">لیگ برتر انگلیس</option>
+        <option value="esp.1">لالیگا اسپانیا</option>
+        <option value="ger.1">بوندسلیگا آلمان</option>
+        <option value="ita.1">سری آ ایتالیا</option>
+        <option value="fra.1">لیگ فرانسه</option>
+    </select>
+
+    <button onclick="loadTable()">نمایش جدول</button>
+
+    <div id="tableStatus" class="status">برای دریافت جدول انتخاب کن.</div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>رتبه</th>
+                    <th>تیم</th>
+                    <th>بازی</th>
+                    <th>امتیاز</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+</section>
+
+<section id="matches">
+    <h2>⚽ مسابقات و نتایج</h2>
+
+    <select id="matchLeague">
+        <option value="eng.1">لیگ انگلیس</option>
+        <option value="esp.1">لالیگا</option>
+        <option value="ger.1">بوندسلیگا</option>
+        <option value="ita.1">سری آ</option>
+        <option value="fra.1">لیگ فرانسه</option>
+    </select>
+
+    <button onclick="loadMatches()">نمایش مسابقات</button>
+
+    <div id="matchStatus" class="status"></div>
+    <div id="matchList" class="news-grid"></div>
+</section>
+
+<section id="teams">
+    <h2>🌍 تیم‌های محبوب</h2>
+
+    <div class="teams">
+        <div class="team">🔵 استقلال</div>
+        <div class="team">🔴 پرسپولیس</div>
+        <div class="team">🔵 بارسلونا</div>
+        <div class="team">⚪ رئال مادرید</div>
+        <div class="team">🔵 منچسترسیتی</div>
+        <div class="team">🔴 لیورپول</div>
+        <div class="team">🔴 بایرن مونیخ</div>
+        <div class="team">🔴 منچستریونایتد</div>
+    </div>
+</section>
+
+<section id="sources">
+    <h2>🔗 منابع خبری</h2>
+    <div class="news-grid">
+        <div class="card">
+            <h3>ورزش سه</h3>
+            <a href="https://www.varzesh3.com/" target="_blank">مشاهده سایت</a>
+        </div>
+        <div class="card">
+            <h3>فوتبالی</h3>
+            <a href="https://footballi.net/" target="_blank">مشاهده سایت</a>
+        </div>
+        <div class="card">
+            <h3>طرفداری</h3>
+            <a href="https://www.tarafdari.com/" target="_blank">مشاهده سایت</a>
+        </div>
+        <div class="card">
+            <h3>سرپوش</h3>
+            <a href="https://www.sarpoosh.com/" target="_blank">مشاهده سایت</a>
+        </div>
+    </div>
+</section>
+
+</div>
+
+<footer>
+    <h3>فوتبال ۹۹ ⚽</h3>
+    <p>ساخته شده برای علاقه‌مندان فوتبال</p>
+    <p>تمام حقوق محفوظ است.</p>
+</footer>
+
+<script>
+const feeds = [
+    "https://www.sarpoosh.com/rss/football.xml",
+    "https://www.sarpoosh.com/rss/iran-pro-league.xml",
+    "https://www.sarpoosh.com/rss/iran-nationalfootball.xml",
+    "https://www.sarpoosh.com/rss/football-world.xml",
+    "https://www.sarpoosh.com/rss/champions-league.xml"
+];
+
+async function loadNews() {
+    const list = document.getElementById("newsList");
+    const status = document.getElementById("newsStatus");
+
+    list.innerHTML = "";
+    status.textContent = "در حال دریافت اخبار فوتبال...";
+
+    const results = await Promise.allSettled(
+        feeds.map(async feed => {
+            const url = "https://api.rss2json.com/v1/api.json?rss_url=" +
+                encodeURIComponent(feed);
+
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("خطای دریافت خبر");
+
+            const data = await response.json();
+            if (data.status !== "ok") throw new Error("خطای منبع خبر");
+
+            return data.items || [];
+        })
+    );
+
+    let articles = [];
+
+    results.forEach(result => {
+        if (result.status === "fulfilled") {
+            articles.push(...result.value);
+        }
+    });
+
+    const unique = new Map();
+
+    articles.forEach(item => {
+        if (item.title) unique.set(item.title, item);
+    });
+
+    articles = [...unique.values()].sort((a,b) =>
+        new Date(b.pubDate) - new Date(a.pubDate)
+    );
+
+    if (!articles.length) {
+        status.textContent =
+            "فعلاً خبری دریافت نشد. ممکن است سرویس دریافت اخبار در دسترس نباشد.";
+        return;
+    }
+
+    status.textContent = articles.length + " خبر دریافت شد.";
+
+    articles.slice(0,30).forEach(item => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const title = document.createElement("h3");
+        title.textContent = item.title;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent =
+            (item.author || "منبع خبری") + " | " +
+            (item.pubDate || "").slice(0,10);
+
+        const description = document.createElement("p");
+        const raw = item.description || item.content || "";
+        description.textContent = raw.replace(/<[^>]*>/g,"").slice(0,350);
+
+        const link = document.createElement("a");
+        link.href = item.link || "#";
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.textContent = "ادامه خبر";
+
+        card.append(title,meta,description,link);
+        list.appendChild(card);
+    });
+}
+
+async function loadTable() {
+    const league = document.getElementById("league").value;
+    const body = document.getElementById("tableBody");
+    const status = document.getElementById("tableStatus");
+
+    body.innerHTML = "";
+    status.textContent = "در حال دریافت جدول...";
+
+    try {
+        const url =
+          "https://site.api.espn.com/apis/site/v2/sports/soccer/" +
+          league + "/standings";
+
+        const response = await fetch(url);
+        if (!response.ok) throw new Error();
+
+        const data = await response.json();
+        const entries = findEntries(data);
+
+        if (!entries || !entries.length) {
+            throw new Error();
+        }
+
+        entries.forEach((entry,index) => {
+            const stats = entry.stats ||
