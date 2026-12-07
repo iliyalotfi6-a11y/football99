@@ -1,5 +1,5 @@
 ERROR: ورزش سه - <urlopen error [Errno -2] Name or service not known>
-OK: فوتبالی - 79 خبر
+OK: فوتبالی - 77 خبر
 ERROR: طرفداری - خبر قابل‌استخراج پیدا نشد
 OK: فوتبال ۱۱ - 32 خبر
 OK: سرپوش - 100 خبر
