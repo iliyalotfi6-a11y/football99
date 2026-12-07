@@ -1,25 +1,24 @@
+/* Football 99 - Team Pages */
 (() => {
   "use strict";
 
-  const API_URL =
-    "https://sportscore.com/api/widget/matches/?sport=football&limit=50";
+  let previousPage = "teams";
 
-  const esc = value =>
-    String(value ?? "").replace(/[&<>"']/g, char => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#39;"
-    }[char]));
+  // ابزارهای کمکی
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
 
-  const normalize = value =>
-    String(value ?? "")
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9\u0600-\u06ff]+/g, " ")
-      .trim();
+  const normalize = value => String(value ?? "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9\u0600-\u06ff]+/g, " ")
+    .trim();
 
   const formatTime = value => {
     if (!value) return "زمان نامشخص";
@@ -36,30 +35,225 @@
     });
   };
 
-  let matches = [];
-  let selectedTeam = "";
-  let previousPage = "teams";
+  // طراحی ظاهری
+  const style = document.createElement("style");
 
-  function getTeamName(team) {
-    if (typeof team === "string") return team;
+  style.textContent = `
+    #teamProfile {
+      display: none;
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 16px;
+    }
 
-    return team?.name ||
-      team?.team?.name ||
-      team?.short_name ||
-      "تیم نامشخص";
+    #teamProfile.active {
+      display: block;
+    }
+
+    .team-profile-hero {
+      background: linear-gradient(135deg,#07509a,#10233d);
+      border: 1px solid #294463;
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 20px;
+    }
+
+    .team-profile-hero h1 {
+      margin: 0;
+      font-size: 30px;
+      color: #42c7ff;
+    }
+
+    .team-profile-section {
+      background: #10233d;
+      border: 1px solid #294463;
+      border-radius: 16px;
+      padding: 17px;
+      margin-bottom: 16px;
+    }
+
+    .team-profile-section h2 {
+      color: #42c7ff;
+      margin-top: 0;
+    }
+
+    .team-profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 12px;
+    }
+
+    .team-profile-match {
+      background: #142c4b;
+      border: 1px solid #294463;
+      border-radius: 12px;
+      padding: 13px;
+      text-align: center;
+    }
+
+    .team-profile-match strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .team-profile-muted {
+      color: #a9bad0;
+      font-size: 13px;
+    }
+
+    .team-profile-back {
+      background: #1687ff;
+      color: white;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 18px;
+      cursor: pointer;
+      margin-bottom: 15px;
+      font: inherit;
+    }
+
+    .team-click {
+      cursor: pointer;
+      color: #42c7ff;
+      font-weight: bold;
+    }
+
+    .team-click:hover {
+      text-decoration: underline;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  // ساخت صفحه پروفایل
+  const profile = document.createElement("section");
+
+  profile.id = "teamProfile";
+
+  function createProfilePage() {
+    const main = document.querySelector("main");
+
+    if (!main) {
+      console.error("Football 99: عنصر main پیدا نشد.");
+      return;
+    }
+
+    if (!document.getElementById("teamProfile")) {
+      main.appendChild(profile);
+    }
   }
 
-  function getMatchTeams(match) {
-    return {
-      home: getTeamName(
-        match.home || match.home_team || match.home_name
-      ),
-      away: getTeamName(
-        match.away || match.away_team || match.away_name
-      )
-    };
+  // نمایش پروفایل
+  function showProfile(teamName, leagueName) {
+    previousPage =
+      document.querySelector(".page:not(.hidden)")?.id || "teams";
+
+    document.querySelectorAll(".page").forEach(page => {
+      page.classList.add("hidden");
+    });
+
+    document.querySelectorAll("nav button").forEach(button => {
+      button.classList.remove("active");
+    });
+
+    profile.classList.add("active");
+
+    profile.innerHTML = `
+      <button class="team-profile-back" id="teamProfileBack">
+        ← بازگشت
+      </button>
+
+      <div class="team-profile-hero">
+        <span class="pill">${esc(leagueName)}</span>
+        <h1>${esc(teamName)}</h1>
+        <p>صفحه اختصاصی تیم در فوتبال ۹۹</p>
+      </div>
+
+      <div class="team-profile-section">
+        <h2>⚽ اطلاعات تیم</h2>
+        <p>نام تیم: ${esc(teamName)}</p>
+        <p>رقابت: ${esc(leagueName)}</p>
+        <p class="team-profile-muted">
+          اطلاعات تکمیلی باشگاه به‌زودی اضافه می‌شود.
+        </p>
+      </div>
+
+      <div class="team-profile-section">
+        <h2>📅 سه بازی قبلی</h2>
+        <div id="teamPrevious" class="team-profile-grid">
+          <p>در حال دریافت مسابقات...</p>
+        </div>
+      </div>
+
+      <div class="team-profile-section">
+        <h2>🔜 دو بازی آینده</h2>
+        <div id="teamUpcoming" class="team-profile-grid">
+          <p>در حال دریافت مسابقات...</p>
+        </div>
+      </div>
+
+      <div class="team-profile-section">
+        <h2>👥 بازیکنان و پست‌ها</h2>
+        <p class="team-profile-muted">
+          فهرست بازیکنان هنوز به منبع اطلاعاتی متصل نشده است.
+        </p>
+      </div>
+
+      <div class="team-profile-section">
+        <h2>🏆 افتخارات باشگاه</h2>
+        <p class="team-profile-muted">
+          اطلاعات افتخارات به‌زودی اضافه می‌شود.
+        </p>
+      </div>
+    `;
+
+    document.getElementById("teamProfileBack").onclick = goBack;
+
+    loadTeamMatches(teamName);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   }
 
+  // بازگشت به صفحه قبلی
+  function goBack() {
+    profile.classList.remove("active");
+
+    document.getElementById(previousPage)?.classList.remove("hidden");
+
+    document.querySelectorAll("nav button").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.page === previousPage
+      );
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  // دریافت نام تیم‌ها از مسابقه
+  function getTeamNames(match) {
+    const home =
+      match.home?.name ||
+      match.home_team?.name ||
+      match.home_name ||
+      match.home;
+
+    const away =
+      match.away?.name ||
+      match.away_team?.name ||
+      match.away_name ||
+      match.away;
+
+    return [home, away].filter(x => typeof x === "string");
+  }
+
+  // زمان مسابقه
   function getMatchDate(match) {
     return new Date(
       match.time ||
@@ -70,25 +264,57 @@
     );
   }
 
-  function getScore(match) {
-    const home =
+  // نمایش هر مسابقه
+  function renderTeamMatch(match) {
+    const names = getTeamNames(match);
+
+    const homeScore =
       match.home_score ??
       match.home?.score ??
       match.home_team?.score;
 
-    const away =
+    const awayScore =
       match.away_score ??
       match.away?.score ??
       match.away_team?.score;
 
-    if (home == null || away == null) return "در انتظار";
+    const hasScore =
+      homeScore !== null &&
+      homeScore !== undefined &&
+      awayScore !== null &&
+      awayScore !== undefined;
 
-    return `${home} - ${away}`;
+    const score = hasScore
+      ? `${esc(homeScore)} - ${esc(awayScore)}`
+      : "در انتظار شروع";
+
+    return `
+      <div class="team-profile-match">
+        <strong>${esc(names[0] || "میزبان")}</strong>
+
+        <div class="match-score">${score}</div>
+
+        <strong>${esc(names[1] || "میهمان")}</strong>
+
+        <div class="team-profile-muted">
+          ${esc(formatTime(getMatchDate(match)))}
+        </div>
+      </div>
+    `;
   }
 
-  async function loadMatches() {
+  // دریافت مسابقات تیم
+  async function loadTeamMatches(teamName) {
+    const previous = document.getElementById("teamPrevious");
+    const upcoming = document.getElementById("teamUpcoming");
+
+    if (!previous || !upcoming) return;
+
     try {
-      const response = await fetch(API_URL);
+      const response = await fetch(
+        "https://sportscore.com/api/widget/matches/?sport=football&limit=100",
+        { cache: "no-store" }
+      );
 
       if (!response.ok) {
         throw new Error("خطا در دریافت مسابقات");
@@ -96,202 +322,52 @@
 
       const data = await response.json();
 
-      matches = Array.isArray(data)
+      const allMatches = Array.isArray(data)
         ? data
         : data.matches || data.data || [];
 
+      const teamMatches = allMatches.filter(match => {
+        return getTeamNames(match).some(name =>
+          normalize(name) === normalize(teamName)
+        );
+      });
+
+      const now = Date.now();
+
+      const validMatches = teamMatches.filter(match => {
+        return !Number.isNaN(getMatchDate(match).getTime());
+      });
+
+      const past = validMatches
+        .filter(match => getMatchDate(match).getTime() < now)
+        .sort((a, b) => getMatchDate(b) - getMatchDate(a))
+        .slice(0, 3);
+
+      const future = validMatches
+        .filter(match => getMatchDate(match).getTime() >= now)
+        .sort((a, b) => getMatchDate(a) - getMatchDate(b))
+        .slice(0, 2);
+
+      previous.innerHTML = past.length
+        ? past.map(renderTeamMatch).join("")
+        : '<p class="team-profile-muted">اطلاعات بازی‌های قبلی در دسترس نیست.</p>';
+
+      upcoming.innerHTML = future.length
+        ? future.map(renderTeamMatch).join("")
+        : '<p class="team-profile-muted">اطلاعات بازی‌های آینده در دسترس نیست.</p>';
+
     } catch (error) {
       console.error("Football 99:", error);
-      matches = [];
+
+      previous.innerHTML =
+        '<p class="team-profile-muted">دریافت مسابقات موفق نبود.</p>';
+
+      upcoming.innerHTML =
+        '<p class="team-profile-muted">دریافت مسابقات موفق نبود.</p>';
     }
   }
 
-  function createProfilePage() {
-    if (document.getElementById("teamProfile")) return;
-
-    const profile = document.createElement("section");
-
-    profile.id = "teamProfile";
-    profile.className = "page";
-    profile.style.display = "none";
-
-    profile.innerHTML = `
-      <button id="backToTeams"
-        style="padding:10px 18px;border:0;border-radius:10px;
-        cursor:pointer;margin-bottom:20px">
-        ← بازگشت
-      </button>
-
-      <div id="teamProfileContent"></div>
-    `;
-
-    const main = document.querySelector("main");
-
-    if (main) {
-      main.appendChild(profile);
-    } else {
-      document.body.appendChild(profile);
-    }
-
-    document.getElementById("backToTeams")
-      .addEventListener("click", goBack);
-  }
-
-  function getTeamMatches(teamName) {
-    const key = normalize(teamName);
-    const now = new Date();
-
-    return matches
-      .filter(match => {
-        const teams = getMatchTeams(match);
-
-        return (
-          normalize(teams.home) === key ||
-          normalize(teams.away) === key
-        );
-      })
-      .sort((a, b) => getMatchDate(a) - getMatchDate(b))
-      .filter(match => !Number.isNaN(getMatchDate(match).getTime()))
-      .reduce((result, match) => {
-        const date = getMatchDate(match);
-
-        if (date < now) {
-          result.previous.push(match);
-        } else {
-          result.upcoming.push(match);
-        }
-
-        return result;
-      }, {
-        previous: [],
-        upcoming: []
-      });
-  }
-
-  function renderMatch(match) {
-    const teams = getMatchTeams(match);
-
-    return `
-      <div class="team-match"
-        style="padding:14px;margin:10px 0;border-radius:12px;
-        background:rgba(128,128,128,.12)">
-
-        <div style="font-weight:bold;text-align:center">
-          ${esc(teams.home)}
-          <span style="margin:0 10px"> ${esc(getScore(match))} </span>
-          ${esc(teams.away)}
-        </div>
-
-        <div style="text-align:center;margin-top:8px;font-size:13px">
-          ${esc(formatTime(getMatchDate(match)))}
-        </div>
-      </div>
-    `;
-  }
-
-  function showProfile(teamName) {
-    if (!teamName) return;
-
-    selectedTeam = teamName;
-
-    const profile = document.getElementById("teamProfile");
-    const content = document.getElementById("teamProfileContent");
-
-    if (!profile || !content) return;
-
-    const pages = document.querySelectorAll(".page");
-
-    pages.forEach(page => {
-      if (page.id !== "teamProfile") {
-        if (page.style.display !== "none") {
-          previousPage = page.id;
-        }
-
-        page.style.display = "none";
-      }
-    });
-
-    profile.style.display = "block";
-
-    const teamMatches = getTeamMatches(teamName);
-
-    const previous = teamMatches.previous.slice(-3).reverse();
-    const upcoming = teamMatches.upcoming.slice(0, 2);
-
-    content.innerHTML = `
-      <div style="padding:22px;border-radius:16px;
-        background:rgba(128,128,128,.12);margin-bottom:20px">
-
-        <h1 style="text-align:center">
-          ${esc(teamName)}
-        </h1>
-
-        <p style="text-align:center">
-          پروفایل اختصاصی تیم
-        </p>
-
-      </div>
-
-      <h2>📋 اطلاعات تیم</h2>
-
-      <div style="padding:15px;border-radius:12px;
-        background:rgba(128,128,128,.10)">
-
-        <p>نام تیم: ${esc(teamName)}</p>
-        <p>اطلاعات بیشتر تیم به‌زودی اضافه می‌شود.</p>
-
-      </div>
-
-      <h2 style="margin-top:25px">⚽ سه مسابقه قبلی</h2>
-
-      ${
-        previous.length
-          ? previous.map(renderMatch).join("")
-          : "<p>اطلاعات مسابقات قبلی در دسترس نیست.</p>"
-      }
-
-      <h2 style="margin-top:25px">📅 دو مسابقه آینده</h2>
-
-      ${
-        upcoming.length
-          ? upcoming.map(renderMatch).join("")
-          : "<p>مسابقه آینده‌ای پیدا نشد.</p>"
-      }
-
-      <h2 style="margin-top:25px">👥 بازیکنان و پست‌ها</h2>
-
-      <div style="padding:15px;border-radius:12px;
-        background:rgba(128,128,128,.10)">
-
-        اطلاعات بازیکنان این تیم هنوز در منبع داده موجود نیست.
-
-      </div>
-
-      <h2 style="margin-top:25px">🏆 افتخارات</h2>
-
-      <div style="padding:15px;border-radius:12px;
-        background:rgba(128,128,128,.10)">
-
-        اطلاعات افتخارات این تیم به‌زودی اضافه می‌شود.
-
-      </div>
-    `;
-  }
-
-  function goBack() {
-    const profile = document.getElementById("teamProfile");
-
-    if (profile) {
-      profile.style.display = "none";
-    }
-
-    const page = document.getElementById(previousPage);
-
-    if (page) {
-      page.style.display = "block";
-    }
-  }
-
+  // اتصال کلیک به فهرست تیم‌ها و جدول لیگ
   function connectTeamClicks() {
     createProfilePage();
 
@@ -302,30 +378,54 @@
       teamList.addEventListener("click", event => {
         const team = event.target.closest(".team");
 
-        if (team) {
-          showProfile(team.textContent.trim());
-        }
+        if (!team) return;
+
+        const select = document.getElementById("teamLeagueSelect");
+
+        const league = leagues[
+          Number(select?.value) || 0
+        ];
+
+        showProfile(
+          team.textContent.trim(),
+          league?.name || "نامشخص"
+        );
       });
     }
 
     if (standingsBody) {
       standingsBody.addEventListener("click", event => {
-        const cell = event.target.closest(".team-cell");
+        const cell = event.target.closest("td");
 
-        if (cell) {
-          const name = cell.querySelector("span");
+        if (!cell || cell.cellIndex !== 1) return;
 
-          if (name) {
-            showProfile(name.textContent.trim());
-          }
-        }
+        const teamName = cell
+          .querySelector(".team-cell span")
+          ?.textContent.trim();
+
+        if (!teamName) return;
+
+        const select = document.getElementById("leagueSelect");
+
+        const league = leagues[
+          Number(select?.value) || 0
+        ];
+
+        showProfile(
+          teamName,
+          league?.name || "نامشخص"
+        );
       });
+    }
+
+    if (teamList) {
+      teamList.style.cursor = "pointer";
     }
   }
 
-  async function init() {
+  // شروع برنامه
+  function init() {
     createProfilePage();
-    await loadMatches();
     connectTeamClicks();
   }
 
