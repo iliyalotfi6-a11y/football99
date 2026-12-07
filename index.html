@@ -1,48 +1,55 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<!DOCTYPE html><html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071426">
-<title>فوتبال ۹۹ | Football 99</title>
+<title>فوتبال ۹۹ | Football 99</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap');
 
-<style>
 :root{
- --bg:#071426;--panel:#10233d;--panel2:#142c4b;
- --line:#294463;--text:#f4f8ff;--muted:#a9bad0;
- --blue:#1687ff;--cyan:#42c7ff;--gold:#ffca62
+  --bg:#071426;--panel:#10233d;--panel2:#142c4b;
+  --line:#294463;--text:#f4f8ff;--muted:#a9bad0;
+  --blue:#1687ff;--cyan:#42c7ff;--gold:#ffca62
 }
 *{box-sizing:border-box}
 body{
- margin:0;background:linear-gradient(160deg,#071426,#0a1c34 55%,#071426);
- color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8
+  margin:0;background:linear-gradient(160deg,#071426,#0a1c34 55%,#071426);
+  color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8
 }
 header{
- padding:22px max(16px,calc((100% - 1120px)/2));
- background:#081a31;border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;flex-wrap:wrap
+  padding:22px max(16px,calc((100% - 1120px)/2));
+  background:#081a31;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap
 }
 .brand{font-size:30px;font-weight:900}
 .brand span{color:var(--cyan)}
+.brand .nastaliq{
+  font-family:'Noto Nastaliq Urdu',serif;
+  font-size:1.25em;
+  font-weight:700;
+  line-height:1.8;
+  display:inline-block;
+  vertical-align:middle;
+}
 .tag,.muted{color:var(--muted)}
 nav{
- display:flex;gap:8px;flex-wrap:wrap;
- padding:12px max(16px,calc((100% - 1120px)/2));
- background:#0b2039;position:sticky;top:0;z-index:5;
- border-bottom:1px solid var(--line)
+  display:flex;gap:8px;flex-wrap:wrap;
+  padding:12px max(16px,calc((100% - 1120px)/2));
+  background:#0b2039;position:sticky;top:0;z-index:5;
+  border-bottom:1px solid var(--line)
 }
 button,select{font:inherit}
 nav button,.actions button,.primary-btn{
- border:1px solid var(--line);background:var(--panel);
- color:var(--text);padding:9px 14px;border-radius:12px;cursor:pointer
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--text);padding:9px 14px;border-radius:12px;cursor:pointer
 }
 nav button.active,.primary-btn{background:var(--blue);border-color:var(--blue)}
 main{max-width:1120px;margin:24px auto;padding:0 16px}
 .hero{
- padding:26px;border:1px solid var(--line);border-radius:22px;
- background:radial-gradient(circle at 90% 0,#164a78 0,transparent 42%),var(--panel);
- margin-bottom:20px
+  padding:26px;border:1px solid var(--line);border-radius:22px;
+  background:radial-gradient(circle at 90% 0,#164a78 0,transparent 42%),var(--panel);
+  margin-bottom:20px
 }
 .hero h1{font-size:clamp(24px,5vw,38px);margin:0 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
@@ -55,15 +62,8 @@ table{width:100%;border-collapse:collapse;min-width:680px}
 th,td{padding:11px 9px;text-align:center;border-bottom:1px solid #223c59;white-space:nowrap}
 th{background:#173454;color:#d9ecff}
 .pos{color:var(--cyan);font-weight:800}
-
-/* نمایش لوگوی تیم‌ها */
-.team-cell{
- display:flex;align-items:center;gap:10px;
- min-width:150px;text-align:right;font-weight:700
-}
-.team-logo{
- width:32px;height:32px;object-fit:contain;flex-shrink:0;
-}
+.team-cell{display:flex;align-items:center;gap:10px;min-width:150px;text-align:right;font-weight:700}
+.team-logo{width:32px;height:32px;object-fit:contain;flex-shrink:0}
 .notice{border:1px solid #80652f;background:#392d18;color:#ffe4a8;padding:12px 15px;border-radius:13px;margin:14px 0}
 .pill{display:inline-block;background:#123d65;color:#bfe7ff;border:1px solid #28618d;padding:3px 9px;border-radius:30px;font-size:12px}
 .hidden{display:none!important}
@@ -87,134 +87,114 @@ a{color:var(--cyan)}
 .news-card{cursor:pointer;transition:transform .15s,border-color .15s}
 .news-card:hover{transform:translateY(-2px);border-color:var(--cyan)}
 @media(max-width:600px){
- header{padding:18px 16px}.brand{font-size:25px}
- nav{position:static}.hero{padding:19px}main{margin-top:16px}
+  header{padding:18px 16px}
+  .brand{font-size:25px}
+  nav{position:static}
+  .hero{padding:19px}
+  main{margin-top:16px}
 }
-</style>
-</head>
-
-<body>
+</style></head><body>
 <header>
- <div>
-  <div class="brand">فوتبال <span>۹۹</span></div>
-  <div class="tag">مرجع دنبال‌کردن فوتبال ایران و جهان</div>
- </div>
- <span class="pill">Football 99</span>
-</header>
-
-<nav>
- <button class="active" data-page="home">خانه</button>
- <button data-page="leagues">جدول لیگ‌ها</button>
- <button data-page="teams">تیم‌ها</button>
- <button data-page="matches">مسابقات</button>
- <button data-page="news">اخبار</button>
- <button data-page="settings">تنظیمات</button>
-</nav>
-
-<main>
+  <div>
+    <div class="brand"><span class="nastaliq">فوتبال</span> <span>۹۹</span></div>
+    <div class="tag">مرجع دنبال‌کردن فوتبال ایران و جهان</div>
+  </div>
+  <span class="pill">Football 99</span>
+</header><nav>
+  <button class="active" data-page="home">خانه</button>
+  <button data-page="leagues">جدول لیگ‌ها</button>
+  <button data-page="teams">تیم‌ها</button>
+  <button data-page="matches">مسابقات</button>
+  <button data-page="news">اخبار</button>
+  <button data-page="settings">تنظیمات</button>
+</nav><main>
 <section id="home" class="page">
- <div class="hero">
-  <h1>به فوتبال ۹۹ خوش آمدی ⚽</h1>
-  <p>جدول لیگ‌ها، نتایج مسابقات و آخرین اخبار فوتبال.</p>
- </div>
- <div class="grid">
-  <div class="card"><h3>۷ رقابت فوتبالی</h3><div class="muted">ایران، انگلیس، اسپانیا، آلمان، ایتالیا، فرانسه و اروپا</div></div>
-  <div class="card"><h3>جدول‌های واقعی</h3><div class="muted">اطلاعات جدول از داده‌های به‌روزشده دریافت می‌شود.</div></div>
-  <div class="card"><h3>مسابقات</h3><div class="muted">نتایج و وضعیت بازی‌های هفت رقابت انتخاب‌شده.</div></div>
- </div>
-</section>
-
-<section id="leagues" class="page hidden">
- <div class="section-title">
-  <h2>جدول لیگ‌ها</h2>
-  <select id="leagueSelect" aria-label="انتخاب لیگ"></select>
- </div>
- <div id="leagueStatus" class="notice">در حال دریافت جدول...</div>
- <div class="table-wrap">
-  <table>
-   <thead>
-    <tr>
-     <th>رتبه</th><th style="text-align:right">تیم</th>
-     <th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th>
-     <th>گل زده</th><th>گل خورده</th><th>تفاضل</th><th>امتیاز</th>
-    </tr>
-   </thead>
-   <tbody id="standingsBody"></tbody>
-  </table>
- </div>
- <p class="muted" id="standingsUpdated"></p>
-</section>
-
-<section id="teams" class="page hidden">
- <div class="section-title">
-  <h2>تیم‌ها</h2>
-  <select id="teamLeagueSelect"></select>
- </div>
- <div class="team-list" id="teamList"></div>
-</section>
-
-<section id="matches" class="page hidden">
- <div class="section-title">
-  <div>
-   <h2>مسابقات فوتبال</h2>
-   <div class="muted" id="matchesUpdated">در انتظار دریافت مسابقات...</div>
+  <div class="hero">
+    <h1>به فوتبال ۹۹ خوش آمدی ⚽</h1>
+    <p>جدول لیگ‌ها، نتایج مسابقات و آخرین اخبار فوتبال.</p>
   </div>
-  <div class="actions">
-   <button id="refreshMatches" type="button">↻ تازه‌سازی</button>
+  <div class="grid">
+    <div class="card"><h3>۷ رقابت فوتبالی</h3><div class="muted">ایران، انگلیس، اسپانیا، آلمان، ایتالیا، فرانسه و اروپا</div></div>
+    <div class="card"><h3>جدول‌های واقعی</h3><div class="muted">اطلاعات جدول از داده‌های به‌روزشده دریافت می‌شود.</div></div>
+    <div class="card"><h3>مسابقات</h3><div class="muted">نتایج و وضعیت بازی‌های هفت رقابت انتخاب‌شده.</div></div>
   </div>
- </div>
- <div class="notice" id="matchesStatus">در حال دریافت مسابقات...</div>
- <div class="grid" id="matchesList"></div>
-</section>
-
-<section id="news" class="page hidden">
- <div class="section-title">
-  <div>
-   <h2>آخرین اخبار فوتبال</h2>
-   <div class="muted" id="newsUpdated"></div>
+</section><section id="leagues" class="page hidden">
+  <div class="section-title">
+    <h2>جدول لیگ‌ها</h2>
+    <select id="leagueSelect" aria-label="انتخاب لیگ"></select>
   </div>
-  <button id="refreshNews" type="button">↻ تازه‌سازی خبرها</button>
- </div>
- <div id="newsStatus" class="muted">در حال دریافت خبرها...</div>
- <div id="newsList" class="grid"></div>
+  <div id="leagueStatus" class="notice">در حال دریافت جدول...</div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>رتبه</th><th style="text-align:right">تیم</th>
+          <th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th>
+          <th>گل زده</th><th>گل خورده</th><th>تفاضل</th><th>امتیاز</th>
+        </tr>
+      </thead>
+      <tbody id="standingsBody"></tbody>
+    </table>
+  </div>
+  <p class="muted" id="standingsUpdated"></p>
+</section><section id="teams" class="page hidden">
+  <div class="section-title">
+    <h2>تیم‌ها</h2>
+    <select id="teamLeagueSelect"></select>
+  </div>
+  <div class="team-list" id="teamList"></div>
+</section><section id="matches" class="page hidden">
+  <div class="section-title">
+    <div>
+      <h2>مسابقات فوتبال</h2>
+      <div class="muted" id="matchesUpdated">در انتظار دریافت مسابقات...</div>
+    </div>
+    <div class="actions">
+      <button id="refreshMatches" type="button">↻ تازه‌سازی</button>
+    </div>
+  </div>
+  <div class="notice" id="matchesStatus">در حال دریافت مسابقات...</div>
+  <div class="grid" id="matchesList"></div>
+</section><section id="news" class="page hidden">
+  <div class="section-title">
+    <div>
+      <h2>آخرین اخبار فوتبال</h2>
+      <div class="muted" id="newsUpdated"></div>
+    </div>
+    <button id="refreshNews" type="button">↻ تازه‌سازی خبرها</button>
+  </div>
+  <div id="newsStatus" class="muted">در حال دریافت خبرها...</div>
+  <div id="newsList" class="grid"></div>
+</section><section id="settings" class="page hidden">
+  <div class="hero">
+    <h2>تنظیمات فوتبال ۹۹</h2>
+    <p>نسخه فارسی و راست‌چین سایت.</p>
+  </div>
+  <div class="card">
+    <h3>منابع اطلاعات</h3>
+    <p class="muted">جدول‌ها و مسابقات با استفاده از SportScore دریافت می‌شوند.</p>
+    <a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3>منابع خبری مجاز</h3>
+    <p class="muted">ورزش سه، فوتبالی، فوتبال ۱۱، طرفداری و سرپوش.</p>
+  </div>
 </section>
-
-<section id="settings" class="page hidden">
- <div class="hero">
-  <h2>تنظیمات فوتبال ۹۹</h2>
-  <p>نسخه فارسی و راست‌چین سایت.</p>
- </div>
- <div class="card">
-  <h3>منابع اطلاعات</h3>
-  <p class="muted">جدول‌ها و مسابقات با استفاده از SportScore دریافت می‌شوند.</p>
+</main><footer>
+  فوتبال ۹۹ · Football 99 ·
   <a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a>
- </div>
- <div class="card" style="margin-top:14px">
-  <h3>منابع خبری مجاز</h3>
-  <p class="muted">ورزش سه، فوتبالی، فوتبال ۱۱، طرفداری و سرپوش.</p>
- </div>
-</section>
-</main>
-
-<footer>
- فوتبال ۹۹ · Football 99 ·
- <a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a>
-</footer>
-
-<div id="newsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
- <div class="modal">
-  <button class="modal-close" id="closeNewsModal" type="button">بستن ✕</button>
-  <span class="pill" id="modalSource">منبع خبر</span>
-  <h2 id="modalTitle"></h2>
-  <p class="muted" id="modalDate"></p>
-  <p id="modalDescription"></p>
-  <div class="modal-actions">
-   <a class="primary-btn" id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer">مشاهده منبع اصلی ↗</a>
+</footer><div id="newsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="closeNewsModal" type="button">بستن ✕</button>
+    <span class="pill" id="modalSource">منبع خبر</span>
+    <h2 id="modalTitle"></h2>
+    <p class="muted" id="modalDate"></p>
+    <p id="modalDescription"></p>
+    <div class="modal-actions">
+      <a class="primary-btn" id="modalSourceLink" href="#" target="_blank" rel="noopener noreferrer">مشاهده منبع اصلی ↗</a>
+    </div>
   </div>
- </div>
-</div>
-
-<script>
+</div><script>
 const leagues=[
  {slug:"iran-pro-league",name:"لیگ برتر ایران",aliases:["iran pro league","persian gulf pro league","persian gulf league"],teams:["Sepahan","Persepolis","Esteghlal Tehran","Foolad Khozestan","Tractor S.C.","Aluminium Arak FC","Fajr Sepasi","Gol Gohar FC","Chadormalu SC","Kheybar Khorramabad","Zob Ahan","Nassaji Mazandaran","Paykan","Esteghlal Khozestan","Sanat-Naft","Shams Azar Qazvin","Malavan","Mes Shahr Babak FC"]},
  {slug:"english-premier-league",name:"لیگ برتر انگلیس",aliases:["premier league","english premier league","england premier league"],teams:["Arsenal","Manchester City","Liverpool","Brighton Hove Albion","Leeds United","Brentford","Chelsea","Bournemouth AFC","Hull City","Tottenham Hotspur","Aston Villa","Newcastle United","Everton","Coventry City","Nottingham Forest","Fulham","Ipswich Town","Sunderland","Manchester United","Crystal Palace"]},
@@ -263,19 +243,12 @@ async function loadStandings(){
 
   data.teams.forEach((team,index)=>{
    const row=document.createElement("tr");
-
    const logo=team.team_logo
     ? `<img class="team-logo" src="${esc(team.team_logo)}" alt="" loading="lazy" onerror="this.style.display='none'">`
     : "";
-
    row.innerHTML=`
     <td class="pos">${esc(team.pos??index+1)}</td>
-    <td>
-     <div class="team-cell">
-      ${logo}
-      <span>${esc(team.team||"نامشخص")}</span>
-     </div>
-    </td>
+    <td><div class="team-cell">${logo}<span>${esc(team.team||"نامشخص")}</span></div></td>
     <td>${esc(team.p??"—")}</td>
     <td>${esc(team.w??"—")}</td>
     <td>${esc(team.d??"—")}</td>
@@ -283,8 +256,7 @@ async function loadStandings(){
     <td>${esc(team.gf??"—")}</td>
     <td>${esc(team.ga??"—")}</td>
     <td>${esc(team.gd??"—")}</td>
-    <td>${esc(team.pts??"—")}</td>
-   `;
+    <td>${esc(team.pts??"—")}</td>`;
    $("standingsBody").appendChild(row);
   });
 
@@ -311,11 +283,8 @@ function competitionFor(match){
  const raw=normalize(
   match.competition_slug||
   (typeof competition==="string"?competition:competition?.name)||
-  match.league?.name||
-  match.league||
-  match.tournament?.name||
-  match.competition_name||
-  ""
+  match.league?.name||match.league||
+  match.tournament?.name||match.competition_name||""
  );
  if(!raw)return null;
  return leagues.find(league=>league.aliases.some(alias=>{
@@ -424,7 +393,9 @@ function openNews(item){
  $("modalSourceLink").style.display=isAllowedNewsLink(link)?"inline-block":"none";
  $("newsModal").classList.remove("hidden");
 }
-function closeNews(){ $("newsModal").classList.add("hidden"); }
+function closeNews(){
+ $("newsModal").classList.add("hidden");
+}
 $("closeNewsModal").addEventListener("click",closeNews);
 $("newsModal").addEventListener("click",e=>{if(e.target===$("newsModal"))closeNews();});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNews();});
@@ -451,7 +422,12 @@ async function loadNews(){
   $("newsList").querySelectorAll("[data-news-index]").forEach(card=>{
    const item=validItems[Number(card.dataset.newsIndex)];
    card.addEventListener("click",()=>openNews(item));
-   card.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openNews(item);}});
+   card.addEventListener("keydown",e=>{
+    if(e.key==="Enter"||e.key===" "){
+     e.preventDefault();
+     openNews(item);
+    }
+   });
   });
 
   $("newsStatus").textContent=`${validItems.length} خبر از منابع مجاز دریافت شده است.`;
@@ -463,6 +439,5 @@ async function loadNews(){
 $("refreshNews").addEventListener("click",loadNews);
 
 loadStandings();
-</script>
-</body>
+</script></body>
 </html>
