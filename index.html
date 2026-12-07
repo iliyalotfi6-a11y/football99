@@ -126,17 +126,89 @@ function fillSelect(select){
 fillSelect($("leagueSelect"));
 fillSelect($("teamLeagueSelect"));
 
-function renderLeague(){
- const league = leagues[Number($("leagueSelect").value)] || leagues[0];
- const makeTable = teams => `<div class="table-wrap"><table><thead><tr>
+function normalizeStandingsRows(data){
+ if(Array.isArray(data)) return data;
+ for(const key of ["teams","standings","table","rows","participants","data"]){
+  const value=data?.[key];
+  if(Array.isArray(value)) return value;
+  if(Array.isArray(value?.rows)) return value.rows;
+  if(Array.isArray(value?.team)) return value.team;
+ }
+ return [];
+}
+function readStat(row, keys){
+ const sources=[row,row?.stats,row?.statistics,row?.standing,row?.record];
+ for(const source of sources){
+  if(!source || typeof source!=="object") continue;
+  for(const key of keys){
+   const value=source[key];
+   if(value!==undefined && value!==null && value!=="") return value;
+  }
+ }
+ return "—";
+}
+function rowTeamName(row){
+ const team=row?.team;
+ if(typeof team==="string") return team;
+ return team?.name || team?.displayName || row?.name || row?.team_name || row?.participant?.name || "—";
+}
+function standingsTable(rows){
+ if(!rows.length) return '<div class="card muted">هنوز داده‌ای از ربات برای این جدول دریافت نشده است.</div>';
+ return `<div class="table-wrap"><table><thead><tr>
  <th>رتبه</th><th style="text-align:right">تیم</th><th>بازی</th><th>برد</th><th>مساوی</th><th>باخت</th><th>گل زده</th><th>گل خورده</th><th>تفاضل</th><th>امتیاز</th>
- </tr></thead><tbody>${teams.map((team,index)=>`<tr><td class="pos">${index+1}</td><td class="team">${escapeHtml(team)}</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>`).join("")}</tbody></table></div>`;
+ </tr></thead><tbody>${rows.map((row,index)=>{
+  const name=rowTeamName(row);
+  const logo=row?.team?.logo || row?.team?.image || row?.logo || row?.team_logo || "";
+  const position=readStat(row,["pos","position","rank","place"]);
+  const cells=[
+   readStat(row,["p","played","matches","matches_played","games_played"]),
+   readStat(row,["w","won","wins"]),
+   readStat(row,["d","drawn","draws"]),
+   readStat(row,["l","lost","losses"]),
+   readStat(row,["gf","goals_for","goals_scored"]),
+   readStat(row,["ga","goals_against","goals_conceded"]),
+   readStat(row,["gd","goal_difference","goal_diff"]),
+   readStat(row,["pts","points","score"])
+  ];
+  return `<tr><td class="pos">${escapeHtml(position==="—"?index+1:position)}</td><td class="team">${logo?`<img src="${escapeHtml(logo)}" alt="" loading="lazy">`:""}${escapeHtml(name)}</td>${cells.map(value=>`<td>${escapeHtml(value)}</td>`).join("")}</tr>`;
+ }).join("")}</tbody></table></div>`;
+}
+async function fetchLeagueStandings(slug){
+ // پشتیبانی از هر دو مسیر خروجی نسخه‌های قبلی ربات فوتبال ۹۹
+ const paths=[`data/standings/${slug}.json`,`data/${slug}.json`];
+ let lastError="فایل جدول پیدا نشد";
+ for(const path of paths){
+  try{
+   const response=await fetch(`${path}?t=${Date.now()}`,{cache:"no-store"});
+   if(!response.ok){lastError=`${path}: HTTP ${response.status}`;continue;}
+   const payload=await response.json();
+   const rows=normalizeStandingsRows(payload);
+   if(rows.length) return {payload,rows,path};
+   lastError=`${path}: فایل خالی است`;
+  }catch(error){lastError=String(error?.message||error);}
+ }
+ throw new Error(lastError);
+}
+async function renderLeague(){
+ const league=leagues[Number($("leagueSelect").value)]||leagues[0];
+ const container=$("standingsContainer");
+ const notice=$("leagueNotice");
+ container.innerHTML='<div class="card muted">در حال دریافت جدول از ربات فوتبال ۹۹…</div>';
+ notice.textContent="در حال بررسی فایل‌های به‌روزرسانی ربات…";
  if(league.regions){
-  $("standingsContainer").innerHTML = league.regions.map(region=>`<h3>${escapeHtml(region.name)}</h3>${makeTable(region.teams)}`).join("");
-  $("leagueNotice").textContent = `${league.name} · ۳۲ تیم در دو منطقهٔ غرب و شرق، هر منطقه ۱۶ تیم. آمار رسمی هنوز وارد نشده است.`;
- }else{
-  $("standingsContainer").innerHTML = makeTable(league.teams);
-  $("leagueNotice").textContent = `${league.name} · ${league.teams.length} تیم. ترتیب فعلی فقط ترتیب فهرست است و رتبه رسمی جدول محسوب نمی‌شود.`;
+  // نسخه فعلی ربات برای لیگ نخبگان فایل جداگانه تولید نمی‌کند؛ تیم‌ها بدون آمار ساختگی می‌مانند.
+  container.innerHTML=league.regions.map(region=>`<h3>${escapeHtml(region.name)}</h3>${standingsTable([])}`).join("");
+  notice.textContent=`${league.name} · ربات فعلی هنوز فایل جدول این رقابت را تولید نمی‌کند؛ آمار نمایش داده نشده است.`;
+  return;
+ }
+ try{
+  const result=await fetchLeagueStandings(league.slug);
+  container.innerHTML=standingsTable(result.rows);
+  const updated=result.payload?.updated || result.payload?.checked_at || result.payload?.timestamp || "نامشخص";
+  notice.textContent=`${league.name} · ${result.rows.length} ردیف دریافت شد · مسیر داده: ${result.path} · آخرین به‌روزرسانی: ${updated}`;
+ }catch(error){
+  container.innerHTML='<div class="card muted">جدول هنوز از ربات دریافت نشده است. پس از اجرای موفق GitHub Actions دوباره صفحه را تازه‌سازی کن.</div>';
+  notice.textContent=`${league.name} · دریافت جدول ناموفق بود: ${error.message}`;
  }
 }
 function renderTeams(){
