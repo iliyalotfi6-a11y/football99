@@ -3,6 +3,7 @@
   "use strict";
 
   let previousPage = "teams";
+  let teamDatabase = null;
 
   // ابزارهای کمکی
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -34,6 +35,45 @@
       timeStyle: "short"
     });
   };
+
+  // دریافت بانک اطلاعاتی تیم‌ها
+  async function loadTeamDatabase() {
+    try {
+      const response = await fetch("./data/teams.json");
+
+      if (!response.ok) {
+        throw new Error("خطا در دریافت بانک اطلاعاتی تیم‌ها");
+      }
+
+      teamDatabase = await response.json();
+
+      console.log("Football 99: بانک اطلاعاتی تیم‌ها بارگذاری شد.");
+
+      return true;
+    } catch (error) {
+      console.error("Football 99:", error);
+      return false;
+    }
+  }
+
+  // پیدا کردن لیگ تیم
+  function findTeamLeague(teamName) {
+    if (!teamDatabase?.leagues) {
+      return null;
+    }
+
+    for (const league of teamDatabase.leagues) {
+      const found = league.teams?.some(team =>
+        normalize(team) === normalize(teamName)
+      );
+
+      if (found) {
+        return league;
+      }
+    }
+
+    return null;
+  }
 
   // طراحی ظاهری
   const style = document.createElement("style");
@@ -127,7 +167,6 @@
 
   // ساخت صفحه پروفایل
   const profile = document.createElement("section");
-
   profile.id = "teamProfile";
 
   function createProfilePage() {
@@ -158,13 +197,16 @@
 
     profile.classList.add("active");
 
+    const databaseLeague = findTeamLeague(teamName);
+    const finalLeague = databaseLeague?.name || leagueName || "نامشخص";
+
     profile.innerHTML = `
       <button class="team-profile-back" id="teamProfileBack">
         ← بازگشت
       </button>
 
       <div class="team-profile-hero">
-        <span class="pill">${esc(leagueName)}</span>
+        <span class="pill">${esc(finalLeague)}</span>
         <h1>${esc(teamName)}</h1>
         <p>صفحه اختصاصی تیم در فوتبال ۹۹</p>
       </div>
@@ -172,7 +214,7 @@
       <div class="team-profile-section">
         <h2>⚽ اطلاعات تیم</h2>
         <p>نام تیم: ${esc(teamName)}</p>
-        <p>رقابت: ${esc(leagueName)}</p>
+        <p>رقابت: ${esc(finalLeague)}</p>
         <p class="team-profile-muted">
           اطلاعات تکمیلی باشگاه به‌زودی اضافه می‌شود.
         </p>
@@ -312,8 +354,7 @@
 
     try {
       const response = await fetch(
-        "https://sportscore.com/api/widget/matches/?sport=football&limit=100",
-        { cache: "no-store" }
+        "https://sportscore.com/api/widget/matches/?sport=football&limit=50"
       );
 
       if (!response.ok) {
@@ -380,14 +421,11 @@
 
         if (!team) return;
 
-        const select = document.getElementById("teamLeagueSelect");
-
-        const league = leagues[
-          Number(select?.value) || 0
-        ];
+        const teamName = team.textContent.trim();
+        const league = findTeamLeague(teamName);
 
         showProfile(
-          team.textContent.trim(),
+          teamName,
           league?.name || "نامشخص"
         );
       });
@@ -405,11 +443,7 @@
 
         if (!teamName) return;
 
-        const select = document.getElementById("leagueSelect");
-
-        const league = leagues[
-          Number(select?.value) || 0
-        ];
+        const league = findTeamLeague(teamName);
 
         showProfile(
           teamName,
@@ -424,8 +458,11 @@
   }
 
   // شروع برنامه
-  function init() {
+  async function init() {
     createProfilePage();
+
+    await loadTeamDatabase();
+
     connectTeamClicks();
   }
 
