@@ -3,7 +3,7 @@
   "competition_fa": "لالیگا اسپانیا",
   "competition_slug": "spanish-la-liga",
   "competition_logo": "https://img.thesports.com/football/competition/3f3a136c558e4aefa30f173ea58e8490.png",
-  "updated": "2026-12-07T20:44:06.931489+00:00",
+  "updated": "2026-12-07T22:06:15.404240+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=spanish-la-liga",
   "teams": [
@@ -85,17 +85,17 @@
       "team_logo": "https://img.thesports.com/football/team/360f9f49de8244c09f74f32c5df6d548.png",
       "team_slug": "sevilla-fc",
       "team_url": "/football/team/sevilla-fc/",
-      "p": 14,
-      "w": 6,
+      "p": 15,
+      "w": 7,
       "d": 4,
       "l": 4,
-      "gf": 22,
-      "ga": 22,
-      "gd": 0,
-      "pts": 22,
+      "gf": 28,
+      "ga": 23,
+      "gd": 5,
+      "pts": 25,
       "promo_color": "#41c3ff",
       "promo_name": "Europa League league stage",
-      "form": "WLDDW"
+      "form": "LDDWW"
     },
     {
       "pos": 6,
@@ -355,17 +355,17 @@
       "team_logo": "https://img.thesports.com/football/team/57c2f658f8e348b985018c6d65c8caa0.png",
       "team_slug": "malaga",
       "team_url": "/football/team/malaga/",
-      "p": 14,
+      "p": 15,
       "w": 0,
       "d": 5,
-      "l": 9,
-      "gf": 12,
-      "ga": 28,
-      "gd": -16,
+      "l": 10,
+      "gf": 13,
+      "ga": 34,
+      "gd": -21,
       "pts": 5,
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
-      "form": "DLLLL"
+      "form": "LLLLL"
     }
   ]
 }
