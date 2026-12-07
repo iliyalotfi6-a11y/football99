@@ -2,17 +2,23 @@
 (() => {
   "use strict";
 
-  let previousPage = "teams";
-  let teamDatabase = null;
+  const API_BASE = "https://sportscore.com";
+  const CACHE_TTL = 60 * 1000;
 
-  // ابزارهای کمکی
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  const SEARCH_CACHE = new Map();
+  const TEAM_MATCH_CACHE = new Map();
+
+  let teamDatabase = null;
+  let previousPageId = "teams";
+  let activeRequestId = 0;
+
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
     "'": "&#39;"
-  }[c]));
+  }[char]));
 
   const normalize = value => String(value ?? "")
     .toLowerCase()
@@ -21,7 +27,7 @@
     .replace(/[^a-z0-9\u0600-\u06ff]+/g, " ")
     .trim();
 
-  const formatTime = value => {
+  function formatTime(value) {
     if (!value) return "زمان نامشخص";
 
     const date = new Date(value);
@@ -34,48 +40,191 @@
       dateStyle: "medium",
       timeStyle: "short"
     });
-  };
+  }
 
-  // دریافت بانک اطلاعاتی تیم‌ها
+  function getMatchDate(match) {
+    const value =
+      match?.time ||
+      match?.date ||
+      match?.start_time ||
+      match?.kickoff ||
+      match?.startTime;
+
+    if (!value) return null;
+
+    const date = new Date(value);
+
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+
+  function getTeamNames(match) {
+    const home =
+      match?.home?.name ||
+      match?.home_team?.name ||
+      match?.home_name ||
+      (typeof match?.home === "string" ? match.home : "");
+
+    const away =
+      match?.away?.name ||
+      match?.away_team?.name ||
+      match?.away_name ||
+      (typeof match?.away === "string" ? match.away : "");
+
+    return [home, away].filter(Boolean).map(String);
+  }
+
+  function getMatchStatus(match) {
+    const raw = normalize([
+      match?.status,
+      match?.state,
+      match?.status_text
+    ].filter(Boolean).join(" "));
+
+    if (match?.is_live === true || match?.live === true) {
+      return "زنده";
+    }
+
+    if (match?.finished === true) {
+      return "پایان‌یافته";
+    }
+
+    if (match?.started === false) {
+      return "شروع‌نشده";
+    }
+
+    if ([
+      "live",
+      "in progress",
+      "playing",
+      "1st half",
+      "2nd half",
+      "half time",
+      "halftime"
+    ].some(x => raw.includes(x))) {
+      return "زنده";
+    }
+
+    if ([
+      "finished",
+      "complete",
+      "completed",
+      "full time",
+      "ft",
+      "ended"
+    ].some(x => raw.includes(x))) {
+      return "پایان‌یافته";
+    }
+
+    if ([
+      "upcoming",
+      "scheduled",
+      "not started",
+      "fixture",
+      "pending"
+    ].some(x => raw.includes(x))) {
+      return "شروع‌نشده";
+    }
+
+    return "نامشخص";
+  }
+
+  function getScore(match) {
+    const home =
+      match?.home_score ??
+      match?.home?.score ??
+      match?.home_team?.score;
+
+    const away =
+      match?.away_score ??
+      match?.away?.score ??
+      match?.away_team?.score;
+
+    const valid = value =>
+      value !== null &&
+      value !== undefined &&
+      value !== "" &&
+      Number.isFinite(Number(value));
+
+    return valid(home) && valid(away)
+      ? `${esc(home)} - ${esc(away)}`
+      : null;
+  }
+
+  async function fetchJson(url) {
+    const response = await fetch(url, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error(`خطای سرویس: ${response.status}`);
+    }
+
+    return response.json();
+  }
+
+  // بانک اطلاعاتی تیم‌ها
   async function loadTeamDatabase() {
     try {
-      const response = await fetch("./data/teams.json");
+      const response = await fetch("./data/teams.json", {
+        cache: "no-store"
+      });
 
       if (!response.ok) {
-        throw new Error("خطا در دریافت بانک اطلاعاتی تیم‌ها");
+        throw new Error("فایل teams.json پیدا نشد.");
       }
 
-      teamDatabase = await response.json();
+      const data = await response.json();
 
-      console.log("Football 99: بانک اطلاعاتی تیم‌ها بارگذاری شد.");
+      if (!data || !Array.isArray(data.leagues)) {
+        throw new Error("ساختار فایل تیم‌ها معتبر نیست.");
+      }
+
+      teamDatabase = data;
+
+      console.info("Football 99: بانک تیم‌ها بارگذاری شد.");
 
       return true;
+
     } catch (error) {
-      console.error("Football 99:", error);
+      console.error("Team database:", error);
+      teamDatabase = null;
       return false;
     }
   }
 
-  // پیدا کردن لیگ تیم
-  function findTeamLeague(teamName) {
-    if (!teamDatabase?.leagues) {
-      return null;
+  // پیدا کردن لیگ
+  function findTeamLeague(teamName, preferredLeagueName = "") {
+    const leagues = teamDatabase?.leagues || [];
+    const target = normalize(teamName);
+
+    const preferred = leagues.find(league =>
+      normalize(league.name) === normalize(preferredLeagueName)
+    );
+
+    if (
+      preferred &&
+      preferred.teams?.some(name => normalize(name) === target)
+    ) {
+      return preferred;
     }
 
-    for (const league of teamDatabase.leagues) {
-      const found = league.teams?.some(team =>
-        normalize(team) === normalize(teamName)
-      );
-
-      if (found) {
-        return league;
-      }
-    }
-
-    return null;
+    return leagues.find(league =>
+      league.teams?.some(name => normalize(name) === target)
+    ) || null;
   }
 
-  // طراحی ظاهری
+  // اطلاعات اختصاصی تیم
+  function getTeamProfileData(teamName) {
+    const profiles = teamDatabase?.profiles || {};
+
+    const key = Object.keys(profiles).find(name =>
+      normalize(name) === normalize(teamName)
+    );
+
+    return key ? profiles[key] : {};
+  }
+
+  // طراحی صفحه
   const style = document.createElement("style");
 
   style.textContent = `
@@ -99,7 +248,7 @@
     }
 
     .team-profile-hero h1 {
-      margin: 0;
+      margin: 8px 0;
       font-size: 30px;
       color: #42c7ff;
     }
@@ -123,11 +272,17 @@
       gap: 12px;
     }
 
-    .team-profile-match {
+    .team-profile-match,
+    .team-profile-info>div,
+    .team-profile-player,
+    .team-profile-honor {
       background: #142c4b;
       border: 1px solid #294463;
       border-radius: 12px;
       padding: 13px;
+    }
+
+    .team-profile-match {
       text-align: center;
     }
 
@@ -152,20 +307,31 @@
       font: inherit;
     }
 
-    .team-click {
-      cursor: pointer;
-      color: #42c7ff;
-      font-weight: bold;
+    .team-profile-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+      gap: 12px;
     }
 
-    .team-click:hover {
-      text-decoration: underline;
+    .team-profile-player strong {
+      display: block;
+      color: #42c7ff;
+    }
+
+    .team-profile-back:hover {
+      background: #0872dc;
+    }
+
+    @media(max-width:600px) {
+      .team-profile-hero h1 {
+        font-size: 24px;
+      }
     }
   `;
 
   document.head.appendChild(style);
 
-  // ساخت صفحه پروفایل
+  // ایجاد صفحه پروفایل
   const profile = document.createElement("section");
   profile.id = "teamProfile";
 
@@ -173,51 +339,187 @@
     const main = document.querySelector("main");
 
     if (!main) {
-      console.error("Football 99: عنصر main پیدا نشد.");
-      return;
+      console.error("عنصر main پیدا نشد.");
+      return false;
     }
 
     if (!document.getElementById("teamProfile")) {
       main.appendChild(profile);
     }
+
+    return true;
   }
 
-  // نمایش پروفایل
-  function showProfile(teamName, leagueName) {
-    previousPage =
-      document.querySelector(".page:not(.hidden)")?.id || "teams";
+  // اطلاعات باشگاه
+  function renderTeamInfo(teamName, leagueName, data) {
+    const fields = [
+      ["کشور", data.country],
+      ["سال تأسیس", data.founded],
+      ["ورزشگاه", data.stadium],
+      ["سرمربی", data.coach]
+    ];
+
+    return `
+      <div class="team-profile-info">
+
+        <div>
+          <strong>نام تیم</strong>
+          <p>${esc(teamName)}</p>
+        </div>
+
+        <div>
+          <strong>رقابت</strong>
+          <p>${esc(leagueName)}</p>
+        </div>
+
+        ${fields
+          .filter(([, value]) =>
+            value !== undefined &&
+            value !== null &&
+            value !== ""
+          )
+          .map(([label, value]) => `
+            <div>
+              <strong>${esc(label)}</strong>
+              <p>${esc(value)}</p>
+            </div>
+          `).join("")}
+
+      </div>
+    `;
+  }
+
+  // بازیکنان
+  function renderPlayers(players) {
+    if (!Array.isArray(players) || !players.length) {
+      return `
+        <p class="team-profile-muted">
+          اطلاعات بازیکنان هنوز ثبت نشده است.
+        </p>
+      `;
+    }
+
+    return `
+      <div class="team-profile-grid">
+        ${players.map(player => {
+          const name = typeof player === "string"
+            ? player
+            : player?.name || "نامشخص";
+
+          const position = typeof player === "string"
+            ? "پست نامشخص"
+            : player?.position || "پست نامشخص";
+
+          return `
+            <div class="team-profile-player">
+              <strong>${esc(name)}</strong>
+              <span class="team-profile-muted">
+                ${esc(position)}
+              </span>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  // افتخارات
+  function renderHonors(honors) {
+    if (!Array.isArray(honors) || !honors.length) {
+      return `
+        <p class="team-profile-muted">
+          افتخارات این باشگاه هنوز ثبت نشده است.
+        </p>
+      `;
+    }
+
+    return `
+      <div class="team-profile-grid">
+        ${honors.map(honor => `
+          <div class="team-profile-honor">
+            🏆 ${esc(
+              typeof honor === "string"
+                ? honor
+                : honor?.name || "افتخار"
+            )}
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  // بازگشت
+  function restorePreviousPage() {
+    profile.classList.remove("active");
+    activeRequestId++;
+
+    const target = document.getElementById(previousPageId);
 
     document.querySelectorAll(".page").forEach(page => {
       page.classList.add("hidden");
     });
 
-    document.querySelectorAll("nav button").forEach(button => {
+    if (target?.classList.contains("page")) {
+      target.classList.remove("hidden");
+    } else {
+      document.getElementById("teams")?.classList.remove("hidden");
+      previousPageId = "teams";
+    }
+
+    document.querySelectorAll("nav button[data-page]").forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.page === previousPageId
+      );
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  }
+
+  // نمایش پروفایل
+  function showProfile(teamName, preferredLeagueName = "") {
+    if (!teamName) return;
+
+    const requestId = ++activeRequestId;
+
+    const visiblePage = document.querySelector(".page:not(.hidden)");
+
+    if (visiblePage) {
+      previousPageId = visiblePage.id;
+    }
+
+    document.querySelectorAll(".page").forEach(page => {
+      page.classList.add("hidden");
+    });
+
+    document.querySelectorAll("nav button[data-page]").forEach(button => {
       button.classList.remove("active");
     });
 
-    profile.classList.add("active");
+    const league = findTeamLeague(teamName, preferredLeagueName);
 
-    const databaseLeague = findTeamLeague(teamName);
-    const finalLeague = databaseLeague?.name || leagueName || "نامشخص";
+    const leagueName =
+      league?.name || preferredLeagueName || "نامشخص";
+
+    const data = getTeamProfileData(teamName);
 
     profile.innerHTML = `
-      <button class="team-profile-back" id="teamProfileBack">
+      <button class="team-profile-back" id="teamProfileBack" type="button">
         ← بازگشت
       </button>
 
       <div class="team-profile-hero">
-        <span class="pill">${esc(finalLeague)}</span>
+        <span class="pill">${esc(leagueName)}</span>
         <h1>${esc(teamName)}</h1>
-        <p>صفحه اختصاصی تیم در فوتبال ۹۹</p>
+        <p>صفحه اختصاصی باشگاه در فوتبال ۹۹</p>
       </div>
 
       <div class="team-profile-section">
-        <h2>⚽ اطلاعات تیم</h2>
-        <p>نام تیم: ${esc(teamName)}</p>
-        <p>رقابت: ${esc(finalLeague)}</p>
-        <p class="team-profile-muted">
-          اطلاعات تکمیلی باشگاه به‌زودی اضافه می‌شود.
-        </p>
+        <h2>⚽ اطلاعات باشگاه</h2>
+        ${renderTeamInfo(teamName, leagueName, data)}
       </div>
 
       <div class="team-profile-section">
@@ -236,238 +538,415 @@
 
       <div class="team-profile-section">
         <h2>👥 بازیکنان و پست‌ها</h2>
-        <p class="team-profile-muted">
-          فهرست بازیکنان هنوز به منبع اطلاعاتی متصل نشده است.
-        </p>
+        ${renderPlayers(data.players)}
       </div>
 
       <div class="team-profile-section">
         <h2>🏆 افتخارات باشگاه</h2>
-        <p class="team-profile-muted">
-          اطلاعات افتخارات به‌زودی اضافه می‌شود.
-        </p>
+        ${renderHonors(data.honors)}
       </div>
     `;
 
-    document.getElementById("teamProfileBack").onclick = goBack;
+    profile.classList.add("active");
 
-    loadTeamMatches(teamName);
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
-  }
-
-  // بازگشت به صفحه قبلی
-  function goBack() {
-    profile.classList.remove("active");
-
-    document.getElementById(previousPage)?.classList.remove("hidden");
-
-    document.querySelectorAll("nav button").forEach(button => {
-      button.classList.toggle(
-        "active",
-        button.dataset.page === previousPage
-      );
-    });
+    document.getElementById("teamProfileBack")
+      .addEventListener("click", restorePreviousPage);
 
     window.scrollTo({
       top: 0,
       behavior: "smooth"
     });
+
+    loadTeamMatches(teamName, requestId);
   }
 
-  // دریافت نام تیم‌ها از مسابقه
-  function getTeamNames(match) {
-    const home =
-      match.home?.name ||
-      match.home_team?.name ||
-      match.home_name ||
-      match.home;
+  // استخراج آبجکت‌های پاسخ API
+  function collectObjects(value, output = [], seen = new Set()) {
+    if (!value || typeof value !== "object" || seen.has(value)) {
+      return output;
+    }
 
-    const away =
-      match.away?.name ||
-      match.away_team?.name ||
-      match.away_name ||
-      match.away;
+    seen.add(value);
 
-    return [home, away].filter(x => typeof x === "string");
+    if (Array.isArray(value)) {
+      value.forEach(item => collectObjects(item, output, seen));
+    } else {
+      output.push(value);
+
+      Object.values(value).forEach(item => {
+        collectObjects(item, output, seen);
+      });
+    }
+
+    return output;
   }
 
-  // زمان مسابقه
-  function getMatchDate(match) {
-    return new Date(
-      match.time ||
-      match.date ||
-      match.start_time ||
-      match.kickoff ||
-      ""
+  // استخراج مسابقات
+  function extractArray(payload) {
+    if (Array.isArray(payload)) return payload;
+
+    const objects = collectObjects(payload);
+
+    for (const key of [
+      "matches",
+      "fixtures",
+      "events",
+      "results",
+      "items"
+    ]) {
+      for (const object of objects) {
+        if (Array.isArray(object[key])) {
+          return object[key];
+        }
+      }
+    }
+
+    return [];
+  }
+
+  // تشخیص شباهت نام تیم‌ها
+  function teamNameSimilarity(a, b) {
+    const left = normalize(a);
+    const right = normalize(b);
+
+    if (!left || !right) return 0;
+    if (left === right) return 1;
+
+    const leftWords = new Set(left.split(" ").filter(Boolean));
+    const rightWords = new Set(right.split(" ").filter(Boolean));
+
+    const common = [...leftWords].filter(word =>
+      rightWords.has(word)
+    ).length;
+
+    return common / Math.max(leftWords.size, rightWords.size);
+  }
+
+  // جست‌وجوی تیم در SportScore
+  async function findApiTeam(teamName) {
+    const key = normalize(teamName);
+
+    const cached = SEARCH_CACHE.get(key);
+
+    if (cached && Date.now() - cached.time < CACHE_TTL) {
+      return cached.team;
+    }
+
+    const url =
+      `${API_BASE}/api/v1/search/?q=${encodeURIComponent(teamName)}&sport=football&limit=20`;
+
+    const payload = await fetchJson(url);
+
+    const candidates = collectObjects(payload).filter(item =>
+      typeof item.name === "string" &&
+      typeof item.slug === "string"
     );
+
+    const exact = candidates.find(item =>
+      normalize(item.name) === key
+    );
+
+    let selected = exact || null;
+
+    if (!selected) {
+      const ranked = candidates
+        .map(item => ({
+          item,
+          score: teamNameSimilarity(teamName, item.name)
+        }))
+        .filter(entry => entry.score >= 0.8)
+        .sort((a, b) => b.score - a.score);
+
+      if (
+        ranked.length &&
+        (
+          ranked.length === 1 ||
+          ranked[0].score > ranked[1].score
+        )
+      ) {
+        selected = ranked[0].item;
+      }
+    }
+
+    const team = selected
+      ? {
+          slug: selected.slug,
+          name: selected.name
+        }
+      : null;
+
+    SEARCH_CACHE.set(key, {
+      team,
+      time: Date.now()
+    });
+
+    return team;
   }
 
-  // نمایش هر مسابقه
-  function renderTeamMatch(match) {
+  // دریافت مسابقات تیم
+  async function getTeamFixtures(teamName) {
+    const key = normalize(teamName);
+
+    const cached = TEAM_MATCH_CACHE.get(key);
+
+    if (cached && Date.now() - cached.time < CACHE_TTL) {
+      return cached;
+    }
+
+    let matches = [];
+    let apiTeamName = teamName;
+
+    try {
+      const apiTeam = await findApiTeam(teamName);
+
+      if (apiTeam) {
+        apiTeamName = apiTeam.name;
+
+        const url =
+          `${API_BASE}/api/widget/team/?sport=football&slug=${encodeURIComponent(apiTeam.slug)}&limit=30`;
+
+        matches = extractArray(await fetchJson(url));
+      }
+
+    } catch (error) {
+      console.warn("Team API:", error);
+    }
+
+    const hasRelevantMatch = list => list.some(match =>
+      getTeamNames(match).some(name =>
+        normalize(name) === normalize(teamName) ||
+        normalize(name) === normalize(apiTeamName)
+      )
+    );
+
+    if (!matches.length || !hasRelevantMatch(matches)) {
+      try {
+        const payload = await fetchJson(
+          `${API_BASE}/api/widget/matches/?sport=football&limit=50`
+        );
+
+        const generalMatches = extractArray(payload);
+
+        if (hasRelevantMatch(generalMatches)) {
+          matches = generalMatches;
+        }
+
+      } catch (error) {
+        if (!matches.length) throw error;
+      }
+    }
+
+    const result = {
+      matches,
+      apiTeamName,
+      time: Date.now()
+    };
+
+    TEAM_MATCH_CACHE.set(key, result);
+
+    return result;
+  }
+
+  // کارت مسابقه
+  function renderMatch(match) {
     const names = getTeamNames(match);
+    const status = getMatchStatus(match);
+    const score = getScore(match);
 
-    const homeScore =
-      match.home_score ??
-      match.home?.score ??
-      match.home_team?.score;
+    let result = "در انتظار شروع";
 
-    const awayScore =
-      match.away_score ??
-      match.away?.score ??
-      match.away_team?.score;
-
-    const hasScore =
-      homeScore !== null &&
-      homeScore !== undefined &&
-      awayScore !== null &&
-      awayScore !== undefined;
-
-    const score = hasScore
-      ? `${esc(homeScore)} - ${esc(awayScore)}`
-      : "در انتظار شروع";
+    if (status === "زنده" || status === "پایان‌یافته") {
+      result = score || "نتیجه ثبت نشده";
+    } else if (status === "نامشخص" && score) {
+      result = score;
+    }
 
     return `
-      <div class="team-profile-match">
+      <article class="team-profile-match">
+
         <strong>${esc(names[0] || "میزبان")}</strong>
 
-        <div class="match-score">${score}</div>
+        <div class="match-score">${result}</div>
 
         <strong>${esc(names[1] || "میهمان")}</strong>
 
         <div class="team-profile-muted">
           ${esc(formatTime(getMatchDate(match)))}
         </div>
-      </div>
+
+        <div class="team-profile-muted">
+          ${esc(status)}
+        </div>
+
+      </article>
     `;
   }
 
-  // دریافت مسابقات تیم
-  async function loadTeamMatches(teamName) {
+  // بارگذاری بازی‌ها
+  async function loadTeamMatches(teamName, requestId) {
     const previous = document.getElementById("teamPrevious");
     const upcoming = document.getElementById("teamUpcoming");
 
     if (!previous || !upcoming) return;
 
     try {
-      const response = await fetch(
-        "https://sportscore.com/api/widget/matches/?sport=football&limit=50"
-      );
+      const fixtureData = await getTeamFixtures(teamName);
 
-      if (!response.ok) {
-        throw new Error("خطا در دریافت مسابقات");
+      if (
+        requestId !== activeRequestId ||
+        !profile.classList.contains("active")
+      ) {
+        return;
       }
 
-      const data = await response.json();
+      const acceptedNames = new Set([
+        normalize(teamName),
+        normalize(fixtureData.apiTeamName)
+      ]);
 
-      const allMatches = Array.isArray(data)
-        ? data
-        : data.matches || data.data || [];
-
-      const teamMatches = allMatches.filter(match => {
-        return getTeamNames(match).some(name =>
-          normalize(name) === normalize(teamName)
-        );
-      });
+      const teamMatches = fixtureData.matches.filter(match =>
+        getTeamNames(match).some(name =>
+          acceptedNames.has(normalize(name))
+        )
+      );
 
       const now = Date.now();
 
-      const validMatches = teamMatches.filter(match => {
-        return !Number.isNaN(getMatchDate(match).getTime());
-      });
+      const dated = teamMatches
+        .map(match => ({
+          match,
+          date: getMatchDate(match)
+        }))
+        .filter(item => item.date);
 
-      const past = validMatches
-        .filter(match => getMatchDate(match).getTime() < now)
-        .sort((a, b) => getMatchDate(b) - getMatchDate(a))
+      const past = dated
+        .filter(item => item.date.getTime() < now)
+        .sort((a, b) => b.date - a.date)
         .slice(0, 3);
 
-      const future = validMatches
-        .filter(match => getMatchDate(match).getTime() >= now)
-        .sort((a, b) => getMatchDate(a) - getMatchDate(b))
+      const future = dated
+        .filter(item => item.date.getTime() >= now)
+        .sort((a, b) => a.date - b.date)
         .slice(0, 2);
 
       previous.innerHTML = past.length
-        ? past.map(renderTeamMatch).join("")
-        : '<p class="team-profile-muted">اطلاعات بازی‌های قبلی در دسترس نیست.</p>';
+        ? past.map(item => renderMatch(item.match)).join("")
+        : `
+          <p class="team-profile-muted">
+            بازی قبلی در داده‌های فعلی سرویس پیدا نشد.
+          </p>
+        `;
 
       upcoming.innerHTML = future.length
-        ? future.map(renderTeamMatch).join("")
-        : '<p class="team-profile-muted">اطلاعات بازی‌های آینده در دسترس نیست.</p>';
+        ? future.map(item => renderMatch(item.match)).join("")
+        : `
+          <p class="team-profile-muted">
+            بازی آینده در داده‌های فعلی سرویس پیدا نشد.
+          </p>
+        `;
 
     } catch (error) {
-      console.error("Football 99:", error);
+      console.error("Team matches:", error);
 
-      previous.innerHTML =
-        '<p class="team-profile-muted">دریافت مسابقات موفق نبود.</p>';
+      if (requestId !== activeRequestId) return;
 
-      upcoming.innerHTML =
-        '<p class="team-profile-muted">دریافت مسابقات موفق نبود.</p>';
+      previous.innerHTML = `
+        <p class="team-profile-muted">
+          دریافت بازی‌های قبلی موفق نبود.
+        </p>
+      `;
+
+      upcoming.innerHTML = `
+        <p class="team-profile-muted">
+          دریافت بازی‌های آینده موفق نبود.
+        </p>
+      `;
     }
   }
 
-  // اتصال کلیک به فهرست تیم‌ها و جدول لیگ
-  function connectTeamClicks() {
-    createProfilePage();
+  // نام لیگ انتخاب‌شده
+  function getSelectedLeagueName(selectId) {
+    const select = document.getElementById(selectId);
 
+    const index = Number(select?.value);
+
+    if (!Number.isInteger(index)) return "";
+
+    return teamDatabase?.leagues?.[index]?.name || "";
+  }
+
+  // کلیک روی تیم‌ها
+  function connectTeamClicks() {
     const teamList = document.getElementById("teamList");
     const standingsBody = document.getElementById("standingsBody");
 
-    if (teamList) {
+    if (teamList && !teamList.dataset.profileClickBound) {
+      teamList.dataset.profileClickBound = "true";
+
       teamList.addEventListener("click", event => {
         const team = event.target.closest(".team");
 
-        if (!team) return;
-
-        const teamName = team.textContent.trim();
-        const league = findTeamLeague(teamName);
+        if (!team || !teamList.contains(team)) return;
 
         showProfile(
-          teamName,
-          league?.name || "نامشخص"
+          team.textContent.trim(),
+          getSelectedLeagueName("teamLeagueSelect")
         );
       });
     }
 
-    if (standingsBody) {
+    if (standingsBody && !standingsBody.dataset.profileClickBound) {
+      standingsBody.dataset.profileClickBound = "true";
+
       standingsBody.addEventListener("click", event => {
         const cell = event.target.closest("td");
 
-        if (!cell || cell.cellIndex !== 1) return;
+        if (
+          !cell ||
+          !standingsBody.contains(cell) ||
+          cell.cellIndex !== 1
+        ) {
+          return;
+        }
 
         const teamName = cell
           .querySelector(".team-cell span")
           ?.textContent.trim();
 
-        if (!teamName) return;
-
-        const league = findTeamLeague(teamName);
-
-        showProfile(
-          teamName,
-          league?.name || "نامشخص"
-        );
+        if (teamName) {
+          showProfile(
+            teamName,
+            getSelectedLeagueName("leagueSelect")
+          );
+        }
       });
-    }
-
-    if (teamList) {
-      teamList.style.cursor = "pointer";
     }
   }
 
-  // شروع برنامه
+  // منوی اصلی
+  function connectNavigation() {
+    document.querySelectorAll("nav button[data-page]").forEach(button => {
+      button.addEventListener("click", () => {
+        profile.classList.remove("active");
+        activeRequestId++;
+      });
+    });
+  }
+
+  // شروع
   async function init() {
-    createProfilePage();
+    if (!createProfilePage()) return;
 
     await loadTeamDatabase();
 
     connectTeamClicks();
+    connectNavigation();
   }
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+    document.addEventListener("DOMContentLoaded", init, {
+      once: true
+    });
   } else {
     init();
   }
