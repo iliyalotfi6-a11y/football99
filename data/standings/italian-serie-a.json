@@ -3,7 +3,7 @@
   "competition_fa": "سری آ ایتالیا",
   "competition_slug": "italian-serie-a",
   "competition_logo": "https://img.thesports.com/football/competition/9fb71d5c81624eed8c9a3cfa301fc19a.png",
-  "updated": "2026-12-07T17:38:04.385013+00:00",
+  "updated": "2026-12-07T20:44:07.186459+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=italian-serie-a",
   "teams": [
@@ -279,6 +279,24 @@
     },
     {
       "pos": 16,
+      "team": "Venezia",
+      "team_logo": "https://img.thesports.com/football/team/217846278dae47c8955cf5eaa230e6e8.png",
+      "team_slug": "venezia",
+      "team_url": "/football/team/venezia/",
+      "p": 14,
+      "w": 3,
+      "d": 1,
+      "l": 10,
+      "gf": 10,
+      "ga": 26,
+      "gd": -16,
+      "pts": 10,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "LWLDW"
+    },
+    {
+      "pos": 17,
       "team": "Fiorentina",
       "team_logo": "https://img.thesports.com/football/team/523aa15f3fef481788e7f52de04a458d.png",
       "team_slug": "fiorentina",
@@ -296,25 +314,25 @@
       "form": "DWDLL"
     },
     {
-      "pos": 17,
+      "pos": 18,
       "team": "Sassuolo",
       "team_logo": "https://img.thesports.com/football/team/616bf242a532f72e970648f2ead423cf.png",
       "team_slug": "sassuolo",
       "team_url": "/football/team/sassuolo/",
-      "p": 13,
+      "p": 14,
       "w": 2,
       "d": 3,
-      "l": 8,
-      "gf": 16,
-      "ga": 31,
-      "gd": -15,
+      "l": 9,
+      "gf": 17,
+      "ga": 33,
+      "gd": -16,
       "pts": 9,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "LLLLD"
+      "promo_color": "#B1A7A7",
+      "promo_name": "Relegation",
+      "form": "LLLDL"
     },
     {
-      "pos": 18,
+      "pos": 19,
       "team": "Udinese",
       "team_logo": "https://img.thesports.com/football/team/facf1e6e177848b3ac6a9405f2493c33.png",
       "team_slug": "udinese",
@@ -332,7 +350,7 @@
       "form": "LLDWL"
     },
     {
-      "pos": 19,
+      "pos": 20,
       "team": "Parma",
       "team_logo": "https://img.thesports.com/football/team/4bcaf303d62c48df9e94380c0d8981a2.png",
       "team_slug": "parma",
@@ -348,24 +366,6 @@
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
       "form": "WLLLL"
-    },
-    {
-      "pos": 20,
-      "team": "Venezia",
-      "team_logo": "https://img.thesports.com/football/team/217846278dae47c8955cf5eaa230e6e8.png",
-      "team_slug": "venezia",
-      "team_url": "/football/team/venezia/",
-      "p": 13,
-      "w": 2,
-      "d": 1,
-      "l": 10,
-      "gf": 8,
-      "ga": 25,
-      "gd": -17,
-      "pts": 7,
-      "promo_color": "#B1A7A7",
-      "promo_name": "Relegation",
-      "form": "LLWLD"
     }
   ]
 }
