@@ -28,6 +28,9 @@ jobs:
         run: |
           python update_news.py || echo "News update failed; keeping existing news."
 
+      - name: Update team matches
+        run: python update_team_matches.py
+
       - name: Save updated data
         run: |
           git config user.name "github-actions[bot]"
@@ -36,6 +39,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to save."
           else
-            git commit -m "Update football data and news"
+            git commit -m "Update football data, news and team matches"
             git push
           fi
