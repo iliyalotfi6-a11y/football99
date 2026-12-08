@@ -3,7 +3,7 @@
   "competition_fa": "لیگ قهرمانان اروپا",
   "competition_slug": "uefa-champions-league",
   "competition_logo": "https://img.thesports.com/football/competition/631756c938574d2095e62448ec2e741b.png",
-  "updated": "2026-12-08T19:06:10.176249+00:00",
+  "updated": "2026-12-08T20:17:08.758819+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=uefa-champions-league",
   "teams": [
@@ -261,6 +261,24 @@
     },
     {
       "pos": 15,
+      "team": "Villarreal CF",
+      "team_logo": "https://img.thesports.com/football/team/c23f7906c95f439eafebb8575c30e7e3.png",
+      "team_slug": "villarreal-cf",
+      "team_url": "/football/team/villarreal-cf/",
+      "p": 6,
+      "w": 3,
+      "d": 0,
+      "l": 3,
+      "gf": 13,
+      "ga": 16,
+      "gd": -3,
+      "pts": 9,
+      "promo_color": "#FC9B0A",
+      "promo_name": "Play Offs",
+      "form": "WLLWW"
+    },
+    {
+      "pos": 16,
       "team": "FC Bayern Munich",
       "team_logo": "https://img.thesports.com/football/team/d7d1832604de46559909b010b33e60ab.png",
       "team_slug": "fc-bayern-munich",
@@ -278,7 +296,7 @@
       "form": "WDDWL"
     },
     {
-      "pos": 16,
+      "pos": 17,
       "team": "Fenerbahce",
       "team_logo": "https://img.thesports.com/football/team/dff00f1fd4a7dd2feac000b462416867.png",
       "team_slug": "fenerbahce",
@@ -296,7 +314,7 @@
       "form": "DLDWW"
     },
     {
-      "pos": 17,
+      "pos": 18,
       "team": "VfB Stuttgart",
       "team_logo": "https://img.thesports.com/football/team/58d10af2e12e4ed18ee9de02c0c4235e.png",
       "team_slug": "vfb-stuttgart",
@@ -314,7 +332,7 @@
       "form": "WWDLL"
     },
     {
-      "pos": 18,
+      "pos": 19,
       "team": "Atletico Madrid",
       "team_logo": "https://img.thesports.com/football/team/10cc5b7340144b8eb8238166e64bd62f.png",
       "team_slug": "atletico-madrid",
@@ -332,7 +350,7 @@
       "form": "LWDLW"
     },
     {
-      "pos": 19,
+      "pos": 20,
       "team": "Manchester United",
       "team_logo": "https://img.thesports.com/football/team/85f3bc66effc4225b0efb602bb5e85e3.png",
       "team_slug": "manchester-united",
@@ -350,7 +368,25 @@
       "form": "WLLWD"
     },
     {
-      "pos": 20,
+      "pos": 21,
+      "team": "Viking",
+      "team_logo": "https://img.thesports.com/football/team/b637f7ccc5e84fe4a4c3e822d2123333.png",
+      "team_slug": "viking",
+      "team_url": "/football/team/viking/",
+      "p": 6,
+      "w": 2,
+      "d": 1,
+      "l": 3,
+      "gf": 12,
+      "ga": 14,
+      "gd": -2,
+      "pts": 7,
+      "promo_color": "#FC9B0A",
+      "promo_name": "Play Offs",
+      "form": "DLWLW"
+    },
+    {
+      "pos": 22,
       "team": "FK Bodo/Glimt",
       "team_logo": "https://img.thesports.com/football/team/a5d30c2b77c64d21bd369c2e91c14c49.png",
       "team_slug": "fk-bodoglimt",
@@ -368,7 +404,7 @@
       "form": "LWLDW"
     },
     {
-      "pos": 21,
+      "pos": 23,
       "team": "LASK Linz",
       "team_logo": "https://img.thesports.com/football/team/5d33f831f779428858138d28c9dd4480.png",
       "team_slug": "lask-linz",
@@ -386,7 +422,7 @@
       "form": "LLWWL"
     },
     {
-      "pos": 22,
+      "pos": 24,
       "team": "FC Porto",
       "team_logo": "https://img.thesports.com/football/team/83aa826e3c45d5047a8c917fb0b41a5e.png",
       "team_slug": "fc-porto",
@@ -404,7 +440,7 @@
       "form": "LLLWW"
     },
     {
-      "pos": 23,
+      "pos": 25,
       "team": "RB Leipzig",
       "team_logo": "https://img.thesports.com/football/team/3a07a5889e62447bb427fbb7ae023619.png",
       "team_slug": "rb-leipzig",
@@ -417,30 +453,12 @@
       "ga": 12,
       "gd": -4,
       "pts": 6,
-      "promo_color": "#FC9B0A",
-      "promo_name": "Play Offs",
+      "promo_color": "",
+      "promo_name": "",
       "form": "LWLLW"
     },
     {
-      "pos": 24,
-      "team": "Villarreal CF",
-      "team_logo": "https://img.thesports.com/football/team/c23f7906c95f439eafebb8575c30e7e3.png",
-      "team_slug": "villarreal-cf",
-      "team_url": "/football/team/villarreal-cf/",
-      "p": 5,
-      "w": 2,
-      "d": 0,
-      "l": 3,
-      "gf": 9,
-      "ga": 14,
-      "gd": -5,
-      "pts": 6,
-      "promo_color": "#FC9B0A",
-      "promo_name": "Play Offs",
-      "form": "LWLLW"
-    },
-    {
-      "pos": 25,
+      "pos": 26,
       "team": "AS Roma",
       "team_logo": "https://img.thesports.com/football/team/7a192686d30c1ad031d2fb605eaf2f2a.png",
       "team_slug": "as-roma",
@@ -458,7 +476,7 @@
       "form": "DLWLD"
     },
     {
-      "pos": 26,
+      "pos": 27,
       "team": "FC Shakhtar Donetsk",
       "team_logo": "https://img.thesports.com/football/team/141bcf6ab6d0bc7b8c67dc5eeb9f347d.png",
       "team_slug": "fc-shakhtar-donetsk",
@@ -474,24 +492,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "DWLLL"
-    },
-    {
-      "pos": 27,
-      "team": "Viking",
-      "team_logo": "https://img.thesports.com/football/team/b637f7ccc5e84fe4a4c3e822d2123333.png",
-      "team_slug": "viking",
-      "team_url": "/football/team/viking/",
-      "p": 5,
-      "w": 1,
-      "d": 1,
-      "l": 3,
-      "gf": 9,
-      "ga": 12,
-      "gd": -3,
-      "pts": 4,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "LDLWL"
     },
     {
       "pos": 28,
@@ -571,17 +571,17 @@
       "team_logo": "https://img.thesports.com/football/team/44073f2d2c979a9388f98505ac3b754d.png",
       "team_slug": "feyenoord",
       "team_url": "/football/team/feyenoord/",
-      "p": 5,
+      "p": 6,
       "w": 1,
       "d": 0,
-      "l": 4,
-      "gf": 4,
-      "ga": 12,
-      "gd": -8,
+      "l": 5,
+      "gf": 6,
+      "ga": 15,
+      "gd": -9,
       "pts": 3,
       "promo_color": "",
       "promo_name": "",
-      "form": "LWLLL"
+      "form": "WLLLL"
     },
     {
       "pos": 33,
@@ -589,17 +589,17 @@
       "team_logo": "https://img.thesports.com/football/team/44cc5a54d7859b9d062a6f56a39819f8.png",
       "team_slug": "sabah-baku",
       "team_url": "/football/team/sabah-baku/",
-      "p": 5,
+      "p": 6,
       "w": 1,
       "d": 0,
-      "l": 4,
-      "gf": 5,
-      "ga": 14,
-      "gd": -9,
+      "l": 5,
+      "gf": 7,
+      "ga": 18,
+      "gd": -11,
       "pts": 3,
       "promo_color": "",
       "promo_name": "",
-      "form": "LWLLL"
+      "form": "WLLLL"
     },
     {
       "pos": 34,
