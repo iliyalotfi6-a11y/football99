@@ -406,11 +406,12 @@ async function loadMatches(){
  $("matchStatus").textContent="در حال دریافت مسابقات هفت رقابت از SportScore…";
  $("matchesList").innerHTML='<div class="card muted">در حال بارگذاری…</div>';
  try{
-  const today=new Date();
+  // بازه بر پایه UTC است؛ API نیز تاریخ را به‌صورت روز UTC دریافت می‌کند.
+  // ۸ روز × ۷ رقابت = ۵۶ درخواست در هر نوبت؛ تازه‌سازی خودکار هر ۱۵ دقیقه است.
+  const utcToday=new Date();
   const dates=[];
-  for(let offset=-2;offset<=7;offset++){
-   const day=new Date(today);
-   day.setUTCDate(day.getUTCDate()+offset);
+  for(let offset=-1;offset<=6;offset++){
+   const day=new Date(Date.UTC(utcToday.getUTCFullYear(),utcToday.getUTCMonth(),utcToday.getUTCDate()+offset));
    dates.push(dateKey(day));
   }
   const jobs=[];
@@ -421,23 +422,26 @@ async function loadMatches(){
   }
   const all=[];
   let failed=0;
+  const failedLeagues=new Set();
   // درخواست‌ها به‌صورت دسته‌ای اجرا می‌شوند تا فشار ناگهانی زیادی به منبع وارد نشود.
   for(let index=0;index<jobs.length;index+=5){
    const batch=jobs.slice(index,index+5);
    const results=await Promise.allSettled(batch.map(job=>fetchCompetitionFixtures(job.date,job.league)));
-   for(const result of results){
+   results.forEach((result,batchIndex)=>{
     if(result.status==="fulfilled") all.push(...result.value);
-    else failed++;
-   }
+    else { failed++; failedLeagues.add(batch[batchIndex].league.name); console.warn("Football 99 fixture request failed:",batch[batchIndex].date,batch[batchIndex].league.slug,result.reason); }
+   });
   }
   matches=[...new Map(all.map(match=>[String(match.id||`${match.date}|${match.home}|${match.away}`),match])).values()]
    .filter(match=>MATCH_LEAGUES.some(league=>league.slug===match.slug));
   if(!matches.length){
-   $("matchStatus").textContent="برای بازهٔ انتخاب‌شده مسابقه‌ای از هفت رقابت دریافت نشد؛ ممکن است منبع موقتاً پاسخ ندهد.";
-   $("matchesList").innerHTML='<div class="card muted">اطلاعات مسابقات دریافت نشد. کمی بعد دوباره تلاش کن.</div>';
+   $("matchStatus").textContent=failed===jobs.length
+    ?"اتصال به منبع مسابقات ناموفق بود؛ اتصال اینترنت یا دسترسی SportScore را بررسی کن."
+    :"در بازهٔ انتخاب‌شده مسابقه‌ای از رقابت‌های انتخابی پیدا نشد.";
+   $("matchesList").innerHTML='<div class="card muted">'+(failed===jobs.length?'اطلاعات مسابقات دریافت نشد. کمی بعد دوباره تلاش کن.':'در این بازه مسابقه‌ای برای نمایش وجود ندارد.')+'</div>';
   }else{
    renderMatches();
-   if(failed) $("matchStatus").textContent+=` · ${failed} درخواست ناموفق بود.`;
+   if(failed) $("matchStatus").textContent+=` · ${failed} درخواست ناموفق بود · لیگ‌های دارای خطا: ${[...failedLeagues].join("، ")}`;
   }
  }catch(error){
   console.error("Football 99 matches error:",error);
@@ -538,7 +542,7 @@ $("f99-profile-close").addEventListener("click",()=>$("f99-team-profile").classL
 renderLeague();
 loadMatches();
 loadNews();
-setInterval(loadMatches,120000);
+setInterval(loadMatches,900000);
 setInterval(()=>loadNews(true),900000);
 </script>
 <script src="./team-pages.js" defer></script>
