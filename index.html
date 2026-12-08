@@ -135,7 +135,7 @@ const MATCH_LEAGUES = [
  {slug:"uefa-champions-league",name:"لیگ قهرمانان اروپا",aliases:["uefa champions league","champions league"]}
 ];
 let matches=[];
-$("matchLeague").innerHTML='<option value="">همه رقابت‌ها</option>'+MATCH_LEAGUES.map(l=>`<option value="${l.slug}">${l.name}</option>`).join("");
+$("matchLeague").innerHTML='<option value="">همه هفت لیگ</option>'+MATCH_LEAGUES.map(l=>`<option value="${l.slug}">${l.name}</option>`).join("");
 
 function normalizeStandingsRows(data){
  if(Array.isArray(data)) return data;
@@ -312,7 +312,8 @@ async function loadMatches(){
    return normalizeSportScoreFixtures(await response.json());
   }));
   const successful=results.filter(result=>result.status==="fulfilled");
-  matches=successful.flatMap(result=>result.value);
+  // فقط مسابقات همان هفت لیگِ تعریف‌شده نمایش داده شوند؛ سایر رقابت‌ها حذف می‌شوند.
+  matches=successful.flatMap(result=>result.value).filter(match=>MATCH_LEAGUES.some(league=>league.slug===match.slug));
   matches=[...new Map(matches.map(match=>[String(match.id||`${match.date}|${match.home}|${match.away}`),match])).values()];
   const failed=results.filter(result=>result.status==="rejected").length;
   if(!matches.length){
