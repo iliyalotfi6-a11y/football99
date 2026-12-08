@@ -58,7 +58,7 @@ a{color:var(--cyan)}
 <section id="home" class="page">
   <div class="hero"><h1>به فوتبال ۹۹ خوش آمدی ⚽</h1><p>مرکز دنبال‌کردن لیگ‌ها و تیم‌های فوتبال ایران و جهان.</p></div>
   <div class="grid">
-    <div class="card"><h3>۸ رقابت</h3><div class="muted">لیگ‌های داخلی و معتبر اروپایی به‌همراه رقابت‌های قاره‌ای آسیا و اروپا</div></div>
+    <div class="card"><h3>۷ رقابت</h3><div class="muted">لیگ برتر ایران، پنج لیگ معتبر اروپایی و لیگ قهرمانان اروپا</div></div>
     <div class="card"><h3>اطلاعات تیم‌ها</h3><div class="muted">فهرست تیم‌های هر رقابت در همین فایل ذخیره شده است.</div></div>
     <div class="card"><h3>یک فایل مستقل</h3><div class="muted">اطلاعات پایه و کد سایت در index.html قرار دارند.</div></div>
   </div>
@@ -110,10 +110,6 @@ const leagues = [
  {slug:"italian-serie-a",name:"سری آ ایتالیا",teams:["Lazio","AS Roma","Inter Milan","AC Milan","Como","Frosinone","Bologna","Juventus","Napoli","Atalanta","Genoa","Cagliari","Torino","Monza","Lecce","Fiorentina","Udinese","Sassuolo","Parma","Venezia"]},
  {slug:"french-ligue-1",name:"لیگ یک فرانسه",teams:["Paris Saint Germain","Paris FC","Lyon","AS Monaco","LOSC Lille","Marseille","Stade Brestois 29","OGC Nice","Stade Rennais FC","Lorient","RC Lens","Toulouse FC","Le Mans","RC Strasbourg Alsace","AJ Auxerre","Troyes","Angers SCO","Havre Athletic Club"]},
  {slug:"uefa-champions-league",name:"لیگ قهرمانان اروپا",teams:["Real Madrid","Paris Saint Germain","Como","FC Barcelona","Liverpool","Real Betis","Arsenal","Manchester City","Sporting CP","Borussia Dortmund","Aston Villa","Inter Milan","Club Brugge","Galatasaray","FC Bayern Munich","Fenerbahce","VfB Stuttgart","Atletico Madrid","Manchester United","FK Bodo/Glimt","LASK Linz","FC Porto","RB Leipzig","Villarreal CF","AS Roma","FC Shakhtar Donetsk","Viking","Napoli","LOSC Lille","PSV Eindhoven","AEK Athens","Feyenoord","Sabah Baku","RC Lens","SK Slavia Praha","Slovan Bratislava"]},
- {slug:"afc-champions-league-elite",name:"لیگ نخبگان آسیا",regions:[
-  {name:"منطقه غرب",teams:["Al Ahli Saudi FC","Al Ain FC","Al Sadd SC","Esteghlal FC","PFC Neftchi","Air Force SC","Al Nassr Club","Shabab Al Ahli","Al Gharafa SC","Tractor FC","Al Hilal SFC","Al Wasl FC","Al Shamal SC","Al Qadsiah Club","Al Ittihad Club","Pakhtakor"]},
-  {name:"منطقه شرق",teams:["Kashima Antlers","Jeonbuk Hyundai Motors FC","Buriram United","Shanghai Port FC","Newcastle Jets FC","Johor Darul Ta’zim","Vissel Kobe","Daejeon Hana Citizen","Port FC","Beijing FC","Kashiwa Reysol","FC Pohang Steelers","Ratchaburi FC","Kyoto Sanga FC","Gamba Osaka","Cong An Ha Noi FC"]}
- ]}
 ];
 
 const $ = id => document.getElementById(id);
@@ -174,7 +170,6 @@ function standingsTable(rows){
  }).join("")}</tbody></table></div>`;
 }
 async function fetchLeagueStandings(slug){
- // پشتیبانی از هر دو مسیر خروجی نسخه‌های قبلی ربات فوتبال ۹۹
  const paths=[`data/standings/${slug}.json`,`data/${slug}.json`];
  let lastError="فایل جدول پیدا نشد";
  for(const path of paths){
@@ -196,7 +191,6 @@ async function renderLeague(){
  container.innerHTML='<div class="card muted">در حال دریافت جدول از ربات فوتبال ۹۹…</div>';
  notice.textContent="در حال بررسی فایل‌های به‌روزرسانی ربات…";
  if(league.regions){
-  // نسخه فعلی ربات برای لیگ نخبگان فایل جداگانه تولید نمی‌کند؛ تیم‌ها بدون آمار ساختگی می‌مانند.
   container.innerHTML=league.regions.map(region=>`<h3>${escapeHtml(region.name)}</h3>${standingsTable([])}`).join("");
   notice.textContent=`${league.name} · ربات فعلی هنوز فایل جدول این رقابت را تولید نمی‌کند؛ آمار نمایش داده نشده است.`;
   return;
@@ -214,7 +208,7 @@ async function renderLeague(){
 function renderTeams(){
  const league = leagues[Number($("teamLeagueSelect").value)] || leagues[0];
  const teams = league.teams || (league.regions || []).flatMap(region=>region.teams);
- $("teamList").innerHTML = teams.map(team=>`<div class="team-item">${escapeHtml(team)}</div>`).join("");
+ $("teamList").innerHTML = teams.map(team=>`<div class="team-item"><button type="button" class="f99-team-button" data-team-name="${escapeHtml(team)}" data-league-slug="${escapeHtml(league.slug)}">${escapeHtml(team)}</button></div>`).join("");
 }
 
 const NEWS_FEEDS = [
@@ -259,7 +253,7 @@ async function loadNews(force=false){
    const data = await response.json();
    if(data.status !== "ok" || !Array.isArray(data.items)) throw new Error("Feed unavailable");
    data.items.forEach(item=>{item._source=feed.name;all.push(item);});
-  }catch(error){ /* اگر یک منبع پاسخ نداد، منبع دیگر همچنان بررسی می‌شود. */ }
+  }catch(error){ }
  }
  const unique = [...new Map(all.filter(item=>item.title && item.link).map(item=>[item.link,item])).values()]
   .sort((a,b)=>(new Date(b.pubDate).getTime()||0)-(new Date(a.pubDate).getTime()||0)).slice(0,18);
@@ -286,7 +280,6 @@ function showPage(pageId){
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* رویداد منو با روش delegation؛ کلیک روی هر دکمه منو را مدیریت می‌کند. */
 $("mainNav").addEventListener("click",event=>{
  const button = event.target.closest("button[data-page]");
  if(!button) return;
@@ -300,5 +293,6 @@ $("refreshNews").addEventListener("click",()=>loadNews(true));
 renderLeague();
 renderTeams();
 </script>
+<script src="./team-pages.js" defer></script>
 </body>
 </html>
