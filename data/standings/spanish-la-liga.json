@@ -3,7 +3,7 @@
   "competition_fa": "لالیگا اسپانیا",
   "competition_slug": "spanish-la-liga",
   "competition_logo": "https://img.thesports.com/football/competition/3f3a136c558e4aefa30f173ea58e8490.png",
-  "updated": "2026-12-08T06:40:50.980441+00:00",
+  "updated": "2026-12-08T08:34:29.581858+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=spanish-la-liga",
   "teams": [
