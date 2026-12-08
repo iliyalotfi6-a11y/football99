@@ -1,459 +1,317 @@
-/* Football 99 — local-only club profiles. No third-party data requests. */
+/* Football 99 — local team profiles
+ * Data source: ./data/teams.json only.
+ * Supports the site's current .f99-team-button + data-team-name/data-league-slug markup,
+ * and team buttons in standings tables. External profile/logo requests are blocked.
+ */
 (() => {
-  'use strict';
+  "use strict";
 
-  const DATA_URL = new URL('./data/teams.json', document.baseURI).href;
-  const $ = (s, r = document) => r.querySelector(s);
+  const DATA_URL = new URL("./data/teams.json", document.baseURI).toString();
+  const TEAM_BUTTON_SELECTOR = "[data-team-profile], .f99-team-open, .f99-team-button";
+  const LEAGUE_ORDER = ["iran-pro-league", "english-premier-league", "spanish-la-liga", "bundesliga", "italian-serie-a", "french-ligue-1", "uefa-champions-league"];
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;',
-    '"': '&quot;', "'": '&#39;'
-  }[c]));
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[ch]);
 
-  const normalize = v => String(v ?? '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+  const normalize = value => String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
-    .replace(/[^a-z0-9\u0600-\u06ff]/g, '');
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9\u0600-\u06ff]/g, "");
 
-  const LEAGUE_ALIASES = {
-    'iranproleague': 'iran-pro-league',
-    'iran-pro-league': 'iran-pro-league',
-    'englishpremierleague': 'english-premier-league',
-    'english-premier-league': 'english-premier-league',
-    'premierleague': 'english-premier-league',
-    'epl': 'english-premier-league',
-    'spanishlaliga': 'spanish-la-liga',
-    'spanish-la-liga': 'spanish-la-liga',
-    'laliga': 'spanish-la-liga',
-    'esp1': 'spanish-la-liga',
-    'bundesliga': 'bundesliga',
-    'germanbundesliga': 'bundesliga',
-    'italianseriea': 'italian-serie-a',
-    'italian-serie-a': 'italian-serie-a',
-    'seriea': 'italian-serie-a',
-    'frenchligue1': 'french-ligue-1',
-    'french-ligue-1': 'french-ligue-1',
-    'ligue1': 'french-ligue-1',
-    'uefachampionsleague': 'uefa-champions-league',
-    'uefa-champions-league': 'uefa-champions-league',
-    'championsleague': 'uefa-champions-league'
-  };
+  let databasePromise = null;
+  let activeRequest = 0;
 
-  let dbPromise;
-
-  function leagueKey(raw) {
-    const value = normalize(raw);
-    return LEAGUE_ALIASES[value] || raw;
+  function addStyles() {
+    if ($("#f99-team-profile-style")) return;
+    const style = document.createElement("style");
+    style.id = "f99-team-profile-style";
+    style.textContent = `
+      #f99-team-profile{display:none;margin:20px 0;padding:16px;border:1px solid #294463;border-radius:16px;background:#10233d;color:#f4f8ff}
+      #f99-team-profile.active{display:block}
+      .f99-team-back{margin-bottom:14px;padding:8px 13px;border:1px solid #294463;border-radius:9px;background:#142c4b;color:#f4f8ff;cursor:pointer}
+      .f99-team-hero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px;border-radius:14px;background:linear-gradient(135deg,#063b83,#0878d1);color:#fff}
+      .f99-team-hero h2{color:#fff;margin:0}
+      .f99-team-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:#e5f1ff}
+      .f99-team-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+      .f99-team-card{min-width:0;padding:12px;border:1px solid #294463;border-radius:11px;background:#142c4b}
+      .f99-team-match,.f99-player-row{border:1px solid #294463;border-radius:9px;padding:10px;margin:8px 0;background:#10233d;overflow-wrap:anywhere}
+      .f99-team-match strong{display:block;color:#42c7ff}
+      .f99-team-muted{color:#a9bad0;font-size:13px}
+      .f99-team-player-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+      .f99-team-player-grid .f99-player-row{margin:0}
+      .f99-team-section{margin-top:18px}
+      .f99-team-empty{padding:10px;border:1px dashed #52708f;border-radius:9px}
+      .f99-team-error{color:#ffd7d7;background:#572b32;padding:12px;border-radius:9px}
+      .f99-team-open,.f99-team-button{cursor:pointer}
+    `;
+    (document.head || document.documentElement).appendChild(style);
   }
 
-  function getDB() {
-    if (!dbPromise) {
-      dbPromise = fetch(DATA_URL, { cache: 'no-store' })
+  async function getDatabase() {
+    if (!databasePromise) {
+      databasePromise = fetch(DATA_URL, { cache: "no-store" })
         .then(response => {
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status}`);
-          }
+          if (!response.ok) throw new Error(`teams.json: HTTP ${response.status}`);
           return response.json();
         })
         .then(data => {
-          if (!data || typeof data !== 'object' || Array.isArray(data)) {
-            throw new Error('ساختار JSON نامعتبر است.');
+          if (!data || typeof data !== "object" || Array.isArray(data) ||
+              !data.leagues || typeof data.leagues !== "object" || Array.isArray(data.leagues)) {
+            throw new Error("ساختار data/teams.json معتبر نیست.");
           }
-
-          // قالب جدید
-          if (
-            data.leagues &&
-            !Array.isArray(data.leagues) &&
-            typeof data.leagues === 'object'
-          ) {
-            return data;
-          }
-
-          // قالب قدیمی
-          if (Array.isArray(data.leagues) && data.profiles) {
-            const converted = { ...data, leagues: {} };
-
-            for (const item of data.leagues) {
-              const key = leagueKey(item.slug || item.id);
-              if (!key) continue;
-
-              const raw = data.profiles[item.slug] ||
-                          data.profiles[item.id] || {};
-
-              const teams = Array.isArray(raw)
-                ? raw
-                : Object.entries(raw).map(([id, team]) => ({
-                    id,
-                    ...team
-                  }));
-
-              converted.leagues[key] = {
-                name: item.name || key,
-                teams
-              };
+          for (const [leagueId, league] of Object.entries(data.leagues)) {
+            if (!league || typeof league !== "object" || !Array.isArray(league.teams)) {
+              throw new Error(`فهرست تیم‌های رقابت ${leagueId} معتبر نیست.`);
             }
-
-            return converted;
           }
-
-          throw new Error('قالب teams.json شناخته نشد.');
+          return data;
         })
         .catch(error => {
-          dbPromise = null;
+          databasePromise = null; // Permit retry after a temporary local hosting/network failure.
           throw error;
         });
     }
-
-    return dbPromise;
+    return databasePromise;
   }
 
-  function addStyles() {
-    if ($('#f99-local-profile-style')) return;
-
-    const style = document.createElement('style');
-    style.id = 'f99-local-profile-style';
-
-    style.textContent = `
-      #f99-local-profile {
-        display:none;
-        margin:20px 0;
-        padding:16px;
-        border:1px solid #dce7f3;
-        border-radius:16px;
-        background:#fff;
-        color:#15263b;
-      }
-
-      #f99-local-profile.active {
-        display:block;
-      }
-
-      .f99p-back {
-        margin-bottom:14px;
-        padding:8px 13px;
-        border:0;
-        border-radius:8px;
-        background:#e8f1fc;
-        color:#0756a5;
-        cursor:pointer;
-      }
-
-      .f99p-hero {
-        display:flex;
-        align-items:center;
-        gap:14px;
-        flex-wrap:wrap;
-        padding:16px;
-        border-radius:13px;
-        background:linear-gradient(120deg,#063b83,#0878d1);
-        color:white;
-      }
-
-      .f99p-hero h2 {
-        margin:0;
-        color:white;
-      }
-
-      .f99p-meta {
-        display:flex;
-        gap:12px;
-        flex-wrap:wrap;
-        margin-top:8px;
-        font-size:13px;
-      }
-
-      .f99p-grid {
-        display:grid;
-        grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-        gap:14px;
-        margin-top:16px;
-      }
-
-      .f99p-card {
-        padding:12px;
-        border:1px solid #e3eaf2;
-        border-radius:11px;
-      }
-
-      .f99p-player {
-        padding:7px 9px;
-        margin:5px 0;
-        background:#f5f8fc;
-        border-radius:7px;
-      }
-
-      .f99p-muted {
-        color:#718096;
-        font-size:13px;
-      }
-
-      .f99p-error {
-        padding:12px;
-        background:#fff0f0;
-        color:#9b1c1c;
-        border-radius:9px;
-      }
-    `;
-
-    document.head.appendChild(style);
-  }
-
-  function ensurePanel() {
-    let panel = $('#f99-local-profile');
-    if (panel) return panel;
-
-    panel = document.createElement('section');
-    panel.id = 'f99-local-profile';
-
-    panel.innerHTML = `
-      <button type="button" class="f99p-back">
-        ← بازگشت
-      </button>
-      <div id="f99-local-content"></div>
-    `;
-
-    const anchor =
-      $('#teams') ||
-      $('#tables') ||
-      $('.container') ||
-      document.body;
-
-    anchor.parentNode.insertBefore(panel, anchor.nextSibling);
-
-    $('.f99p-back', panel).addEventListener('click', () => {
-      panel.classList.remove('active');
-      anchor.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
+  function allTeams(database) {
+    const result = [];
+    Object.entries(database.leagues || {}).forEach(([leagueId, leagueData]) => {
+      const teams = Array.isArray(leagueData) ? leagueData : leagueData?.teams;
+      if (!Array.isArray(teams)) return;
+      teams.forEach(team => result.push({ ...team, league: team.league || leagueId }));
     });
-
-    return panel;
+    return result;
   }
 
-  function findClub(db, league, name, id) {
-    const key = leagueKey(league);
-    const teams = db.leagues?.[key]?.teams || [];
+  function findTeam(database, button) {
+    const teams = allTeams(database);
+    const id = button.dataset.teamId || button.dataset.teamProfile || button.dataset.id || "";
+    // The current index.html uses data-league-slug; older versions use other names.
+    const league = button.dataset.teamLeague || button.dataset.leagueSlug ||
+      button.dataset.league || button.dataset.competition || "";
+    const name = button.dataset.teamName || button.dataset.name || button.textContent.trim();
+    const leagueMatches = team => !league || normalize(team.league) === normalize(league);
 
-    const wanted = [name, id]
-      .filter(Boolean)
-      .map(normalize);
-
-    return teams.find(team => {
-      const values = [
-        team.name,
-        team.nameFa,
-        team.id,
-        team.slug,
-        ...(Array.isArray(team.aliases) ? team.aliases : [])
-      ];
-
-      return values
-        .filter(Boolean)
-        .some(value => wanted.includes(normalize(value)));
-    }) || null;
+    let found = id ? teams.find(team => String(team.id) === String(id) && leagueMatches(team)) : null;
+    if (!found && id) found = teams.find(team => String(team.id) === String(id));
+    if (!found && name) {
+      const wanted = normalize(name);
+      found = teams.find(team => leagueMatches(team) &&
+        [team.name, team.nameFa, team.id, ...(Array.isArray(team.aliases) ? team.aliases : [])]
+          .some(alias => normalize(alias) === wanted));
+    }
+    return found || null;
   }
 
-  function matchHTML(match) {
-    if (!match) return '';
+  function ensureProfile() {
+    let section = $("#f99-team-profile");
+    if (section) return section;
+    section = document.createElement("section");
+    section.id = "f99-team-profile";
+    section.setAttribute("aria-live", "polite");
+    section.innerHTML = `
+      <button type="button" class="f99-team-back">← بازگشت به سایت</button>
+      <div id="f99-team-content"><p class="f99-team-muted">یک تیم را انتخاب کن.</p></div>
+    `;
+    const main = $("main");
+    if (main) main.appendChild(section);
+    else (document.body || document.documentElement).appendChild(section);
 
-    const home = match.home || match.homeTeam || '—';
-    const away = match.away || match.awayTeam || '—';
+    $(".f99-team-back", section).addEventListener("click", () => {
+      section.classList.remove("active");
+      const target = $("#teams") || $("#leagues");
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    return section;
+  }
 
-    const hasScore =
-      match.homeScore !== undefined &&
-      match.homeScore !== null &&
-      match.awayScore !== undefined &&
-      match.awayScore !== null;
+  function emptyMessage(message) {
+    return `<p class="f99-team-muted f99-team-empty">${esc(message)}</p>`;
+  }
 
-    const score = hasScore
-      ? ` ${esc(match.homeScore)} - ${esc(match.awayScore)} `
-      : ' مقابل ';
+  function safeLocalAsset(value) {
+    if (typeof value !== "string" || !value.trim()) return "";
+    const path = value.trim();
+    // Do not let a local profile trigger a third-party image request.
+    if (/^(?:https?:)?\/\//i.test(path) || /^[a-z][a-z0-9+.-]*:/i.test(path)) return "";
+    if (path.split(/[\\/]/).includes("..")) return "";
+    return path;
+  }
+
+  function dateText(value) {
+    if (!value) return "زمان نامشخص";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleString("fa-IR", { dateStyle: "medium", timeStyle: "short" });
+  }
+
+  function renderMatches(items, mode) {
+    if (!Array.isArray(items) || !items.length) {
+      return emptyMessage(mode === "recent"
+        ? "اطلاعات سه مسابقه اخیر در پایگاه داده ثبت نشده است."
+        : "اطلاعات دو مسابقه آینده در پایگاه داده ثبت نشده است.");
+    }
+    return items.slice(0, mode === "recent" ? 3 : 2).map(match => {
+      const home = match.homeTeam || match.home || match.opponent || "—";
+      const away = match.awayTeam || match.away || "";
+      const date = match.date || match.startDate || "";
+      const status = match.status || "";
+      const homeScore = match.homeScore ?? match.scoreHome ?? "";
+      const awayScore = match.awayScore ?? match.scoreAway ?? "";
+      const hasScore = homeScore !== "" && awayScore !== "";
+      const score = hasScore ? `${homeScore} - ${awayScore}` : "";
+      const title = away ? `${home}${score ? ` ${score}` : ""} ${away}` : String(home);
+      return `<article class="f99-team-match"><strong>${esc(title)}</strong>
+        ${date ? `<div class="f99-team-muted">${esc(dateText(date))}</div>` : ""}
+        ${status ? `<div class="f99-team-muted">${esc(status)}</div>` : ""}
+      </article>`;
+    }).join("");
+  }
+
+  function renderTeam(team) {
+    const name = team.nameFa || team.name || "تیم";
+    const logo = safeLocalAsset(team.logo);
+    const capacityValue = team.stadiumCapacity ?? team.capacity ?? null;
+    const capacity = capacityValue !== null && capacityValue !== "" && Number.isFinite(Number(capacityValue))
+      ? `ظرفیت: ${Number(capacityValue).toLocaleString("fa-IR")}` : "";
+    const meta = [
+      team.city && team.country ? `${team.city}، ${team.country}` : (team.city || team.country || ""),
+      team.stadium || "",
+      capacity,
+      team.founded ? `تأسیس: ${team.founded}` : ""
+    ].filter(Boolean);
+
+    const players = Array.isArray(team.players) ? team.players : [];
+    const playersHtml = players.length
+      ? players.map(player => {
+          const playerName = player.name || player.fullName || player.displayName || "بازیکن";
+          const position = player.position || player.positionName || "پست ثبت نشده";
+          const number = player.number ?? player.jerseyNumber ?? "";
+          return `<div class="f99-player-row"><strong>${number !== "" ? `${esc(number)} · ` : ""}${esc(playerName)}</strong><div class="f99-team-muted">${esc(position)}</div></div>`;
+        }).join("")
+      : emptyMessage("فهرست بازیکنان این تیم در پایگاه داده ثبت نشده است.");
+
+    const honors = Array.isArray(team.honors) ? team.honors : [];
+    const honorsHtml = honors.length
+      ? `<ul>${honors.map(item => {
+          if (typeof item === "string") return `<li>${esc(item)}</li>`;
+          const title = item.title || item.name || item.competition || "افتخار";
+          const count = Number.isFinite(Number(item.count)) && Number(item.count) > 1 ? ` (${esc(item.count)} بار)` : "";
+          return `<li>${esc(title)}${count}${item.year ? ` — ${esc(item.year)}` : ""}</li>`;
+        }).join("")}</ul>`
+      : emptyMessage(team.honorsNote || "افتخارات این تیم در پایگاه داده ثبت نشده است.");
+
+    const matches = team.matches && typeof team.matches === "object" ? team.matches : {};
+    const recent = Array.isArray(matches.recent) ? matches.recent : (Array.isArray(team.recentMatches) ? team.recentMatches : []);
+    const upcoming = Array.isArray(matches.upcoming) ? matches.upcoming : (Array.isArray(team.upcomingMatches) ? team.upcomingMatches : []);
+    const rosterNote = team.rosterNote ? `<p class="f99-team-muted">${esc(team.rosterNote)}</p>` : "";
+    const honorsNote = team.honorsNote && honors.length ? `<p class="f99-team-muted">${esc(team.honorsNote)}</p>` : "";
 
     return `
-      <article class="f99p-player">
-        <strong>${esc(home)}${score}${esc(away)}</strong>
-        <div class="f99p-muted">${esc(match.date || '')}</div>
-      </article>
+      <div class="f99-team-hero">
+        ${logo ? `<img src="${esc(logo)}" alt="لوگوی ${esc(name)}" loading="lazy">` : ""}
+        <div><h2>${esc(name)}</h2><div class="f99-team-meta">${meta.map(value => `<span>${esc(value)}</span>`).join("")}</div></div>
+      </div>
+      ${rosterNote}
+      <div class="f99-team-columns f99-team-section">
+        <section class="f99-team-card"><h3>⏮️ سه بازی قبلی</h3>${renderMatches(recent, "recent")}</section>
+        <section class="f99-team-card"><h3>⏭️ دو بازی آینده</h3>${renderMatches(upcoming, "upcoming")}</section>
+      </div>
+      <section class="f99-team-section"><h3>👥 بازیکنان و پست‌ها (${players.length})</h3>
+        <div class="f99-team-player-grid">${playersHtml}</div></section>
+      <section class="f99-team-section"><h3>🏆 افتخارات تیم</h3>${honorsHtml}${honorsNote}</section>
     `;
   }
 
-  function render(club, fallback) {
-    const panel = ensurePanel();
-    const content = $('#f99-local-content', panel);
-
-    panel.classList.add('active');
-    panel.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start'
-    });
-
-    const name =
-      club?.nameFa ||
-      club?.name ||
-      fallback ||
-      'تیم';
-
-    if (!club) {
-      content.innerHTML = `
-        <div class="f99p-error">
-          پروفایل محلی «${esc(name)}» هنوز در بانک اطلاعاتی ثبت نشده است.
-          هیچ اطلاعاتی از منبع خارجی درخواست نمی‌شود.
-        </div>
-      `;
-      return;
-    }
-
-    const players = Array.isArray(club.players) ? club.players : [];
-    const honors = Array.isArray(club.honors) ? club.honors : [];
-    const recent = club.matches?.recent || [];
-    const upcoming = club.matches?.upcoming || [];
-
-    const capacity = club.stadiumCapacity
-      ? `ظرفیت: ${Number(club.stadiumCapacity).toLocaleString('en-US')}`
-      : '';
-
-    const playersHTML = players.length
-      ? players.map(player => `
-          <div class="f99p-player">
-            <strong>${esc(player.name || 'نام ثبت نشده')}</strong>
-            <div class="f99p-muted">
-              ${esc(player.position || 'پست ثبت نشده')}
-            </div>
-          </div>
-        `).join('')
-      : '<p class="f99p-muted">فهرست بازیکنان ثبت نشده است.</p>';
-
-    const honorsHTML = honors.length
-      ? `<ul>${honors.map(honor => `
-          <li>
-            ${esc(honor.title || honor.name || 'افتخار')}
-            ${honor.count != null ? ` — ${esc(honor.count)} بار` : ''}
-          </li>
-        `).join('')}</ul>`
-      : '<p class="f99p-muted">افتخار تأییدشده‌ای ثبت نشده است.</p>';
-
-    content.innerHTML = `
-      <div class="f99p-hero">
-        ${club.logo ? `
-          <img
-            src="${esc(club.logo)}"
-            alt="لوگو"
-            width="72"
-            height="72"
-            style="object-fit:contain;background:white;border-radius:50%;padding:5px"
-            onerror="this.hidden=true"
-          >
-        ` : ''}
-
-        <div>
-          <h2>${esc(name)}</h2>
-
-          <div class="f99p-meta">
-            <span>🏟️ ${esc(club.stadium || 'ورزشگاه ثبت نشده')}</span>
-            ${capacity ? `<span>👥 ${esc(capacity)}</span>` : ''}
-            <span>📍 ${esc(club.city || club.country || '')}</span>
-            <span>📅 تأسیس: ${esc(club.founded || 'ثبت نشده')}</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="f99p-grid">
-        <section class="f99p-card">
-          <h3>⏮️ سه بازی اخیر</h3>
-          ${
-            recent.length
-              ? recent.slice(0, 3).map(matchHTML).join('')
-              : '<p class="f99p-muted">اطلاعات بازی‌های اخیر ثبت نشده است.</p>'
-          }
-        </section>
-
-        <section class="f99p-card">
-          <h3>⏭️ دو بازی آینده</h3>
-          ${
-            upcoming.length
-              ? upcoming.slice(0, 2).map(matchHTML).join('')
-              : '<p class="f99p-muted">اطلاعات بازی‌های آینده ثبت نشده است.</p>'
-          }
-        </section>
-      </div>
-
-      <h3>👥 بازیکنان و پست‌ها (${players.length})</h3>
-      ${club.rosterNote ? `<p class="f99p-muted">${esc(club.rosterNote)}</p>` : ''}
-      <div class="f99p-grid">${playersHTML}</div>
-
-      <h3>🏆 افتخارات</h3>
-      ${honorsHTML}
-
-      ${club.honorsNote
-        ? `<p class="f99p-muted">${esc(club.honorsNote)}</p>`
-        : ''}
-    `;
-  }
-
-  async function openProfile(element) {
-    const league =
-      element.dataset.teamLeague ||
-      element.dataset.league ||
-      element.dataset.competition ||
-      '';
-
-    const name =
-      element.dataset.teamName ||
-      element.dataset.name ||
-      element.textContent.trim();
-
-    const id =
-      element.dataset.teamId ||
-      element.dataset.teamSlug ||
-      element.dataset.teamProfile ||
-      '';
-
-    const panel = ensurePanel();
-    const content = $('#f99-local-content', panel);
-
-    panel.classList.add('active');
-    content.innerHTML = '<p>در حال خواندن بانک اطلاعاتی محلی…</p>';
+  async function openTeam(button) {
+    const section = ensureProfile();
+    const content = $("#f99-team-content", section);
+    const requestId = ++activeRequest;
+    section.classList.add("active");
+    content.innerHTML = '<p class="f99-team-muted">در حال خواندن اطلاعات محلی تیم...</p>';
+    section.scrollIntoView({ behavior: "smooth", block: "start" });
 
     try {
-      const db = await getDB();
-      const club = findClub(db, league, name, id);
-      render(club, name);
+      const database = await getDatabase();
+      if (requestId !== activeRequest) return;
+      const team = findTeam(database, button);
+      if (!team) {
+        content.innerHTML = '<p class="f99-team-error">این تیم در data/teams.json پیدا نشد. نام تیم و رقابت آن را بررسی کن.</p>';
+        return;
+      }
+      content.innerHTML = renderTeam(team);
     } catch (error) {
-      content.innerHTML = `
-        <div class="f99p-error">
-          خواندن فایل محلی data/teams.json ناموفق بود.
-          مسیر فایل و ساختار JSON را بررسی کن.
-        </div>
-      `;
-
-      console.error('[Football99 profile]', error);
+      console.error("[Football 99] Team profile error:", error);
+      if (requestId === activeRequest) {
+        content.innerHTML = '<p class="f99-team-error">خواندن بانک اطلاعاتی محلی ناموفق بود. مسیر data/teams.json و اجرای سایت از طریق وب‌سرور را بررسی کن.</p>';
+      }
     }
   }
 
-  document.addEventListener('click', event => {
-    const element = event.target.closest(
-      '[data-team-profile], .f99-team-open'
-    );
-
-    if (!element) return;
-
-    event.preventDefault();
-    openProfile(element);
-  });
-
-  function initialize() {
-    addStyles();
-    getDB().catch(error => {
-      console.error('[Football99 local data]', error);
+  function decorateStandingsRows() {
+    const select = $("#leagueSelect");
+    const selected = select?.value || "";
+    const league = LEAGUE_ORDER[Number(selected)] || selected;
+    const body = $("#tableBody") || $("#standingsContainer");
+    if (!body) return;
+    $$("tr", body).forEach(row => {
+      if (row.dataset.f99Decorated === "1") return;
+      const cells = $$("td", row);
+      if (cells.length < 2) return;
+      const teamCell = cells[1];
+      if ($(".f99-team-open,[data-team-profile],.f99-team-button", teamCell)) {
+        row.dataset.f99Decorated = "1";
+        return;
+      }
+      const teamName = (teamCell.textContent || "").trim();
+      if (!teamName || teamName === "—" || teamName === "تیم") return;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "f99-team-open";
+      button.dataset.teamId = row.dataset.teamId || teamCell.dataset.teamId || "";
+      button.dataset.teamLeague = row.dataset.teamLeague || league;
+      button.dataset.teamName = teamName;
+      button.textContent = teamName;
+      teamCell.replaceChildren(button);
+      row.dataset.f99Decorated = "1";
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initialize);
-  } else {
-    initialize();
+  document.addEventListener("click", event => {
+    const target = event.target && typeof event.target.closest === "function"
+      ? event.target.closest(TEAM_BUTTON_SELECTOR) : null;
+    if (target) {
+      event.preventDefault();
+      openTeam(target);
+      return;
+    }
+    const navButton = event.target && typeof event.target.closest === "function"
+      ? event.target.closest("#mainNav button[data-page]") : null;
+    if (navButton) $("#f99-team-profile")?.classList.remove("active");
+  });
+
+  function init() {
+    addStyles();
+    ensureProfile();
+    const body = $("#tableBody") || $("#standingsContainer");
+    if (body && "MutationObserver" in window) {
+      new MutationObserver(decorateStandingsRows).observe(body, { childList: true, subtree: true });
+    }
+    $("#leagueSelect")?.addEventListener("change", () => setTimeout(decorateStandingsRows, 0));
+    decorateStandingsRows();
+    // Preload only the local JSON; a failed preload can be retried on click.
+    getDatabase().catch(error => console.error("[Football 99] Local team database:", error));
   }
 
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+  } else {
+    init();
+  }
 })();
