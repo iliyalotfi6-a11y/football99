@@ -25,12 +25,7 @@ main{max-width:1120px;margin:24px auto;padding:0 16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
 .card h2,.card h3{margin:0 0 10px}.muted{color:var(--muted)}
 .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
-select,input[type="search"]{background:#091a30;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;max-width:100%}
-#teamSearch{width:min(100%,420px);margin:8px 0 12px;outline:none}
-#teamSearch:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #42c7ff30}
-#teamSearchStatus{min-height:22px;font-size:12px;color:var(--muted);margin:0 0 8px}
-.team-directory-button{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);cursor:pointer;text-align:right;font:inherit}
-.team-directory-button:hover{border-color:var(--cyan);background:#173454}
+select{background:#091a30;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;max-width:100%}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 table{width:100%;border-collapse:collapse;min-width:680px}
 th,td{padding:11px 10px;text-align:center;border-bottom:1px solid #223c59;white-space:nowrap}
@@ -56,6 +51,7 @@ a{color:var(--cyan)}
 <nav id="mainNav" aria-label="منوی اصلی">
   <button type="button" class="active" data-page="home">خانه</button>
   <button type="button" data-page="leagues">جدول لیگ‌ها</button>
+  <button type="button" data-page="teams">تیم‌ها</button>
   <button type="button" data-page="matches">مسابقات</button>
   <button type="button" data-page="news">اخبار</button>
   <button type="button" data-page="settings">تنظیمات</button>
@@ -66,6 +62,7 @@ a{color:var(--cyan)}
   <div class="hero"><h1>به فوتبال ۹۹ خوش آمدی ⚽</h1><p>مرکز دنبال‌کردن لیگ‌ها و تیم‌های فوتبال ایران و جهان.</p></div>
   <div class="grid">
     <div class="card"><h3>۷ رقابت</h3><div class="muted">لیگ برتر ایران، پنج لیگ معتبر اروپایی و لیگ قهرمانان اروپا</div></div>
+    <div class="card"><h3>اطلاعات تیم‌ها</h3><div class="muted">فهرست تیم‌های هر رقابت در همین فایل ذخیره شده است.</div></div>
     <div class="card"><h3>یک فایل مستقل</h3><div class="muted">اطلاعات پایه و کد سایت در index.html قرار دارند.</div></div>
   </div>
   <div class="notice">برای جلوگیری از نمایش آمار ساختگی، تا زمان قرارگرفتن داده‌های کامل جدول، ستون‌های آماری با خط تیره نمایش داده می‌شوند.</div>
@@ -74,13 +71,12 @@ a{color:var(--cyan)}
 <section id="leagues" class="page hidden">
   <div class="section-title"><h2>جدول لیگ‌ها</h2><select id="leagueSelect" aria-label="انتخاب لیگ"></select></div>
   <div class="notice" id="leagueNotice"></div>
-  <label for="teamSearch" class="muted">جست‌وجوی تیم در جدول انتخاب‌شده</label><br>
-  <input id="teamSearch" type="search" placeholder="نام تیم را وارد کن…" autocomplete="off">
-  <div id="teamSearchStatus" aria-live="polite"></div>
   <div id="standingsContainer"></div>
-  <h3 style="margin-top:22px">فهرست تیم‌های این رقابت</h3>
-  <div id="teamDirectory" class="team-list" aria-live="polite"></div>
-  <section id="f99-team-profile" class="card hidden" aria-live="polite"><div class="actions" style="justify-content:space-between"><h2>پروفایل اختصاصی تیم</h2><button id="f99-profile-close" type="button">بستن ✕</button></div><div id="f99-profile-content" class="muted">برای دیدن اطلاعات تیم، روی نام آن در جدول لیگ کلیک کن.</div></section>
+</section>
+
+<section id="teams" class="page hidden">
+  <div class="section-title"><h2>تیم‌ها</h2><select id="teamLeagueSelect" aria-label="انتخاب لیگ تیم‌ها"></select></div>
+  <div class="team-list" id="teamList"></div>
 </section>
 
 <section id="matches" class="page hidden">
@@ -128,6 +124,7 @@ function fillSelect(select){
  select.innerHTML = leagues.map((league,index)=>`<option value="${index}">${escapeHtml(league.name)}</option>`).join("");
 }
 fillSelect($("leagueSelect"));
+fillSelect($("teamLeagueSelect"));
 const MATCH_LEAGUES = [
  {slug:"iran-pro-league",name:"لیگ برتر ایران",aliases:["iran pro league","persian gulf pro league","iranian pro league"]},
  {slug:"english-premier-league",name:"لیگ برتر انگلیس",aliases:["premier league","english premier league"]},
@@ -138,7 +135,7 @@ const MATCH_LEAGUES = [
  {slug:"uefa-champions-league",name:"لیگ قهرمانان اروپا",aliases:["uefa champions league","champions league"]}
 ];
 let matches=[];
-$("matchLeague").innerHTML='<option value="">همه هفت لیگ</option>'+MATCH_LEAGUES.map(l=>`<option value="${l.slug}">${l.name}</option>`).join("");
+$("matchLeague").innerHTML='<option value="">همه رقابت‌ها</option>'+MATCH_LEAGUES.map(l=>`<option value="${l.slug}">${l.name}</option>`).join("");
 
 function normalizeStandingsRows(data){
  if(Array.isArray(data)) return data;
@@ -184,41 +181,9 @@ function standingsTable(rows){
    readStat(row,["gd","goal_difference","goal_diff"]),
    readStat(row,["pts","points","score"])
   ];
-  const originalName=typeof row?.team==="object"?(row.team.displayName||row.team.name||name):name;
-  return `<tr><td class="pos">${escapeHtml(position==="—"?index+1:position)}</td><td class="team">${logo?`<img src="${escapeHtml(logo)}" alt="" loading="lazy">`:""}<button type="button" class="f99-team-profile-link" data-team-profile="1" data-team-name="${escapeHtml(originalName)}" data-team-league="${escapeHtml(leagues[Number($("leagueSelect").value)]?.slug||"")}">${escapeHtml(toPersianTeamName(name))}</button></td>${cells.map(value=>`<td>${escapeHtml(value)}</td>`).join("")}</tr>`;
+  return `<tr><td class="pos">${escapeHtml(position==="—"?index+1:position)}</td><td class="team">${logo?`<img src="${escapeHtml(logo)}" alt="" loading="lazy">`:""}${escapeHtml(name)}</td>${cells.map(value=>`<td>${escapeHtml(value)}</td>`).join("")}</tr>`;
  }).join("")}</tbody></table></div>`;
 }
-function applyTeamSearch(){
- const input=$("teamSearch");
- const status=$("teamSearchStatus");
- if(!input||!status)return;
- const query=String(input.value||"").trim().toLocaleLowerCase("fa-IR");
- const rows=[...$("standingsContainer").querySelectorAll("tbody tr")];
- const cards=[...$("teamDirectory").querySelectorAll("[data-team-profile]")];
- let visibleRows=0,visibleCards=0;
- for(const row of rows){
-  const rowNames=[...row.querySelectorAll("[data-team-name]")].map(el=>el.dataset.teamName||"").join(" ");
-  const match=!query||(row.textContent+" "+rowNames).toLocaleLowerCase("fa-IR").includes(query);
-  row.hidden=!match;
-  if(match)visibleRows++;
- }
- for(const card of cards){
-  const match=!query||(card.textContent+" "+(card.dataset.teamName||"")).toLocaleLowerCase("fa-IR").includes(query);
-  card.hidden=!match;
-  if(match)visibleCards++;
- }
- status.textContent=query?`${visibleCards} تیم در فهرست، ${visibleRows} ردیف در جدول پیدا شد.`:"";
-}
-
-function renderTeamDirectory(league){
- const directory=$("teamDirectory");
- if(!directory)return;
- directory.innerHTML=(league.teams||[]).map(name=>
-  `<button type="button" class="team-directory-button" data-team-profile="1" data-team-name="${escapeHtml(name)}" data-team-league="${escapeHtml(league.slug)}">${escapeHtml(toPersianTeamName(name))}</button>`
- ).join("");
- applyTeamSearch();
-}
-
 async function fetchLeagueStandings(slug){
  // پشتیبانی از هر دو مسیر خروجی نسخه‌های قبلی ربات فوتبال ۹۹
  const paths=[`data/standings/${slug}.json`,`data/${slug}.json`];
@@ -235,13 +200,10 @@ async function fetchLeagueStandings(slug){
  }
  throw new Error(lastError);
 }
-let leagueRequestId=0;
 async function renderLeague(){
- const requestId=++leagueRequestId;
  const league=leagues[Number($("leagueSelect").value)]||leagues[0];
  const container=$("standingsContainer");
  const notice=$("leagueNotice");
- renderTeamDirectory(league);
  container.innerHTML='<div class="card muted">در حال دریافت جدول از ربات فوتبال ۹۹…</div>';
  notice.textContent="در حال بررسی فایل‌های به‌روزرسانی ربات…";
  if(league.regions){
@@ -252,50 +214,51 @@ async function renderLeague(){
  }
  try{
   const result=await fetchLeagueStandings(league.slug);
-  if(requestId!==leagueRequestId)return;
   container.innerHTML=standingsTable(result.rows);
-  applyTeamSearch();
   const updated=result.payload?.updated || result.payload?.checked_at || result.payload?.timestamp || "نامشخص";
   notice.textContent=`${league.name} · ${result.rows.length} ردیف دریافت شد · مسیر داده: ${result.path} · آخرین به‌روزرسانی: ${updated}`;
  }catch(error){
-  if(requestId!==leagueRequestId)return;
   container.innerHTML='<div class="card muted">جدول هنوز از ربات دریافت نشده است. پس از اجرای موفق GitHub Actions دوباره صفحه را تازه‌سازی کن.</div>';
-  applyTeamSearch();
   notice.textContent=`${league.name} · دریافت جدول ناموفق بود: ${error.message}`;
  }
 }
+function renderTeams(){
+ const league = leagues[Number($("teamLeagueSelect").value)] || leagues[0];
+ const teams = league.teams || (league.regions || []).flatMap(region=>region.teams);
+ $("teamList").innerHTML = teams.map(team=>`<div class="team-item"><button type="button" class="f99-team-button" data-team-name="${escapeHtml(team)}" data-league-slug="${escapeHtml(league.slug)}">${escapeHtml(team)}</button></div>`).join("");
+}
 
 function matchDate(value){
- if(!value) return "تاریخ نامشخص";
+ if(!value) return "زمان نامشخص";
  const d=new Date(value);
- return Number.isNaN(d.getTime()) ? "تاریخ نامشخص" : d.toLocaleDateString("fa-IR",{dateStyle:"medium"});
-}
-function matchTime(value){
- if(!value) return "ساعت نامشخص";
- const d=new Date(value);
- return Number.isNaN(d.getTime()) ? "ساعت نامشخص" : "ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit",hour12:false});
+ return Number.isNaN(d.getTime()) ? "زمان نامشخص" : d.toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"});
 }
 function sportScoreLeagueName(item){
- const competition=item.competition||item.league||item.tournament||item.competition_name||"";
- return typeof competition==="string"?competition:(competition.name||competition.title||"");
+ const competition=item?.competition||item?.league||item?.tournament||item?.competition_name||item?.league_name||"";
+ if(typeof competition==="string") return competition;
+ return competition?.name||competition?.title||competition?.display_name||item?.competition_name||item?.league_name||"";
+}
+function normalizeCompetitionText(value){
+ return String(value??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
 }
 function sportScoreLeagueSlug(item){
- const raw=(sportScoreLeagueName(item)+" "+(item.competition_slug||item.league_slug||item.tournament_slug||"")).toLowerCase();
- const found=MATCH_LEAGUES.find(l=>l.aliases.some(alias=>raw.includes(alias)));
- return found?.slug||"other";
-}
-const PERSIAN_TEAM_NAMES={
- "esteghlal":"استقلال", "esteghlal fc":"استقلال", "persepolis":"پرسپولیس", "persepolis fc":"پرسپولیس", "sepahan":"سپاهان", "sepahan sc":"سپاهان", "tractor":"تراکتور", "teraktor":"تراکتور", "foolad":"فولاد", "zob ahan":"ذوب‌آهن", "gol gohar":"گل‌گهر", "malavan":"ملوان", "aluminium arak":"آلومینیوم اراک", "chادرملو":"چادرملو اردکان",
- "manchester city":"منچسترسیتی", "manchester united":"منچستریونایتد", "liverpool":"لیورپول", "arsenal":"آرسنال", "chelsea":"چلسی", "tottenham hotspur":"تاتنهام", "tottenham":"تاتنهام", "newcastle united":"نیوکاسل", "aston villa":"استون ویلا", "west ham united":"وستهم", "brighton & hove albion":"برایتون", "brighton":"برایتون", "everton":"اورتون", "nottingham forest":"ناتینگهام فارست", "crystal palace":"کریستال پالاس", "fulham":"فولام", "brentford":"برنتفورد", "wolverhampton wanderers":"ولورهمپتون", "wolves":"ولورهمپتون", "bournemouth":"بورنموث", "burnley":"برنلی", "sunderland":"ساندرلند", "leeds united":"لیدز یونایتد",
- "real madrid":"رئال مادرید", "barcelona":"بارسلونا", "atletico madrid":"اتلتیکو مادرید", "atlético madrid":"اتلتیکو مادرید", "athletic club":"اتلتیک بیلبائو", "athletic bilbao":"اتلتیک بیلبائو", "real sociedad":"رئال سوسیداد", "villarreal":"ویارئال", "real betis":"رئال بتیس", "sevilla":"سویا", "valencia":"والنسیا", "girona":"ژیرونا", "getafe":"ختافه", "osasuna":"اوساسونا", "celta vigo":"سلتاویگو", "mallorca":"مایورکا", "espanyol":"اسپانیول", "alaves":"آلاوس", "deportivo alavés":"آلاوس", "elche":"الچه", "levante":"لوانته",
- "bayern munich":"بایرن مونیخ", "bayern münchen":"بایرن مونیخ", "borussia dortmund":"بروسیا دورتموند", "bayer leverkusen":"بایر لورکوزن", "rb leipzig":"لایپزیگ", "eintracht frankfurt":"آینتراخت فرانکفورت", "stuttgart":"اشتوتگارت", "vfb stuttgart":"اشتوتگارت", "wolfsburg":"وولفسبورگ", "freiburg":"فرایبورگ", "hoffenheim":"هوفنهایم", "mainz":"ماینتس", "werder bremen":"وردربرمن", "union berlin":"اونیون برلین", "borussia mönchengladbach":"مونشن‌گلادباخ", "augsburg":"آوگسبورگ", "heidenheim":"هایدنهایم", "hamburger sv":"هامبورگ", "koln":"کلن", "1. fc köln":"کلن",
- "inter":"اینتر", "inter milan":"اینتر", "internazionale":"اینتر", "ac milan":"آ.ث. میلان", "milan":"آ.ث. میلان", "juventus":"یوونتوس", "napoli":"ناپولی", "roma":"رم", "as roma":"رم", "lazio":"لاتزیو", "atalanta":"آتالانتا", "fiorentina":"فیورنتینا", "bologna":"بولونیا", "torino":"تورینو", "udinese":"اودینزه", "genoa":"جنوا", "como":"کومو", "parma":"پارما", "cagliari":"کالیاری", "lecce":"لچه", "sassuolo":"ساسولو", "pisa":"پیزا",
- "paris saint-germain":"پاری سن ژرمن", "paris saint germain":"پاری سن ژرمن", "psg":"پاری سن ژرمن", "marseille":"مارسی", "monaco":"موناکو", "lyon":"لیون", "lille":"لیل", "nice":"نیس", "lens":"لانس", "rennes":"رن", "strasbourg":"استراسبورگ", "nantes":"نانت", "toulouse":"تولوز", "auxerre":"اوسر", "le havre":"لو آور", "angers":"آنژه", "lorient":"لورین", "metz":"متز", "brest":"برست"
-};
-function toPersianTeamName(name){
- const raw=String(name||"").trim();
- const key=raw.toLowerCase().replace(/[’']/g,"'").replace(/\s+/g," ");
- return PERSIAN_TEAM_NAMES[key]||raw;
+ const competition=item?.competition||item?.league||item?.tournament||{};
+ const competitionSlug=typeof competition==="object"?(competition.slug||competition.competition_slug||competition.key||""):"";
+ const country=typeof competition==="object"?(competition.country?.name||competition.country_name||competition.country||""):"";
+ const countryText=normalizeCompetitionText(country||item?.country?.name||item?.country_name||item?.country||"");
+ const name=normalizeCompetitionText(sportScoreLeagueName(item));
+ const slug=normalizeCompetitionText(competitionSlug||item?.competition_slug||item?.league_slug||item?.tournament_slug||"");
+ const candidates=[name,slug].filter(Boolean);
+ const has=(...values)=>candidates.some(candidate=>values.includes(candidate));
+ // تطبیق دقیق نام/شناسه؛ لیگ‌های هم‌نام کشورهای دیگر نباید وارد شوند.
+ if(has("persian gulf pro league","iran pro league","iranian pro league","pgpl","persian gulf league")) return "iran-pro-league";
+ if((has("premier league","english premier league","england premier league") && (!countryText||/england|united kingdom|uk/.test(countryText))) || has("english premier league")) return "english-premier-league";
+ if((has("la liga","laliga","spanish la liga","primera division") && (!countryText||/spain|espana/.test(countryText))) || has("la liga","laliga","spanish la liga")) return "spanish-la-liga";
+ if((has("bundesliga","1 bundesliga","german bundesliga") && (!countryText||/germany|deutschland/.test(countryText))) || has("german bundesliga")) return "bundesliga";
+ if((has("serie a","italian serie a") && (!countryText||/italy|italia/.test(countryText))) || has("italian serie a")) return "italian-serie-a";
+ if((has("ligue 1","french ligue 1") && (!countryText||/france/.test(countryText))) || has("french ligue 1")) return "french-ligue-1";
+ if(has("uefa champions league","champions league","uefa champions league men")) return "uefa-champions-league";
+ return "other";
 }
 function normalizeSportScoreFixtures(payload){
  const list=Array.isArray(payload?.fixtures)?payload.fixtures:
@@ -308,28 +271,19 @@ function normalizeSportScoreFixtures(payload){
   const homeName=typeof home==="string"?home:(home.name||home.display_name||home.title||"");
   const awayName=typeof away==="string"?away:(away.name||away.display_name||away.title||"");
   if(!homeName||!awayName) return null;
-  const logoOf=team=>{
-   if(!team||typeof team!=="object") return "";
-   const candidate=team.logo||team.logo_url||team.image||team.image_url||team.crest||team.badge||team.emblem||team.icon||"";
-   const url=typeof candidate==="string"?candidate:(candidate.url||candidate.src||"");
-   return /^https?:\/\//i.test(url)?url:"";
-  };
-  const homeLogo=logoOf(home),awayLogo=logoOf(away);
-  const rawStatus=String(item.status||item.state||item.match_status||"").toLowerCase();
-  const finished=["finished","complete","completed","ft","full_time","ended"].includes(rawStatus);
+  const rawStatus=String(item.status||item.state||item.match_status||"").toLowerCase().replace(/[ -]/g,"_");
+  const finished=["finished","complete","completed","ft","full_time","ended","aet","after_extra_time","pens","penalties_finished"].includes(rawStatus);
   const live=["live","in_progress","inplay","1h","2h","ht","half_time","extra_time","penalties"].includes(rawStatus);
-  const postponed=["postponed","cancelled","canceled","suspended"].includes(rawStatus);
+  const postponed=["postponed","cancelled","canceled","suspended","abandoned"].includes(rawStatus);
   const homeScore=item.score?.home??item.home_score??item.homeScore??home.score??null;
   const awayScore=item.score?.away??item.away_score??item.awayScore??away.score??null;
   const hasScore=homeScore!==null&&homeScore!==undefined&&awayScore!==null&&awayScore!==undefined;
   const score=(finished||live)&&hasScore?`${homeScore} - ${awayScore}`:"—";
-  const leagueName=sportScoreLeagueName(item)||"سایر رقابت‌ها";
   const slug=sportScoreLeagueSlug(item);
-  const venue=item.venue||item.stadium||item.ground||item.location||item.fixture?.venue||{};
-  const venueName=typeof venue==="string"?venue:(venue.name||venue.display_name||venue.title||venue.venue_name||"");
-  const venueCity=typeof venue==="object"?(venue.city?.name||venue.city||venue.address?.city||""):"";
-  const stadium=[venueName,venueCity].filter((value,index,array)=>value&&array.indexOf(value)===index).join("، ")||"ورزشگاه نامشخص";
-  return {league: MATCH_LEAGUES.find(l=>l.slug===slug)?.name||leagueName,slug,home:toPersianTeamName(homeName),away:toPersianTeamName(awayName),homeLogo,awayLogo,score,status:live?"زنده":finished?"پایان‌یافته":postponed?"تعویق/لغو":"شروع‌نشده",date:item.date||item.utc_date||item.kickoff||item.start_time||item.start_at||item.fixture?.date||"",stadium,id:item.id};
+  // هر مسابقه‌ای که به‌طور قطعی به یکی از هفت رقابت مجاز تعلق ندارد، حذف می‌شود.
+  if(slug==="other") return null;
+  const league=MATCH_LEAGUES.find(l=>l.slug===slug);
+  return {league:league.name,slug,home:homeName,away:awayName,score,status:live?"زنده":finished?"پایان‌یافته":postponed?"تعویق/لغو":"شروع‌نشده",date:item.date||item.utc_date||item.kickoff||item.kickoff_at||item.start_time||item.start_at||item.timestamp||"",id:item.id};
  }).filter(Boolean);
 }
 function dateKey(date){return date.toISOString().slice(0,10);}
@@ -344,8 +298,7 @@ function renderMatches(){
   // مسابقات آینده از نزدیک‌ترین زمان، و مسابقات تمام‌شده از جدیدترین تاریخ نمایش داده می‌شوند.
   return a.status==="پایان‌یافته" ? timeOf(b.date)-timeOf(a.date) : timeOf(a.date)-timeOf(b.date);
  });
- const teamCell=(name,logo)=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0"><div style="height:58px;display:flex;align-items:center;justify-content:center"><img src="${escapeHtml(logo||"")}" alt="لوگوی ${escapeHtml(name)}" loading="lazy" referrerpolicy="no-referrer" style="display:${logo?"block":"none"};width:54px;height:54px;object-fit:contain" onerror="this.style.display='none'"></div><b style="overflow-wrap:anywhere">${escapeHtml(name)}</b></div>`;
- const html=rows.slice(0,40).map(m=>`<article class="card"><div class="muted" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px"><span>${escapeHtml(m.league)}</span><span>${escapeHtml(matchDate(m.date))} · ${escapeHtml(matchTime(m.date))}</span></div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:15px 0">${teamCell(m.home,m.homeLogo)}<strong style="font-size:20px;color:var(--cyan)">${escapeHtml(m.score)}</strong>${teamCell(m.away,m.awayLogo)}</div><div class="muted" style="text-align:center;font-size:12px">${escapeHtml(m.status)}</div><div class="muted" style="margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;text-align:center">🏟️ ${escapeHtml(m.stadium||"ورزشگاه نامشخص")}</div></article>`).join("");
+ const html=rows.slice(0,40).map(m=>`<article class="card"><div class="muted" style="display:flex;justify-content:space-between;gap:8px;font-size:12px"><span>${escapeHtml(m.league)}</span><span>${escapeHtml(matchDate(m.date))}</span></div><div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin:15px 0"><b>${escapeHtml(m.home)}</b><strong style="font-size:20px;color:var(--cyan)">${escapeHtml(m.score)}</strong><b>${escapeHtml(m.away)}</b></div><div class="muted" style="text-align:center;font-size:12px">${escapeHtml(m.status)}</div></article>`).join("");
  $("matchesList").innerHTML=html||'<div class="card muted">برای این رقابت مسابقه‌ای در بازهٔ دریافت‌شده پیدا نشد.</div>';
  const countEl=$("matchCount"); if(countEl) countEl.textContent=String(rows.length);
  $("matchStatus").textContent=`${rows.length} مسابقه دریافت شد · منبع اطلاعات: SportScore.`;
@@ -379,8 +332,7 @@ async function loadMatches(){
    return normalizeSportScoreFixtures(await response.json());
   }));
   const successful=results.filter(result=>result.status==="fulfilled");
-  // فقط مسابقات همان هفت لیگِ تعریف‌شده نمایش داده شوند؛ سایر رقابت‌ها حذف می‌شوند.
-  matches=successful.flatMap(result=>result.value).filter(match=>MATCH_LEAGUES.some(league=>league.slug===match.slug));
+  matches=successful.flatMap(result=>result.value);
   matches=[...new Map(matches.map(match=>[String(match.id||`${match.date}|${match.home}|${match.away}`),match])).values()];
   const failed=results.filter(result=>result.status==="rejected").length;
   if(!matches.length){
@@ -482,13 +434,13 @@ $("mainNav").addEventListener("click",event=>{
 });
 
 $("leagueSelect").addEventListener("change",renderLeague);
-$("teamSearch").addEventListener("input",applyTeamSearch);
-$("f99-profile-close").addEventListener("click",()=>$("f99-team-profile").classList.add("hidden"));
+$("teamLeagueSelect").addEventListener("change",renderTeams);
 
 renderLeague();
+renderTeams();
 loadMatches();
 loadNews();
-setInterval(loadMatches,120000);
+setInterval(loadMatches,300000);
 setInterval(()=>loadNews(true),900000);
 </script>
 <script src="./team-pages.js" defer></script>
