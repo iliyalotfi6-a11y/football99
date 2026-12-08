@@ -3,7 +3,6 @@
   "use strict";
 
   const DATA_URL = "./data/teams.json";
-
   const $ = id => document.getElementById(id);
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
@@ -38,7 +37,6 @@
     nottinghamforest: "ناتینگهام فارست",
     brightonhovealbion: "برایتون",
     leedsunited: "لیدز یونایتد",
-    afcbournemouth: "بورنموث",
 
     fcbarcelona: "بارسلونا",
     barcelona: "بارسلونا",
@@ -51,31 +49,26 @@
     athleticclub: "اتلتیک بیلبائو",
     valenciacf: "والنسیا",
 
-    fcbayernmunich: "بایرن مونیخ",
-    fcbayern: "بایرن مونیخ",
     borussiadortmund: "بروسیا دورتموند",
+    fcbayernmunich: "بایرن مونیخ",
     bayer04leverkusen: "بایر لورکوزن",
+    scfreiburg: "فرایبورگ",
     rbleipzig: "لایپزیگ",
     eintrachtfrankfurt: "آینتراخت فرانکفورت",
     vfbstuttgart: "اشتوتگارت",
-    scfreiburg: "فرایبورگ",
 
-    inter: "اینتر",
+    lazio: "لاتزیو",
+    asroma: "رم",
     intermilan: "اینتر",
     acmilan: "آ.ث. میلان",
     juventus: "یوونتوس",
     napoli: "ناپولی",
-    asroma: "رم",
-    lazio: "لاتزیو",
     atalanta: "آتالانتا",
     fiorentina: "فیورنتینا",
     bologna: "بولونیا",
-    como: "کومو",
 
-    psg: "پاری سن ژرمن",
     parissaintgermain: "پاری سن ژرمن",
     marseille: "مارسی",
-    olympiquemarseille: "مارسی",
     monaco: "موناکو",
     lyon: "لیون",
     lille: "لیل",
@@ -84,26 +77,28 @@
 
     sepahan: "سپاهان",
     persepolis: "پرسپولیس",
-    esteghlal: "استقلال",
     esteghlaltehran: "استقلال",
-    tractor: "تراکتور",
-    tractorsc: "تراکتور",
+    esteghlal: "استقلال",
     fooladkhozestan: "فولاد خوزستان",
-    zobahan: "ذوب‌آهن",
-    golgoharfc: "گل‌گهر",
+    tractorsc: "تراکتور",
+    tractor: "تراکتور",
     aluminiumarakfc: "آلومینیوم اراک",
+    fajrsepasi: "فجر سپاسی",
+    golgoharfc: "گل گهر",
     chadormalusc: "چادرملو",
-    malavan: "ملوان",
+    "kheybar khorramabad": "خیبر خرم‌آباد",
+    zobahan: "ذوب آهن",
     nassajimazandaran: "نساجی مازندران",
-    paykan: "پیکان"
+    paykan: "پیکان",
+    malavan: "ملوان"
   };
+
+  let database = null;
+  let loading = null;
 
   function faName(name) {
     return persianNames[normalize(name)] || name || "نامشخص";
   }
-
-  let database = null;
-  let loading = null;
 
   function addStyles() {
     if ($("f99-profile-style")) return;
@@ -221,26 +216,29 @@
 
     loading = fetch(DATA_URL, {
       cache: "no-store"
-    }).then(response => {
-      if (!response.ok) {
-        throw new Error("فایل teams.json پیدا نشد.");
-      }
+    })
+      .then(response => {
+        if (!response.ok) {
+          throw new Error("فایل teams.json پیدا نشد.");
+        }
 
-      return response.json();
-    }).then(data => {
-      if (!data || !Array.isArray(data.leagues)) {
-        throw new Error("ساختار فایل teams.json معتبر نیست.");
-      }
+        return response.json();
+      })
+      .then(data => {
+        if (!data || !Array.isArray(data.leagues)) {
+          throw new Error("ساختار فایل teams.json معتبر نیست.");
+        }
 
-      if (!data.profiles || typeof data.profiles !== "object") {
-        throw new Error("بخش profiles در فایل وجود ندارد.");
-      }
+        if (!data.profiles || typeof data.profiles !== "object") {
+          throw new Error("بخش profiles در فایل وجود ندارد.");
+        }
 
-      database = data;
-      return database;
-    }).finally(() => {
-      loading = null;
-    });
+        database = data;
+        return database;
+      })
+      .finally(() => {
+        loading = null;
+      });
 
     return loading;
   }
@@ -248,23 +246,20 @@
   function findProfile(slug, teamName) {
     if (!database) return null;
 
-    const profiles = database.profiles;
+    const profiles = database.profiles || {};
     const key = normalize(teamName);
-
     const leagueProfiles = profiles[slug];
 
     if (leagueProfiles && typeof leagueProfiles === "object") {
-      if (leagueProfiles[key]) return leagueProfiles[key];
+      if (leagueProfiles[key]) {
+        return leagueProfiles[key];
+      }
 
       for (const [name, profile] of Object.entries(leagueProfiles)) {
-        if (normalize(name) === key) return profile;
+        if (normalize(name) === key) {
+          return profile;
+        }
       }
-    }
-
-    if (profiles[key]) return profiles[key];
-
-    for (const [name, profile] of Object.entries(profiles)) {
-      if (normalize(name) === key) return profile;
     }
 
     return null;
@@ -279,7 +274,7 @@
   }
 
   function stadiumInfo(profile) {
-    const stadium = profile.stadium;
+    const stadium = profile?.stadium;
 
     if (!stadium) {
       return "اطلاعات موجود نیست";
@@ -289,23 +284,34 @@
       return esc(stadium);
     }
 
-    return esc(stadium.name || "اطلاعات موجود نیست");
+    if (typeof stadium === "object") {
+      return esc(stadium.name || "اطلاعات موجود نیست");
+    }
+
+    return "اطلاعات موجود نیست";
   }
 
   function capacityInfo(profile) {
-    const stadium = profile.stadium;
+    const stadium = profile?.stadium;
 
-    return showValue(
-      profile.capacity ??
-      (typeof stadium === "object" ? stadium.capacity : null)
-    );
+    const capacity =
+      profile?.capacity ??
+      (
+        stadium && typeof stadium === "object"
+          ? stadium.capacity
+          : null
+      );
+
+    return showValue(capacity);
   }
 
   function renderPlayers(players) {
-    if (!Array.isArray(players) || !players.length) {
-      return `<div class="f99-prof-box f99-prof-muted">
-        فهرست بازیکنان هنوز ثبت نشده است.
-      </div>`;
+    if (!Array.isArray(players) || players.length === 0) {
+      return `
+        <div class="f99-prof-box f99-prof-muted">
+          فهرست بازیکنان هنوز ثبت نشده است.
+        </div>
+      `;
     }
 
     return `
@@ -313,14 +319,14 @@
         ${players.map(player => {
           const name = typeof player === "string"
             ? player
-            : player.name || player.fullName || "نامشخص";
+            : player?.name || player?.fullName || "نامشخص";
 
           const position = typeof player === "object"
-            ? player.position || player.role || "ثبت نشده"
+            ? player?.position || player?.role || "ثبت نشده"
             : "ثبت نشده";
 
           const number = typeof player === "object"
-            ? player.number ?? player.jersey ?? "—"
+            ? player?.number ?? player?.jersey ?? "—"
             : "—";
 
           return `
@@ -335,33 +341,39 @@
   }
 
   function renderHonours(honours) {
-    if (!Array.isArray(honours) || !honours.length) {
-      return `<div class="f99-prof-box f99-prof-muted">
-        افتخارات هنوز ثبت نشده‌اند.
-      </div>`;
+    if (!Array.isArray(honours) || honours.length === 0) {
+      return `
+        <div class="f99-prof-box f99-prof-muted">
+          افتخارات هنوز ثبت نشده‌اند.
+        </div>
+      `;
     }
 
     return honours.map(item => `
       <div class="f99-prof-box">
-        🏆 ${esc(typeof item === "string" ? item : item.name || "افتخار")}
+        🏆 ${esc(
+          typeof item === "string"
+            ? item
+            : item?.name || "افتخار"
+        )}
       </div>
     `).join("");
   }
 
   function renderMatches(items) {
-    if (!Array.isArray(items) || !items.length) {
-      return `<div class="f99-prof-box f99-prof-muted">
-        اطلاعات مسابقات موجود نیست.
-      </div>`;
+    if (!Array.isArray(items) || items.length === 0) {
+      return `
+        <div class="f99-prof-box f99-prof-muted">
+          اطلاعات مسابقات موجود نیست.
+        </div>
+      `;
     }
 
     return items.map(match => {
-      const home = match.home || match.homeTeam || "نامشخص";
-      const away = match.away || match.awayTeam || "نامشخص";
-
-      const score = match.score || "—";
-
-      const date = match.date || "تاریخ نامشخص";
+      const home = match?.home || match?.homeTeam || "نامشخص";
+      const away = match?.away || match?.awayTeam || "نامشخص";
+      const score = match?.score || "—";
+      const date = match?.date || "تاریخ نامشخص";
 
       return `
         <div class="f99-prof-box">
@@ -370,29 +382,38 @@
             <span style="color:#42c7ff">${esc(score)}</span>
             ${esc(faName(away))}
           </strong>
-          <div class="f99-prof-muted">${esc(date)}</div>
-          ${match.competition
-            ? `<div class="f99-prof-muted">${esc(match.competition)}</div>`
-            : ""}
+
+          <div class="f99-prof-muted">
+            ${esc(date)}
+          </div>
+
+          ${
+            match?.competition
+              ? `<div class="f99-prof-muted">${esc(match.competition)}</div>`
+              : ""
+          }
         </div>
       `;
     }).join("");
   }
 
   function renderProfile(name, profile) {
-    const founded = profile.founded || profile.foundedYear;
-    const city = profile.city;
-    const country = profile.country;
+    const founded = profile?.founded ?? profile?.foundedYear;
+    const city = profile?.city;
+    const country = profile?.country;
 
-    const recent = profile.recentMatches ||
-                   profile.pastMatches || [];
+    const recent = Array.isArray(profile?.recentMatches)
+      ? profile.recentMatches
+      : [];
 
-    const upcoming = profile.upcomingMatches ||
-                     profile.futureMatches || [];
+    const upcoming = Array.isArray(profile?.upcomingMatches)
+      ? profile.upcomingMatches
+      : [];
 
     return `
       <div class="f99-prof-head">
-        <h2>${esc(profile.name || faName(name))}</h2>
+        <h2>${esc(profile?.name || faName(name))}</h2>
+
         <div class="f99-prof-muted">
           ${showValue(city)}
           ${country ? " · " + esc(country) : ""}
@@ -425,12 +446,12 @@
 
       <section class="f99-prof-section">
         <h3>⚽ بازیکنان باشگاه</h3>
-        ${renderPlayers(profile.players)}
+        ${renderPlayers(profile?.players)}
       </section>
 
       <section class="f99-prof-section">
         <h3>🏆 افتخارات باشگاه</h3>
-        ${renderHonours(profile.honours || profile.trophies)}
+        ${renderHonours(profile?.honours || profile?.trophies)}
       </section>
 
       <div class="f99-prof-grid f99-prof-section">
@@ -497,11 +518,9 @@
         output.innerHTML = `
           <div class="f99-prof-box">
             <h3>${esc(faName(officialName))}</h3>
+
             <p class="f99-prof-muted">
               پروفایل این باشگاه هنوز در پایگاه داده ثبت نشده است.
-            </p>
-            <p class="f99-prof-muted">
-              اطلاعات این تیم پس از تکمیل پایگاه داده نمایش داده خواهد شد.
             </p>
           </div>
         `;
@@ -511,10 +530,12 @@
       output.innerHTML = renderProfile(officialName, profile);
 
     } catch (error) {
+      console.error("Football 99 profile error:", error);
+
       output.innerHTML = `
         <div class="f99-prof-error">
           خطا در خواندن اطلاعات داخلی:
-          ${esc(error.message)}
+          ${esc(error.message || "خطای نامشخص")}
         </div>
       `;
     }
