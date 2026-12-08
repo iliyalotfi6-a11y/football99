@@ -1,101 +1,552 @@
-/* Football 99 - Team profiles */
+/* Football 99 - Local Team Profiles */
 (() => {
   "use strict";
-  const API = "https://site.api.espn.com/apis/site/v2/sports/soccer";
-  const LEAGUES = {
-    "english-premier-league":"eng.1",
-    "spanish-la-liga":"esp.1",
-    "bundesliga":"ger.1",
-    "italian-serie-a":"ita.1",
-    "french-ligue-1":"fra.1",
-    "uefa-champions-league":"uefa.champions"
-  };
-  const $ = id => document.getElementById(id);
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  const norm = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
-  const fa = {
-    arsenal:"آرسنال", afcbournemouth:"بورنموث", astonvilla:"استون ویلا", brentford:"برنتفورد", brightonhovealbion:"برایتون", chelsea:"چلسی", crystalpalace:"کریستال پالاس", everton:"اورتون", fulham:"فولام", leedsunited:"لیدز یونایتد", liverpool:"لیورپول", manchestercity:"منچسترسیتی", manchesterunited:"منچستریونایتد", newcastleunited:"نیوکاسل", nottinghamforest:"ناتینگهام فارست", sunderland:"ساندرلند", tottenhamhotspur:"تاتنهام",
-    realmadrid:"رئال مادرید", fcbarcelona:"بارسلونا", barcelona:"بارسلونا", atleticomadrid:"اتلتیکو مادرید", athleticclub:"اتلتیک بیلبائو", realsociedad:"رئال سوسیداد", villarreal:"ویارئال", realbetis:"رئال بتیس", sevillafc:"سویا", valenciacf:"والنسیا",
-    fcbayernmunich:"بایرن مونیخ", bayernmunich:"بایرن مونیخ", borussiadortmund:"بروسیا دورتموند", bayer04leverkusen:"بایر لورکوزن", rbleipzig:"لایپزیگ", eintrachtfrankfurt:"آینتراخت فرانکفورت", vfbstuttgart:"اشتوتگارت",
-    inter:"اینتر", intermilan:"اینتر", acmilan:"آ.ث. میلان", juventus:"یوونتوس", napoli:"ناپولی", asroma:"رم", roma:"رم", lazio:"لاتزیو", atalanta:"آتالانتا", fiorentina:"فیورنتینا",
-    parissaintgermain:"پاری سن ژرمن", psg:"پاری سن ژرمن", olympiquemarseille:"مارسی", marseille:"مارسی", monaco:"موناکو", lyon:"لیون", lille:"لیل", nice:"نیس", lens:"لانس",
-    sepahan:"سپاهان", persepolis:"پرسپولیس", esteghlal:"استقلال", tractor:"تراکتور", foolad:"فولاد", zobahan:"ذوب‌آهن"
-  };
-  const faName = name => fa[norm(name)] || name || "نامشخص";
 
-  function addStyles(){
-    if($("f99-profile-style")) return;
-    const s=document.createElement("style"); s.id="f99-profile-style";
-    s.textContent=`#f99-team-profile{margin-top:18px;padding:16px;border:1px solid #294463;border-radius:16px;background:#10233d;color:#f4f8ff}#f99-team-profile h2,#f99-team-profile h3{color:#f4f8ff}.f99-prof-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px;border-radius:13px;background:linear-gradient(135deg,#073b78,#1265a8)}.f99-prof-head img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:50%;padding:7px}.f99-prof-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:12px 0}.f99-prof-box,.f99-prof-player{padding:11px;border:1px solid #294463;border-radius:10px;background:#142c4b;margin:7px 0}.f99-prof-muted{color:#a9bad0;font-size:13px}.f99-prof-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}.f99-prof-error{padding:12px;border:1px solid #805050;background:#3a2020;border-radius:10px;color:#ffe0e0}`;
-    document.head.appendChild(s);
+  const DATA_URL = "./data/teams.json";
+
+  const $ = id => document.getElementById(id);
+
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+
+  const normalize = value => String(value || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]/g, "");
+
+  const persianNames = {
+    arsenal: "آرسنال",
+    manchestercity: "منچسترسیتی",
+    manchesterunited: "منچستریونایتد",
+    liverpool: "لیورپول",
+    chelsea: "چلسی",
+    tottenhamhotspur: "تاتنهام",
+    astonvilla: "استون ویلا",
+    newcastleunited: "نیوکاسل",
+    everton: "اورتون",
+    fulham: "فولام",
+    brentford: "برنتفورد",
+    sunderland: "ساندرلند",
+    crystalpalace: "کریستال پالاس",
+    nottinghamforest: "ناتینگهام فارست",
+    brightonhovealbion: "برایتون",
+    leedsunited: "لیدز یونایتد",
+    afcbournemouth: "بورنموث",
+
+    fcbarcelona: "بارسلونا",
+    barcelona: "بارسلونا",
+    realmadrid: "رئال مادرید",
+    atleticomadrid: "اتلتیکو مادرید",
+    realbetis: "رئال بتیس",
+    sevillafc: "سویا",
+    realsociedad: "رئال سوسیداد",
+    villarrealcf: "ویارئال",
+    athleticclub: "اتلتیک بیلبائو",
+    valenciacf: "والنسیا",
+
+    fcbayernmunich: "بایرن مونیخ",
+    fcbayern: "بایرن مونیخ",
+    borussiadortmund: "بروسیا دورتموند",
+    bayer04leverkusen: "بایر لورکوزن",
+    rbleipzig: "لایپزیگ",
+    eintrachtfrankfurt: "آینتراخت فرانکفورت",
+    vfbstuttgart: "اشتوتگارت",
+    scfreiburg: "فرایبورگ",
+
+    inter: "اینتر",
+    intermilan: "اینتر",
+    acmilan: "آ.ث. میلان",
+    juventus: "یوونتوس",
+    napoli: "ناپولی",
+    asroma: "رم",
+    lazio: "لاتزیو",
+    atalanta: "آتالانتا",
+    fiorentina: "فیورنتینا",
+    bologna: "بولونیا",
+    como: "کومو",
+
+    psg: "پاری سن ژرمن",
+    parissaintgermain: "پاری سن ژرمن",
+    marseille: "مارسی",
+    olympiquemarseille: "مارسی",
+    monaco: "موناکو",
+    lyon: "لیون",
+    lille: "لیل",
+    nice: "نیس",
+    lens: "لانس",
+
+    sepahan: "سپاهان",
+    persepolis: "پرسپولیس",
+    esteghlal: "استقلال",
+    esteghlaltehran: "استقلال",
+    tractor: "تراکتور",
+    tractorsc: "تراکتور",
+    fooladkhozestan: "فولاد خوزستان",
+    zobahan: "ذوب‌آهن",
+    golgoharfc: "گل‌گهر",
+    aluminiumarakfc: "آلومینیوم اراک",
+    chadormalusc: "چادرملو",
+    malavan: "ملوان",
+    nassajimazandaran: "نساجی مازندران",
+    paykan: "پیکان"
+  };
+
+  function faName(name) {
+    return persianNames[normalize(name)] || name || "نامشخص";
   }
-  async function getJson(url){
-    const response=await fetch(url,{cache:"no-store"});
-    if(!response.ok) throw new Error(`HTTP ${response.status}: ${url}`);
-    return response.json();
+
+  let database = null;
+  let loading = null;
+
+  function addStyles() {
+    if ($("f99-profile-style")) return;
+
+    const style = document.createElement("style");
+    style.id = "f99-profile-style";
+
+    style.textContent = `
+      #f99-team-profile {
+        margin-top: 20px;
+        padding: 18px;
+        border: 1px solid #294463;
+        border-radius: 18px;
+        background: #10233d;
+        color: #f4f8ff;
+      }
+
+      #f99-team-profile h2,
+      #f99-team-profile h3 {
+        color: #f4f8ff;
+      }
+
+      .f99-prof-head {
+        padding: 20px;
+        border-radius: 15px;
+        background: linear-gradient(135deg,#073b78,#1265a8);
+        margin-bottom: 15px;
+      }
+
+      .f99-prof-head h2 {
+        margin: 0;
+        font-size: 25px;
+      }
+
+      .f99-prof-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+        gap: 12px;
+        margin: 15px 0;
+      }
+
+      .f99-prof-box {
+        background: #142c4b;
+        border: 1px solid #294463;
+        border-radius: 12px;
+        padding: 13px;
+        margin-bottom: 9px;
+      }
+
+      .f99-prof-box b {
+        color: #42c7ff;
+      }
+
+      .f99-prof-muted {
+        color: #a9bad0;
+        font-size: 13px;
+      }
+
+      .f99-prof-players {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+        gap: 9px;
+      }
+
+      .f99-prof-player {
+        background: #142c4b;
+        border: 1px solid #294463;
+        border-radius: 11px;
+        padding: 12px;
+      }
+
+      .f99-prof-player b {
+        display: block;
+        margin-bottom: 5px;
+      }
+
+      .f99-prof-section {
+        margin-top: 24px;
+      }
+
+      .f99-prof-error {
+        padding: 14px;
+        border: 1px solid #805050;
+        background: #3a2020;
+        border-radius: 12px;
+        color: #ffe0e0;
+      }
+
+      .f99-prof-success {
+        color: #42c7ff;
+        font-size: 13px;
+      }
+
+      .f99-team-profile-link {
+        border: none;
+        background: transparent;
+        color: #42c7ff;
+        font: inherit;
+        font-weight: bold;
+        cursor: pointer;
+        padding: 3px;
+      }
+
+      .f99-team-profile-link:hover {
+        color: #ffca62;
+      }
+    `;
+
+    document.head.appendChild(style);
   }
-  function unwrapTeams(data){
-    const leagues=(data.sports||[]).flatMap(s=>s.leagues||[]);
-    const entries=leagues.flatMap(l=>l.teams||[]);
-    return (entries.length?entries:(data.teams||[])).map(x=>x.team||x).filter(Boolean);
+
+  async function loadDatabase() {
+    if (database) return database;
+    if (loading) return loading;
+
+    loading = fetch(DATA_URL, {
+      cache: "no-store"
+    }).then(response => {
+      if (!response.ok) {
+        throw new Error("فایل teams.json پیدا نشد.");
+      }
+
+      return response.json();
+    }).then(data => {
+      if (!data || !Array.isArray(data.leagues)) {
+        throw new Error("ساختار فایل teams.json معتبر نیست.");
+      }
+
+      if (!data.profiles || typeof data.profiles !== "object") {
+        throw new Error("بخش profiles در فایل وجود ندارد.");
+      }
+
+      database = data;
+      return database;
+    }).finally(() => {
+      loading = null;
+    });
+
+    return loading;
   }
-  async function findTeam(league,name){
-    const data=await getJson(`${API}/${league}/teams`);
-    const teams=unwrapTeams(data), wanted=norm(name);
-    let team=teams.find(t=>[t.displayName,t.name,t.shortDisplayName,t.nickname,t.location].some(v=>norm(v)===wanted));
-    if(!team) team=teams.find(t=>[t.displayName,t.name,t.shortDisplayName,t.nickname,t.location].some(v=>{const n=norm(v);return n.length>3&&wanted.length>3&&(n.includes(wanted)||wanted.includes(n));}));
-    return team||null;
+
+  function findProfile(slug, teamName) {
+    if (!database) return null;
+
+    const profiles = database.profiles;
+    const key = normalize(teamName);
+
+    const leagueProfiles = profiles[slug];
+
+    if (leagueProfiles && typeof leagueProfiles === "object") {
+      if (leagueProfiles[key]) return leagueProfiles[key];
+
+      for (const [name, profile] of Object.entries(leagueProfiles)) {
+        if (normalize(name) === key) return profile;
+      }
+    }
+
+    if (profiles[key]) return profiles[key];
+
+    for (const [name, profile] of Object.entries(profiles)) {
+      if (normalize(name) === key) return profile;
+    }
+
+    return null;
   }
-  function playersFrom(data){
-    const found=new Map();
-    const visit=x=>{
-      if(!x||typeof x!=="object") return;
-      if(Array.isArray(x)){x.forEach(visit);return;}
-      const p=x.athlete||x;
-      if(p.id&&(p.fullName||p.displayName||p.name||p.firstName)) found.set(String(p.id),p);
-      Object.values(x).forEach(v=>{if(v&&typeof v==="object")visit(v);});
-    };
-    visit(data.athletes||data.roster||data.items||data);
-    return [...found.values()].filter(p=>{const dob=p.dateOfBirth||p.birthDate;if(!dob)return false;const age=(Date.now()-Date.parse(dob))/31557600000;return Number.isFinite(age)&&age>=18;});
+
+  function showValue(value) {
+    if (value === undefined || value === null || value === "") {
+      return "اطلاعات موجود نیست";
+    }
+
+    return esc(value);
   }
-  function eventsFrom(data){return Array.isArray(data.events)?data.events:(Array.isArray(data.schedule)?data.schedule:[]);}
-  function eventHtml(e){
-    const c=e.competitions?.[0]||e, sides=c.competitors||[];
-    const h=sides.find(x=>x.homeAway==="home")||sides[0], a=sides.find(x=>x.homeAway==="away")||sides[1];
-    const hn=h?.team?.displayName||h?.team?.name||"میزبان", an=a?.team?.displayName||a?.team?.name||"مهمان";
-    const score=h?.score!=null&&a?.score!=null?`${esc(h.score)} - ${esc(a.score)}`:"—";
-    const date=e.date?new Date(e.date).toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"}):"زمان نامشخص";
-    return `<div class="f99-prof-box"><strong>${esc(faName(hn))} ${score} ${esc(faName(an))}</strong><div class="f99-prof-muted">${esc(date)}</div></div>`;
+
+  function stadiumInfo(profile) {
+    const stadium = profile.stadium;
+
+    if (!stadium) {
+      return "اطلاعات موجود نیست";
+    }
+
+    if (typeof stadium === "string") {
+      return esc(stadium);
+    }
+
+    return esc(stadium.name || "اطلاعات موجود نیست");
   }
-  async function openProfile(name,slug){
-    const panel=$("f99-team-profile"), out=$("f99-profile-content");
-    if(!panel||!out)return;
+
+  function capacityInfo(profile) {
+    const stadium = profile.stadium;
+
+    return showValue(
+      profile.capacity ??
+      (typeof stadium === "object" ? stadium.capacity : null)
+    );
+  }
+
+  function renderPlayers(players) {
+    if (!Array.isArray(players) || !players.length) {
+      return `<div class="f99-prof-box f99-prof-muted">
+        فهرست بازیکنان هنوز ثبت نشده است.
+      </div>`;
+    }
+
+    return `
+      <div class="f99-prof-players">
+        ${players.map(player => {
+          const name = typeof player === "string"
+            ? player
+            : player.name || player.fullName || "نامشخص";
+
+          const position = typeof player === "object"
+            ? player.position || player.role || "ثبت نشده"
+            : "ثبت نشده";
+
+          const number = typeof player === "object"
+            ? player.number ?? player.jersey ?? "—"
+            : "—";
+
+          return `
+            <div class="f99-prof-player">
+              <b>${esc(number)} · ${esc(name)}</b>
+              <div class="f99-prof-muted">${esc(position)}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+  }
+
+  function renderHonours(honours) {
+    if (!Array.isArray(honours) || !honours.length) {
+      return `<div class="f99-prof-box f99-prof-muted">
+        افتخارات هنوز ثبت نشده‌اند.
+      </div>`;
+    }
+
+    return honours.map(item => `
+      <div class="f99-prof-box">
+        🏆 ${esc(typeof item === "string" ? item : item.name || "افتخار")}
+      </div>
+    `).join("");
+  }
+
+  function renderMatches(items) {
+    if (!Array.isArray(items) || !items.length) {
+      return `<div class="f99-prof-box f99-prof-muted">
+        اطلاعات مسابقات موجود نیست.
+      </div>`;
+    }
+
+    return items.map(match => {
+      const home = match.home || match.homeTeam || "نامشخص";
+      const away = match.away || match.awayTeam || "نامشخص";
+
+      const score = match.score || "—";
+
+      const date = match.date || "تاریخ نامشخص";
+
+      return `
+        <div class="f99-prof-box">
+          <strong>
+            ${esc(faName(home))}
+            <span style="color:#42c7ff">${esc(score)}</span>
+            ${esc(faName(away))}
+          </strong>
+          <div class="f99-prof-muted">${esc(date)}</div>
+          ${match.competition
+            ? `<div class="f99-prof-muted">${esc(match.competition)}</div>`
+            : ""}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderProfile(name, profile) {
+    const founded = profile.founded || profile.foundedYear;
+    const city = profile.city;
+    const country = profile.country;
+
+    const recent = profile.recentMatches ||
+                   profile.pastMatches || [];
+
+    const upcoming = profile.upcomingMatches ||
+                     profile.futureMatches || [];
+
+    return `
+      <div class="f99-prof-head">
+        <h2>${esc(profile.name || faName(name))}</h2>
+        <div class="f99-prof-muted">
+          ${showValue(city)}
+          ${country ? " · " + esc(country) : ""}
+        </div>
+      </div>
+
+      <div class="f99-prof-grid">
+
+        <div class="f99-prof-box">
+          <b>سال تأسیس</b>
+          <div>${showValue(founded)}</div>
+        </div>
+
+        <div class="f99-prof-box">
+          <b>ورزشگاه</b>
+          <div>${stadiumInfo(profile)}</div>
+        </div>
+
+        <div class="f99-prof-box">
+          <b>ظرفیت ورزشگاه</b>
+          <div>${capacityInfo(profile)}</div>
+        </div>
+
+        <div class="f99-prof-box">
+          <b>شهر</b>
+          <div>${showValue(city)}</div>
+        </div>
+
+      </div>
+
+      <section class="f99-prof-section">
+        <h3>⚽ بازیکنان باشگاه</h3>
+        ${renderPlayers(profile.players)}
+      </section>
+
+      <section class="f99-prof-section">
+        <h3>🏆 افتخارات باشگاه</h3>
+        ${renderHonours(profile.honours || profile.trophies)}
+      </section>
+
+      <div class="f99-prof-grid f99-prof-section">
+
+        <section>
+          <h3>📋 سه مسابقه اخیر</h3>
+          ${renderMatches(recent.slice(-3).reverse())}
+        </section>
+
+        <section>
+          <h3>📅 دو مسابقه آینده</h3>
+          ${renderMatches(upcoming.slice(0, 2))}
+        </section>
+
+      </div>
+
+      <div class="f99-prof-success">
+        اطلاعات از پایگاه داده داخلی Football 99 خوانده شده است.
+      </div>
+    `;
+  }
+
+  async function openProfile(name, slug) {
+    const panel = $("f99-team-profile");
+    const output = $("f99-profile-content");
+
+    if (!panel || !output) return;
+
     panel.classList.remove("hidden");
-    out.innerHTML=`<p class="f99-prof-muted">در حال دریافت اطلاعات ${esc(faName(name))}…</p>`;
-    panel.scrollIntoView({behavior:"smooth",block:"start"});
-    const league=LEAGUES[slug];
-    if(!league){out.innerHTML=`<div class="f99-prof-error">برای این لیگ منبع دادهٔ متصل‌شده نداریم. اطلاعات لیگ برتر ایران در ESPN ارائه نمی‌شود.</div>`;return;}
-    try{
-      const team=await findTeam(league,name);
-      if(!team){out.innerHTML=`<div class="f99-prof-error">تیم «${esc(name)}» در فهرست این لیگ پیدا نشد. نام تیم در جدول با نام ثبت‌شده در ESPN مطابقت ندارد.</div>`;return;}
-      const base=`${API}/${league}/teams/${encodeURIComponent(team.id)}`;
-      const [roster,schedule,details]=await Promise.allSettled([getJson(`${base}/roster?limit=500`),getJson(`${base}/schedule`),getJson(base)]);
-      const players=roster.status==="fulfilled"?playersFrom(roster.value):[];
-      const events=schedule.status==="fulfilled"?eventsFrom(schedule.value):[];
-      const detail=details.status==="fulfilled"?(details.value.team||details.value):team;
-      const now=Date.now(), past=events.filter(e=>Date.parse(e.date)<now).slice(-3).reverse(), future=events.filter(e=>Date.parse(e.date)>=now).slice(0,3);
-      const logo=detail.logos?.[0]?.href||team.logos?.[0]?.href||"";
-      const venue=detail.venue?.fullName||detail.venue?.name||team.venue?.fullName||"اطلاعات ورزشگاه موجود نیست";
-      out.innerHTML=`<div class="f99-prof-head">${logo?`<img src="${esc(logo)}" alt="لوگوی تیم" onerror="this.remove()">`:""}<div><h2>${esc(faName(detail.displayName||team.displayName||team.name||name))}</h2><div class="f99-prof-muted">${esc(detail.location||team.location||"")}</div></div></div>
-      <div class="f99-prof-grid"><div class="f99-prof-box"><b>ورزشگاه</b><div>${esc(venue)}</div></div><div class="f99-prof-box"><b>نام رسمی</b><div>${esc(team.displayName||team.name||name)}</div></div><div class="f99-prof-box"><b>شهر</b><div>${esc(detail.location||team.location||"اطلاعات موجود نیست")}</div></div></div>
-      <h3>بازیکنان بزرگسال</h3>${players.length?`<div class="f99-prof-players">${players.map(p=>`<div class="f99-prof-player"><b>${esc(p.jersey||p.jerseyNumber||"—")} · ${esc(p.fullName||p.displayName||p.name)}</b><div class="f99-prof-muted">${esc(p.position?.displayName||p.position?.name||"پست ثبت نشده")}</div></div>`).join("")}</div>`:`<p class="f99-prof-muted">فهرست بازیکنان با تاریخ تولد تأییدشده دریافت نشد.</p>`}
-      <div class="f99-prof-grid"><div><h3>سه مسابقهٔ اخیر</h3>${past.length?past.map(eventHtml).join(""):`<p class="f99-prof-muted">اطلاعاتی موجود نیست.</p>`}</div><div><h3>سه مسابقهٔ آینده</h3>${future.length?future.map(eventHtml).join(""):`<p class="f99-prof-muted">اطلاعاتی موجود نیست.</p>`}</div></div>`;
-    }catch(error){out.innerHTML=`<div class="f99-prof-error">دریافت اطلاعات ناموفق بود: ${esc(error.message)}. این خطا از درخواست منبع داده برگشته است.</div>`;}
+
+    output.innerHTML = `
+      <p class="f99-prof-muted">
+        در حال خواندن اطلاعات باشگاه از پایگاه داده داخلی...
+      </p>
+    `;
+
+    panel.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+    try {
+      await loadDatabase();
+
+      const league = database.leagues.find(item =>
+        item.slug === slug
+      );
+
+      if (!league) {
+        throw new Error("لیگ موردنظر در پایگاه داده پیدا نشد.");
+      }
+
+      const officialName = league.teams.find(team =>
+        normalize(team) === normalize(name)
+      );
+
+      if (!officialName) {
+        throw new Error("تیم در فهرست این لیگ ثبت نشده است.");
+      }
+
+      const profile = findProfile(slug, officialName);
+
+      if (!profile) {
+        output.innerHTML = `
+          <div class="f99-prof-box">
+            <h3>${esc(faName(officialName))}</h3>
+            <p class="f99-prof-muted">
+              پروفایل این باشگاه هنوز در پایگاه داده ثبت نشده است.
+            </p>
+            <p class="f99-prof-muted">
+              اطلاعات این تیم پس از تکمیل پایگاه داده نمایش داده خواهد شد.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      output.innerHTML = renderProfile(officialName, profile);
+
+    } catch (error) {
+      output.innerHTML = `
+        <div class="f99-prof-error">
+          خطا در خواندن اطلاعات داخلی:
+          ${esc(error.message)}
+        </div>
+      `;
+    }
   }
-  function init(){
+
+  function init() {
     addStyles();
-    document.addEventListener("click",e=>{const b=e.target.closest('[data-team-profile="1"]');if(b)openProfile(b.dataset.teamName,b.dataset.teamLeague);});
-    $("f99-profile-close")?.addEventListener("click",()=>$("f99-team-profile")?.classList.add("hidden"));
+
+    document.addEventListener("click", event => {
+      const button = event.target.closest(
+        '[data-team-profile="1"]'
+      );
+
+      if (!button) return;
+
+      openProfile(
+        button.dataset.teamName,
+        button.dataset.teamLeague
+      );
+    });
+
+    $("f99-profile-close")?.addEventListener("click", () => {
+      $("f99-team-profile")?.classList.add("hidden");
+    });
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, {
+      once: true
+    });
+  } else {
+    init();
+  }
+
 })();
