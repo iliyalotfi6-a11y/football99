@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-08",
-  "sourcePolicy": "local_only",
-  "description": "بانک محلی پروفایل باشگاه‌ها؛ هیچ داده نامطمئنی حدس زده نشده است.",
+  "sourcePolicy": "local_json_only_no_runtime_external_requests",
+  "description": "Local club profiles for all seven competitions. Coach/manager fields are excluded; unknown recent and upcoming fixtures remain empty.",
   "leagues": {
     "iran-pro-league": {
       "name": "لیگ برتر ایران",
