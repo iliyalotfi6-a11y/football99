@@ -334,13 +334,23 @@ function normalizeSportScoreFixtures(payload){
   const homeName=typeof home==="string"?home:(home.name||home.display_name||home.title||"");
   const awayName=typeof away==="string"?away:(away.name||away.display_name||away.title||"");
   if(!homeName||!awayName) return null;
-  const logoOf=team=>{
-   if(!team||typeof team!=="object") return "";
-   const candidate=team.logo||team.logo_url||team.image||team.image_url||team.crest||team.badge||team.emblem||team.icon||"";
-   const url=typeof candidate==="string"?candidate:(candidate.url||candidate.src||"");
-   return /^https?:\/\//i.test(url)?url:"";
+  const logoUrl=value=>{
+   if(typeof value==="string") return /^https?:\/\//i.test(value)?value:"";
+   if(value&&typeof value==="object"){
+    const candidate=value.url||value.src||value.original||value.medium||value.small||"";
+    return typeof candidate==="string"&&/^https?:\/\//i.test(candidate)?candidate:"";
+   }
+   return "";
   };
-  const homeLogo=logoOf(home),awayLogo=logoOf(away);
+  const logoOf=(team,...fallbacks)=>{
+   const values=[];
+   if(team&&typeof team==="object") values.push(team.logo,team.logo_url,team.image,team.image_url,team.crest,team.badge,team.emblem,team.icon,team.team_logo,team.logoUrl);
+   values.push(...fallbacks);
+   for(const value of values){const url=logoUrl(value);if(url)return url;}
+   return "";
+  };
+  const homeLogo=logoOf(home,item.home_logo,item.homeLogo,item.home_team_logo,item.homeTeamLogo,item.teams?.home?.logo,item.teams?.home?.crest,item.home?.logo);
+  const awayLogo=logoOf(away,item.away_logo,item.awayLogo,item.away_team_logo,item.awayTeamLogo,item.teams?.away?.logo,item.teams?.away?.crest,item.away?.logo);
   const rawStatus=String(item.status||item.state||item.match_status||"").toLowerCase();
   const finished=["finished","complete","completed","ft","full_time","ended"].includes(rawStatus);
   const live=["live","in_progress","inplay","1h","2h","ht","half_time","extra_time","penalties"].includes(rawStatus);
