@@ -25,7 +25,12 @@ main{max-width:1120px;margin:24px auto;padding:0 16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
 .card h2,.card h3{margin:0 0 10px}.muted{color:var(--muted)}
 .section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:26px 0 14px}
-select{background:#091a30;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;max-width:100%}
+select,input[type="search"]{background:#091a30;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px;max-width:100%}
+#teamSearch{width:min(100%,420px);margin:8px 0 12px;outline:none}
+#teamSearch:focus{border-color:var(--cyan);box-shadow:0 0 0 2px #42c7ff30}
+#teamSearchStatus{min-height:22px;font-size:12px;color:var(--muted);margin:0 0 8px}
+.team-directory-button{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);cursor:pointer;text-align:right;font:inherit}
+.team-directory-button:hover{border-color:var(--cyan);background:#173454}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
 table{width:100%;border-collapse:collapse;min-width:680px}
 th,td{padding:11px 10px;text-align:center;border-bottom:1px solid #223c59;white-space:nowrap}
@@ -69,7 +74,12 @@ a{color:var(--cyan)}
 <section id="leagues" class="page hidden">
   <div class="section-title"><h2>جدول لیگ‌ها</h2><select id="leagueSelect" aria-label="انتخاب لیگ"></select></div>
   <div class="notice" id="leagueNotice"></div>
+  <label for="teamSearch" class="muted">جست‌وجوی تیم در جدول انتخاب‌شده</label><br>
+  <input id="teamSearch" type="search" placeholder="نام تیم را وارد کن…" autocomplete="off">
+  <div id="teamSearchStatus" aria-live="polite"></div>
   <div id="standingsContainer"></div>
+  <h3 style="margin-top:22px">فهرست تیم‌های این رقابت</h3>
+  <div id="teamDirectory" class="team-list" aria-live="polite"></div>
   <section id="f99-team-profile" class="card hidden" aria-live="polite"><div class="actions" style="justify-content:space-between"><h2>پروفایل اختصاصی تیم</h2><button id="f99-profile-close" type="button">بستن ✕</button></div><div id="f99-profile-content" class="muted">برای دیدن اطلاعات تیم، روی نام آن در جدول لیگ کلیک کن.</div></section>
 </section>
 
@@ -178,6 +188,37 @@ function standingsTable(rows){
   return `<tr><td class="pos">${escapeHtml(position==="—"?index+1:position)}</td><td class="team">${logo?`<img src="${escapeHtml(logo)}" alt="" loading="lazy">`:""}<button type="button" class="f99-team-profile-link" data-team-profile="1" data-team-name="${escapeHtml(originalName)}" data-team-league="${escapeHtml(leagues[Number($("leagueSelect").value)]?.slug||"")}">${escapeHtml(toPersianTeamName(name))}</button></td>${cells.map(value=>`<td>${escapeHtml(value)}</td>`).join("")}</tr>`;
  }).join("")}</tbody></table></div>`;
 }
+function applyTeamSearch(){
+ const input=$("teamSearch");
+ const status=$("teamSearchStatus");
+ if(!input||!status)return;
+ const query=String(input.value||"").trim().toLocaleLowerCase("fa-IR");
+ const rows=[...$("standingsContainer").querySelectorAll("tbody tr")];
+ const cards=[...$("teamDirectory").querySelectorAll("[data-team-profile]")];
+ let visibleRows=0,visibleCards=0;
+ for(const row of rows){
+  const rowNames=[...row.querySelectorAll("[data-team-name]")].map(el=>el.dataset.teamName||"").join(" ");
+  const match=!query||(row.textContent+" "+rowNames).toLocaleLowerCase("fa-IR").includes(query);
+  row.hidden=!match;
+  if(match)visibleRows++;
+ }
+ for(const card of cards){
+  const match=!query||(card.textContent+" "+(card.dataset.teamName||"")).toLocaleLowerCase("fa-IR").includes(query);
+  card.hidden=!match;
+  if(match)visibleCards++;
+ }
+ status.textContent=query?`${visibleCards} تیم در فهرست، ${visibleRows} ردیف در جدول پیدا شد.`:"";
+}
+
+function renderTeamDirectory(league){
+ const directory=$("teamDirectory");
+ if(!directory)return;
+ directory.innerHTML=(league.teams||[]).map(name=>
+  `<button type="button" class="team-directory-button" data-team-profile="1" data-team-name="${escapeHtml(name)}" data-team-league="${escapeHtml(league.slug)}">${escapeHtml(toPersianTeamName(name))}</button>`
+ ).join("");
+ applyTeamSearch();
+}
+
 async function fetchLeagueStandings(slug){
  // پشتیبانی از هر دو مسیر خروجی نسخه‌های قبلی ربات فوتبال ۹۹
  const paths=[`data/standings/${slug}.json`,`data/${slug}.json`];
@@ -194,10 +235,13 @@ async function fetchLeagueStandings(slug){
  }
  throw new Error(lastError);
 }
+let leagueRequestId=0;
 async function renderLeague(){
+ const requestId=++leagueRequestId;
  const league=leagues[Number($("leagueSelect").value)]||leagues[0];
  const container=$("standingsContainer");
  const notice=$("leagueNotice");
+ renderTeamDirectory(league);
  container.innerHTML='<div class="card muted">در حال دریافت جدول از ربات فوتبال ۹۹…</div>';
  notice.textContent="در حال بررسی فایل‌های به‌روزرسانی ربات…";
  if(league.regions){
@@ -208,11 +252,15 @@ async function renderLeague(){
  }
  try{
   const result=await fetchLeagueStandings(league.slug);
+  if(requestId!==leagueRequestId)return;
   container.innerHTML=standingsTable(result.rows);
+  applyTeamSearch();
   const updated=result.payload?.updated || result.payload?.checked_at || result.payload?.timestamp || "نامشخص";
   notice.textContent=`${league.name} · ${result.rows.length} ردیف دریافت شد · مسیر داده: ${result.path} · آخرین به‌روزرسانی: ${updated}`;
  }catch(error){
+  if(requestId!==leagueRequestId)return;
   container.innerHTML='<div class="card muted">جدول هنوز از ربات دریافت نشده است. پس از اجرای موفق GitHub Actions دوباره صفحه را تازه‌سازی کن.</div>';
+  applyTeamSearch();
   notice.textContent=`${league.name} · دریافت جدول ناموفق بود: ${error.message}`;
  }
 }
@@ -434,6 +482,7 @@ $("mainNav").addEventListener("click",event=>{
 });
 
 $("leagueSelect").addEventListener("change",renderLeague);
+$("teamSearch").addEventListener("input",applyTeamSearch);
 $("f99-profile-close").addEventListener("click",()=>$("f99-team-profile").classList.add("hidden"));
 
 renderLeague();
