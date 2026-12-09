@@ -529,6 +529,96 @@ button,select,input{font-weight:800}
 .f99-switch input:focus-visible+.f99-switch-track{outline:3px solid #65a6ed88;outline-offset:3px}
 .f99-switch-label{font-size:13px;font-weight:700;color:#315273}
 
+
+
+/* FOOTBALL 99 — Premium home dashboard refresh */
+.home-dashboard{padding-bottom:10px}
+.home-hero{
+ position:relative;isolation:isolate;overflow:hidden;min-height:390px;margin:0 0 34px;
+ display:grid;grid-template-columns:1.05fr .95fr;align-items:center;
+ border-radius:30px;background:linear-gradient(112deg,#061a35 0%,#0b3565 55%,#0e5c9e 100%);
+ color:#fff;box-shadow:0 22px 48px rgba(8,39,79,.20);border:1px solid #1d568b;
+}
+.home-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(90deg,transparent 49.8%,#b5dcff 50%,transparent 50.2%),linear-gradient(0deg,transparent 49.8%,#b5dcff 50%,transparent 50.2%);background-size:58px 58px;mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.home-hero-copy{padding:42px 44px 62px;position:relative;z-index:2}
+.home-kicker,.home-section-kicker{display:inline-flex;align-items:center;gap:9px;color:#75d5ff;font-size:12px;letter-spacing:.3px;font-weight:800}
+.home-kicker i{width:7px;height:7px;border-radius:50%;background:#55e0b0;box-shadow:0 0 0 5px #55e0b022}
+.home-hero h1{margin:18px 0 12px;color:#fff;font-size:clamp(34px,5vw,54px)!important;line-height:1.35;letter-spacing:-1.6px}
+.home-hero h1 em{font-style:normal;color:#74d5ff}
+.home-hero-copy>p{max-width:470px;color:#d0e4fa;font-size:15px!important;line-height:2;margin:0}
+.home-hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}
+.home-hero-actions button{border-radius:12px;padding:12px 18px;font-size:13px!important;font-weight:800;border:1px solid transparent;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.home-hero-actions button:hover{transform:translateY(-3px)}
+.home-primary-action{background:#fff;color:#0b4d88;box-shadow:0 8px 20px #00152d35}
+.home-primary-action b{margin-right:12px;color:#1683d7}
+.home-secondary-action{background:#ffffff12;color:#fff;border-color:#ffffff4a!important}
+.home-secondary-action:hover{background:#ffffff20}
+.home-hero-foot{position:absolute;bottom:22px;right:44px;display:flex;align-items:center;gap:12px;color:#b8d5f1;font-size:10px;letter-spacing:1.2px}
+.home-hero-foot span:first-child{color:#fff;font-weight:900;letter-spacing:2px}
+.home-hero-foot i{width:28px;height:1px;background:#6fb9ee88}
+.home-visual{position:relative;min-height:330px;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.home-stadium-glow{position:absolute;width:310px;height:310px;border-radius:50%;background:radial-gradient(circle,#42baff48 0%,#248ce32a 38%,transparent 70%);filter:blur(4px)}
+.home-pitch-lines{position:absolute;width:420px;height:260px;border:1px solid #b6e2ff40;border-radius:50%;transform:rotate(-25deg);box-shadow:0 0 0 34px #ffffff08,0 0 0 68px #ffffff06}
+.home-pitch-lines:before{content:"";position:absolute;left:50%;top:-1px;height:100%;border-left:1px solid #b6e2ff42}
+.home-pitch-lines:after{content:"";position:absolute;width:90px;height:90px;border:1px solid #b6e2ff42;border-radius:50%;left:calc(50% - 45px);top:calc(50% - 45px)}
+.home-orbit{position:absolute;border:1px dashed #9edbff4d;border-radius:50%;transform:rotate(-25deg)}
+.home-orbit-one{width:330px;height:180px}.home-orbit-two{width:390px;height:220px;transform:rotate(35deg)}
+.home-big-ball{position:relative;z-index:2;font-size:clamp(112px,17vw,190px);line-height:1;filter:drop-shadow(0 22px 18px #00152d88);transform:rotate(-18deg);animation:home-ball-float 5s ease-in-out infinite}
+@keyframes home-ball-float{0%,100%{transform:translateY(0) rotate(-18deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+.home-visual-label{position:absolute;z-index:3;right:8%;bottom:16%;display:flex;align-items:center;gap:8px;color:#d6edff;text-shadow:0 2px 8px #00152d}
+.home-visual-label b{font-size:36px;line-height:1;color:#75d5ff}.home-visual-label span{font-size:8px;line-height:1.4;letter-spacing:1px}
+.home-hero-bottom{position:absolute;bottom:0;left:0;right:0;height:4px;background:#ffffff16}
+.home-hero-bottom:after{content:"";display:block;width:28%;height:100%;background:linear-gradient(90deg,#35b8ff,#80e2ff)}
+.home-hero-bottom>span:first-child{position:absolute;left:22px;bottom:13px;color:#c5def5;font-size:10px}
+.home-scroll-mark{position:absolute;left:50%;bottom:13px;color:#7acfff;font-size:8px;letter-spacing:5px}
+.home-section-heading{display:flex;align-items:end;gap:18px;margin:0 0 15px}
+.home-section-heading h2{margin:4px 0 0;color:#153a63;font-size:23px!important}
+.home-heading-line{height:1px;flex:1;margin-bottom:12px;background:linear-gradient(90deg,#d9e7f6,transparent)}
+.home-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.home-shortcut{display:flex;align-items:center;gap:13px;min-height:91px;padding:16px;border-radius:17px;text-align:right;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s}
+.home-shortcut:hover{transform:translateY(-4px);box-shadow:0 13px 25px #0b31501c}
+.home-shortcut>span:nth-child(2){display:flex;flex-direction:column;gap:3px;flex:1}
+.home-shortcut b{font-size:14px}.home-shortcut small{font-size:11px;opacity:.8}
+.home-shortcut>strong{font-size:20px}
+.shortcut-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;font-size:21px;background:#ffffff20}
+.home-shortcut-blue{background:linear-gradient(120deg,#0d5eb5,#1888df);color:#fff;box-shadow:0 8px 18px #1268d820}
+.home-shortcut-dark{background:linear-gradient(120deg,#102b4c,#1c456f);color:#fff;box-shadow:0 8px 18px #102b4c20}
+.home-shortcut-light{background:#fff;color:#21476e;border-color:#dce8f5;box-shadow:0 8px 18px #1736530a}
+.home-shortcut-light .shortcut-icon{background:#eaf4ff;color:#1768b5}
+.home-info-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:15px;margin-bottom:18px}
+.home-competition-card{padding:19px 22px;border-radius:18px;background:linear-gradient(135deg,#eaf4ff,#fff);border:1px solid #d9e8f8;box-shadow:0 7px 22px #18395d0b}
+.home-info-top{display:flex;align-items:center;justify-content:space-between;color:#55718f;font-size:12px}
+.home-info-symbol{color:#1683d7;font-size:20px}
+.home-competition-card>strong{display:block;color:#1268d8;font-size:39px;line-height:1.3;margin-top:5px}
+.home-competition-card>p{margin:0;color:#627a94;font-size:11px}
+.home-mini-bars{display:flex;gap:5px;margin-top:14px;height:4px}
+.home-mini-bars i{flex:1;border-radius:10px;background:linear-gradient(90deg,#1268d8,#68c7f5)}
+.home-info-grid .f99-animation-preference{height:100%;box-shadow:0 7px 22px #18395d0b}
+.home-info-grid .f99-preference-copy h3{margin:5px 0 3px}
+.home-info-grid .f99-preference-copy p{font-size:12px!important}
+.home-dashboard>.notice{margin-top:4px}
+@media(max-width:760px){
+ .home-hero{grid-template-columns:1fr;min-height:520px}
+ .home-hero-copy{padding:30px 25px 55px}
+ .home-visual{position:absolute;left:-35px;bottom:12px;width:52%;height:245px;min-height:0;opacity:.62;pointer-events:none}
+ .home-big-ball{font-size:120px}.home-pitch-lines{width:260px;height:160px}
+ .home-hero-copy>p{max-width:390px}
+ .home-hero-foot{right:25px}
+ .home-shortcuts{grid-template-columns:1fr;gap:9px}
+ .home-shortcut{min-height:76px}
+ .home-info-grid{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+ .home-hero{min-height:545px;border-radius:22px}
+ .home-hero h1{font-size:35px!important}
+ .home-hero-copy{padding:27px 20px 58px}
+ .home-visual{width:57%;left:-45px;bottom:8px}
+ .home-hero-foot{right:20px;bottom:19px}
+ .home-hero-foot span:last-child{font-size:9px}
+ .home-hero-actions button{padding:11px 13px}
+}
+@media(prefers-reduced-motion:reduce){.home-big-ball{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -551,14 +641,41 @@ button,select,input{font-weight:800}
 </div>
 
 <main>
-<section id="home" class="page">
-  <div class="hero"><h1>به فوتبال ۹۹ خوش آمدی ⚽</h1><p>مرکز دنبال‌کردن لیگ‌ها و تیم‌های فوتبال ایران و جهان.</p></div>
-  <div class="grid">
-    <div class="card"><h3>۸ رقابت</h3><div class="muted">لیگ برتر ایران، پنج لیگ معتبر اروپایی و لیگ قهرمانان اروپا</div></div>
+<section id="home" class="page home-dashboard">
+  <div class="home-hero">
+    <div class="home-hero-copy">
+      <span class="home-kicker"><i></i> دنیای فوتبال در یک نگاه</span>
+      <h1>فوتبال را<br><em>از نزدیک دنبال کن.</em></h1>
+      <p>جدول رقابت‌ها، مسابقات و تازه‌ترین خبرهای فوتبال ایران و جهان؛ همه در Football 99.</p>
+      <div class="home-hero-actions">
+        <button type="button" data-page="matches" class="home-primary-action">مشاهده مسابقات <b>←</b></button>
+        <button type="button" data-page="leagues" class="home-secondary-action">رفتن به جدول لیگ‌ها</button>
+      </div>
+      <div class="home-hero-foot"><span>FOOTBALL 99</span><i></i><span>فوتبال، فراتر از ۹۰ دقیقه</span></div>
+    </div>
+    <div class="home-visual" aria-hidden="true">
+      <div class="home-stadium-glow"></div><div class="home-pitch-lines"></div>
+      <div class="home-orbit home-orbit-one"></div><div class="home-orbit home-orbit-two"></div>
+      <div class="home-big-ball">⚽</div>
+      <div class="home-visual-label"><b>99</b><span>THE GAME<br>NEVER STOPS</span></div>
+    </div>
+    <div class="home-hero-bottom"><span>اینجا خانهٔ فوتبال است</span><span class="home-scroll-mark">● ● ●</span></div>
+  </div>
+
+  <div class="home-section-heading"><div><span class="home-section-kicker">دسترسی سریع</span><h2>از کجا شروع کنیم؟</h2></div><span class="home-heading-line"></span></div>
+  <div class="home-shortcuts">
+    <button type="button" class="home-shortcut home-shortcut-blue" data-page="leagues"><span class="shortcut-icon">▤</span><span><b>جدول لیگ‌ها</b><small>رده‌بندی تیم‌ها و رقابت‌ها</small></span><strong>←</strong></button>
+    <button type="button" class="home-shortcut home-shortcut-dark" data-page="matches"><span class="shortcut-icon">◷</span><span><b>مسابقات</b><small>برنامه و نتایج بازی‌ها</small></span><strong>←</strong></button>
+    <button type="button" class="home-shortcut home-shortcut-light" data-page="news"><span class="shortcut-icon">▣</span><span><b>اخبار فوتبال</b><small>تازه‌ترین خبرهای رسانه‌ها</small></span><strong>←</strong></button>
+  </div>
+
+  <div class="home-info-grid">
+    <div class="home-competition-card"><div class="home-info-top"><span>رقابت‌های تحت پوشش</span><span class="home-info-symbol">✦</span></div><strong>۰۸</strong><p>رقابت از ایران، اروپا و آسیا</p><div class="home-mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="card f99-animation-preference">
       <div class="f99-preference-copy">
+        <span class="home-section-kicker">شخصی‌سازی تجربه</span>
         <h3>انیمیشن جابه‌جایی بین بخش‌ها</h3>
-        <p class="muted">نمایش انیمیشن توپ و ورود سینمایی هنگام رفتن به بخش‌های سایت.</p>
+        <p class="muted">ورود سینمایی توپ هنگام رفتن به بخش‌های سایت.</p>
         <span id="animationPreferenceStatus" class="pill" aria-live="polite">روشن</span>
       </div>
       <label class="f99-switch" for="animationToggle">
@@ -1315,6 +1432,10 @@ $("mainNav").addEventListener("click",event=>{
  const button = event.target.closest("button[data-page]");
  if(!button) return;
  showPage(button.dataset.page);
+});
+/* دکمه‌های میان‌بر صفحه خانه نیز از همان مسیر ناوبری اصلی استفاده می‌کنند. */
+document.querySelectorAll(".home-dashboard button[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>showPage(button.dataset.page));
 });
 
 syncF99AnimationControl();
