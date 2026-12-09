@@ -7,8 +7,8 @@
   "use strict";
 
   const DATA_URL = new URL("./data/teams.json", document.baseURI).toString();
-  const TEAM_BUTTON_SELECTOR = "[data-team-profile], .f99-team-open, .f99-team-button, .f99-team-profile-link, .team-directory-button";
-  const LEAGUE_ORDER = ["iran-pro-league", "english-premier-league", "spanish-la-liga", "bundesliga", "italian-serie-a", "french-ligue-1", "uefa-champions-league"];
+  const TEAM_BUTTON_SELECTOR = "[data-team-profile], .f99-team-open, .f99-team-button";
+  const LEAGUE_ORDER = ["iran-pro-league", "english-premier-league", "spanish-la-liga", "bundesliga", "italian-serie-a", "french-ligue-1", "uefa-champions-league", "afc-champions-league-elite"];
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
@@ -18,9 +18,9 @@
 
   const normalize = value => String(value ?? "")
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/&/g, "and")
+    .replace(/[\u0300-\u036f\u064b-\u065f\u0670]/g, "")
+    .replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[\u200c\u200f\u202a-\u202e]/g, "")
+    .toLowerCase().replace(/&/g, "and")
     .replace(/[^a-z0-9\u0600-\u06ff]/g, "");
 
   let databasePromise = null;
@@ -36,7 +36,6 @@
       .f99-team-back{margin-bottom:14px;padding:8px 13px;border:1px solid #294463;border-radius:9px;background:#142c4b;color:#f4f8ff;cursor:pointer}
       .f99-team-hero{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px;border-radius:14px;background:linear-gradient(135deg,#063b83,#0878d1);color:#fff}
       .f99-team-hero h2{color:#fff;margin:0}
-      .f99-team-hero img{width:76px;height:76px;object-fit:contain;background:#fff;border-radius:12px;padding:6px}
       .f99-team-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:#e5f1ff}
       .f99-team-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
       .f99-team-card{min-width:0;padding:12px;border:1px solid #294463;border-radius:11px;background:#142c4b}
@@ -92,61 +91,52 @@
 
   function findTeam(database, button) {
     const teams = allTeams(database);
-    const id = button.dataset.teamId || button.dataset.teamProfile || button.dataset.id || "";
-    // The current index.html uses data-league-slug; older versions use other names.
-    const league = button.dataset.teamLeague || button.dataset.leagueSlug ||
+    const rawId = button.dataset.teamId || button.dataset.id || "";
+    const rawLeague = button.dataset.teamLeague || button.dataset.leagueSlug ||
       button.dataset.league || button.dataset.competition || "";
-    const name = button.dataset.teamName || button.dataset.name || button.textContent.trim();
-    const leagueMatches = team => !league || normalize(team.league) === normalize(league);
+    const rawName = button.dataset.teamName || button.dataset.name || button.textContent.trim();
+    const aliases = new Map([
+      ["esteghlaltehran", "esteghlal"], ["tractorsc", "tractor"]
+    ]);
+    const id = aliases.get(normalize(rawId)) || normalize(rawId);
+    const name = aliases.get(normalize(rawName)) || normalize(rawName);
+    const league = normalize(rawLeague);
+    const leagueMatches = team => !league || normalize(team.league) === league;
 
-    let found = id ? teams.find(team => String(team.id) === String(id) && leagueMatches(team)) : null;
-    if (!found && id) found = teams.find(team => String(team.id) === String(id));
-    if (!found && name) {
-      const wanted = normalize(name);
-      found = teams.find(team => leagueMatches(team) &&
-        [team.name, team.nameFa, team.id, ...(Array.isArray(team.aliases) ? team.aliases : [])]
-          .some(alias => normalize(alias) === wanted));
+    if (id) {
+      const matches = teams.filter(team => normalize(team.id) === id && leagueMatches(team));
+      if (matches.length === 1) return matches[0];
+      if (matches.length > 1) return null;
     }
-    return found || null;
+    if (!name) return null;
+    const matches = teams.filter(team => leagueMatches(team) &&
+      [team.name, team.nameFa, team.id, ...(Array.isArray(team.aliases) ? team.aliases : [])]
+        .some(alias => normalize(alias) === name));
+    return matches.length === 1 ? matches[0] : null;
   }
 
   function ensureProfile() {
     let section = $("#f99-team-profile");
-    if (section) {
-      // Support the profile panel already embedded in the current index.html.
-      // That markup uses f99-profile-content and the hidden utility class.
-      const existingContent = $("#f99-team-content", section) || $("#f99-profile-content", section);
-      if (existingContent && existingContent.id !== "f99-team-content") {
-        existingContent.id = "f99-team-content";
-      }
-      // The embedded index profile has a close button but no back button.
-      // Add one consistently and bind both controls through delegation below.
-      if (!$('.f99-team-back', section)) {
-        const back = document.createElement("button");
-        back.type = "button";
-        back.className = "f99-team-back";
-        back.textContent = "← بازگشت به فهرست تیم‌ها";
-        section.insertBefore(back, section.children[1] || null);
-      }
-      section.classList.remove("hidden");
-      return section;
+    if (!section) {
+      section = document.createElement("section");
+      section.id = "f99-team-profile";
+      section.setAttribute("aria-live", "polite");
+      const main = $("main");
+      (main || document.body || document.documentElement).appendChild(section);
     }
-    section = document.createElement("section");
-    section.id = "f99-team-profile";
-    section.setAttribute("aria-live", "polite");
-    section.innerHTML = `
-      <button type="button" class="f99-team-back">← بازگشت به سایت</button>
-      <div id="f99-team-content"><p class="f99-team-muted">یک تیم را انتخاب کن.</p></div>
-    `;
-    const main = $("main");
-    if (main) main.appendChild(section);
-    else (document.body || document.documentElement).appendChild(section);
-
-    $(".f99-team-back", section).addEventListener("click", () => {
-      section.classList.remove("active");
-      const target = $("#teams") || $("#leagues");
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    let content = $("#f99-team-content", section) || $("#f99-profile-content", section);
+    if (!content) {
+      content = document.createElement("div");
+      section.appendChild(content);
+    }
+    content.id = "f99-team-content";
+    if (!$(".f99-team-back", section)) {
+      const back = document.createElement("button");
+      back.type = "button";
+      back.className = "f99-team-back";
+      back.textContent = "← بازگشت به فهرست تیم‌ها";
+      section.insertBefore(back, content);
+    }
     return section;
   }
 
@@ -158,8 +148,12 @@
     if (typeof value !== "string" || !value.trim()) return "";
     const path = value.trim();
     // Do not let a local profile trigger a third-party image request.
-    if (/^(?:https?:)?\/\//i.test(path) || /^[a-z][a-z0-9+.-]*:/i.test(path)) return "";
-    if (path.split(/[\\/]/).includes("..")) return "";
+    if (/^(?:https?:)?\/\//i.test(path) || /^[a-z][a-z0-9+.-]*:/i.test(path) || path.startsWith("/")) return "";
+    let parsed;
+    try { parsed = new URL(path, document.baseURI); } catch (_) { return ""; }
+    if (parsed.origin !== location.origin || parsed.username || parsed.password) return "";
+    const decoded = decodeURIComponent(parsed.pathname);
+    if (decoded.split("/").includes("..") || decoded.includes("\\")) return "";
     return path;
   }
 
@@ -183,7 +177,11 @@
       const status = match.status || "";
       const homeScore = match.homeScore ?? match.scoreHome ?? "";
       const awayScore = match.awayScore ?? match.scoreAway ?? "";
-      const hasScore = homeScore !== "" && awayScore !== "";
+      const normalizedStatus = String(status).toLowerCase().replace(/[\s-]+/g, "_");
+      const notStarted = ["scheduled", "upcoming", "not_started", "pending", "ns", "fixture"].includes(normalizedStatus) ||
+        (date && !Number.isNaN(Date.parse(date)) && Date.parse(date) > Date.now());
+      const hasScore = !notStarted && homeScore !== "" && awayScore !== "" &&
+        homeScore !== null && awayScore !== null;
       const score = hasScore ? `${homeScore} - ${awayScore}` : "";
       const title = away ? `${home}${score ? ` ${score}` : ""} ${away}` : String(home);
       return `<article class="f99-team-match"><strong>${esc(title)}</strong>
@@ -277,7 +275,9 @@
   function decorateStandingsRows() {
     const select = $("#leagueSelect");
     const selected = select?.value || "";
-    const league = LEAGUE_ORDER[Number(selected)] || selected;
+    const option = select?.selectedOptions?.[0];
+    const league = option?.dataset?.leagueSlug || option?.dataset?.slug ||
+      (/^\d+$/.test(selected) ? (LEAGUE_ORDER[Number(selected)] || "") : selected);
     const body = $("#tableBody") || $("#standingsContainer");
     if (!body) return;
     $$("tr", body).forEach(row => {
@@ -311,19 +311,19 @@
       openTeam(target);
       return;
     }
-    const closeButton = event.target?.closest?.("#f99-profile-close, .f99-team-back");
+    const closeButton = event.target && typeof event.target.closest === "function"
+      ? event.target.closest("#f99-profile-close,.f99-team-back") : null;
     if (closeButton) {
+      activeRequest++;
       const profile = $("#f99-team-profile");
       profile?.classList.remove("active");
       profile?.classList.add("hidden");
-      if (closeButton.classList.contains("f99-team-back")) {
-        ( $("#teamDirectory") || $("#standingsContainer") || $("#teams") )?.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
       return;
     }
     const navButton = event.target && typeof event.target.closest === "function"
       ? event.target.closest("#mainNav button[data-page]") : null;
     if (navButton) {
+      activeRequest++;
       const profile = $("#f99-team-profile");
       profile?.classList.remove("active");
       profile?.classList.add("hidden");
