@@ -308,6 +308,41 @@ button,select,input{font-weight:800}
 .page.f99-page-enter{animation:f99-page-enter .32s ease-out both}@keyframes f99-page-enter{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:520px){.f99-player{left:8%;width:96px;height:142px}.f99-goal{width:17%}.f99-scene{height:64vw}}
 @media(prefers-reduced-motion:reduce){.f99-transition.is-active{animation:none!important;opacity:1}.f99-player,.f99-ball-flight,.f99-brand{animation:none!important}.f99-ball-flight{display:none}.f99-brand{opacity:1;transform:translate(-50%,-50%)}}
+
+/* Smooth motion refinement — preserve the 3.5-second sequence */
+.f99-transition.is-active{animation:f99-overlay-out 3.5s cubic-bezier(.4,0,.2,1) both}
+.f99-transition.is-active .f99-player{animation:f99-overhead 3.5s cubic-bezier(.22,.61,.36,1) both;will-change:transform}
+.f99-transition.is-active .f99-player .kick-leg{animation:f99-leg-swing 3.5s cubic-bezier(.33,1,.68,1) both;will-change:transform}
+.f99-transition.is-active .f99-ball-flight{animation:f99-ball-arc 3.5s cubic-bezier(.22,.61,.36,1) both;will-change:transform,opacity,filter}
+@keyframes f99-overlay-out{0%,88%{opacity:1}100%{opacity:0}}
+@keyframes f99-overhead{
+ 0%,12%{transform:translate3d(0,0,0) rotate(0deg)}
+ 24%{transform:translate3d(5px,-18px,0) rotate(-18deg)}
+ 39%{transform:translate3d(13px,-48px,0) rotate(-78deg)}
+ 52%{transform:translate3d(20px,-66px,0) rotate(-158deg)}
+ 66%{transform:translate3d(17px,-48px,0) rotate(-232deg)}
+ 82%{transform:translate3d(8px,-16px,0) rotate(-315deg)}
+ 100%{transform:translate3d(0,0,0) rotate(-360deg)}
+}
+@keyframes f99-leg-swing{
+ 0%,30%{transform:rotate(8deg)}
+ 43%{transform:rotate(-35deg)}
+ 53%{transform:rotate(-148deg)}
+ 65%{transform:rotate(-105deg)}
+ 80%{transform:rotate(-25deg)}
+ 100%{transform:rotate(8deg)}
+}
+@keyframes f99-ball-arc{
+ 0%,12%{opacity:0;transform:translate3d(0,0,0) scale(.72) rotate(0deg)}
+ 18%{opacity:1;transform:translate3d(2vw,-2vw,0) scale(.86) rotate(55deg)}
+ 32%{opacity:1;transform:translate3d(8vw,-8vw,0) scale(.98) rotate(155deg)}
+ 47%{opacity:1;transform:translate3d(17vw,-13vw,0) scale(1.16) rotate(285deg)}
+ 62%{opacity:1;transform:translate3d(25vw,-16vw,0) scale(1.55) rotate(430deg)}
+ 76%{opacity:1;transform:translate3d(17vw,-10vw,0) scale(3.2) rotate(590deg)}
+ 88%{opacity:1;filter:drop-shadow(0 8px 14px #00152caa);transform:translate3d(5vw,-3vh,0) scale(10) rotate(740deg)}
+ 100%{opacity:1;filter:drop-shadow(0 0 24px #ffffffcc);transform:translate3d(0,0,0) scale(24) rotate(900deg)}
+}
+
 </style>
 </head>
 <body>
