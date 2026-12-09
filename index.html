@@ -293,22 +293,39 @@ button,select,input{font-weight:800}
 .f99-scene:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #ffffff55}
 .f99-center-circle{position:absolute;width:100px;height:100px;max-width:25vw;max-height:25vw;border:2px solid #ffffff55;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
 .f99-goal{position:absolute;right:-2px;top:31%;width:13%;height:38%;border:5px solid #fff;border-right:0;box-shadow:inset 0 0 0 1px #ffffff55;background:repeating-linear-gradient(90deg,transparent 0 12px,#ffffff35 13px 14px),repeating-linear-gradient(0deg,transparent 0 12px,#ffffff35 13px 14px)}
- .f99-player{position:absolute;left:17%;bottom:18%;width:92px;height:150px;transform-origin:50% 100%;animation:f99-kick 1.15s .75s ease-in-out both}
+ .f99-player{position:absolute;left:17%;bottom:18%;width:92px;height:150px;transform-origin:50% 100%;animation:f99-kick 1.55s .35s cubic-bezier(.22,.75,.25,1) both}
 .f99-player svg{width:100%;height:100%;overflow:visible}
-.f99-player .kick-leg{transform-box:fill-box;transform-origin:18% 5%;animation:f99-leg-kick 1.05s .82s ease-in-out both}
-.f99-ball-flight{position:absolute;left:27%;bottom:29%;font-size:clamp(25px,5vw,42px);line-height:1;opacity:0;animation:f99-shot 2s 1.72s cubic-bezier(.2,.72,.25,1) both}
-.f99-brand{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transform:translate(-50%,-35%) scale(.75);color:white;text-align:center;text-shadow:0 4px 18px #00142c;animation:f99-brand-in .8s 4.05s cubic-bezier(.2,.8,.2,1) both}
+.f99-player .kick-leg{transform-box:fill-box;transform-origin:18% 5%;animation:f99-leg-kick 1.25s .75s cubic-bezier(.2,.8,.25,1) both}
+.f99-ball-flight{position:absolute;left:27%;bottom:29%;font-size:clamp(25px,5vw,42px);line-height:1;opacity:0;animation:f99-shot 1.85s 1.65s cubic-bezier(.2,.72,.25,1) both}
+.f99-brand{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transform:translate(-50%,-35%) scale(.75);color:white;text-align:center;text-shadow:0 4px 18px #00142c;animation:f99-brand-in .7s 3.68s cubic-bezier(.2,.8,.2,1) both}
 .f99-brand strong{font:1000 clamp(30px,7vw,58px) Tahoma,Arial,sans-serif;letter-spacing:2px}
 .f99-brand small{font:800 14px Tahoma,Arial,sans-serif;color:#d9edff}
 @keyframes f99-overlay-in{from{opacity:0}to{opacity:1}}
-@keyframes f99-kick{0%,35%{transform:rotate(0) translateY(0)}58%{transform:rotate(-9deg) translateY(-5px)}100%{transform:rotate(0) translateY(0)}}
-@keyframes f99-leg-kick{0%,28%{transform:rotate(8deg)}58%{transform:rotate(-72deg)}78%{transform:rotate(12deg)}100%{transform:rotate(8deg)}}
+@keyframes f99-kick{0%{transform:translateX(0) translateY(0) rotate(0)}24%{transform:translateX(13px) translateY(-5px) rotate(-5deg)}43%{transform:translateX(27px) translateY(-2px) rotate(-12deg)}62%{transform:translateX(24px) translateY(-7px) rotate(-8deg)}100%{transform:translateX(24px) translateY(0) rotate(0)}}
+@keyframes f99-leg-kick{0%,30%{transform:rotate(8deg)}46%{transform:rotate(28deg)}63%{transform:rotate(-78deg)}78%{transform:rotate(16deg)}100%{transform:rotate(8deg)}}
 @keyframes f99-shot{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}62%{opacity:1;transform:translate(39vw,-8vw) rotate(560deg) scale(.82)}82%{opacity:1;transform:translate(49vw,-5vw) rotate(760deg) scale(.72)}100%{opacity:0;transform:translate(40vw,-4vw) rotate(900deg) scale(.58)}}
 @keyframes f99-brand-in{0%{opacity:0;transform:translate(-50%,-35%) scale(.75)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .page.f99-page-enter{animation:f99-page-enter .32s ease-out both}
 @keyframes f99-page-enter{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:520px){.f99-player{left:10%;transform:scale(.82);transform-origin:bottom left}.f99-goal{width:17%}}
 @media(prefers-reduced-motion:reduce){.f99-transition.is-active{animation:none!important;opacity:1}.f99-player,.f99-ball-flight,.f99-brand{animation:none!important;opacity:1}.f99-ball-flight{display:none}.f99-brand{transform:translate(-50%,-50%)}}
+
+
+/* Professional player and stadium animation refinement */
+.f99-transition{background:radial-gradient(ellipse at 50% 42%,#247dbb 0%,#104675 48%,#04172f 100%)}
+.f99-scene{background:linear-gradient(180deg,#ffffff08 0%,#ffffff00 42%,#0a6b4b22 43%,#0a6b4b22 100%);box-shadow:inset 0 0 0 2px #ffffff20,0 18px 55px #00152c55}
+.f99-scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;border-top:1px solid #ffffff50;background:repeating-linear-gradient(90deg,transparent 0 9.5%,#ffffff18 9.7% 9.9%,transparent 10.1% 20%)}
+.f99-goal{border-width:5px;background-color:#ffffff0b;box-shadow:0 0 22px #ffffff25,inset 0 0 0 1px #ffffff66;background-image:repeating-linear-gradient(90deg,transparent 0 10px,#ffffff48 11px 12px),repeating-linear-gradient(0deg,transparent 0 10px,#ffffff48 11px 12px)}
+.f99-player{filter:drop-shadow(0 8px 5px #00152c55)}
+.f99-player svg{overflow:visible}
+.f99-player svg path:nth-of-type(2){stroke:#ffffff;stroke-width:2}
+.f99-player svg path:nth-of-type(3){fill:#f4f8ff;stroke:#d9eaff;stroke-width:2}
+.f99-player svg path:nth-of-type(6){fill:#0c3470}
+.f99-player svg path:nth-of-type(10){stroke:#39a9ff;stroke-width:3}
+.f99-ball-flight{filter:drop-shadow(0 5px 4px #00152c88);text-shadow:0 0 10px #ffffff55}
+.f99-brand strong{letter-spacing:3px;text-shadow:0 4px 22px #00142c,0 0 28px #66c8ff55}
+.f99-brand small{letter-spacing:.3px}
+@media(max-width:520px){.f99-player{left:8%;width:82px;height:138px}.f99-scene{height:64vw}}
 
 </style>
 </head>
@@ -1031,7 +1048,7 @@ function showPage(pageId){
   transition.classList.remove("is-active");
   void transition.offsetWidth;
   transition.classList.add("is-active");
-  f99TransitionTimer = setTimeout(()=>transition.classList.remove("is-active"),6500);
+  f99TransitionTimer = setTimeout(()=>transition.classList.remove("is-active"),4500);
  }
  document.querySelectorAll(".page").forEach(section=>{
   section.classList.toggle("hidden",section.id !== pageId);
