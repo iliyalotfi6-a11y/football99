@@ -65,7 +65,7 @@ a{color:var(--cyan)}
 <section id="home" class="page">
   <div class="hero"><h1>به فوتبال ۹۹ خوش آمدی ⚽</h1><p>مرکز دنبال‌کردن لیگ‌ها و تیم‌های فوتبال ایران و جهان.</p></div>
   <div class="grid">
-    <div class="card"><h3>۷ رقابت</h3><div class="muted">لیگ برتر ایران، پنج لیگ معتبر اروپایی و لیگ قهرمانان اروپا</div></div>
+    <div class="card"><h3>۸ رقابت</h3><div class="muted">لیگ برتر ایران، پنج لیگ معتبر اروپایی و لیگ قهرمانان اروپا</div></div>
     <div class="card"><h3>یک فایل مستقل</h3><div class="muted">اطلاعات پایه و کد سایت در index.html قرار دارند.</div></div>
   </div>
   <div class="notice">برای جلوگیری از نمایش آمار ساختگی، تا زمان قرارگرفتن داده‌های کامل جدول، ستون‌های آماری با خط تیره نمایش داده می‌شوند.</div>
@@ -118,6 +118,7 @@ const leagues = [
  {slug:"italian-serie-a",name:"سری آ ایتالیا",teams:["Lazio","AS Roma","Inter Milan","AC Milan","Como","Frosinone","Bologna","Juventus","Napoli","Atalanta","Genoa","Cagliari","Torino","Monza","Lecce","Fiorentina","Udinese","Sassuolo","Parma","Venezia"]},
  {slug:"french-ligue-1",name:"لیگ یک فرانسه",teams:["Paris Saint Germain","Paris FC","Lyon","AS Monaco","LOSC Lille","Marseille","Stade Brestois 29","OGC Nice","Stade Rennais FC","Lorient","RC Lens","Toulouse FC","Le Mans","RC Strasbourg Alsace","AJ Auxerre","Troyes","Angers SCO","Havre Athletic Club"]},
  {slug:"uefa-champions-league",name:"لیگ قهرمانان اروپا",teams:["Real Madrid","Paris Saint Germain","Como","FC Barcelona","Liverpool","Real Betis","Arsenal","Manchester City","Sporting CP","Borussia Dortmund","Aston Villa","Inter Milan","Club Brugge","Galatasaray","FC Bayern Munich","Fenerbahce","VfB Stuttgart","Atletico Madrid","Manchester United","FK Bodo/Glimt","LASK Linz","FC Porto","RB Leipzig","Villarreal CF","AS Roma","FC Shakhtar Donetsk","Viking","Napoli","LOSC Lille","PSV Eindhoven","AEK Athens","Feyenoord","Sabah Baku","RC Lens","SK Slavia Praha","Slovan Bratislava"]},
+ {slug:"afc-champions-league-elite",name:"لیگ نخبگان آسیا",logo:"https://img.thesports.com/football/competition/bbe73e02dfd0737b98d16465ae014d9e.png",regions:[{name:"منطقه غرب آسیا",teams:["Al Qadsiah","Al-Ain FC","Al Hilal","Al Nassr","Al Ahli SC","Esteghlal Tehran","Al-Wasl SC","Shabab Al Ahli","Al-Shamal Sports Club","Al Ittihad","Neftchi Fergana","Al Quwa Al Jawiya","Al-Sadd Sports Club","Pakhtakor","Tractor S.C.","Al-Gharafa Sports Club"]},{name:"منطقه شرق آسیا",teams:["Vissel Kobe","Kashima Antlers","Kashiwa Reysol","Gamba Osaka","Johor Darul Ta'zim FC","Shanghai Port","Kyoto Sanga","Jeonbuk Hyundai Motors","Beijing Guoan","Daejeon Hana Citizen","Cong An Ha Noi FC","Buriram United","Ratchaburi FC","Port FC","Pohang Steelers","Newcastle Jets"]}],teams:["Al Qadsiah","Al-Ain FC","Al Hilal","Al Nassr","Al Ahli SC","Esteghlal Tehran","Al-Wasl SC","Shabab Al Ahli","Al-Shamal Sports Club","Al Ittihad","Neftchi Fergana","Al Quwa Al Jawiya","Al-Sadd Sports Club","Pakhtakor","Tractor S.C.","Al-Gharafa Sports Club","Vissel Kobe","Kashima Antlers","Kashiwa Reysol","Gamba Osaka","Johor Darul Ta'zim FC","Shanghai Port","Kyoto Sanga","Jeonbuk Hyundai Motors","Beijing Guoan","Daejeon Hana Citizen","Cong An Ha Noi FC","Buriram United","Ratchaburi FC","Port FC","Pohang Steelers","Newcastle Jets"]},
 ];
 
 const $ = id => document.getElementById(id);
@@ -135,10 +136,11 @@ const MATCH_LEAGUES = [
  {slug:"bundesliga",name:"بوندسلیگا",aliases:["bundesliga"]},
  {slug:"italian-serie-a",name:"سری آ",aliases:["serie a","italian serie a"]},
  {slug:"french-ligue-1",name:"لیگ یک فرانسه",aliases:["ligue 1","french ligue 1"]},
- {slug:"uefa-champions-league",name:"لیگ قهرمانان اروپا",aliases:["uefa champions league","champions league"]}
+ {slug:"uefa-champions-league",name:"لیگ قهرمانان اروپا",aliases:["uefa champions league","champions league"]},
+ {slug:"afc-champions-league-elite",name:"لیگ نخبگان آسیا",aliases:["afc champions league elite","afc champions league","asian champions league elite"]}
 ];
 let matches=[];
-$("matchLeague").innerHTML='<option value="">همه هفت لیگ</option>'+MATCH_LEAGUES.map(l=>`<option value="${l.slug}">${l.name}</option>`).join("");
+$("matchLeague").innerHTML='<option value="">همه هشت لیگ</option>'+MATCH_LEAGUES.map(l=>`<option value="${l.slug}">${l.name}</option>`).join("");
 
 function normalizeStandingsRows(data){
  if(Array.isArray(data)) return data;
@@ -185,7 +187,7 @@ function standingsTable(rows){
    readStat(row,["pts","points","score"])
   ];
   const originalName=typeof row?.team==="object"?(row.team.displayName||row.team.name||name):name;
-  return `<tr><td class="pos">${escapeHtml(position==="—"?index+1:position)}</td><td class="team">${logo?`<img src="${escapeHtml(logo)}" alt="" loading="lazy">`:""}<button type="button" class="f99-team-profile-link" data-team-profile="1" data-team-name="${escapeHtml(originalName)}" data-team-league="${escapeHtml(leagues[Number($("leagueSelect").value)]?.slug||"")}">${escapeHtml(toPersianTeamName(name))}</button></td>${cells.map(value=>`<td>${escapeHtml(value)}</td>`).join("")}</tr>`;
+  return `<tr><td class="pos">${escapeHtml(position==="—"?index+1:position)}</td><td class="team">${logo?`<img src="${escapeHtml(logo)}" alt="" loading="lazy">`:""}<button type="button" class="f99-team-profile-link" data-team-profile="1" data-team-name="${escapeHtml(originalName)}" data-team-league="${escapeHtml(teamProfileLeague(leagues[Number($("leagueSelect").value)]?.slug||"",originalName))}">${escapeHtml(toPersianTeamName(name))}</button></td>${cells.map(value=>`<td>${escapeHtml(value)}</td>`).join("")}</tr>`;
  }).join("")}</tbody></table></div>`;
 }
 function applyTeamSearch(){
@@ -214,7 +216,7 @@ function renderTeamDirectory(league){
  const directory=$("teamDirectory");
  if(!directory)return;
  directory.innerHTML=(league.teams||[]).map(name=>
-  `<button type="button" class="team-directory-button" data-team-profile="1" data-team-name="${escapeHtml(name)}" data-team-league="${escapeHtml(league.slug)}">${escapeHtml(toPersianTeamName(name))}</button>`
+  `<button type="button" class="team-directory-button" data-team-profile="1" data-team-name="${escapeHtml(name)}" data-team-league="${escapeHtml(teamProfileLeague(league.slug,name))}">${escapeHtml(toPersianTeamName(name))}</button>`
  ).join("");
  applyTeamSearch();
 }
@@ -229,7 +231,8 @@ async function fetchLeagueStandings(slug){
    if(!response.ok){lastError=`${path}: HTTP ${response.status}`;continue;}
    const payload=await response.json();
    const rows=normalizeStandingsRows(payload);
-   if(rows.length) return {payload,rows,path};
+   // جدول لیگ نخبگان به‌جای آرایهٔ واحد، دو آرایهٔ منطقه‌ای دارد.
+   if(rows.length || (Array.isArray(payload?.regions) && payload.regions.length)) return {payload,rows,path};
    lastError=`${path}: فایل خالی است`;
   }catch(error){lastError=String(error?.message||error);}
  }
@@ -244,19 +247,20 @@ async function renderLeague(){
  renderTeamDirectory(league);
  container.innerHTML='<div class="card muted">در حال دریافت جدول از ربات فوتبال ۹۹…</div>';
  notice.textContent="در حال بررسی فایل‌های به‌روزرسانی ربات…";
- if(league.regions){
-  // نسخه فعلی ربات برای لیگ نخبگان فایل جداگانه تولید نمی‌کند؛ تیم‌ها بدون آمار ساختگی می‌مانند.
-  container.innerHTML=league.regions.map(region=>`<h3>${escapeHtml(region.name)}</h3>${standingsTable([])}`).join("");
-  notice.textContent=`${league.name} · ربات فعلی هنوز فایل جدول این رقابت را تولید نمی‌کند؛ آمار نمایش داده نشده است.`;
-  return;
- }
  try{
   const result=await fetchLeagueStandings(league.slug);
   if(requestId!==leagueRequestId)return;
-  container.innerHTML=standingsTable(result.rows);
+  if(league.regions){
+   const regions=result.payload?.regions;
+   if(!Array.isArray(regions) || !regions.length) throw new Error("ساختار منطقه‌های جدول معتبر نیست");
+   container.innerHTML=regions.map(region=>`<h3>${escapeHtml(region.name)}</h3>${standingsTable(region.teams||[])}`).join("");
+   const count=regions.reduce((sum,region)=>sum+(region.teams||[]).length,0);
+   notice.textContent=`${league.name} · ${count} تیم در دو منطقه · آخرین به‌روزرسانی: ${result.payload?.updated||"نامشخص"}`;
+  }else{
+   container.innerHTML=standingsTable(result.rows);
+   notice.textContent=`${league.name} · ${result.rows.length} ردیف دریافت شد · مسیر داده: ${result.path} · آخرین به‌روزرسانی: ${result.payload?.updated || result.payload?.checked_at || result.payload?.timestamp || "نامشخص"}`;
+  }
   applyTeamSearch();
-  const updated=result.payload?.updated || result.payload?.checked_at || result.payload?.timestamp || "نامشخص";
-  notice.textContent=`${league.name} · ${result.rows.length} ردیف دریافت شد · مسیر داده: ${result.path} · آخرین به‌روزرسانی: ${updated}`;
  }catch(error){
   if(requestId!==leagueRequestId)return;
   container.innerHTML='<div class="card muted">جدول هنوز از ربات دریافت نشده است. پس از اجرای موفق GitHub Actions دوباره صفحه را تازه‌سازی کن.</div>';
@@ -282,6 +286,12 @@ function sportScoreLeagueName(item){
 function normalizeCompetitionText(value){
  return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
 }
+function teamProfileLeague(leagueSlug, teamName){
+ const normalized=normalizeCompetitionText(teamName);
+ // استقلال و تراکتور در بانک اطلاعاتی فقط یک پروفایل در لیگ برتر ایران دارند.
+ if(normalized==="esteghlal tehran" || normalized==="tractor s c" || normalized==="tractor sc") return "iran-pro-league";
+ return leagueSlug;
+}
 function sportScoreLeagueSlug(item){
  const competition=item?.competition||item?.league||item?.tournament||{};
  const rawSlug=typeof competition==="object"
@@ -306,7 +316,9 @@ function sportScoreLeagueSlug(item){
   "serie a":"italian-serie-a",
   "french ligue 1":"french-ligue-1",
   "ligue 1":"french-ligue-1",
-  "uefa champions league":"uefa-champions-league"
+  "uefa champions league":"uefa-champions-league",
+  "afc champions league elite":"afc-champions-league-elite",
+  "afc champions league":"afc-champions-league-elite"
  };
  return exactNames[name]||"other";
 }
@@ -593,7 +605,7 @@ async function fetchWithTimeout(url,timeoutMs=12000){
  try{return await fetch(url,{cache:"no-store",signal:controller.signal});}
  finally{clearTimeout(timer);}
 }
-// فقط اسلاگ‌های ثبت‌شدهٔ هفت رقابت استفاده می‌شوند؛ هیچ نام جایگزین حدسی ارسال نمی‌شود.
+// فقط اسلاگ‌های ثبت‌شدهٔ هشت رقابت استفاده می‌شوند؛ هیچ نام جایگزین حدسی ارسال نمی‌شود.
 async function fetchCompetitionFixtures(date,league){
  const params=new URLSearchParams({
   sport:"football",
@@ -610,11 +622,11 @@ async function loadMatches(){
  if(matchesLoading) return;
  matchesLoading=true;
  $("refreshMatches").disabled=true;
- $("matchStatus").textContent="در حال دریافت مسابقات هفت رقابت از SportScore…";
+ $("matchStatus").textContent="در حال دریافت مسابقات هشت رقابت از SportScore…";
  $("matchesList").innerHTML='<div class="card muted">در حال بارگذاری…</div>';
  try{
   // بازه بر پایه UTC است؛ API نیز تاریخ را به‌صورت روز UTC دریافت می‌کند.
-  // ۸ روز × ۷ رقابت = ۵۶ درخواست در هر نوبت؛ تازه‌سازی خودکار هر ۱۵ دقیقه است.
+  // ۸ روز × ۸ رقابت = ۶۴ درخواست در هر نوبت؛ تازه‌سازی خودکار هر ۱۵ دقیقه است.
   const utcToday=new Date();
   const dates=[];
   for(let offset=-1;offset<=6;offset++){
