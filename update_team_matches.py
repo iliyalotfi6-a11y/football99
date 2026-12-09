@@ -15,7 +15,7 @@ UPCOMING = {"upcoming", "not_started", "scheduled", "fixture", "pending", "timed
 def norm(value):
     value = unicodedata.normalize("NFKD", str(value or "").casefold())
     value = "".join(c for c in value if not unicodedata.combining(c))
-    return re.sub(r"[^a-z0-9\\u0600-\\u06ff]", "", value.replace("&", " and ").replace("ß", "ss"))
+    return re.sub(r"[^a-z0-9\u0600-\u06ff]", "", value.replace("&", " and ").replace("ß", "ss"))
 
 def wait_time(header, attempt):
     if header:
@@ -95,7 +95,7 @@ def without_target_arrays(data):
     return result
 
 def atomic_save(path,data,unchanged):
-    raw=(json.dumps(data,ensure_ascii=False,indent=2)+"\\n").encode("utf-8")
+    raw=(json.dumps(data,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
     fd,temp=tempfile.mkstemp(prefix=path.name+".",suffix=".tmp",dir=str(path.parent))
     try:
         with os.fdopen(fd,"wb") as stream:
@@ -145,7 +145,7 @@ def main():
             for fixture in all_fixtures[slug]:
                 if not aliases.intersection((norm(fixture["home"]),norm(fixture["away"]))): continue
                 matched=True; matched_total+=1
-                status=re.sub(r"[\\s-]+","_",str(fixture["status"]).strip().casefold())
+                status=re.sub(r"[\s-]+","_",str(fixture["status"]).strip().casefold())
                 if status in FINISHED: recent.append(fixture)
                 elif status in UPCOMING: upcoming.append(fixture)
             # Do not erase existing arrays when API names do not match this team.
