@@ -6,7 +6,8 @@ from pathlib import Path
 
 API = "https://sportscore.com/api/v1/fixtures/"
 LEAGUES = ("iran-pro-league", "english-premier-league", "spanish-la-liga",
-           "bundesliga", "italian-serie-a", "french-ligue-1", "uefa-champions-league")
+           "bundesliga", "italian-serie-a", "french-ligue-1", "uefa-champions-league",
+           "afc-champions-league-elite")
 RETRYABLE = {408, 425, 429, 500, 502, 503, 504}
 FINISHED = {"finished", "ft", "full_time", "fulltime", "completed", "complete",
             "after_extra_time", "after_penalties", "ended"}
