@@ -110,6 +110,12 @@ footer{background:#fff;color:#71849a;border-top:1px solid var(--line);margin-top
 #f99-team-profile{margin-top:20px}
 #matchesList .card,#newsList .card{border-top:3px solid #267bd4}
 #matchesList .card strong{color:#1266d6!important}
+.live-matches-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 4px;padding:15px 18px;border:1px solid #c9def6;border-radius:15px;background:linear-gradient(110deg,#edf6ff,#fff);color:#155ba8;text-decoration:none;box-shadow:0 7px 20px rgba(24,62,110,.07);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.live-matches-link:hover{transform:translateY(-2px);border-color:#78afea;box-shadow:0 11px 24px rgba(24,62,110,.12)}
+.live-matches-link .live-link-title{display:flex;align-items:center;gap:10px}
+.live-matches-link .live-dot{width:10px;height:10px;border-radius:50%;background:#e53945;box-shadow:0 0 0 5px rgba(229,57,69,.12);flex:0 0 auto}
+.live-matches-link .live-link-arrow{font-size:22px;color:#1266d6}
+.live-matches-link[aria-pressed="true"]{background:linear-gradient(110deg,#e5f2ff,#f7fbff);border-color:#1266d6}
 #newsList a{font-weight:700;text-decoration:none}
 #newsList a:hover{text-decoration:underline}
 @media(max-width:700px){
@@ -720,6 +726,10 @@ button,select,input{font-weight:800}
   <div class="section-title"><h2>مسابقات فوتبال</h2><div class="actions"><select id="matchLeague"><option value="">همه رقابت‌ها</option></select><button id="refreshMatches" type="button">↻ تازه‌سازی</button></div></div>
   <p class="muted" id="matchStatus" aria-live="polite">در حال دریافت مسابقات…</p>
   <div class="grid" id="matchesList"></div>
+  <a class="live-matches-link" id="liveMatchesLink" href="#matches" role="button" aria-pressed="false">
+    <span class="live-link-title"><span class="live-dot" aria-hidden="true"></span><span><b id="liveMatchesLinkTitle">مشاهده مسابقات زنده</b><br><small class="muted" id="liveMatchesLinkHint">فقط بازی‌هایی را ببین که در حال برگزاری هستند</small></span></span>
+    <span class="live-link-arrow" aria-hidden="true">←</span>
+  </a>
 </section>
 
 <section id="news" class="page hidden">
@@ -787,6 +797,7 @@ const MATCH_LEAGUES = [
  {slug:"afc-champions-league-elite",name:"لیگ نخبگان آسیا",aliases:["afc champions league elite","afc champions league","asian champions league elite"]}
 ];
 let matches=[];
+let showLiveMatchesOnly=false;
 $("matchLeague").innerHTML='<option value="">همه هشت لیگ</option>'+MATCH_LEAGUES.map(l=>`<option value="${l.slug}">${l.name}</option>`).join("");
 
 function normalizeStandingsRows(data){
@@ -1233,7 +1244,7 @@ function renderMatches(){
  const filter=$("matchLeague").value;
  const statusOrder={"زنده":0,"شروع‌نشده":1,"پایان‌یافته":2};
  const timeOf=value=>{const n=Date.parse(value);return Number.isFinite(n)?n:0;};
- const rows=matches.filter(m=>!filter||m.slug===filter).sort((a,b)=>{
+ const rows=matches.filter(m=>(!filter||m.slug===filter)&&(!showLiveMatchesOnly||m.status==="زنده")).sort((a,b)=>{
   const rank=(statusOrder[a.status]??3)-(statusOrder[b.status]??3);
   if(rank) return rank;
   // مسابقات آینده از نزدیک‌ترین زمان، و مسابقات تمام‌شده از جدیدترین تاریخ نمایش داده می‌شوند.
@@ -1241,9 +1252,17 @@ function renderMatches(){
  });
  const teamCell=(name,logo)=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0"><div style="height:58px;display:flex;align-items:center;justify-content:center"><img src="${escapeHtml(logo||"")}" alt="لوگوی ${escapeHtml(name)}" loading="lazy" referrerpolicy="no-referrer" style="display:${logo?"block":"none"};width:54px;height:54px;object-fit:contain" onerror="this.style.display='none'"></div><b style="overflow-wrap:anywhere">${escapeHtml(name)}</b></div>`;
  const html=rows.slice(0,40).map(m=>`<article class="card"><div class="muted" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px"><span>${escapeHtml(m.league)}</span><span>${escapeHtml(matchDate(m.date))} · ${escapeHtml(matchTime(m.date))}</span></div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:15px 0">${teamCell(m.home,m.homeLogo)}<strong style="font-size:20px;color:var(--cyan)">${escapeHtml(m.score)}</strong>${teamCell(m.away,m.awayLogo)}</div><div class="muted" style="text-align:center;font-size:12px">${escapeHtml(m.status)}</div><div class="muted" style="margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;text-align:center">🏟️ ${escapeHtml(m.stadium||"ورزشگاه نامشخص")}</div></article>`).join("");
- $("matchesList").innerHTML=html||'<div class="card muted">برای این رقابت مسابقه‌ای در بازهٔ دریافت‌شده پیدا نشد.</div>';
+ $("matchesList").innerHTML=html||(showLiveMatchesOnly
+  ?'<div class="card muted">در حال حاضر مسابقهٔ زنده‌ای برای نمایش پیدا نشد. برای بررسی دوباره، دکمهٔ تازه‌سازی را بزن.</div>'
+  :'<div class="card muted">برای این رقابت مسابقه‌ای در بازهٔ دریافت‌شده پیدا نشد.</div>');
  const countEl=$("matchCount"); if(countEl) countEl.textContent=String(rows.length);
- $("matchStatus").textContent=`${rows.length} مسابقه دریافت شد · منبع اطلاعات: SportScore.`;
+ const liveLink=$("liveMatchesLink");
+ if(liveLink){
+  liveLink.setAttribute("aria-pressed",String(showLiveMatchesOnly));
+  $("liveMatchesLinkTitle").textContent=showLiveMatchesOnly?"نمایش همه مسابقات":"مشاهده مسابقات زنده";
+  $("liveMatchesLinkHint").textContent=showLiveMatchesOnly?"بازگشت به برنامه و نتایج تمام مسابقات":"فقط بازی‌هایی را ببین که در حال برگزاری هستند";
+ }
+ $("matchStatus").textContent=`${rows.length} مسابقه${showLiveMatchesOnly?" زنده":""} نمایش داده می‌شود · منبع اطلاعات: SportScore.`;
 }
 let matchesLoading=false;
 async function fetchWithTimeout(url,timeoutMs=12000){
@@ -1321,6 +1340,12 @@ async function loadMatches(){
 
 $("matchLeague").addEventListener("change",renderMatches);
 $("refreshMatches").addEventListener("click",loadMatches);
+$("liveMatchesLink").addEventListener("click",event=>{
+ event.preventDefault();
+ showLiveMatchesOnly=!showLiveMatchesOnly;
+ renderMatches();
+ $("matchesList").scrollIntoView({behavior:"smooth",block:"start"});
+});
 
 const NEWS_FEEDS=[
  // فوتبالی، ورزش سه، فوتبال 11 و طرفداری از جست‌وجوی محدودشده به دامنه همان رسانه دریافت می‌شوند.
