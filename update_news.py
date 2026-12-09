@@ -11,7 +11,8 @@ from urllib.parse import urljoin, urlparse, urldefrag
 OUTPUT = Path("data/news.json")
 REPORT = Path("data/news-report.txt")
 LIMIT = 60
-MAX_CANDIDATES_PER_SOURCE = 30
+MAX_CANDIDATES_PER_SOURCE = 50
+MIN_NEWS_TO_REPLACE_EXISTING = 25
 
 SOURCES = [
     {"name": "ورزش سه", "domain": "varzesh3.com", "url": "https://www.varzesh3.com/", "weight": 70},
@@ -42,14 +43,23 @@ NOISE_WORDS = re.compile(
 COUNT_ONLY = re.compile(r"^\s*[\d۰-۹٠-٩,،+]+\s*$")
 
 
-def fetch_page(url, timeout=18):
-    request = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(request, timeout=timeout) as response:
-        content_type = response.headers.get("Content-Type", "").lower()
-        if "html" not in content_type and "xml" not in content_type:
-            raise ValueError(f"محتوای دریافتی HTML نیست: {content_type or 'نامشخص'}")
-        charset = response.headers.get_content_charset() or "utf-8"
-        return response.read().decode(charset, errors="replace")
+def fetch_page(url, timeout=22, attempts=3):
+    """دریافت صفحه با تلاش مجدد برای خطاهای موقت شبکه و DNS."""
+    last_error = None
+    for attempt in range(1, attempts + 1):
+        try:
+            request = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                content_type = response.headers.get("Content-Type", "").lower()
+                if "html" not in content_type and "xml" not in content_type:
+                    raise ValueError(f"محتوای دریافتی HTML نیست: {content_type or 'نامشخص'}")
+                charset = response.headers.get_content_charset() or "utf-8"
+                return response.read().decode(charset, errors="replace")
+        except Exception as error:
+            last_error = error
+            if attempt < attempts:
+                time.sleep(attempt * 2)
+    raise last_error
 
 
 def clean_text(value):
@@ -177,8 +187,8 @@ class PageParser(HTMLParser):
             self.anchor_depth -= 1
             if self.anchor_depth <= 0:
                 title = clean_text(" ".join(self.current_anchor["parts"]))
-                if title:
-                    self.links.append((self.current_anchor["href"], title))
+                # بعض سایت‌ها عنوان لینک را با تصویر/اسکریپت می‌سازند؛ خود لینک را هم نگه می‌داریم.
+                self.links.append((self.current_anchor["href"], title))
                 self.current_anchor = None
                 self.anchor_depth = 0
 
@@ -197,7 +207,7 @@ def looks_like_article_url(link):
 
 def looks_like_news_title(title, source_name):
     title = clean_text(title)
-    if len(title) < 18 or len(title) > 220:
+    if len(title) < 12 or len(title) > 220:
         return False
     if COUNT_ONLY.fullmatch(title):
         return False
@@ -205,9 +215,6 @@ def looks_like_news_title(title, source_name):
     if lowered in {"بیشتر", "ادامه مطلب", "مشاهده", "ورود", "ثبت نام", "ویدیو", "تماشای ویدیو"}:
         return False
     if re.search(r"(بیشتر|ادامه مطلب|مشاهده همه|ورود به سایت|ثبت.?نام)", title, re.I):
-        return False
-    # در سایت فوتبال ۱۱، این شرط از ورود مطالب عمومی/غیرفوتبالی جلوگیری می‌کند.
-    if source_name == "فوتبال ۱۱" and not FOOTBALL_TERMS.search(title):
         return False
     return True
 
@@ -250,10 +257,9 @@ def collect_source(source):
         link = normalize_url(raw_link, source["url"])
         if not allowed_url(link, source["domain"]):
             continue
-        if not looks_like_article_url(link):
+        if not looks_like_article_url(link) or link in seen:
             continue
-        if link in seen or not looks_like_news_title(anchor_title, source["name"]):
-            continue
+        # عنوان لینک صفحه اصلی ممکن است کوتاه/خالی باشد؛ عنوان واقعی را از صفحه خبر می‌خوانیم.
         seen.add(link)
         candidates.append((link, anchor_title))
         if len(candidates) >= MAX_CANDIDATES_PER_SOURCE:
@@ -261,13 +267,18 @@ def collect_source(source):
 
     articles = []
     seen_titles = set()
+    fetch_errors = []
+    rejected_titles = 0
     for link, anchor_title in candidates:
         try:
             page_title, description, image, published = extract_article_metadata(link, source)
             title = page_title or anchor_title
             if not looks_like_news_title(title, source["name"]):
+                rejected_titles += 1
                 continue
+            # فقط دو منبعی که محتوای عمومی هم دارند، با عنوان و توضیح بررسی می‌شوند.
             if source["name"] in ("فوتبال ۱۱", "سرپوش") and not FOOTBALL_TERMS.search(title + " " + description):
+                rejected_titles += 1
                 continue
             key = re.sub(r"\W+", "", title.lower())
             if key in seen_titles:
@@ -282,13 +293,20 @@ def collect_source(source):
                 "source_domain": source["domain"],
                 "published": published,
             })
-        except Exception:
-            # خرابی یک صفحه نباید کل منبع را از کار بیندازد.
-            continue
-        time.sleep(0.25)
+        except Exception as error:
+            if len(fetch_errors) < 4:
+                fetch_errors.append(f"{type(error).__name__}: {str(error)[:140]}")
+        time.sleep(0.2)
 
     if not articles:
-        raise ValueError("خبر معتبر پس از بررسی صفحه‌های خبر پیدا نشد")
+        details = (
+            f"لینک‌های کاندید: {len(candidates)}؛ "
+            f"عنوان‌های ردشده: {rejected_titles}؛ "
+            f"خطاهای دریافت صفحه: {len(fetch_errors)}"
+        )
+        if fetch_errors:
+            details += "؛ نمونه خطا: " + " | ".join(fetch_errors[:2])
+        raise ValueError("خبر معتبر پیدا نشد؛ " + details)
     return articles
 
 
@@ -355,10 +373,27 @@ def main():
         time.sleep(1)
 
     all_items = choose_items(collected, LIMIT)
+    previous_total = 0
+    if OUTPUT.exists():
+        try:
+            previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
+            previous_total = len(previous.get("news", []))
+        except Exception:
+            previous_total = 0
+
     if not all_items:
         report.append("هیچ خبر معتبری دریافت نشد؛ فایل قبلی حفظ شد.")
         write_report(report)
         raise SystemExit(1)
+
+    if previous_total >= MIN_NEWS_TO_REPLACE_EXISTING and len(all_items) < MIN_NEWS_TO_REPLACE_EXISTING:
+        report.append(
+            f"فقط {len(all_items)} خبر جدید جمع شد؛ کمتر از حداقل {MIN_NEWS_TO_REPLACE_EXISTING}. "
+            f"فایل قبلی با {previous_total} خبر حفظ شد."
+        )
+        write_report(report)
+        print(report[-1], flush=True)
+        return
 
     data = {
         "updated": datetime.now(timezone.utc).isoformat(),
