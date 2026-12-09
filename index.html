@@ -279,6 +279,27 @@ th,td{border-bottom-color:#e8edf5}
 button,select,input{font-weight:800}
 @media(max-width:640px){header{padding:18px 16px}.brand{font-size:25px}nav{gap:6px;padding:10px 12px}nav button{padding:8px 10px;font-size:13px}main{margin:18px auto}.hero{padding:22px 18px;border-radius:18px}.hero:after{font-size:90px;left:8px;bottom:-28px}}
 
+
+/* Football 99 signature page transition */
+.f99-transition{
+ position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
+ pointer-events:none;opacity:0;visibility:hidden;
+ background:linear-gradient(135deg,rgba(5,24,49,.94),rgba(12,82,151,.91));
+ clip-path:circle(0% at 50% 50%);
+}
+.f99-transition.is-active{visibility:visible;animation:f99-field-reveal .58s cubic-bezier(.2,.75,.25,1) both}
+.f99-transition .f99-transition-inner{display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;text-shadow:0 2px 12px #001a38;transform:translateY(12px);opacity:0}
+.f99-transition.is-active .f99-transition-inner{animation:f99-mark-in .42s .08s ease-out both}
+.f99-transition .f99-ball{font-size:clamp(48px,10vw,76px);line-height:1;filter:drop-shadow(0 8px 12px #00152d80);animation:f99-ball-roll .52s cubic-bezier(.2,.7,.25,1) both}
+.f99-transition strong{font:900 20px Tahoma,Arial,sans-serif;letter-spacing:1px}
+.f99-transition small{font:700 12px Tahoma,Arial,sans-serif;color:#d9edff}
+.page.f99-page-enter{animation:f99-page-enter .32s ease-out both}
+@keyframes f99-field-reveal{0%{opacity:0;clip-path:circle(0% at 50% 50%)}12%{opacity:1}55%{clip-path:circle(78% at 50% 50%)}100%{opacity:0;visibility:hidden;clip-path:circle(120% at 50% 50%)}}
+@keyframes f99-ball-roll{0%{transform:translateX(-48px) rotate(-160deg) scale(.72)}65%{transform:translateX(8px) rotate(170deg) scale(1.08)}100%{transform:translateX(0) rotate(360deg) scale(1)}}
+@keyframes f99-mark-in{to{opacity:1;transform:translateY(0)}}
+@keyframes f99-page-enter{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.f99-transition.is-active,.f99-transition.is-active .f99-transition-inner,.f99-transition .f99-ball,.page.f99-page-enter{animation:none!important}.f99-transition.is-active{opacity:0;visibility:hidden}}
+
 </style>
 </head>
 <body>
@@ -294,6 +315,9 @@ button,select,input{font-weight:800}
   <button type="button" data-page="news">اخبار</button>
   <button type="button" data-page="settings">تنظیمات</button>
 </nav>
+<div class="f99-transition" id="f99Transition" aria-hidden="true">
+ <div class="f99-transition-inner"><span class="f99-ball">⚽</span><strong>FOOTBALL 99</strong><small>بازی ادامه دارد...</small></div>
+</div>
 
 <main>
 <section id="home" class="page">
@@ -966,12 +990,25 @@ async function loadNews(force=false){
 }
 $("refreshNews").addEventListener("click",()=>loadNews(true));
 
+let f99TransitionTimer = null;
 function showPage(pageId){
  const target = $(pageId);
  if(!target) return;
+ const current = document.querySelector(".page:not(.hidden)");
+ if(current && current.id === pageId) return;
+ const transition = $("f99Transition");
+ if(transition){
+  clearTimeout(f99TransitionTimer);
+  transition.classList.remove("is-active");
+  void transition.offsetWidth;
+  transition.classList.add("is-active");
+  f99TransitionTimer = setTimeout(()=>transition.classList.remove("is-active"),620);
+ }
  document.querySelectorAll(".page").forEach(section=>{
   section.classList.toggle("hidden",section.id !== pageId);
+  section.classList.remove("f99-page-enter");
  });
+ target.classList.add("f99-page-enter");
  document.querySelectorAll("#mainNav button").forEach(button=>{
   button.classList.toggle("active",button.dataset.page === pageId);
  });
