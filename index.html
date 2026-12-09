@@ -45,6 +45,87 @@ td.team{text-align:right;font-weight:700}td.team img{width:24px;height:24px;obje
 footer{text-align:center;padding:26px 16px;color:var(--muted);border-top:1px solid var(--line);margin-top:40px;font-size:13px}
 a{color:var(--cyan)}
 @media(max-width:600px){header{padding:18px 16px}.brand{font-size:25px}nav{position:static}main{margin-top:16px}.hero{padding:20px}}
+
+/* FOOTBALL 99 — White & Blue Professional Refresh */
+:root{
+ --bg:#f3f7fc;--panel:#ffffff;--panel2:#eef5ff;--line:#dce7f4;
+ --text:#142b49;--muted:#667b95;--blue:#1266d6;--cyan:#2a8cff;--gold:#e4a52d;
+ --shadow:0 10px 28px rgba(24,62,110,.08);
+}
+html{scroll-behavior:smooth}
+body{background:linear-gradient(180deg,#f7faff 0%,#edf4fc 100%);color:var(--text);font-family:Tahoma,Arial,sans-serif;font-size:15px;line-height:1.85}
+header{
+ position:relative;padding:20px max(18px,calc((100% - 1180px)/2));
+ background:linear-gradient(115deg,#082d61 0%,#0d58ad 58%,#1678df 100%);
+ color:#fff;border:0;box-shadow:0 5px 22px rgba(8,45,97,.16)
+}
+.brand{font-family:Tahoma,Arial,sans-serif;font-size:30px;line-height:1.5;letter-spacing:-1px;color:#fff}
+.brand span{color:#bfe2ff}
+.tag{color:#d7eaff;font-size:13px}
+header .pill{background:rgba(255,255,255,.13);color:#fff;border:1px solid rgba(255,255,255,.28);padding:6px 13px}
+nav{
+ padding:10px max(18px,calc((100% - 1180px)/2));gap:7px;
+ background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);
+ box-shadow:0 4px 16px rgba(20,55,95,.05);backdrop-filter:blur(12px)
+}
+nav button,.tab{background:#f1f6fd;color:#315273;border:1px solid #dce8f6;padding:9px 16px;border-radius:11px;transition:.18s ease}
+nav button:hover,.tab:hover{background:#e5f0ff;border-color:#a9cbf4;transform:translateY(-1px)}
+nav button.active,.tab.active{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 5px 13px rgba(18,102,214,.2)}
+main{max-width:1180px;margin:28px auto;padding:0 18px}
+.hero{
+ padding:32px;border:1px solid #d9e8fa;border-radius:22px;
+ background:linear-gradient(120deg,#fff 0%,#edf5ff 100%);
+ box-shadow:var(--shadow);margin-bottom:20px;position:relative;overflow:hidden
+}
+.hero:after{content:"";position:absolute;left:-42px;bottom:-75px;width:190px;height:190px;border-radius:50%;border:28px solid rgba(30,119,220,.07);pointer-events:none}
+.hero h1,.hero h2{color:#123d70}
+.hero p{color:#637b98}
+.grid{gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease}
+.card h2,.card h3{color:#183d68}
+.card:hover{box-shadow:0 13px 30px rgba(24,62,110,.11)}
+.muted{color:var(--muted)}
+.section-title{margin:28px 0 15px}
+.section-title h2{color:#143d6c}
+select,input[type="search"]{background:#fff;color:#173653;border:1px solid #d5e2f1;border-radius:11px;padding:10px 13px;box-shadow:0 2px 6px rgba(20,55,95,.03)}
+select:focus,input:focus{outline:none;border-color:#65a6ed;box-shadow:0 0 0 3px rgba(35,125,220,.12)}
+.team-directory-button,.team-item{background:#f5f9ff;color:#21476f;border:1px solid #dce8f6;border-radius:12px}
+.team-directory-button:hover{background:#eaf3ff;border-color:#9fc4ef}
+.table-wrap{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+table{min-width:680px}
+th,td{border-bottom:1px solid #e8eef6;padding:12px 10px}
+th{background:#eaf3ff;color:#214d7d}
+tbody tr:nth-child(even){background:#f8fbff}
+tbody tr:hover{background:#edf5ff}
+td.team button{background:transparent;border:0;color:#155db1;font:inherit;cursor:pointer}
+td.team button:hover{text-decoration:underline}
+.pos{color:#1266d6}
+.notice{border:1px solid #f0d99f;background:#fff9e9;color:#795714;padding:13px 16px;border-radius:12px}
+.pill{background:#e8f3ff;color:#155aa5;border:1px solid #c8e0fb}
+.actions button{background:#edf5ff;border:1px solid #d2e3f7;color:#175ba3;padding:8px 13px;border-radius:10px;cursor:pointer}
+.actions button:hover{background:#dcecff}
+.actions button:disabled{opacity:.55;cursor:not-allowed}
+a{color:#1266d6}
+footer{background:#fff;color:#71849a;border-top:1px solid var(--line);margin-top:48px}
+#f99-team-profile{margin-top:20px}
+#matchesList .card,#newsList .card{border-top:3px solid #267bd4}
+#matchesList .card strong{color:#1266d6!important}
+#newsList a{font-weight:700;text-decoration:none}
+#newsList a:hover{text-decoration:underline}
+@media(max-width:700px){
+ header{padding:17px 16px}
+ .brand{font-size:25px}
+ nav{position:sticky;top:0;overflow-x:auto;flex-wrap:nowrap;padding:9px 12px}
+ nav button{white-space:nowrap;flex:0 0 auto;padding:8px 12px}
+ main{margin-top:17px;padding:0 12px}
+ .hero{padding:22px}
+ .card{padding:15px}
+ .section-title{align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
+}
+
 </style>
 </head>
 <body>
