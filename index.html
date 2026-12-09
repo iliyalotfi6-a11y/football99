@@ -517,6 +517,17 @@ button,select,input{font-weight:800}
  .f99-transition.is-active{animation:none!important;visibility:hidden!important;opacity:0!important}
  .f99-transition.is-active *{animation:none!important}
 }
+.f99-animation-preference{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.f99-preference-copy h3{margin:0 0 4px;color:#143d6c}
+.f99-preference-copy p{margin:0 0 8px;font-size:13px}
+.f99-switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none;white-space:nowrap}
+.f99-switch input{position:absolute;width:1px;height:1px;opacity:0}
+.f99-switch-track{width:48px;height:27px;border-radius:20px;background:#aebed0;border:1px solid #91a6bd;position:relative;transition:background .2s ease,border-color .2s ease;flex:none}
+.f99-switch-track:after{content:"";position:absolute;top:3px;right:3px;width:19px;height:19px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #17365340;transition:transform .2s ease}
+.f99-switch input:checked+.f99-switch-track{background:#1266d6;border-color:#1266d6}
+.f99-switch input:checked+.f99-switch-track:after{transform:translateX(-21px)}
+.f99-switch input:focus-visible+.f99-switch-track{outline:3px solid #65a6ed88;outline-offset:3px}
+.f99-switch-label{font-size:13px;font-weight:700;color:#315273}
 
 </style>
 </head>
@@ -544,6 +555,18 @@ button,select,input{font-weight:800}
   <div class="hero"><h1>به فوتبال ۹۹ خوش آمدی ⚽</h1><p>مرکز دنبال‌کردن لیگ‌ها و تیم‌های فوتبال ایران و جهان.</p></div>
   <div class="grid">
     <div class="card"><h3>۸ رقابت</h3><div class="muted">لیگ برتر ایران، پنج لیگ معتبر اروپایی و لیگ قهرمانان اروپا</div></div>
+    <div class="card f99-animation-preference">
+      <div class="f99-preference-copy">
+        <h3>انیمیشن جابه‌جایی بین بخش‌ها</h3>
+        <p class="muted">نمایش انیمیشن توپ و ورود سینمایی هنگام رفتن به بخش‌های سایت.</p>
+        <span id="animationPreferenceStatus" class="pill" aria-live="polite">روشن</span>
+      </div>
+      <label class="f99-switch" for="animationToggle">
+        <input id="animationToggle" type="checkbox" checked aria-label="فعال یا غیرفعال کردن انیمیشن">
+        <span class="f99-switch-track" aria-hidden="true"></span>
+        <span class="f99-switch-label">فعال</span>
+      </label>
+    </div>
   </div>
   <div class="notice">برای جلوگیری از نمایش آمار ساختگی، تا زمان قرارگرفتن داده‌های کامل جدول، ستون‌های آماری با خط تیره نمایش داده می‌شوند.</div>
 </section>
@@ -1212,6 +1235,24 @@ $("refreshNews").addEventListener("click",()=>loadNews(true));
 
 let f99TransitionTimer = null;
 let f99PendingPage = null;
+const F99_ANIMATION_STORAGE_KEY = "football99_transition_animation_enabled";
+function readF99AnimationPreference(){
+ try{
+  const saved = localStorage.getItem(F99_ANIMATION_STORAGE_KEY);
+  return saved === null ? true : saved === "true";
+ }catch(error){
+  return true;
+ }
+}
+let f99AnimationEnabled = readF99AnimationPreference();
+function syncF99AnimationControl(){
+ const toggle = $("animationToggle");
+ const status = $("animationPreferenceStatus");
+ if(toggle) toggle.checked = f99AnimationEnabled;
+ if(status) status.textContent = f99AnimationEnabled ? "روشن" : "خاموش";
+ const label = document.querySelector(".f99-switch-label");
+ if(label) label.textContent = f99AnimationEnabled ? "فعال" : "غیرفعال";
+}
 function revealPage(pageId){
  const target = $(pageId);
  if(!target) return;
@@ -1232,6 +1273,14 @@ function showPage(pageId){
  if(!target) return;
  const current = document.querySelector(".page:not(.hidden)");
  if(current && current.id === pageId && !f99PendingPage) return;
+ if(!f99AnimationEnabled){
+  clearTimeout(f99TransitionTimer);
+  f99PendingPage = null;
+  const inactiveTransition = $("f99Transition");
+  if(inactiveTransition) inactiveTransition.classList.remove("is-active");
+  revealPage(pageId);
+  return;
+ }
  const transition = $("f99Transition");
  if(!transition){ revealPage(pageId); return; }
  clearTimeout(f99TransitionTimer);
@@ -1266,6 +1315,20 @@ $("mainNav").addEventListener("click",event=>{
  const button = event.target.closest("button[data-page]");
  if(!button) return;
  showPage(button.dataset.page);
+});
+
+syncF99AnimationControl();
+$("animationToggle").addEventListener("change",event=>{
+ f99AnimationEnabled = event.target.checked;
+ try{ localStorage.setItem(F99_ANIMATION_STORAGE_KEY,String(f99AnimationEnabled)); }catch(error){}
+ syncF99AnimationControl();
+ if(!f99AnimationEnabled && f99PendingPage){
+  const destination = f99PendingPage;
+  clearTimeout(f99TransitionTimer);
+  f99PendingPage = null;
+  $("f99Transition").classList.remove("is-active");
+  revealPage(destination);
+ }
 });
 
 $("leagueSelect").addEventListener("change",renderLeague);
