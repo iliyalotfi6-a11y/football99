@@ -26,12 +26,19 @@ HEADERS = {
 }
 
 # واژه‌های کمکی برای حذف عنوان‌های نامرتبط و محتوای غیرخبری.
-FOOTBALL_TERMS = re.compile(
-    r"(فوتبال|فوتبالی|لیگ برتر|لیگ قهرمانان|جام حذفی|جام جهانی|بازیکن|مربی|سرمربی|"
-    r"دروازه.?بان|گلزن|گلزنی|نقل.?وانتقالات|تیم ملی|استقلال|پرسپولیس|سپاهان|تراکتور|"
+# ارتباط خبر فقط از روی عنوان سنجیده می‌شود؛ توضیحات صفحه ممکن است
+# شامل متن‌های عمومی سایت یا اخبار ورزشی نامرتبط باشد.
+FOOTBALL_TITLE_TERMS = re.compile(
+    r"(فوتبال|فوتبالی|لیگ برتر|لیگ قهرمانان|جام حذفی|جام جهانی|نقل.?وانتقالات|"
+    r"دروازه.?بان|گلزن|گلزنی|تیم ملی فوتبال|استقلال|پرسپولیس|سپاهان|تراکتور|"
     r"فولاد|ملوان|گل.?گهر|خیبر|نساجی|بارسلونا|رئال مادرید|منچستر|لیورپول|آرسنال|"
     r"بایرن|یوونتوس|پاری.?سن.?ژرمن|اینتر|میلان|چلسی|تاتنهام|اتلتیکو|دورتموند|"
-    r"football|soccer|league|champions league|cup|transfer|goalkeeper|goal|match|coach|player|fifa|uefa)", re.I
+    r"فیفا|یوفا|[^\w](?:fifa|uefa|football|soccer|champions league|transfer|goalkeeper|goal|match)[^\w])", re.I
+)
+NON_FOOTBALL_TITLE_TERMS = re.compile(
+    r"(والیبال|بسکتبال|کشتی|تنیس|فوتسال? زنان|هندبال|شنا|دوومیدانی|فرمول.?یک|"
+    r"بوکس|تکواندو|جودو|وزنه.?برداری|اسکی|پینگ.?پنگ|تنیس.?روی.?میز|"
+    r"volleyball|basketball|wrestling|tennis|formula.?1|boxing|handball)", re.I
 )
 
 NOISE_WORDS = re.compile(
@@ -284,8 +291,9 @@ def collect_source(source):
             if not looks_like_news_title(title, source["name"]):
                 rejected_titles += 1
                 continue
-            # هر سه منبع باید واقعاً خبر مرتبط با فوتبال داشته باشند.
-            if not FOOTBALL_TERMS.search(title + " " + description):
+            # عنوان به‌تنهایی باید نشانه روشن فوتبال داشته باشد؛ متن توضیحات
+            # برای تشخیص موضوع استفاده نمی‌شود تا اخبار سایر ورزش‌ها عبور نکنند.
+            if NON_FOOTBALL_TITLE_TERMS.search(title) or not FOOTBALL_TITLE_TERMS.search(title):
                 rejected_titles += 1
                 continue
             key = re.sub(r"\W+", "", title.lower())
