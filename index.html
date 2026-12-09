@@ -126,6 +126,27 @@ footer{background:#fff;color:#71849a;border-top:1px solid var(--line);margin-top
  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important}
 }
 
+
+/* Typography pass: one consistent, larger and heavier Persian-friendly font */
+*, *::before, *::after {
+  font-family: Tahoma, Arial, sans-serif !important;
+  font-weight: 700 !important;
+}
+body { font-size: 16px !important; line-height: 1.9 !important; }
+button, input, select, textarea, table, th, td, p, a, label, small, .tag, .muted {
+  font-size: 16px !important;
+}
+h1 { font-size: 30px !important; }
+h2 { font-size: 24px !important; }
+h3 { font-size: 20px !important; }
+.brand { font-size: 30px !important; }
+@media (max-width:700px) {
+  body { font-size: 16px !important; }
+  .brand { font-size: 27px !important; }
+  h1 { font-size: 26px !important; }
+  h2 { font-size: 22px !important; }
+}
+
 </style>
 </head>
 <body>
