@@ -343,6 +343,77 @@ button,select,input{font-weight:800}
  100%{opacity:1;filter:drop-shadow(0 0 24px #ffffffcc);transform:translate3d(0,0,0) scale(24) rotate(900deg)}
 }
 
+
+
+/* FINAL MOTION POLISH — smooth, continuous movement within the same 3.5s */
+.f99-transition.is-active{
+  animation:f99-overlay-out 3.5s linear both;
+  transform:translateZ(0);
+  backface-visibility:hidden;
+}
+.f99-transition.is-active .f99-player{
+  animation:f99-overhead 3.5s linear both;
+  will-change:transform;
+  backface-visibility:hidden;
+}
+.f99-transition.is-active .f99-player .kick-leg{
+  animation:f99-leg-swing 3.5s linear both;
+  will-change:transform;
+}
+.f99-transition.is-active .f99-ball-flight{
+  animation:f99-ball-arc 3.5s linear both;
+  will-change:transform,opacity,filter;
+  backface-visibility:hidden;
+}
+@keyframes f99-overlay-out{
+  0%,91%{opacity:1}
+  100%{opacity:0}
+}
+/* The player follows a continuous rising-and-falling arc while completing one flip. */
+@keyframes f99-overhead{
+  0%{transform:translate3d(0,0,0) rotate(0deg)}
+  10%{transform:translate3d(2px,-5px,0) rotate(-12deg)}
+  20%{transform:translate3d(5px,-17px,0) rotate(-38deg)}
+  30%{transform:translate3d(9px,-34px,0) rotate(-78deg)}
+  40%{transform:translate3d(13px,-50px,0) rotate(-125deg)}
+  50%{transform:translate3d(17px,-62px,0) rotate(-174deg)}
+  60%{transform:translate3d(19px,-62px,0) rotate(-222deg)}
+  70%{transform:translate3d(17px,-48px,0) rotate(-270deg)}
+  80%{transform:translate3d(11px,-27px,0) rotate(-310deg)}
+  90%{transform:translate3d(5px,-9px,0) rotate(-342deg)}
+  100%{transform:translate3d(0,0,0) rotate(-360deg)}
+}
+@keyframes f99-leg-swing{
+  0%,27%{transform:rotate(8deg)}
+  36%{transform:rotate(-8deg)}
+  45%{transform:rotate(-52deg)}
+  52%{transform:rotate(-112deg)}
+  58%{transform:rotate(-148deg)}
+  66%{transform:rotate(-124deg)}
+  76%{transform:rotate(-72deg)}
+  88%{transform:rotate(-18deg)}
+  100%{transform:rotate(8deg)}
+}
+/* Ball bends toward the viewer, accelerates gradually, then fills the screen. */
+@keyframes f99-ball-arc{
+  0%,10%{opacity:0;transform:translate3d(0,0,0) scale(.68) rotate(0deg)}
+  14%{opacity:1;transform:translate3d(1vw,-1vw,0) scale(.76) rotate(45deg)}
+  24%{opacity:1;transform:translate3d(5vw,-5vw,0) scale(.88) rotate(130deg)}
+  34%{opacity:1;transform:translate3d(10vw,-9vw,0) scale(1) rotate(225deg)}
+  44%{opacity:1;transform:translate3d(15vw,-12vw,0) scale(1.18) rotate(325deg)}
+  54%{opacity:1;transform:translate3d(20vw,-14vw,0) scale(1.48) rotate(430deg)}
+  64%{opacity:1;transform:translate3d(23vw,-13vw,0) scale(2.05) rotate(540deg)}
+  74%{opacity:1;transform:translate3d(19vw,-9vw,0) scale(3.35) rotate(650deg)}
+  84%{opacity:1;filter:drop-shadow(0 8px 14px #00152caa);transform:translate3d(10vw,-4vh,0) scale(7.5) rotate(765deg)}
+  92%{opacity:1;filter:drop-shadow(0 0 20px #ffffffbb);transform:translate3d(3vw,-1vh,0) scale(15) rotate(845deg)}
+  100%{opacity:1;filter:drop-shadow(0 0 24px #ffffffcc);transform:translate3d(0,0,0) scale(24) rotate(900deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .f99-transition.is-active{animation:none!important;opacity:1}
+ .f99-transition.is-active .f99-player,.f99-transition.is-active .f99-player .kick-leg,.f99-transition.is-active .f99-ball-flight{animation:none!important}
+ .f99-ball-flight{display:none!important}
+}
+
 </style>
 </head>
 <body>
