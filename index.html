@@ -345,67 +345,62 @@ button,select,input{font-weight:800}
 
 
 
-/* FINAL MOTION POLISH — smooth, continuous movement within the same 3.5s */
+/* FINAL SMOOTH MOTION — 3.5s, continuous arcs and eased keyframe segments */
 .f99-transition.is-active{
-  animation:f99-overlay-out 3.5s linear both;
-  transform:translateZ(0);
+  animation:f99-overlay-out 3.5s cubic-bezier(.65,0,.35,1) both;
+  transform:translate3d(0,0,0);
   backface-visibility:hidden;
 }
 .f99-transition.is-active .f99-player{
-  animation:f99-overhead 3.5s linear both;
+  animation:f99-overhead 3.5s cubic-bezier(.42,0,.58,1) both;
   will-change:transform;
   backface-visibility:hidden;
 }
 .f99-transition.is-active .f99-player .kick-leg{
-  animation:f99-leg-swing 3.5s linear both;
+  animation:f99-leg-swing 3.5s cubic-bezier(.42,0,.58,1) both;
   will-change:transform;
 }
 .f99-transition.is-active .f99-ball-flight{
-  animation:f99-ball-arc 3.5s linear both;
+  animation:f99-ball-arc 3.5s cubic-bezier(.22,.75,.25,1) both;
   will-change:transform,opacity,filter;
   backface-visibility:hidden;
 }
 @keyframes f99-overlay-out{
-  0%,91%{opacity:1}
+  0%,88%{opacity:1}
   100%{opacity:0}
 }
-/* The player follows a continuous rising-and-falling arc while completing one flip. */
+/* The player rises, rotates, then lands on one uninterrupted curved path. */
 @keyframes f99-overhead{
-  0%{transform:translate3d(0,0,0) rotate(0deg)}
-  10%{transform:translate3d(2px,-5px,0) rotate(-12deg)}
-  20%{transform:translate3d(5px,-17px,0) rotate(-38deg)}
-  30%{transform:translate3d(9px,-34px,0) rotate(-78deg)}
-  40%{transform:translate3d(13px,-50px,0) rotate(-125deg)}
-  50%{transform:translate3d(17px,-62px,0) rotate(-174deg)}
-  60%{transform:translate3d(19px,-62px,0) rotate(-222deg)}
-  70%{transform:translate3d(17px,-48px,0) rotate(-270deg)}
-  80%{transform:translate3d(11px,-27px,0) rotate(-310deg)}
-  90%{transform:translate3d(5px,-9px,0) rotate(-342deg)}
+  0%{transform:translate3d(0,0,0) rotate(0deg);animation-timing-function:cubic-bezier(.4,0,.7,.5)}
+  12%{transform:translate3d(2px,-7px,0) rotate(-17deg);animation-timing-function:cubic-bezier(.25,.7,.35,1)}
+  25%{transform:translate3d(6px,-25px,0) rotate(-52deg);animation-timing-function:cubic-bezier(.35,0,.65,1)}
+  40%{transform:translate3d(12px,-48px,0) rotate(-112deg);animation-timing-function:cubic-bezier(.35,0,.65,1)}
+  53%{transform:translate3d(17px,-63px,0) rotate(-174deg);animation-timing-function:cubic-bezier(.35,0,.65,1)}
+  66%{transform:translate3d(19px,-57px,0) rotate(-232deg);animation-timing-function:cubic-bezier(.35,0,.65,1)}
+  79%{transform:translate3d(13px,-31px,0) rotate(-294deg);animation-timing-function:cubic-bezier(.3,.1,.6,1)}
+  91%{transform:translate3d(5px,-8px,0) rotate(-342deg);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
   100%{transform:translate3d(0,0,0) rotate(-360deg)}
 }
 @keyframes f99-leg-swing{
-  0%,27%{transform:rotate(8deg)}
-  36%{transform:rotate(-8deg)}
-  45%{transform:rotate(-52deg)}
-  52%{transform:rotate(-112deg)}
-  58%{transform:rotate(-148deg)}
-  66%{transform:rotate(-124deg)}
-  76%{transform:rotate(-72deg)}
-  88%{transform:rotate(-18deg)}
+  0%,27%{transform:rotate(8deg);animation-timing-function:cubic-bezier(.4,0,.7,.5)}
+  39%{transform:rotate(-25deg);animation-timing-function:cubic-bezier(.25,.8,.3,1)}
+  52%{transform:rotate(-112deg);animation-timing-function:cubic-bezier(.3,0,.65,1)}
+  59%{transform:rotate(-148deg);animation-timing-function:cubic-bezier(.4,0,.7,1)}
+  70%{transform:rotate(-112deg);animation-timing-function:cubic-bezier(.3,.1,.6,1)}
+  84%{transform:rotate(-35deg);animation-timing-function:cubic-bezier(.2,.7,.3,1)}
   100%{transform:rotate(8deg)}
 }
-/* Ball bends toward the viewer, accelerates gradually, then fills the screen. */
+/* Ball curves toward the lens and accelerates as it approaches; it never enters the goal. */
 @keyframes f99-ball-arc{
-  0%,10%{opacity:0;transform:translate3d(0,0,0) scale(.68) rotate(0deg)}
-  14%{opacity:1;transform:translate3d(1vw,-1vw,0) scale(.76) rotate(45deg)}
-  24%{opacity:1;transform:translate3d(5vw,-5vw,0) scale(.88) rotate(130deg)}
-  34%{opacity:1;transform:translate3d(10vw,-9vw,0) scale(1) rotate(225deg)}
-  44%{opacity:1;transform:translate3d(15vw,-12vw,0) scale(1.18) rotate(325deg)}
-  54%{opacity:1;transform:translate3d(20vw,-14vw,0) scale(1.48) rotate(430deg)}
-  64%{opacity:1;transform:translate3d(23vw,-13vw,0) scale(2.05) rotate(540deg)}
-  74%{opacity:1;transform:translate3d(19vw,-9vw,0) scale(3.35) rotate(650deg)}
-  84%{opacity:1;filter:drop-shadow(0 8px 14px #00152caa);transform:translate3d(10vw,-4vh,0) scale(7.5) rotate(765deg)}
-  92%{opacity:1;filter:drop-shadow(0 0 20px #ffffffbb);transform:translate3d(3vw,-1vh,0) scale(15) rotate(845deg)}
+  0%,10%{opacity:0;transform:translate3d(0,0,0) scale(.68) rotate(0deg);animation-timing-function:cubic-bezier(.3,0,.7,1)}
+  15%{opacity:1;transform:translate3d(1vw,-1vw,0) scale(.76) rotate(45deg);animation-timing-function:cubic-bezier(.2,.7,.25,1)}
+  27%{opacity:1;transform:translate3d(5vw,-5vw,0) scale(.88) rotate(130deg);animation-timing-function:cubic-bezier(.2,.7,.25,1)}
+  39%{opacity:1;transform:translate3d(10vw,-9vw,0) scale(1.02) rotate(225deg);animation-timing-function:cubic-bezier(.2,.75,.25,1)}
+  51%{opacity:1;transform:translate3d(16vw,-12vw,0) scale(1.22) rotate(330deg);animation-timing-function:cubic-bezier(.2,.8,.25,1)}
+  63%{opacity:1;transform:translate3d(22vw,-14vw,0) scale(1.75) rotate(455deg);animation-timing-function:cubic-bezier(.18,.8,.2,1)}
+  74%{opacity:1;transform:translate3d(23vw,-12vw,0) scale(2.8) rotate(585deg);animation-timing-function:cubic-bezier(.15,.8,.2,1)}
+  84%{opacity:1;filter:drop-shadow(0 8px 14px #00152caa);transform:translate3d(13vw,-5vh,0) scale(6.5) rotate(710deg);animation-timing-function:cubic-bezier(.12,.8,.18,1)}
+  93%{opacity:1;filter:drop-shadow(0 0 20px #ffffffbb);transform:translate3d(3vw,-1vh,0) scale(15) rotate(830deg);animation-timing-function:cubic-bezier(.15,.7,.2,1)}
   100%{opacity:1;filter:drop-shadow(0 0 24px #ffffffcc);transform:translate3d(0,0,0) scale(24) rotate(900deg)}
 }
 @media(prefers-reduced-motion:reduce){
