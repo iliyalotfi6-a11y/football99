@@ -280,25 +280,38 @@ button,select,input{font-weight:800}
 @media(max-width:640px){header{padding:18px 16px}.brand{font-size:25px}nav{gap:6px;padding:10px 12px}nav button{padding:8px 10px;font-size:13px}main{margin:18px auto}.hero{padding:22px 18px;border-radius:18px}.hero:after{font-size:90px;left:8px;bottom:-28px}}
 
 
-/* Football 99 signature page transition */
+/* Football 99 cinematic football transition */
 .f99-transition{
  position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
- pointer-events:none;opacity:0;visibility:hidden;
- background:linear-gradient(135deg,rgba(5,24,49,.94),rgba(12,82,151,.91));
- clip-path:circle(0% at 50% 50%);
+ pointer-events:none;opacity:0;visibility:hidden;overflow:hidden;
+ background:radial-gradient(ellipse at center,#1767a8 0%,#0b315d 58%,#04172f 100%);
 }
-.f99-transition.is-active{visibility:visible;animation:f99-field-reveal .58s cubic-bezier(.2,.75,.25,1) both}
-.f99-transition .f99-transition-inner{display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff;text-shadow:0 2px 12px #001a38;transform:translateY(12px);opacity:0}
-.f99-transition.is-active .f99-transition-inner{animation:f99-mark-in .42s .08s ease-out both}
-.f99-transition .f99-ball{font-size:clamp(48px,10vw,76px);line-height:1;filter:drop-shadow(0 8px 12px #00152d80);animation:f99-ball-roll .52s cubic-bezier(.2,.7,.25,1) both}
-.f99-transition strong{font:900 20px Tahoma,Arial,sans-serif;letter-spacing:1px}
-.f99-transition small{font:700 12px Tahoma,Arial,sans-serif;color:#d9edff}
+.f99-transition:before,.f99-transition:after{content:"";position:absolute;left:0;right:0;height:1px;background:#ffffff20}
+.f99-transition:before{top:22%}.f99-transition:after{bottom:22%}
+.f99-transition.is-active{visibility:visible;animation:f99-overlay-in .25s ease-out both}
+.f99-scene{position:absolute;width:min(760px,94vw);height:min(330px,58vw);min-height:220px;border:2px solid #ffffff80;border-radius:12px;box-shadow:inset 0 0 0 2px #ffffff18;}
+.f99-scene:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #ffffff55}
+.f99-center-circle{position:absolute;width:100px;height:100px;max-width:25vw;max-height:25vw;border:2px solid #ffffff55;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.f99-goal{position:absolute;right:-2px;top:31%;width:13%;height:38%;border:5px solid #fff;border-right:0;box-shadow:inset 0 0 0 1px #ffffff55;background:repeating-linear-gradient(90deg,transparent 0 12px,#ffffff35 13px 14px),repeating-linear-gradient(0deg,transparent 0 12px,#ffffff35 13px 14px)}
+.f99-player{position:absolute;left:18%;bottom:22%;width:66px;height:112px;transform-origin:50% 100%;animation:f99-kick .65s 0.62s ease-in-out both}
+.f99-player .head{position:absolute;top:0;left:23px;width:23px;height:23px;border-radius:50%;background:#f2c49b;border:3px solid #fff}
+.f99-player .body{position:absolute;top:26px;left:18px;width:34px;height:48px;border-radius:10px 10px 6px 6px;background:#f7fbff;border:2px solid #fff}
+.f99-player .leg{position:absolute;top:67px;left:27px;width:12px;height:48px;border-radius:8px;background:#f2c49b;transform-origin:top center}
+.f99-player .leg.back{left:40px;background:#d9eaff;transform:rotate(-12deg)}
+.f99-player .leg.kicking{transform:rotate(22deg);animation:f99-leg-kick .65s .62s ease-in-out both}
+.f99-ball-flight{position:absolute;left:27%;bottom:29%;font-size:clamp(25px,5vw,42px);line-height:1;opacity:0;animation:f99-shot 1.18s 1.12s cubic-bezier(.2,.72,.25,1) both}
+.f99-brand{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transform:translate(-50%,-35%) scale(.75);color:white;text-align:center;text-shadow:0 4px 18px #00142c;animation:f99-brand-in .65s 2.42s cubic-bezier(.2,.8,.2,1) both}
+.f99-brand strong{font:1000 clamp(30px,7vw,58px) Tahoma,Arial,sans-serif;letter-spacing:2px}
+.f99-brand small{font:800 14px Tahoma,Arial,sans-serif;color:#d9edff}
+@keyframes f99-overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes f99-kick{0%,55%{transform:rotate(0)}100%{transform:rotate(-7deg)}}
+@keyframes f99-leg-kick{0%,35%{transform:rotate(22deg)}75%{transform:rotate(-58deg)}100%{transform:rotate(-25deg)}}
+@keyframes f99-shot{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}70%{opacity:1;transform:translate(43vw,-10vw) rotate(650deg) scale(.8)}88%{opacity:1;transform:translate(51vw,-7vw) rotate(790deg) scale(.72)}100%{opacity:0;transform:translate(55vw,-7vw) rotate(900deg) scale(.6)}}
+@keyframes f99-brand-in{0%{opacity:0;transform:translate(-50%,-35%) scale(.75)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .page.f99-page-enter{animation:f99-page-enter .32s ease-out both}
-@keyframes f99-field-reveal{0%{opacity:0;clip-path:circle(0% at 50% 50%)}12%{opacity:1}55%{clip-path:circle(78% at 50% 50%)}100%{opacity:0;visibility:hidden;clip-path:circle(120% at 50% 50%)}}
-@keyframes f99-ball-roll{0%{transform:translateX(-48px) rotate(-160deg) scale(.72)}65%{transform:translateX(8px) rotate(170deg) scale(1.08)}100%{transform:translateX(0) rotate(360deg) scale(1)}}
-@keyframes f99-mark-in{to{opacity:1;transform:translateY(0)}}
 @keyframes f99-page-enter{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){.f99-transition.is-active,.f99-transition.is-active .f99-transition-inner,.f99-transition .f99-ball,.page.f99-page-enter{animation:none!important}.f99-transition.is-active{opacity:0;visibility:hidden}}
+@media(max-width:520px){.f99-player{left:10%;transform:scale(.82);transform-origin:bottom left}.f99-goal{width:17%}}
+@media(prefers-reduced-motion:reduce){.f99-transition.is-active{animation:none!important;opacity:1}.f99-player,.f99-ball-flight,.f99-brand{animation:none!important;opacity:1}.f99-ball-flight{display:none}.f99-brand{transform:translate(-50%,-50%)}}
 
 </style>
 </head>
@@ -316,7 +329,12 @@ button,select,input{font-weight:800}
   <button type="button" data-page="settings">تنظیمات</button>
 </nav>
 <div class="f99-transition" id="f99Transition" aria-hidden="true">
- <div class="f99-transition-inner"><span class="f99-ball">⚽</span><strong>FOOTBALL 99</strong><small>بازی ادامه دارد...</small></div>
+ <div class="f99-scene" aria-hidden="true">
+  <div class="f99-center-circle"></div><div class="f99-goal"></div>
+  <div class="f99-player"><span class="head"></span><span class="body"></span><span class="leg back"></span><span class="leg kicking"></span></div>
+  <span class="f99-ball-flight">⚽</span>
+ </div>
+ <div class="f99-brand"><strong>FOOTBALL 99</strong><small>فوتبال، فراتر از یک بازی</small></div>
 </div>
 
 <main>
@@ -1002,7 +1020,7 @@ function showPage(pageId){
   transition.classList.remove("is-active");
   void transition.offsetWidth;
   transition.classList.add("is-active");
-  f99TransitionTimer = setTimeout(()=>transition.classList.remove("is-active"),620);
+  f99TransitionTimer = setTimeout(()=>transition.classList.remove("is-active"),3300);
  }
  document.querySelectorAll(".page").forEach(section=>{
   section.classList.toggle("hidden",section.id !== pageId);
