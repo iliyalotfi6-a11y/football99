@@ -3138,6 +3138,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Rayo Vallecano",
+                "away": "Athletic Club",
+                "homeScore": "0",
+                "awayScore": "5",
+                "date": "2026-12-09T19:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
                 "home": "Athletic Club",
                 "away": "Real Madrid",
                 "homeScore": "1",
@@ -3855,6 +3864,15 @@
           "players": [],
           "matches": {
             "recent": [
+              {
+                "home": "Rayo Vallecano",
+                "away": "Athletic Club",
+                "homeScore": "0",
+                "awayScore": "5",
+                "date": "2026-12-09T19:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
               {
                 "home": "Rayo Vallecano",
                 "away": "Levante",
@@ -18914,17 +18932,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "Arsenal",
-                "away": "Real Madrid",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "sources": [
@@ -19317,17 +19325,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "PSV Eindhoven",
-                "away": "Atletico Madrid",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "sources": [
@@ -19858,17 +19856,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "RC Lens",
-                "away": "FK Bodo/Glimt",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "uefa_squad_snapshot",
@@ -20016,17 +20004,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "Borussia Dortmund",
-                "away": "Inter Milan",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "uefa_squad_snapshot",
@@ -20374,7 +20352,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Real Betis",
+                "away": "Como",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-09T17:45:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -20544,17 +20532,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "LASK Linz",
-                "away": "Fenerbahce",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "uefa_squad_snapshot",
@@ -21150,17 +21128,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "Borussia Dortmund",
-                "away": "Inter Milan",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterNote": "ترکیب داخلی باشگاه برای فصل ۲۰۲۶/۲۷؛ الزاماً با فهرست ثبت‌شده در UEFA یکسان نیست.",
@@ -21321,17 +21289,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "LASK Linz",
-                "away": "Fenerbahce",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "uefa_squad_snapshot",
@@ -21631,17 +21589,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "RC Lens",
-                "away": "FK Bodo/Glimt",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "domestic_roster_snapshot",
@@ -21771,17 +21719,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "VfB Stuttgart",
-                "away": "LOSC Lille",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "domestic_roster_snapshot",
@@ -21955,17 +21893,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "Liverpool",
-                "away": "FC Porto",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "sources": [
@@ -22846,17 +22774,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "Liverpool",
-                "away": "FC Porto",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "uefa_squad_snapshot",
@@ -23097,17 +23015,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "PSV Eindhoven",
-                "away": "Atletico Madrid",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "uefa_squad_snapshot",
@@ -23347,7 +23255,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Real Betis",
+                "away": "Como",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-09T17:45:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -23529,17 +23447,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "Arsenal",
-                "away": "Real Madrid",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "sources": [
@@ -24895,17 +24803,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "VfB Stuttgart",
-                "away": "LOSC Lille",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "domestic_roster_snapshot",
