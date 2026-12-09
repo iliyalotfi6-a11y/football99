@@ -280,22 +280,31 @@ button,select,input{font-weight:800}
 @media(max-width:640px){header{padding:18px 16px}.brand{font-size:25px}nav{gap:6px;padding:10px 12px}nav button{padding:8px 10px;font-size:13px}main{margin:18px auto}.hero{padding:22px 18px;border-radius:18px}.hero:after{font-size:90px;left:8px;bottom:-28px}}
 
 
-/* Football 99 — 5.5-second overhead-kick transition */
+/* Football 99 — 3.5-second bicycle-kick camera transition */
 .f99-transition{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#247dbb 0%,#104675 48%,#04172f 100%)}
 .f99-transition:before,.f99-transition:after{content:"";position:absolute;left:0;right:0;height:1px;background:#ffffff20}.f99-transition:before{top:22%}.f99-transition:after{bottom:22%}
-.f99-transition.is-active{visibility:visible;animation:f99-overlay-in .22s ease-out both}
+.f99-transition.is-active{visibility:visible;animation:f99-overlay-out 3.5s ease-in both}
 .f99-scene{position:absolute;width:min(760px,94vw);height:min(330px,58vw);min-height:220px;border:2px solid #ffffff80;border-radius:12px;background:linear-gradient(180deg,#ffffff08 0%,#ffffff00 42%,#0a6b4b30 43%,#0a6b4b30 100%);box-shadow:inset 0 0 0 2px #ffffff20,0 18px 55px #00152c55}
 .f99-scene:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #ffffff55}.f99-scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;border-top:1px solid #ffffff50;background:repeating-linear-gradient(90deg,transparent 0 9.5%,#ffffff18 9.7% 9.9%,transparent 10.1% 20%)}
 .f99-center-circle{position:absolute;width:100px;height:100px;max-width:25vw;max-height:25vw;border:2px solid #ffffff55;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
 .f99-goal{position:absolute;right:-2px;top:31%;width:13%;height:38%;border:5px solid #fff;border-right:0;background:repeating-linear-gradient(90deg,transparent 0 10px,#ffffff48 11px 12px),repeating-linear-gradient(0deg,transparent 0 10px,#ffffff48 11px 12px);box-shadow:0 0 22px #ffffff25,inset 0 0 0 1px #ffffff66}
-.f99-player{position:absolute;left:17%;bottom:18%;width:116px;height:164px;transform-origin:50% 72%;filter:drop-shadow(0 8px 5px #00152c66)}.f99-transition.is-active .f99-player{animation:f99-overhead 5.5s cubic-bezier(.2,.72,.25,1) both}.f99-player svg{width:100%;height:100%;overflow:visible}.f99-player .kick-leg{transform-box:fill-box;transform-origin:10% 12%}.f99-transition.is-active .f99-player .kick-leg{animation:f99-leg-swing 5.5s ease-in-out both}
-.f99-ball-flight{position:absolute;left:29%;bottom:23%;font-size:clamp(25px,5vw,42px);line-height:1;opacity:0;transform-origin:center;filter:drop-shadow(0 5px 4px #00152c88);will-change:transform,opacity,filter}.f99-transition.is-active .f99-ball-flight{animation:f99-ball-arc 5.5s cubic-bezier(.18,.72,.22,1) both}
-.f99-brand{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transform:translate(-50%,-35%) scale(.75);color:white;text-align:center;text-shadow:0 4px 18px #00142c;}.f99-transition.is-active .f99-brand{animation:f99-brand-in 5.5s ease-out both}.f99-brand strong{font:1000 clamp(30px,7vw,58px) Tahoma,Arial,sans-serif;letter-spacing:3px;text-shadow:0 4px 22px #00142c,0 0 28px #66c8ff55}.f99-brand small{font:800 14px Tahoma,Arial,sans-serif;color:#d9edff;letter-spacing:.3px}
-@keyframes f99-overlay-in{from{opacity:0}to{opacity:1}}
-@keyframes f99-overhead{0%,12%{transform:translate(0,0) rotate(0)}25%{transform:translate(10px,-32px) rotate(-12deg)}42%{transform:translate(20px,-65px) rotate(-72deg)}54%{transform:translate(24px,-70px) rotate(-158deg)}68%{transform:translate(18px,-42px) rotate(-205deg)}84%,100%{transform:translate(0,0) rotate(-360deg)}}
-@keyframes f99-leg-swing{0%,35%{transform:rotate(8deg)}48%{transform:rotate(-82deg)}56%{transform:rotate(-148deg)}70%{transform:rotate(-65deg)}100%{transform:rotate(8deg)}}
-@keyframes f99-ball-arc{0%,12%{opacity:1;transform:translate(0,0) scale(.9) rotate(0)}30%{opacity:1;transform:translate(7vw,-9vw) scale(1) rotate(100deg)}43%{opacity:1;transform:translate(10vw,-10vw) scale(1) rotate(180deg)}52%{opacity:1;transform:translate(12vw,-11vw) scale(1) rotate(260deg)}72%{opacity:1;transform:translate(34vw,-7vw) scale(.78) rotate(520deg)}82%{opacity:1;transform:translate(32vw,-3vw) scale(1.35) rotate(620deg)}92%{opacity:1;filter:drop-shadow(0 8px 12px #00152caa);transform:translate(30vw,0) scale(7) rotate(760deg)}100%{opacity:0;filter:blur(3px);transform:translate(30vw,0) scale(15) rotate(820deg)}}
-@keyframes f99-brand-in{0%,75%{opacity:0;transform:translate(-50%,-35%) scale(.78)}86%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.f99-player{position:absolute;left:17%;bottom:18%;width:116px;height:164px;transform-origin:50% 72%;filter:drop-shadow(0 8px 5px #00152c66)}.f99-transition.is-active .f99-player{animation:f99-overhead 3.5s cubic-bezier(.2,.72,.25,1) both}.f99-player svg{width:100%;height:100%;overflow:visible}.f99-player .kick-leg{transform-box:fill-box;transform-origin:10% 12%}.f99-transition.is-active .f99-player .kick-leg{animation:f99-leg-swing 3.5s ease-in-out both}
+.f99-ball-flight{position:absolute;left:29%;bottom:23%;font-size:clamp(25px,5vw,42px);line-height:1;opacity:0;transform-origin:center;filter:drop-shadow(0 5px 4px #00152c88);will-change:transform,opacity,filter}.f99-transition.is-active .f99-ball-flight{animation:f99-ball-arc 3.5s cubic-bezier(.18,.72,.22,1) both}
+.f99-brand{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transform:translate(-50%,-35%) scale(.75);color:white;text-align:center;text-shadow:0 4px 18px #00142c;}.f99-transition.is-active .f99-brand{display:none}.f99-brand strong{font:1000 clamp(30px,7vw,58px) Tahoma,Arial,sans-serif;letter-spacing:3px;text-shadow:0 4px 22px #00142c,0 0 28px #66c8ff55}.f99-brand small{font:800 14px Tahoma,Arial,sans-serif;color:#d9edff;letter-spacing:.3px}
+@keyframes f99-overlay-out{0%,84%{opacity:1}100%{opacity:0}}
+@keyframes f99-overhead{0%,10%{transform:translate(0,0) rotate(0)}23%{transform:translate(10px,-32px) rotate(-12deg)}40%{transform:translate(20px,-65px) rotate(-72deg)}52%{transform:translate(24px,-70px) rotate(-158deg)}66%{transform:translate(18px,-42px) rotate(-205deg)}82%,100%{transform:translate(0,0) rotate(-360deg)}}
+@keyframes f99-leg-swing{0%,32%{transform:rotate(8deg)}45%{transform:rotate(-82deg)}53%{transform:rotate(-148deg)}68%{transform:rotate(-65deg)}100%{transform:rotate(8deg)}}
+/* توپ پس از برگردان، با مسیر منحنی مستقیماً به سمت دوربین می‌آید؛ وارد دروازه نمی‌شود. */
+@keyframes f99-ball-arc{
+ 0%,12%{opacity:0;transform:translate(0,0) scale(.75) rotate(0)}
+ 20%{opacity:1;transform:translate(2vw,-2vw) scale(.9) rotate(70deg)}
+ 38%{opacity:1;transform:translate(13vw,-13vw) scale(1.05) rotate(210deg)}
+ 54%{opacity:1;transform:translate(25vw,-17vw) scale(1.25) rotate(390deg)}
+ 68%{opacity:1;transform:translate(18vw,-12vw) scale(1.8) rotate(560deg)}
+ 82%{opacity:1;filter:drop-shadow(0 8px 14px #00152caa);transform:translate(0,-2vh) scale(7) rotate(760deg)}
+ 94%,100%{opacity:1;filter:drop-shadow(0 0 24px #ffffffcc);transform:translate(0,0) scale(24) rotate(900deg)}
+}
+@keyframes f99-brand-in{0%,100%{opacity:0}}
 .page.f99-page-enter{animation:f99-page-enter .32s ease-out both}@keyframes f99-page-enter{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:520px){.f99-player{left:8%;width:96px;height:142px}.f99-goal{width:17%}.f99-scene{height:64vw}}
 @media(prefers-reduced-motion:reduce){.f99-transition.is-active{animation:none!important;opacity:1}.f99-player,.f99-ball-flight,.f99-brand{animation:none!important}.f99-ball-flight{display:none}.f99-brand{opacity:1;transform:translate(-50%,-50%)}}
@@ -1010,37 +1019,10 @@ async function loadNews(force=false){
 $("refreshNews").addEventListener("click",()=>loadNews(true));
 
 let f99TransitionTimer = null;
-function showPage(pageId){
+let f99PendingPage = null;
+function revealPage(pageId){
  const target = $(pageId);
  if(!target) return;
- const current = document.querySelector(".page:not(.hidden)");
- if(current && current.id === pageId) return;
- const transition = $("f99Transition");
- if(transition){
-  clearTimeout(f99TransitionTimer);
-  /* Reset the overlay and every child animation before each navigation.
-     This prevents the first-play-only bug caused by animations starting on page load. */
-  transition.classList.remove("is-active");
-  const animatedParts = transition.querySelectorAll(".f99-player,.kick-leg,.f99-ball-flight,.f99-brand");
-  animatedParts.forEach(element=>{
-   element.style.animation = "none";
-   element.style.webkitAnimation = "none";
-  });
-  void transition.offsetWidth;
-  animatedParts.forEach(element=>{
-   element.style.removeProperty("animation");
-   element.style.removeProperty("-webkit-animation");
-  });
-  void transition.offsetWidth;
-  transition.classList.add("is-active");
-  f99TransitionTimer = setTimeout(()=>{
-   transition.classList.remove("is-active");
-   animatedParts.forEach(element=>{
-    element.style.removeProperty("animation");
-    element.style.removeProperty("-webkit-animation");
-   });
-  },5600);
- }
  document.querySelectorAll(".page").forEach(section=>{
   section.classList.toggle("hidden",section.id !== pageId);
   section.classList.remove("f99-page-enter");
@@ -1051,7 +1033,40 @@ function showPage(pageId){
  });
  if(pageId === "news") loadNews();
  if(pageId === "matches" && !matches.length) loadMatches();
- window.scrollTo({top:0,behavior:"smooth"});
+ window.scrollTo({top:0,behavior:"instant"});
+}
+function showPage(pageId){
+ const target = $(pageId);
+ if(!target) return;
+ const current = document.querySelector(".page:not(.hidden)");
+ if(current && current.id === pageId && !f99PendingPage) return;
+ const transition = $("f99Transition");
+ if(!transition){ revealPage(pageId); return; }
+ clearTimeout(f99TransitionTimer);
+ f99PendingPage = pageId;
+ transition.classList.remove("is-active");
+ const animatedParts = transition.querySelectorAll(".f99-player,.kick-leg,.f99-ball-flight,.f99-brand");
+ animatedParts.forEach(element=>{
+  element.style.animation = "none";
+  element.style.webkitAnimation = "none";
+ });
+ void transition.offsetWidth;
+ animatedParts.forEach(element=>{
+  element.style.removeProperty("animation");
+  element.style.removeProperty("-webkit-animation");
+ });
+ void transition.offsetWidth;
+ transition.classList.add("is-active");
+ f99TransitionTimer = setTimeout(()=>{
+  const destination = f99PendingPage;
+  f99PendingPage = null;
+  transition.classList.remove("is-active");
+  animatedParts.forEach(element=>{
+   element.style.removeProperty("animation");
+   element.style.removeProperty("-webkit-animation");
+  });
+  if(destination) revealPage(destination);
+ },3500);
 }
 
 /* رویداد منو با روش delegation؛ کلیک روی هر دکمه منو را مدیریت می‌کند. */
