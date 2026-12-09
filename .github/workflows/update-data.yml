@@ -26,7 +26,48 @@ jobs:
 
       - name: Update football news
         run: |
-          python update_news.py || echo "News update failed; keeping existing news."
+          set +e
+
+          echo "================================"
+          echo "FOOTBALL 99 NEWS DIAGNOSTICS"
+          echo "================================"
+
+          echo "Working directory:"
+          pwd
+
+          echo "News script location:"
+          ls -l update_news.py
+
+          echo "News script SHA256:"
+          sha256sum update_news.py
+
+          echo "Checking script settings:"
+          grep -n "MAX_CANDIDATES_PER_SOURCE" update_news.py
+          grep -n "خبر معتبر" update_news.py
+
+          echo "Removing previous report..."
+          rm -f data/news-report.txt
+
+          echo "Starting news collector..."
+          python -u update_news.py
+
+          NEWS_STATUS=$?
+
+          echo "================================"
+          echo "NEWS COLLECTOR EXIT CODE: $NEWS_STATUS"
+          echo "================================"
+
+          echo "Latest news report:"
+          if [ -f data/news-report.txt ]; then
+            cat data/news-report.txt
+          else
+            echo "ERROR: News report was not created."
+          fi
+
+          if [ "$NEWS_STATUS" -ne 0 ]; then
+            echo "WARNING: News collection failed."
+            echo "Other update tasks will continue."
+          fi
 
       - name: Update team matches
         run: python update_team_matches.py
@@ -35,7 +76,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add data/
+
           if git diff --cached --quiet; then
             echo "No changes to save."
           else
