@@ -280,53 +280,25 @@ button,select,input{font-weight:800}
 @media(max-width:640px){header{padding:18px 16px}.brand{font-size:25px}nav{gap:6px;padding:10px 12px}nav button{padding:8px 10px;font-size:13px}main{margin:18px auto}.hero{padding:22px 18px;border-radius:18px}.hero:after{font-size:90px;left:8px;bottom:-28px}}
 
 
-/* Football 99 cinematic football transition */
-.f99-transition{
- position:fixed;inset:0;z-index:9999;display:grid;place-items:center;
- pointer-events:none;opacity:0;visibility:hidden;overflow:hidden;
- background:radial-gradient(ellipse at center,#1767a8 0%,#0b315d 58%,#04172f 100%);
-}
-.f99-transition:before,.f99-transition:after{content:"";position:absolute;left:0;right:0;height:1px;background:#ffffff20}
-.f99-transition:before{top:22%}.f99-transition:after{bottom:22%}
-.f99-transition.is-active{visibility:visible;animation:f99-overlay-in .25s ease-out both}
-.f99-scene{position:absolute;width:min(760px,94vw);height:min(330px,58vw);min-height:220px;border:2px solid #ffffff80;border-radius:12px;box-shadow:inset 0 0 0 2px #ffffff18;}
-.f99-scene:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #ffffff55}
+/* Football 99 — 5.5-second overhead-kick transition */
+.f99-transition{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;opacity:0;visibility:hidden;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#247dbb 0%,#104675 48%,#04172f 100%)}
+.f99-transition:before,.f99-transition:after{content:"";position:absolute;left:0;right:0;height:1px;background:#ffffff20}.f99-transition:before{top:22%}.f99-transition:after{bottom:22%}
+.f99-transition.is-active{visibility:visible;animation:f99-overlay-in .22s ease-out both}
+.f99-scene{position:absolute;width:min(760px,94vw);height:min(330px,58vw);min-height:220px;border:2px solid #ffffff80;border-radius:12px;background:linear-gradient(180deg,#ffffff08 0%,#ffffff00 42%,#0a6b4b30 43%,#0a6b4b30 100%);box-shadow:inset 0 0 0 2px #ffffff20,0 18px 55px #00152c55}
+.f99-scene:before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid #ffffff55}.f99-scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;border-top:1px solid #ffffff50;background:repeating-linear-gradient(90deg,transparent 0 9.5%,#ffffff18 9.7% 9.9%,transparent 10.1% 20%)}
 .f99-center-circle{position:absolute;width:100px;height:100px;max-width:25vw;max-height:25vw;border:2px solid #ffffff55;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
-.f99-goal{position:absolute;right:-2px;top:31%;width:13%;height:38%;border:5px solid #fff;border-right:0;box-shadow:inset 0 0 0 1px #ffffff55;background:repeating-linear-gradient(90deg,transparent 0 12px,#ffffff35 13px 14px),repeating-linear-gradient(0deg,transparent 0 12px,#ffffff35 13px 14px)}
- .f99-player{position:absolute;left:17%;bottom:18%;width:92px;height:150px;transform-origin:50% 72%;animation:f99-bicycle 1.35s .18s cubic-bezier(.2,.75,.25,1) both;filter:drop-shadow(0 8px 5px #00152c66)}
-.f99-player svg{width:100%;height:100%;overflow:visible}
-.f99-player .kick-leg{transform-box:fill-box;transform-origin:18% 5%;animation:f99-bicycle-leg 1.12s .28s cubic-bezier(.2,.8,.25,1) both}
-.f99-ball-flight{position:absolute;left:27%;bottom:32%;font-size:clamp(25px,5vw,42px);line-height:1;opacity:0;animation:f99-shot 1.05s 1.18s cubic-bezier(.18,.72,.22,1) both;filter:drop-shadow(0 5px 4px #00152c88)}
-.f99-brand{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transform:translate(-50%,-35%) scale(.75);color:white;text-align:center;text-shadow:0 4px 18px #00142c;animation:f99-brand-in .48s 2.18s cubic-bezier(.2,.8,.2,1) both}
-.f99-brand strong{font:1000 clamp(30px,7vw,58px) Tahoma,Arial,sans-serif;letter-spacing:2px}
-.f99-brand small{font:800 14px Tahoma,Arial,sans-serif;color:#d9edff}
+.f99-goal{position:absolute;right:-2px;top:31%;width:13%;height:38%;border:5px solid #fff;border-right:0;background:repeating-linear-gradient(90deg,transparent 0 10px,#ffffff48 11px 12px),repeating-linear-gradient(0deg,transparent 0 10px,#ffffff48 11px 12px);box-shadow:0 0 22px #ffffff25,inset 0 0 0 1px #ffffff66}
+.f99-player{position:absolute;left:17%;bottom:18%;width:116px;height:164px;transform-origin:50% 72%;animation:f99-overhead 5.5s cubic-bezier(.2,.72,.25,1) both;filter:drop-shadow(0 8px 5px #00152c66)}.f99-player svg{width:100%;height:100%;overflow:visible}.f99-player .kick-leg{transform-box:fill-box;transform-origin:10% 12%;animation:f99-leg-swing 5.5s ease-in-out both}
+.f99-ball-flight{position:absolute;left:29%;bottom:23%;font-size:clamp(25px,5vw,42px);line-height:1;opacity:0;animation:f99-ball-arc 5.5s cubic-bezier(.18,.72,.22,1) both;filter:drop-shadow(0 5px 4px #00152c88)}
+.f99-brand{position:absolute;left:50%;top:50%;display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;transform:translate(-50%,-35%) scale(.75);color:white;text-align:center;text-shadow:0 4px 18px #00142c;animation:f99-brand-in 5.5s ease-out both}.f99-brand strong{font:1000 clamp(30px,7vw,58px) Tahoma,Arial,sans-serif;letter-spacing:3px;text-shadow:0 4px 22px #00142c,0 0 28px #66c8ff55}.f99-brand small{font:800 14px Tahoma,Arial,sans-serif;color:#d9edff;letter-spacing:.3px}
 @keyframes f99-overlay-in{from{opacity:0}to{opacity:1}}
-@keyframes f99-bicycle{0%{transform:translate(0,0) rotate(0)}22%{transform:translate(8px,-24px) rotate(-24deg)}48%{transform:translate(19px,-43px) rotate(-82deg)}66%{transform:translate(21px,-34px) rotate(-64deg)}84%{transform:translate(8px,-13px) rotate(-20deg)}100%{transform:translate(0,0) rotate(0)}}
-@keyframes f99-bicycle-leg{0%,20%{transform:rotate(8deg)}43%{transform:rotate(-38deg)}60%{transform:rotate(-148deg)}76%{transform:rotate(-42deg)}100%{transform:rotate(8deg)}}
-@keyframes f99-shot{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}58%{opacity:1;transform:translate(36vw,-9vw) rotate(440deg) scale(.82)}83%{opacity:1;transform:translate(48vw,-5vw) rotate(650deg) scale(.7)}100%{opacity:0;transform:translate(49vw,-5vw) rotate(720deg) scale(.62)}}
-@keyframes f99-brand-in{0%{opacity:0;transform:translate(-50%,-35%) scale(.78)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
-.page.f99-page-enter{animation:f99-page-enter .32s ease-out both}
-@keyframes f99-page-enter{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:520px){.f99-player{left:10%;transform:scale(.82);transform-origin:bottom left}.f99-goal{width:17%}}
-@media(prefers-reduced-motion:reduce){.f99-transition.is-active{animation:none!important;opacity:1}.f99-player,.f99-ball-flight,.f99-brand{animation:none!important;opacity:1}.f99-ball-flight{display:none}.f99-brand{transform:translate(-50%,-50%)}}
-
-
-/* Professional player and stadium animation refinement */
-.f99-transition{background:radial-gradient(ellipse at 50% 42%,#247dbb 0%,#104675 48%,#04172f 100%)}
-.f99-scene{background:linear-gradient(180deg,#ffffff08 0%,#ffffff00 42%,#0a6b4b22 43%,#0a6b4b22 100%);box-shadow:inset 0 0 0 2px #ffffff20,0 18px 55px #00152c55}
-.f99-scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;border-top:1px solid #ffffff50;background:repeating-linear-gradient(90deg,transparent 0 9.5%,#ffffff18 9.7% 9.9%,transparent 10.1% 20%)}
-.f99-goal{border-width:5px;background-color:#ffffff0b;box-shadow:0 0 22px #ffffff25,inset 0 0 0 1px #ffffff66;background-image:repeating-linear-gradient(90deg,transparent 0 10px,#ffffff48 11px 12px),repeating-linear-gradient(0deg,transparent 0 10px,#ffffff48 11px 12px)}
-.f99-player svg{overflow:visible}
-.f99-player svg .shirt{fill:#f8fbff;stroke:#dcecff;stroke-width:2}
-.f99-player svg .blue-panel{fill:#1268c9}
-.f99-player svg .blue-stripe{stroke:#1268c9;stroke-width:7;stroke-linecap:round}
-.f99-player svg .shorts{fill:#123f80;stroke:#dcecff;stroke-width:1.5}
-.f99-player svg .sock-stripe{stroke:#1268c9;stroke-width:4}
-.f99-ball-flight{filter:drop-shadow(0 5px 4px #00152c88);text-shadow:0 0 10px #ffffff55}
-.f99-brand strong{letter-spacing:3px;text-shadow:0 4px 22px #00142c,0 0 28px #66c8ff55}
-.f99-brand small{letter-spacing:.3px}
-@media(max-width:520px){.f99-player{left:8%;width:82px;height:138px}.f99-scene{height:64vw}}
-
+@keyframes f99-overhead{0%,12%{transform:translate(0,0) rotate(0)}25%{transform:translate(10px,-32px) rotate(-12deg)}42%{transform:translate(20px,-65px) rotate(-72deg)}54%{transform:translate(24px,-70px) rotate(-158deg)}68%{transform:translate(18px,-42px) rotate(-205deg)}84%,100%{transform:translate(0,0) rotate(-360deg)}}
+@keyframes f99-leg-swing{0%,35%{transform:rotate(8deg)}48%{transform:rotate(-82deg)}56%{transform:rotate(-148deg)}70%{transform:rotate(-65deg)}100%{transform:rotate(8deg)}}
+@keyframes f99-ball-arc{0%,12%{opacity:1;transform:translate(0,0) scale(.9) rotate(0)}30%{opacity:1;transform:translate(7vw,-9vw) scale(1) rotate(100deg)}43%{opacity:1;transform:translate(10vw,-10vw) scale(1) rotate(180deg)}52%{opacity:1;transform:translate(12vw,-11vw) scale(1) rotate(260deg)}78%{opacity:1;transform:translate(49vw,-7vw) scale(.72) rotate(650deg)}86%,100%{opacity:0;transform:translate(51vw,-6vw) scale(.62) rotate(720deg)}}
+@keyframes f99-brand-in{0%,75%{opacity:0;transform:translate(-50%,-35%) scale(.78)}86%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.page.f99-page-enter{animation:f99-page-enter .32s ease-out both}@keyframes f99-page-enter{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:520px){.f99-player{left:8%;width:96px;height:142px}.f99-goal{width:17%}.f99-scene{height:64vw}}
+@media(prefers-reduced-motion:reduce){.f99-transition.is-active{animation:none!important;opacity:1}.f99-player,.f99-ball-flight,.f99-brand{animation:none!important}.f99-ball-flight{display:none}.f99-brand{opacity:1;transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body>
@@ -345,23 +317,20 @@ button,select,input{font-weight:800}
 <div class="f99-transition" id="f99Transition" aria-hidden="true">
  <div class="f99-scene" aria-hidden="true">
   <div class="f99-center-circle"></div><div class="f99-goal"></div>
-  <div class="f99-player" aria-label="بازیکن فوتبال با لباس سفید و آبی در حال زدن برگردان">
-   <svg viewBox="0 0 120 190" role="img" aria-hidden="true">
-    <circle cx="58" cy="22" r="16" fill="#d99a70" stroke="#fff" stroke-width="3"/>
-    <path d="M44 16 Q48 0 66 8 L74 18 Q59 13 44 20Z" fill="#17263c"/>
-    <path class="shirt" d="M43 43 Q58 35 75 46 L82 91 Q61 103 37 88Z"/>
-    <path class="blue-panel" d="M43 46 L52 43 L51 96 L38 89Z"/>
-    <path class="blue-stripe" d="M66 44 L69 96"/>
-    <path d="M43 49 L25 78 L15 105" fill="none" stroke="#d99a70" stroke-width="11" stroke-linecap="round"/>
-    <path d="M75 49 L91 75 L100 96" fill="none" stroke="#d99a70" stroke-width="11" stroke-linecap="round"/>
-    <path class="shorts" d="M39 88 L79 91 L83 112 L34 110Z"/>
-    <path d="M43 107 L37 145 L28 170" fill="none" stroke="#f8fbff" stroke-width="14" stroke-linecap="round"/>
-    <path class="sock-stripe" d="M35 151 L31 164"/>
-    <path class="kick-leg" d="M73 108 L86 137 L102 155" fill="none" stroke="#f8fbff" stroke-width="14" stroke-linecap="round"/>
-    <path class="sock-stripe" d="M94 143 L101 154"/>
-    <path d="M17 174 L34 174 L37 181 L12 181Z" fill="#f4f7fb" stroke="#fff" stroke-width="2"/>
-    <path d="M94 157 L108 151 L116 158 L101 167Z" fill="#f4f7fb" stroke="#fff" stroke-width="2"/>
-    <path d="M33 62 L78 62" stroke="#1c65ad" stroke-width="3"/>
+  <div class="f99-player" aria-label="بازیکن با لباس مرتب سفید و آبی که در هوا برگردان می‌زند">
+   <svg viewBox="0 0 140 190" role="img" aria-hidden="true">
+    <circle cx="69" cy="22" r="15" fill="#c98760" stroke="#f4d4bd" stroke-width="1.5"/>
+    <path d="M55 19 Q57 3 72 6 Q84 8 84 20 Q73 14 55 19Z" fill="#17263c"/>
+    <path d="M52 43 Q69 35 86 43 L99 83 Q72 96 40 83Z" fill="#f8fbff" stroke="#dcecff" stroke-width="2.5"/>
+    <path d="M57 42 L64 40 L67 91 L53 88Z M78 40 L85 43 L89 88 L76 91Z" fill="#1769c2"/>
+    <path d="M65 43 L76 43 L77 91 L66 91Z" fill="#ffffff"/>
+    <path d="M50 49 L37 74 L27 88 M88 49 L103 70 L111 84" fill="none" stroke="#c98760" stroke-width="10" stroke-linecap="round"/>
+    <path d="M40 82 Q70 91 99 82 L95 105 Q71 113 43 104Z" fill="#123f80" stroke="#dcecff" stroke-width="2"/>
+    <path d="M49 103 L39 132 L27 157" fill="none" stroke="#f8fbff" stroke-width="13" stroke-linecap="round"/>
+    <path d="M34 140 L29 153" stroke="#1769c2" stroke-width="4" stroke-linecap="round"/>
+    <path d="M18 157 L30 153 L39 160 L22 168Z" fill="#f7f9fc" stroke="#1769c2" stroke-width="2"/>
+    <g class="kick-leg"><path d="M87 102 L104 128 L119 148" fill="none" stroke="#f8fbff" stroke-width="13" stroke-linecap="round"/><path d="M109 135 L118 147" stroke="#1769c2" stroke-width="4" stroke-linecap="round"/><path d="M115 145 L130 142 L137 151 L122 158Z" fill="#f7f9fc" stroke="#1769c2" stroke-width="2"/></g>
+    <path d="M62 43 L77 43" stroke="#1769c2" stroke-width="2"/>
    </svg>
   </div>
   <span class="f99-ball-flight">⚽</span>
@@ -1052,7 +1021,7 @@ function showPage(pageId){
   transition.classList.remove("is-active");
   void transition.offsetWidth;
   transition.classList.add("is-active");
-  f99TransitionTimer = setTimeout(()=>transition.classList.remove("is-active"),3000);
+  f99TransitionTimer = setTimeout(()=>transition.classList.remove("is-active"),5500);
  }
  document.querySelectorAll(".page").forEach(section=>{
   section.classList.toggle("hidden",section.id !== pageId);
