@@ -3,7 +3,7 @@
   "competition_fa": "لیگ قهرمانان اروپا",
   "competition_slug": "uefa-champions-league",
   "competition_logo": "https://img.thesports.com/football/competition/631756c938574d2095e62448ec2e741b.png",
-  "updated": "2026-12-09T21:15:08.229923+00:00",
+  "updated": "2026-12-09T21:55:46.932182+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=uefa-champions-league",
   "teams": [
@@ -113,7 +113,7 @@
       "pts": 12,
       "promo_color": "#a2e76f",
       "promo_name": "Qualified",
-      "form": "WWWLW"
+      "form": "WWLWL"
     },
     {
       "pos": 7,
@@ -329,7 +329,7 @@
       "pts": 8,
       "promo_color": "#FC9B0A",
       "promo_name": "Play Offs",
-      "form": "DLDWW"
+      "form": "LDWWD"
     },
     {
       "pos": 19,
@@ -365,7 +365,7 @@
       "pts": 7,
       "promo_color": "#FC9B0A",
       "promo_name": "Play Offs",
-      "form": "WWDLL"
+      "form": "WDLLL"
     },
     {
       "pos": 21,
@@ -455,7 +455,7 @@
       "pts": 7,
       "promo_color": "",
       "promo_name": "",
-      "form": "LWLDW"
+      "form": "WLDWL"
     },
     {
       "pos": 26,
@@ -491,7 +491,7 @@
       "pts": 6,
       "promo_color": "",
       "promo_name": "",
-      "form": "LLWWL"
+      "form": "LWWLD"
     },
     {
       "pos": 28,
@@ -509,7 +509,7 @@
       "pts": 6,
       "promo_color": "",
       "promo_name": "",
-      "form": "LLLWW"
+      "form": "LLWWW"
     },
     {
       "pos": 29,
@@ -545,7 +545,7 @@
       "pts": 4,
       "promo_color": "",
       "promo_name": "",
-      "form": "LLLDW"
+      "form": "LLDWW"
     },
     {
       "pos": 31,
@@ -635,7 +635,7 @@
       "pts": 3,
       "promo_color": "",
       "promo_name": "",
-      "form": "WLLLL"
+      "form": "LLLLW"
     },
     {
       "pos": 36,

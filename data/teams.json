@@ -18931,7 +18931,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Arsenal",
+                "away": "Real Madrid",
+                "homeScore": "2",
+                "awayScore": "4",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -19324,7 +19334,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "PSV Eindhoven",
+                "away": "Atletico Madrid",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -19855,7 +19875,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "RC Lens",
+                "away": "FK Bodo/Glimt",
+                "homeScore": "4",
+                "awayScore": "0",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -20003,7 +20033,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Borussia Dortmund",
+                "away": "Inter Milan",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -20531,7 +20571,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "LASK Linz",
+                "away": "Fenerbahce",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -21127,7 +21177,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Borussia Dortmund",
+                "away": "Inter Milan",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -21288,7 +21348,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "LASK Linz",
+                "away": "Fenerbahce",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -21588,7 +21658,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "RC Lens",
+                "away": "FK Bodo/Glimt",
+                "homeScore": "4",
+                "awayScore": "0",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -21718,7 +21798,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "VfB Stuttgart",
+                "away": "LOSC Lille",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -21892,7 +21982,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Liverpool",
+                "away": "FC Porto",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -22773,7 +22873,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Liverpool",
+                "away": "FC Porto",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -23014,7 +23124,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "PSV Eindhoven",
+                "away": "Atletico Madrid",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -23446,7 +23566,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Arsenal",
+                "away": "Real Madrid",
+                "homeScore": "2",
+                "awayScore": "4",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -24802,7 +24932,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "VfB Stuttgart",
+                "away": "LOSC Lille",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
