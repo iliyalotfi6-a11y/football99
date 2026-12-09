@@ -3149,20 +3149,20 @@
             ],
             "upcoming": [
               {
-                "home": "Rayo Vallecano",
-                "away": "Athletic Club",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T19:00:00+00:00",
-                "status": "upcoming",
-                "competition": "Spanish La Liga"
-              },
-              {
                 "home": "RC Deportivo",
                 "away": "Athletic Club",
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2026-12-13T15:15:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Athletic Club",
+                "away": "Real Betis",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-21T20:00:00+00:00",
                 "status": "upcoming",
                 "competition": "Spanish La Liga"
               }
@@ -3867,20 +3867,20 @@
             ],
             "upcoming": [
               {
-                "home": "Rayo Vallecano",
-                "away": "Athletic Club",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T19:00:00+00:00",
-                "status": "upcoming",
-                "competition": "Spanish La Liga"
-              },
-              {
                 "home": "Villarreal CF",
                 "away": "Rayo Vallecano",
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2026-12-12T15:15:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Rayo Vallecano",
+                "away": "Malaga",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T13:00:00+00:00",
                 "status": "upcoming",
                 "competition": "Spanish La Liga"
               }
@@ -20375,17 +20375,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "Real Betis",
-                "away": "Como",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T17:45:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterNote": "ترکیب داخلی باشگاه برای فصل ۲۰۲۶/۲۷؛ الزاماً با فهرست ثبت‌شده در UEFA یکسان نیست.",
@@ -23358,17 +23348,7 @@
           ],
           "matches": {
             "recent": [],
-            "upcoming": [
-              {
-                "home": "Real Betis",
-                "away": "Como",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-09T17:45:00+00:00",
-                "status": "upcoming",
-                "competition": "UEFA Champions League"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "sources": [
@@ -24047,18 +24027,18 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": [
+            "recent": [
               {
                 "home": "Slovan Bratislava",
                 "away": "FC Shakhtar Donetsk",
-                "homeScore": null,
-                "awayScore": null,
+                "homeScore": "0",
+                "awayScore": "3",
                 "date": "2026-12-09T17:45:00+00:00",
-                "status": "upcoming",
+                "status": "finished",
                 "competition": "UEFA Champions League"
               }
-            ]
+            ],
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "uefa_squad_snapshot",
@@ -24436,18 +24416,18 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": [
+            "recent": [
               {
                 "home": "Slovan Bratislava",
                 "away": "FC Shakhtar Donetsk",
-                "homeScore": null,
-                "awayScore": null,
+                "homeScore": "0",
+                "awayScore": "3",
                 "date": "2026-12-09T17:45:00+00:00",
-                "status": "upcoming",
+                "status": "finished",
                 "competition": "UEFA Champions League"
               }
-            ]
+            ],
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "uefa_squad_snapshot",

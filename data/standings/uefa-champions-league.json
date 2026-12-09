@@ -3,7 +3,7 @@
   "competition_fa": "لیگ قهرمانان اروپا",
   "competition_slug": "uefa-champions-league",
   "competition_logo": "https://img.thesports.com/football/competition/631756c938574d2095e62448ec2e741b.png",
-  "updated": "2026-12-09T16:51:51.113713+00:00",
+  "updated": "2026-12-09T19:46:53.748197+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=uefa-champions-league",
   "teams": [
@@ -77,7 +77,7 @@
       "pts": 12,
       "promo_color": "#a2e76f",
       "promo_name": "Qualified",
-      "form": "WLWWW"
+      "form": "LWWWD"
     },
     {
       "pos": 5,
@@ -113,7 +113,7 @@
       "pts": 12,
       "promo_color": "#a2e76f",
       "promo_name": "Qualified",
-      "form": "WWWLW"
+      "form": "WWLWD"
     },
     {
       "pos": 7,
@@ -333,6 +333,24 @@
     },
     {
       "pos": 19,
+      "team": "FC Shakhtar Donetsk",
+      "team_logo": "https://img.thesports.com/football/team/141bcf6ab6d0bc7b8c67dc5eeb9f347d.png",
+      "team_slug": "fc-shakhtar-donetsk",
+      "team_url": "/football/team/fc-shakhtar-donetsk/",
+      "p": 6,
+      "w": 2,
+      "d": 1,
+      "l": 3,
+      "gf": 7,
+      "ga": 5,
+      "gd": 2,
+      "pts": 7,
+      "promo_color": "#FC9B0A",
+      "promo_name": "Play Offs",
+      "form": "WLLLW"
+    },
+    {
+      "pos": 20,
       "team": "VfB Stuttgart",
       "team_logo": "https://img.thesports.com/football/team/58d10af2e12e4ed18ee9de02c0c4235e.png",
       "team_slug": "vfb-stuttgart",
@@ -350,7 +368,7 @@
       "form": "WWDLL"
     },
     {
-      "pos": 20,
+      "pos": 21,
       "team": "Atletico Madrid",
       "team_logo": "https://img.thesports.com/football/team/10cc5b7340144b8eb8238166e64bd62f.png",
       "team_slug": "atletico-madrid",
@@ -368,7 +386,7 @@
       "form": "LWDLW"
     },
     {
-      "pos": 21,
+      "pos": 22,
       "team": "Viking",
       "team_logo": "https://img.thesports.com/football/team/b637f7ccc5e84fe4a4c3e822d2123333.png",
       "team_slug": "viking",
@@ -386,7 +404,7 @@
       "form": "DLWLW"
     },
     {
-      "pos": 22,
+      "pos": 23,
       "team": "Napoli",
       "team_logo": "https://img.thesports.com/football/team/9c738b85e092484ea03b3aab3fd68450.png",
       "team_slug": "napoli",
@@ -404,7 +422,7 @@
       "form": "LWLDW"
     },
     {
-      "pos": 23,
+      "pos": 24,
       "team": "RB Leipzig",
       "team_logo": "https://img.thesports.com/football/team/3a07a5889e62447bb427fbb7ae023619.png",
       "team_slug": "rb-leipzig",
@@ -422,7 +440,7 @@
       "form": "WLLWD"
     },
     {
-      "pos": 24,
+      "pos": 25,
       "team": "FK Bodo/Glimt",
       "team_logo": "https://img.thesports.com/football/team/a5d30c2b77c64d21bd369c2e91c14c49.png",
       "team_slug": "fk-bodoglimt",
@@ -435,12 +453,12 @@
       "ga": 9,
       "gd": -4,
       "pts": 7,
-      "promo_color": "#FC9B0A",
-      "promo_name": "Play Offs",
+      "promo_color": "",
+      "promo_name": "",
       "form": "LWLDW"
     },
     {
-      "pos": 25,
+      "pos": 26,
       "team": "AS Roma",
       "team_logo": "https://img.thesports.com/football/team/7a192686d30c1ad031d2fb605eaf2f2a.png",
       "team_slug": "as-roma",
@@ -458,7 +476,7 @@
       "form": "LWLDD"
     },
     {
-      "pos": 26,
+      "pos": 27,
       "team": "LASK Linz",
       "team_logo": "https://img.thesports.com/football/team/5d33f831f779428858138d28c9dd4480.png",
       "team_slug": "lask-linz",
@@ -476,7 +494,7 @@
       "form": "LLWWL"
     },
     {
-      "pos": 27,
+      "pos": 28,
       "team": "FC Porto",
       "team_logo": "https://img.thesports.com/football/team/83aa826e3c45d5047a8c917fb0b41a5e.png",
       "team_slug": "fc-porto",
@@ -492,24 +510,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "LLLWW"
-    },
-    {
-      "pos": 28,
-      "team": "FC Shakhtar Donetsk",
-      "team_logo": "https://img.thesports.com/football/team/141bcf6ab6d0bc7b8c67dc5eeb9f347d.png",
-      "team_slug": "fc-shakhtar-donetsk",
-      "team_url": "/football/team/fc-shakhtar-donetsk/",
-      "p": 5,
-      "w": 1,
-      "d": 1,
-      "l": 3,
-      "gf": 4,
-      "ga": 5,
-      "gd": -1,
-      "pts": 4,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "DWLLL"
     },
     {
       "pos": 29,
@@ -643,13 +643,13 @@
       "team_logo": "https://img.thesports.com/football/team/8e220a74791be9e0eb13507f0ce444db.png",
       "team_slug": "slovan-bratislava",
       "team_url": "/football/team/slovan-bratislava/",
-      "p": 5,
+      "p": 6,
       "w": 0,
       "d": 0,
-      "l": 5,
+      "l": 6,
       "gf": 1,
-      "ga": 19,
-      "gd": -18,
+      "ga": 22,
+      "gd": -21,
       "pts": 0,
       "promo_color": "",
       "promo_name": "",
