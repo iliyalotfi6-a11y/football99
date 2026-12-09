@@ -6,277 +6,358 @@ import urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, urldefrag
 
 OUTPUT = Path("data/news.json")
 REPORT = Path("data/news-report.txt")
+LIMIT = 60
+MAX_CANDIDATES_PER_SOURCE = 30
 
 SOURCES = [
-    {
-        "name": "ورزش سه",
-        "domain": "varzesh3.com",
-        "url": "https://www.varzesh3.com/",
-        "weight": 70
-    },
-    {
-        "name": "فوتبالی",
-        "domain": "footballi.net",
-        "url": "https://footballi.net/",
-        "weight": 10
-    },
-    {
-        "name": "طرفداری",
-        "domain": "tarafdari.com",
-        "url": "https://www.tarafdari.com/",
-        "weight": 10
-    },
-    {
-        "name": "فوتبال ۱۱",
-        "domain": "football11.net",
-        "url": "https://www.football11.net/",
-        "weight": 5
-    },
-    {
-        "name": "سرپوش",
-        "domain": "sarpoosh.com",
-        "url": "https://www.sarpoosh.com/",
-        "weight": 5
-    }
+    {"name": "ورزش سه", "domain": "varzesh3.com", "url": "https://www.varzesh3.com/", "weight": 70},
+    {"name": "فوتبالی", "domain": "footballi.net", "url": "https://footballi.net/", "weight": 10},
+    {"name": "طرفداری", "domain": "tarafdari.com", "url": "https://www.tarafdari.com/", "weight": 10},
+    {"name": "فوتبال ۱۱", "domain": "football11.net", "url": "https://www.football11.net/", "weight": 5},
+    {"name": "سرپوش", "domain": "sarpoosh.com", "url": "https://www.sarpoosh.com/", "weight": 5},
 ]
 
 HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 Chrome/120 Safari/537.36"
-    ),
-    "Accept": "text/html,application/xhtml+xml"
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "fa-IR,fa;q=0.9,en;q=0.7",
 }
 
+# واژه‌های کمکی برای حذف عنوان‌های نامرتبط و محتوای غیرخبری.
+FOOTBALL_TERMS = re.compile(
+    r"(فوتبال|فوتبالی|لیگ|جام|قهرمان|قهرمانی|بازیکن|مربی|سرمربی|دروازه.?بان|"
+    r"استقلال|پرسپولیس|سپاهان|تراکتور|بارسلونا|رئال|منچستر|لیورپول|آرسنال|"
+    r"بایرن|یوونتوس|پاری.?سن.?ژرمن|ایران|تیم ملی|ورزش|varzesh|football|soccer|"
+    r"league|champions|fc\b|fifa|uefa|transfer|goal|match|coach|player)", re.I
+)
 
-def fetch_page(url):
+NOISE_WORDS = re.compile(
+    r"\b(remove_red_eye|visibility|comment|chat_bubble|keyboard_arrow_left|"
+    r"keyboard_arrow_right|play_arrow|more_horiz|share)\b", re.I
+)
+COUNT_ONLY = re.compile(r"^\s*[\d۰-۹٠-٩,،+]+\s*$")
+
+
+def fetch_page(url, timeout=18):
     request = urllib.request.Request(url, headers=HEADERS)
-
-    with urllib.request.urlopen(request, timeout=25) as response:
-        content_type = response.headers.get("Content-Type", "")
-
-        if "text/html" not in content_type.lower():
-            raise ValueError("صفحه HTML دریافت نشد")
-
-        return response.read().decode(
-            response.headers.get_content_charset() or "utf-8",
-            errors="replace"
-        )
+    with urllib.request.urlopen(request, timeout=timeout) as response:
+        content_type = response.headers.get("Content-Type", "").lower()
+        if "html" not in content_type and "xml" not in content_type:
+            raise ValueError(f"محتوای دریافتی HTML نیست: {content_type or 'نامشخص'}")
+        charset = response.headers.get_content_charset() or "utf-8"
+        return response.read().decode(charset, errors="replace")
 
 
 def clean_text(value):
     value = html.unescape(value or "")
+    value = re.sub(r"<\s*br\s*/?>", " ", value, flags=re.I)
     value = re.sub(r"<[^>]+>", " ", value)
+    # شمارنده‌های کنار آیکون بازدید و دیدگاه را همراه خود آیکون حذف می‌کند.
+    counter = r"[\d۰-۹٠-٩,،]*"
+    value = re.sub(rf"{counter}\s*(?:remove_red_eye|visibility|comment|chat_bubble)\b\s*{counter}", " ", value, flags=re.I)
+    value = NOISE_WORDS.sub(" ", value)
+    value = re.sub(r"[\u200c\u200f\u202a-\u202e]", "", value)
     value = re.sub(r"\s+", " ", value)
-    return value.strip()
+    value = re.sub(r"\s+([،؛:,.!?؟])", r"\1", value)
+    return value.strip(" \t\r\n-–|•")
+
+
+def normalize_url(url, base):
+    url = urljoin(base, (url or "").strip())
+    url, _ = urldefrag(url)
+    return url
 
 
 def allowed_url(link, domain):
     try:
         parsed = urlparse(link)
         host = (parsed.hostname or "").lower()
-
-        return (
-            parsed.scheme in ("http", "https")
-            and (host == domain or host.endswith("." + domain))
-        )
+        return parsed.scheme in ("http", "https") and (host == domain or host.endswith("." + domain))
     except Exception:
         return False
 
 
-class ArticleParser(HTMLParser):
+def valid_image_url(url):
+    try:
+        parsed = urlparse(url)
+        return parsed.scheme in ("http", "https") and bool(parsed.hostname)
+    except Exception:
+        return False
+
+
+def parse_date(value):
+    value = (value or "").strip()
+    if not value:
+        return ""
+    # مقدار ISO یا RFC را تا حد امکان به ISO استاندارد تبدیل می‌کنیم.
+    try:
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).isoformat()
+    except Exception:
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+        dt = parsedate_to_datetime(value)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc).isoformat()
+    except Exception:
+        return ""
+
+
+class PageParser(HTMLParser):
+    """استخراج لینک‌ها و متادیتای صفحه بدون وابستگی به یک ساختار HTML خاص."""
     def __init__(self):
-        super().__init__()
+        super().__init__(convert_charrefs=True)
         self.links = []
-        self.current_link = None
-        self.current_text = []
         self.meta = {}
-        self.image = ""
+        self.current_anchor = None
+        self.anchor_depth = 0
+        self.skip_depth = 0
+        self.skip_tags = {"script", "style", "noscript", "svg"}
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        tag = tag.lower()
+        if tag in self.skip_tags:
+            self.skip_depth += 1
+            return
+        if self.skip_depth:
+            return
 
-        if tag.lower() == "meta":
-            key = (
-                attrs.get("property")
-                or attrs.get("name")
-                or ""
-            ).lower()
+        if tag == "meta":
+            key = (attrs.get("property") or attrs.get("name") or attrs.get("itemprop") or "").lower()
+            value = attrs.get("content") or ""
+            if key and value and key not in self.meta:
+                self.meta[key] = value.strip()
 
-            value = attrs.get("content", "")
+        if tag == "time":
+            value = attrs.get("datetime") or attrs.get("content")
+            if value and "published" not in self.meta:
+                self.meta["published"] = value
 
-            if key and value:
-                self.meta[key] = value
+        if tag == "img":
+            src = (attrs.get("src") or attrs.get("data-src") or attrs.get("data-lazy-src") or
+                   attrs.get("data-original") or attrs.get("srcset") or "")
+            if src:
+                # در srcset اولین گزینه کافی است.
+                src = src.split(",")[0].strip().split(" ")[0]
+                self.images.append(src)
 
-        if tag.lower() == "img" and not self.image:
-            self.image = (
-                attrs.get("src")
-                or attrs.get("data-src")
-                or attrs.get("data-lazy-src")
-                or ""
-            )
-
-        if tag.lower() == "a":
+        if tag == "a":
             href = attrs.get("href", "")
-
             if href:
-                self.current_link = href
-                self.current_text = []
+                if self.current_anchor is not None:
+                    self.anchor_depth += 1
+                else:
+                    self.current_anchor = {"href": href, "parts": []}
+                    self.anchor_depth = 1
 
     def handle_data(self, data):
-        if self.current_link is not None:
-            self.current_text.append(data)
+        if self.skip_depth:
+            return
+        if self.current_anchor is not None:
+            self.current_anchor["parts"].append(data)
 
     def handle_endtag(self, tag):
-        if tag.lower() == "a" and self.current_link is not None:
-            title = clean_text(" ".join(self.current_text))
+        tag = tag.lower()
+        if tag in self.skip_tags and self.skip_depth:
+            self.skip_depth -= 1
+            return
+        if self.skip_depth:
+            return
+        if tag == "a" and self.current_anchor is not None:
+            self.anchor_depth -= 1
+            if self.anchor_depth <= 0:
+                title = clean_text(" ".join(self.current_anchor["parts"]))
+                if title:
+                    self.links.append((self.current_anchor["href"], title))
+                self.current_anchor = None
+                self.anchor_depth = 0
 
-            if title:
-                self.links.append((self.current_link, title))
 
-            self.current_link = None
-            self.current_text = []
+def looks_like_article_url(link):
+    parsed = urlparse(link)
+    path = (parsed.path or "").lower().strip("/")
+    if not path or path in {"news", "video", "videos", "teams", "team", "leagues", "league", "search", "login", "register"}:
+        return False
+    if re.search(r"/(tag|tags|category|categories|author|page|team|teams|club|clubs|league|leagues|competition|competitions|video|videos)(/|$)", "/" + path):
+        return False
+    if re.search(r"\.(jpg|jpeg|png|gif|webp|svg|pdf|css|js)$", path):
+        return False
+    return True
+
+
+def looks_like_news_title(title, source_name):
+    title = clean_text(title)
+    if len(title) < 18 or len(title) > 220:
+        return False
+    if COUNT_ONLY.fullmatch(title):
+        return False
+    lowered = title.lower()
+    if lowered in {"بیشتر", "ادامه مطلب", "مشاهده", "ورود", "ثبت نام", "ویدیو", "تماشای ویدیو"}:
+        return False
+    if re.search(r"(بیشتر|ادامه مطلب|مشاهده همه|ورود به سایت|ثبت.?نام)", title, re.I):
+        return False
+    # در سایت فوتبال ۱۱، این شرط از ورود مطالب عمومی/غیرفوتبالی جلوگیری می‌کند.
+    if source_name == "فوتبال ۱۱" and not FOOTBALL_TERMS.search(title):
+        return False
+    return True
+
+
+def extract_article_metadata(link, source):
+    page = fetch_page(link)
+    parser = PageParser()
+    parser.feed(page)
+    meta = parser.meta
+
+    title = clean_text(meta.get("og:title") or meta.get("twitter:title") or meta.get("title") or "")
+    description = clean_text(
+        meta.get("og:description") or meta.get("twitter:description") or
+        meta.get("description") or meta.get("description:summary") or ""
+    )
+    image = (meta.get("og:image") or meta.get("twitter:image") or meta.get("twitter:image:src") or "")
+    if not image and parser.images:
+        image = parser.images[0]
+    image = normalize_url(image, link) if image else ""
+
+    published = (
+        meta.get("article:published_time") or meta.get("datepublished") or
+        meta.get("datepublishedtime") or meta.get("publishdate") or
+        meta.get("pubdate") or meta.get("published") or meta.get("date") or ""
+    )
+    published = parse_date(published)
+
+    # از عنوان لینک صفحه اصلی فقط وقتی متادیتای صفحه خالی است استفاده می‌کنیم.
+    return title, description[:500], image if valid_image_url(image) else "", published
 
 
 def collect_source(source):
     page = fetch_page(source["url"])
-    parser = ArticleParser()
+    parser = PageParser()
     parser.feed(page)
 
-    description = (
-        parser.meta.get("og:description")
-        or parser.meta.get("description")
-        or ""
-    )
-
-    image = (
-        parser.meta.get("og:image")
-        or parser.image
-        or ""
-    )
-
-    image = urljoin(source["url"], image)
-
-    articles = []
+    candidates = []
     seen = set()
-
-    for raw_link, title in parser.links:
-        link = urljoin(source["url"], raw_link)
-
+    for raw_link, anchor_title in parser.links:
+        link = normalize_url(raw_link, source["url"])
         if not allowed_url(link, source["domain"]):
             continue
-
-        parsed = urlparse(link)
-
-        if parsed.path in ("", "/"):
+        if not looks_like_article_url(link):
             continue
-
-        if link in seen:
+        if link in seen or not looks_like_news_title(anchor_title, source["name"]):
             continue
-
-        if len(title) < 15 or len(title) > 250:
-            continue
-
-        if title.lower() in (
-            "بیشتر",
-            "ادامه مطلب",
-            "مشاهده",
-            "ورود",
-            "ثبت نام"
-        ):
-            continue
-
         seen.add(link)
-
-        articles.append({
-            "title": title,
-            "description": clean_text(description)[:350],
-            "image": image if allowed_url(image, source["domain"]) else "",
-            "link": link,
-            "source": source["name"],
-            "source_domain": source["domain"],
-            "published": "",
-        })
-
-        if len(articles) >= 100:
+        candidates.append((link, anchor_title))
+        if len(candidates) >= MAX_CANDIDATES_PER_SOURCE:
             break
 
-    if not articles:
-        raise ValueError("خبر قابل‌استخراج پیدا نشد")
+    articles = []
+    seen_titles = set()
+    for link, anchor_title in candidates:
+        try:
+            page_title, description, image, published = extract_article_metadata(link, source)
+            title = page_title or anchor_title
+            if not looks_like_news_title(title, source["name"]):
+                continue
+            if source["name"] in ("فوتبال ۱۱", "سرپوش") and not FOOTBALL_TERMS.search(title + " " + description):
+                continue
+            key = re.sub(r"\W+", "", title.lower())
+            if key in seen_titles:
+                continue
+            seen_titles.add(key)
+            articles.append({
+                "title": title[:220],
+                "description": description,
+                "image": image,
+                "link": link,
+                "source": source["name"],
+                "source_domain": source["domain"],
+                "published": published,
+            })
+        except Exception:
+            # خرابی یک صفحه نباید کل منبع را از کار بیندازد.
+            continue
+        time.sleep(0.25)
 
+    if not articles:
+        raise ValueError("خبر معتبر پس از بررسی صفحه‌های خبر پیدا نشد")
     return articles
 
 
 def choose_items(items, limit):
     selected = []
-    seen = set()
+    seen_links = set()
+    seen_titles = set()
 
     for source in SOURCES:
         source_items = items.get(source["name"], [])
+        quota = max(1, round(limit * source["weight"] / 100)) if source["weight"] else 0
+        added = 0
+        for item in source_items:
+            title_key = re.sub(r"\W+", "", item["title"].lower())
+            if item["link"] in seen_links or title_key in seen_titles:
+                continue
+            selected.append(item)
+            seen_links.add(item["link"])
+            seen_titles.add(title_key)
+            added += 1
+            if added >= quota:
+                break
 
-        quota = round(limit * source["weight"] / 100)
-
-        for item in source_items[:quota]:
-            if item["link"] not in seen:
-                selected.append(item)
-                seen.add(item["link"])
-
-    # اگر یک منبع خبر کافی نداشت، از منابع مجاز دیگر تکمیل می‌کنیم.
+    # اگر سهمیه منابع کامل نشد، از خبرهای معتبر باقی‌مانده تکمیل می‌شود.
     for source in SOURCES:
         for item in items.get(source["name"], []):
             if len(selected) >= limit:
                 break
+            title_key = re.sub(r"\W+", "", item["title"].lower())
+            if item["link"] in seen_links or title_key in seen_titles:
+                continue
+            selected.append(item)
+            seen_links.add(item["link"])
+            seen_titles.add(title_key)
+        if len(selected) >= limit:
+            break
 
-            if item["link"] not in seen:
-                selected.append(item)
-                seen.add(item["link"])
-
+    # خبرهای دارای تاریخ جدیدتر جلوتر نمایش داده می‌شوند؛ تاریخ خالی انتهای فهرست می‌ماند.
+    selected.sort(key=lambda item: item.get("published") or "", reverse=True)
     return selected[:limit]
+
+
+def write_report(lines):
+    REPORT.parent.mkdir(parents=True, exist_ok=True)
+    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def main():
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-
     report = []
     collected = {}
-
     print("شروع دریافت اخبار فوتبال ۹۹...", flush=True)
 
     for source in SOURCES:
         try:
             articles = collect_source(source)
             collected[source["name"]] = articles
-
-            message = (
-                f"OK: {source['name']} - "
-                f"{len(articles)} خبر"
-            )
-
+            message = f"OK: {source['name']} - {len(articles)} خبر معتبر"
         except Exception as error:
             collected[source["name"]] = []
-
-            message = (
-                f"ERROR: {source['name']} - {error}"
-            )
-
+            message = f"ERROR: {source['name']} - {type(error).__name__}: {error}"
         print(message, flush=True)
         report.append(message)
-        time.sleep(2)
+        time.sleep(1)
 
-    all_items = choose_items(collected, 60)
-
+    all_items = choose_items(collected, LIMIT)
     if not all_items:
-        report.append("هیچ خبری دریافت نشد؛ فایل قبلی حفظ شد.")
-
-        REPORT.write_text(
-            "\n".join(report),
-            encoding="utf-8"
-        )
-
+        report.append("هیچ خبر معتبری دریافت نشد؛ فایل قبلی حفظ شد.")
+        write_report(report)
         raise SystemExit(1)
 
     data = {
@@ -284,27 +365,15 @@ def main():
         "provider": "Football99 News Collector",
         "sources": [source["name"] for source in SOURCES],
         "total": len(all_items),
-        "news": all_items
+        "news": all_items,
     }
 
-    temporary = OUTPUT.with_suffix(".json.tmp")
-
-    temporary.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2),
-        encoding="utf-8"
-    )
-
+    temporary = OUTPUT.with_suffix(OUTPUT.suffix + ".tmp")
+    temporary.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     temporary.replace(OUTPUT)
 
-    report.append(
-        f"مجموع خبرهای ذخیره‌شده: {len(all_items)}"
-    )
-
-    REPORT.write_text(
-        "\n".join(report),
-        encoding="utf-8"
-    )
-
+    report.append(f"مجموع خبرهای ذخیره‌شده: {len(all_items)} از {LIMIT}")
+    write_report(report)
     print(report[-1], flush=True)
 
 
