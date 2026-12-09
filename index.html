@@ -116,8 +116,6 @@ footer{background:#fff;color:#71849a;border-top:1px solid var(--line);margin-top
 .live-matches-link .live-dot{width:10px;height:10px;border-radius:50%;background:#e53945;box-shadow:0 0 0 5px rgba(229,57,69,.12);flex:0 0 auto}
 .live-matches-link .live-link-arrow{font-size:22px;color:#1266d6}
 .live-matches-link[aria-pressed="true"]{background:linear-gradient(110deg,#e5f2ff,#f7fbff);border-color:#1266d6}
-#newsList a{font-weight:700;text-decoration:none}
-#newsList a:hover{text-decoration:underline}
 @media(max-width:700px){
  header{padding:17px 16px}
  .brand{font-size:25px}
@@ -242,8 +240,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #57b7ff;outline-offset:3p
 a{color:#1268d8}
 #matchesList .card,#newsList .card{border:1px solid var(--line);border-top:3px solid #2588df}
 #matchesList .card strong{color:#1268d8!important}
-#newsList a{text-decoration:none}
-#newsList a:hover{text-decoration:underline;color:#064c9e}
 footer{background:#071b35;color:#c5d5e8;border:0;margin-top:60px;padding-top:24px;padding-bottom:24px}
 #f99-team-profile{border-radius:22px}
 .hidden{display:none!important}
@@ -738,7 +734,7 @@ button,select,input{font-weight:800}
     <div><h2>آخرین اخبار فوتبال</h2><div class="muted" id="newsUpdated">هنوز خبری دریافت نشده است.</div></div>
     <div class="actions"><button id="refreshNews" type="button">↻ تازه‌سازی خبرها</button></div>
   </div>
-  <div class="notice">خبرهای فوتبال فقط از پنج رسانهٔ فوتبالی، ورزش سه، فوتبال ۱۱، سرپوش و طرفداری دریافت می‌شوند. برای خواندن متن کامل، وارد صفحهٔ خبر در رسانهٔ منتشرکننده شو.</div>
+  <div class="notice">خبرها از سه رسانهٔ انتخاب‌شده (فوتبالی، فوتبال ۱۱ و سرپوش) دریافت می‌شوند و در این بخش فقط عنوان، تصویر، خلاصه، نام رسانه و تاریخ انتشار نمایش داده می‌شود.</div>
   <div id="newsStatus" class="muted" aria-live="polite">برای دریافت خبرها وارد بخش اخبار شو.</div>
   <div id="newsList" class="grid"></div>
 </section>
@@ -764,7 +760,7 @@ button,select,input{font-weight:800}
 </section>
 </main>
 
-<footer>Football 99 · فوتبال ۹۹ · اخبار فقط از پنج رسانهٔ انتخاب‌شده دریافت می‌شوند. · <a href="https://sportscore.com/" rel="dofollow">Powered by SportScore</a></footer>
+<footer>Football 99 · فوتبال ۹۹ · اخبار فقط از سه رسانهٔ انتخاب‌شده دریافت می‌شوند. · <a href="https://sportscore.com/" rel="dofollow">Powered by SportScore</a></footer>
 
 <script>
 "use strict";
@@ -1349,57 +1345,68 @@ $("liveMatchesLink").addEventListener("click",event=>{
  $("matchesList").scrollIntoView({behavior:"smooth",block:"start"});
 });
 
-const NEWS_FEEDS=[
- // فوتبالی، ورزش سه، فوتبال 11 و طرفداری از جست‌وجوی محدودشده به دامنه همان رسانه دریافت می‌شوند.
- {name:"فوتبالی",url:"https://news.google.com/rss/search?q=site%3Afootballi.net&hl=fa&gl=IR&ceid=IR%3Afa"},
- {name:"ورزش سه",url:"https://news.google.com/rss/search?q=site%3Avarzesh3.ir+OR+site%3Avarzesh3.com&hl=fa&gl=IR&ceid=IR%3Afa"},
- {name:"فوتبال 11",url:"https://news.google.com/rss/search?q=site%3Afootba11.co&hl=fa&gl=IR&ceid=IR%3Afa"},
- {name:"سرپوش",url:"https://www.sarpoosh.com/rss/football.xml"},
- {name:"طرفداری",url:"https://news.google.com/rss/search?q=site%3Atarafdari.com&hl=fa&gl=IR&ceid=IR%3Afa"}
-];
+const ALLOWED_NEWS_SOURCES=new Set(["فوتبالی","فوتبال ۱۱","سرپوش"]);
 let newsLoadedAt=0;
 let newsLoading=false;
-function plainText(value){const el=document.createElement("div");el.innerHTML=value||"";return (el.textContent||"").replace(/\s+/g," ").trim();}
-function newsDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?"":d.toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"});}
+function plainText(value){
+ const el=document.createElement("div");
+ el.innerHTML=String(value||"");
+ return (el.textContent||"").replace(/\s+/g," ").trim();
+}
+function newsDate(value){
+ if(!value)return "";
+ const d=new Date(value);
+ return Number.isNaN(d.getTime())?String(value):d.toLocaleString("fa-IR",{dateStyle:"medium",timeStyle:"short"});
+}
+function normalizeNewsPayload(payload){
+ const raw=Array.isArray(payload)?payload:
+  Array.isArray(payload?.items)?payload.items:
+  Array.isArray(payload?.news)?payload.news:[];
+ const normalized=raw.map(item=>({
+  source:String(item?.source||"").trim(),
+  title:String(item?.title||"").trim(),
+  summary:plainText(item?.summary||item?.description||item?.content||""),
+  image:String(item?.image||item?.thumbnail||item?.enclosure?.link||"").trim(),
+  date:item?.date||item?.pubDate||item?.published||item?.updated||""
+ })).filter(item=>ALLOWED_NEWS_SOURCES.has(item.source)&&item.title);
+ const unique=[...new Map(normalized.map(item=>[
+  `${item.source}|${item.title}|${item.date}`,item
+ ])).values()];
+ unique.sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0));
+ return unique.slice(0,60);
+}
 function renderNews(items){
  $("newsList").innerHTML=items.map(item=>{
-  const image=item.thumbnail||item.enclosure?.link||"";
-  const img=/^https?:\/\//i.test(image)?`<img src="${escapeHtml(image)}" alt="" loading="lazy" style="width:100%;height:150px;object-fit:cover;border-radius:12px" onerror="this.remove()">`:"";
-  return `<article class="card">${img}<span class="pill">${escapeHtml(item.source)}</span><h3 style="margin-top:9px">${escapeHtml(item.title)}</h3><p class="muted">${escapeHtml(plainText(item.description||item.content||"").slice(0,240))}</p><div class="muted" style="font-size:12px;margin:8px 0">${escapeHtml(newsDate(item.pubDate))}</div><a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer">ادامه خبر در منبع ↗</a></article>`;
+  const image=/^https?:\/\//i.test(item.image||"")?`<img src="${escapeHtml(item.image)}" alt="تصویر خبر" loading="lazy" style="width:100%;height:170px;object-fit:cover;border-radius:12px;margin-bottom:10px" onerror="this.remove()">`:"";
+  const summary=item.summary||"خلاصه‌ای برای این خبر ثبت نشده است.";
+  return `<article class="card">${image}<span class="pill">${escapeHtml(item.source)}</span><h3 style="margin-top:9px">${escapeHtml(item.title)}</h3><p class="muted">${escapeHtml(summary.slice(0,240))}</p><div class="muted" style="font-size:12px;margin:8px 0">${escapeHtml(newsDate(item.date))}</div></article>`;
  }).join("");
- $("newsStatus").textContent=`${items.length} خبر دریافت شد`;
- $("newsUpdated").textContent="آخرین دریافت: "+new Date().toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"});
+ if(!items.length){
+  $("newsList").innerHTML='<div class="card"><h3>هنوز خبری ثبت نشده است</h3><p class="muted">پس از اجرای موفق ربات به‌روزرسانی اخبار، خبرها اینجا نمایش داده می‌شوند.</p></div>';
+ }
+ $("newsStatus").textContent=`${items.length} خبر از فایل محلی دریافت شد`;
 }
 async function loadNews(force=false){
- if(newsLoading) return;
+ if(newsLoading)return;
  if(!force&&newsLoadedAt&&Date.now()-newsLoadedAt<10*60*1000)return;
  newsLoading=true;
  $("refreshNews").disabled=true;
- $("newsStatus").textContent="در حال دریافت خبرها از رسانه‌ها…";
+ $("newsStatus").textContent="در حال خواندن خبرهای ذخیره‌شدهٔ Football 99…";
  try{
-  const batches=await Promise.allSettled(NEWS_FEEDS.map(async feed=>{
-   const url="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed.url);
-   const response=await fetchWithTimeout(url,15000);
-   if(!response.ok)throw new Error("RSS gateway unavailable");
-   const data=await response.json();
-   if(data.status!=="ok"||!Array.isArray(data.items))throw new Error("RSS feed unavailable");
-   return data.items.filter(item=>item.title&&/^https?:\/\//i.test(item.link||"")).map(item=>({...item,source:feed.name}));
-  }));
-  const all=batches.filter(x=>x.status==="fulfilled").flatMap(x=>x.value);
-  const unique=[...new Map(all.map(item=>[item.link,item])).values()].sort((a,b)=>(Date.parse(b.pubDate)||0)-(Date.parse(a.pubDate)||0)).slice(0,18);
-  const failed=batches.map((result,index)=>result.status==="rejected"?NEWS_FEEDS[index].name:null).filter(Boolean);
-  if(unique.length){
-   renderNews(unique);
-   newsLoadedAt=Date.now();
-   if(failed.length) $("newsStatus").textContent+=` · منابع ناموفق: ${failed.join("، ")}`;
-  }else{
-   $("newsStatus").textContent=failed.length===NEWS_FEEDS.length
-    ?"دریافت از هیچ‌کدام از پنج منبع موفق نبود؛ اتصال اینترنت یا سرویس RSS را بررسی کن."
-    :"در حال حاضر خبر قابل‌نمایشی دریافت نشد؛ کمی بعد دوباره تلاش کن.";
-   $("newsList").innerHTML='<div class="card"><h3>خبرها فعلاً در دسترس نیستند</h3><p class="muted">از دکمهٔ تازه‌سازی دوباره تلاش کن.</p></div>';
-  }
+  const response=await fetch(`data/news.json?t=${Date.now()}`,{cache:"no-store"});
+  if(!response.ok)throw new Error(`فایل data/news.json در دسترس نیست (HTTP ${response.status})`);
+  const payload=await response.json();
+  const items=normalizeNewsPayload(payload);
+  renderNews(items);
+  newsLoadedAt=Date.now();
+  const updated=payload?.updated?newsDate(payload.updated):"زمان به‌روزرسانی ثبت نشده است";
+  $("newsUpdated").textContent=`آخرین به‌روزرسانی ربات: ${updated}`;
+  if(!items.length)$("newsStatus").textContent="فایل خبرها خوانده شد، اما خبر معتبر از سه رسانهٔ مجاز داخل آن نیست.";
  }catch(error){
-  $("newsStatus").textContent="خطا در دریافت خبرها؛ لطفاً دوباره تلاش کن.";
+  console.error("Football 99 news error:",error);
+  $("newsStatus").textContent="خبرها از فایل محلی دریافت نشدند.";
+  $("newsList").innerHTML=`<div class="card"><h3>بارگذاری خبرها ناموفق بود</h3><p class="muted">مطمئن شو فایل data/news.json در مخزن وجود دارد و GitHub Actions ربات اخبار را با موفقیت اجرا کرده است.</p><small class="muted">${escapeHtml(error.message||error)}</small></div>`;
+  $("newsUpdated").textContent="وضعیت به‌روزرسانی نامشخص است.";
  }finally{
   newsLoading=false;
   $("refreshNews").disabled=false;
