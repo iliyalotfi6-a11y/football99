@@ -12,14 +12,11 @@ OUTPUT = Path("data/news.json")
 REPORT = Path("data/news-report.txt")
 LIMIT = 60
 MAX_CANDIDATES_PER_SOURCE = 50
-MIN_NEWS_TO_REPLACE_EXISTING = 25
 
 SOURCES = [
-    {"name": "ورزش سه", "domain": "varzesh3.com", "url": "https://www.varzesh3.com/", "weight": 70},
-    {"name": "فوتبالی", "domain": "footballi.net", "url": "https://footballi.net/", "weight": 10},
-    {"name": "طرفداری", "domain": "tarafdari.com", "url": "https://www.tarafdari.com/", "weight": 10},
-    {"name": "فوتبال ۱۱", "domain": "football11.net", "url": "https://www.football11.net/", "weight": 5},
-    {"name": "سرپوش", "domain": "sarpoosh.com", "url": "https://www.sarpoosh.com/", "weight": 5},
+    {"name": "فوتبالی", "domain": "footballi.net", "url": "https://footballi.net/", "weight": 40},
+    {"name": "فوتبال ۱۱", "domain": "football11.net", "url": "https://www.football11.net/", "weight": 35},
+    {"name": "سرپوش", "domain": "sarpoosh.com", "url": "https://www.sarpoosh.com/", "weight": 25},
 ]
 
 HEADERS = {
@@ -30,10 +27,11 @@ HEADERS = {
 
 # واژه‌های کمکی برای حذف عنوان‌های نامرتبط و محتوای غیرخبری.
 FOOTBALL_TERMS = re.compile(
-    r"(فوتبال|فوتبالی|لیگ|جام|قهرمان|قهرمانی|بازیکن|مربی|سرمربی|دروازه.?بان|"
-    r"استقلال|پرسپولیس|سپاهان|تراکتور|بارسلونا|رئال|منچستر|لیورپول|آرسنال|"
-    r"بایرن|یوونتوس|پاری.?سن.?ژرمن|ایران|تیم ملی|ورزش|varzesh|football|soccer|"
-    r"league|champions|fc\b|fifa|uefa|transfer|goal|match|coach|player)", re.I
+    r"(فوتبال|فوتبالی|لیگ برتر|لیگ قهرمانان|جام حذفی|جام جهانی|بازیکن|مربی|سرمربی|"
+    r"دروازه.?بان|گلزن|گلزنی|نقل.?وانتقالات|تیم ملی|استقلال|پرسپولیس|سپاهان|تراکتور|"
+    r"فولاد|ملوان|گل.?گهر|خیبر|نساجی|بارسلونا|رئال مادرید|منچستر|لیورپول|آرسنال|"
+    r"بایرن|یوونتوس|پاری.?سن.?ژرمن|اینتر|میلان|چلسی|تاتنهام|اتلتیکو|دورتموند|"
+    r"football|soccer|league|champions league|cup|transfer|goalkeeper|goal|match|coach|player|fifa|uefa)", re.I
 )
 
 NOISE_WORDS = re.compile(
@@ -196,13 +194,23 @@ class PageParser(HTMLParser):
 def looks_like_article_url(link):
     parsed = urlparse(link)
     path = (parsed.path or "").lower().strip("/")
-    if not path or path in {"news", "video", "videos", "teams", "team", "leagues", "league", "search", "login", "register"}:
+    if not path:
         return False
-    if re.search(r"/(tag|tags|category|categories|author|page|team|teams|club|clubs|league|leagues|competition|competitions|video|videos)(/|$)", "/" + path):
+    first = path.split("/", 1)[0]
+    blocked = {
+        "live", "lives", "match", "matches", "fixture", "fixtures", "result", "results",
+        "about", "contact", "search", "login", "register", "signup", "profile", "account",
+        "video", "videos", "photo", "gallery", "tag", "tags", "category", "categories",
+        "author", "authors", "team", "teams", "club", "clubs", "league", "leagues",
+        "competition", "competitions", "page", "feed", "rss"
+    }
+    if first in blocked or path in {"news", "sport", "football"}:
         return False
-    if re.search(r"\.(jpg|jpeg|png|gif|webp|svg|pdf|css|js)$", path):
+    if re.search(r"\.(jpg|jpeg|png|gif|webp|svg|pdf|css|js|xml|json)$", path):
         return False
-    return True
+    if re.search(r"/(live|match|matches|about|contact|search|tag|category|author|page)(/|\.|$)", "/" + path):
+        return False
+    return len(path) >= 5
 
 
 def looks_like_news_title(title, source_name):
@@ -276,8 +284,8 @@ def collect_source(source):
             if not looks_like_news_title(title, source["name"]):
                 rejected_titles += 1
                 continue
-            # فقط دو منبعی که محتوای عمومی هم دارند، با عنوان و توضیح بررسی می‌شوند.
-            if source["name"] in ("فوتبال ۱۱", "سرپوش") and not FOOTBALL_TERMS.search(title + " " + description):
+            # هر سه منبع باید واقعاً خبر مرتبط با فوتبال داشته باشند.
+            if not FOOTBALL_TERMS.search(title + " " + description):
                 rejected_titles += 1
                 continue
             key = re.sub(r"\W+", "", title.lower())
@@ -373,27 +381,13 @@ def main():
         time.sleep(1)
 
     all_items = choose_items(collected, LIMIT)
-    previous_total = 0
-    if OUTPUT.exists():
-        try:
-            previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
-            previous_total = len(previous.get("news", []))
-        except Exception:
-            previous_total = 0
 
     if not all_items:
         report.append("هیچ خبر معتبری دریافت نشد؛ فایل قبلی حفظ شد.")
         write_report(report)
         raise SystemExit(1)
 
-    if previous_total >= MIN_NEWS_TO_REPLACE_EXISTING and len(all_items) < MIN_NEWS_TO_REPLACE_EXISTING:
-        report.append(
-            f"فقط {len(all_items)} خبر جدید جمع شد؛ کمتر از حداقل {MIN_NEWS_TO_REPLACE_EXISTING}. "
-            f"فایل قبلی با {previous_total} خبر حفظ شد."
-        )
-        write_report(report)
-        print(report[-1], flush=True)
-        return
+
 
     data = {
         "updated": datetime.now(timezone.utc).isoformat(),
