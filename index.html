@@ -409,6 +409,55 @@ button,select,input{font-weight:800}
  .f99-ball-flight{display:none!important}
 }
 
+
+/* FINAL: compact, smooth 0.5-second transition */
+.f99-transition.is-active{
+  animation:f99-half-overlay 500ms cubic-bezier(.4,0,.2,1) both !important;
+  transform:translate3d(0,0,0);
+  backface-visibility:hidden;
+}
+.f99-transition.is-active .f99-player{
+  animation:f99-half-player 500ms cubic-bezier(.22,.72,.28,1) both !important;
+  will-change:transform;
+}
+.f99-transition.is-active .f99-player .kick-leg{
+  animation:f99-half-leg 500ms cubic-bezier(.25,.7,.25,1) both !important;
+  will-change:transform;
+}
+.f99-transition.is-active .f99-ball-flight{
+  animation:f99-half-ball 500ms cubic-bezier(.2,.72,.18,1) both !important;
+  will-change:transform,opacity,filter;
+}
+.page.f99-page-enter{animation:f99-page-enter 180ms cubic-bezier(.2,.7,.2,1) both}
+@keyframes f99-half-overlay{
+  0%,72%{opacity:1}
+  100%{opacity:0}
+}
+@keyframes f99-half-player{
+  0%{transform:translate3d(0,0,0) rotate(0deg);animation-timing-function:cubic-bezier(.25,.7,.3,1)}
+  32%{transform:translate3d(5px,-22px,0) rotate(-55deg);animation-timing-function:cubic-bezier(.3,0,.65,1)}
+  62%{transform:translate3d(13px,-35px,0) rotate(-145deg);animation-timing-function:cubic-bezier(.2,.65,.25,1)}
+  84%{transform:translate3d(7px,-13px,0) rotate(-205deg)}
+  100%{transform:translate3d(0,0,0) rotate(-220deg)}
+}
+@keyframes f99-half-leg{
+  0%,28%{transform:rotate(8deg)}
+  52%{transform:rotate(-105deg)}
+  68%{transform:rotate(-145deg)}
+  100%{transform:rotate(8deg)}
+}
+@keyframes f99-half-ball{
+  0%,12%{opacity:0;transform:translate3d(0,0,0) scale(.7) rotate(0deg)}
+  22%{opacity:1;transform:translate3d(2vw,-2vw,0) scale(.85) rotate(100deg)}
+  46%{opacity:1;transform:translate3d(10vw,-8vw,0) scale(1.15) rotate(260deg)}
+  72%{opacity:1;filter:drop-shadow(0 7px 12px #00152caa);transform:translate3d(17vw,-10vh,0) scale(3.8) rotate(470deg)}
+  100%{opacity:1;filter:drop-shadow(0 0 22px #ffffffcc);transform:translate3d(0,0,0) scale(12) rotate(620deg)}
+}
+@media(prefers-reduced-motion:reduce){
+ .f99-transition.is-active{animation:none!important;opacity:0!important}
+ .f99-transition.is-active .f99-player,.f99-transition.is-active .f99-player .kick-leg,.f99-transition.is-active .f99-ball-flight{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -1167,7 +1216,7 @@ function showPage(pageId){
    element.style.removeProperty("-webkit-animation");
   });
   if(destination) revealPage(destination);
- },3500);
+ },500);
 }
 
 /* رویداد منو با روش delegation؛ کلیک روی هر دکمه منو را مدیریت می‌کند. */
