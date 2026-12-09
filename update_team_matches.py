@@ -1,182 +1,164 @@
 #!/usr/bin/env python3
-# Football 99: update ONLY matches.recent and matches.upcoming in data/teams.json.
-# Uses SportScore's date + competition fixtures endpoint; all other club data is preserved.
-import argparse
-import datetime as dt
-import json
-import os
-import re
-import sys
-import tempfile
-import time
-import urllib.error
-import urllib.parse
-import urllib.request
+"""Football 99: update only matches.recent and matches.upcoming."""
+import argparse, copy, datetime as dt, email.utils, json, os, re, sys, tempfile, time
+import unicodedata, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
-API = 'https://sportscore.com/api/v1/fixtures/'
-LEAGUES = (
-    'iran-pro-league', 'english-premier-league', 'spanish-la-liga',
-    'bundesliga', 'italian-serie-a', 'french-ligue-1', 'uefa-champions-league',
-)
-USER_AGENT = 'Football99-Matches-Updater/1.0'
-
+API = "https://sportscore.com/api/v1/fixtures/"
+LEAGUES = ("iran-pro-league", "english-premier-league", "spanish-la-liga",
+           "bundesliga", "italian-serie-a", "french-ligue-1", "uefa-champions-league")
+RETRYABLE = {408, 425, 429, 500, 502, 503, 504}
+FINISHED = {"finished", "ft", "full_time", "fulltime", "completed", "complete",
+            "after_extra_time", "after_penalties", "ended"}
+UPCOMING = {"upcoming", "not_started", "scheduled", "fixture", "pending", "timed"}
 
 def norm(value):
-    value = str(value or '').casefold()
-    value = value.replace('&', 'and')
-    return re.sub(r'[^a-z0-9\u0600-\u06ff]', '', value)
+    value = unicodedata.normalize("NFKD", str(value or "").casefold())
+    value = "".join(c for c in value if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9\\u0600-\\u06ff]", "", value.replace("&", " and ").replace("ß", "ss"))
 
+def wait_time(header, attempt):
+    if header:
+        try: return min(60.0, max(0.0, float(header)))
+        except ValueError:
+            try:
+                d = email.utils.parsedate_to_datetime(header)
+                if d.tzinfo is None: d = d.replace(tzinfo=dt.timezone.utc)
+                return min(60.0, max(0.0, (d-dt.datetime.now(dt.timezone.utc)).total_seconds()))
+            except (TypeError, ValueError, OverflowError): pass
+    return min(60.0, 2.0 * (2 ** attempt))
 
-def get_json(url, timeout=25):
-    req = urllib.request.Request(url, headers={'User-Agent': USER_AGENT, 'Accept': 'application/json'})
-    with urllib.request.urlopen(req, timeout=timeout) as response:
-        if response.status != 200:
-            raise RuntimeError(f'HTTP {response.status} for {url}')
-        raw = response.read()
-    payload = json.loads(raw.decode('utf-8'))
-    if not isinstance(payload, dict) or not isinstance(payload.get('matches'), list):
-        raise ValueError(f'Unexpected API response structure: {url}')
-    return payload['matches']
-
+def get_matches(url, retries=5, timeout=30):
+    req = urllib.request.Request(url, headers={"User-Agent":"Football99-Matches-Updater/2.0","Accept":"application/json"})
+    for attempt in range(retries + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                if response.status != 200: raise RuntimeError(f"Unexpected HTTP status {response.status}")
+                payload = json.loads(response.read().decode("utf-8-sig"))
+            matches = payload.get("matches") if isinstance(payload, dict) else None
+            if not isinstance(matches, list) or any(not isinstance(x, dict) for x in matches):
+                raise ValueError("Invalid SportScore response: matches must be a list of objects")
+            return matches
+        except urllib.error.HTTPError as exc:
+            if exc.code not in RETRYABLE or attempt >= retries:
+                raise RuntimeError(f"SportScore HTTP {exc.code} after {attempt+1} attempt(s)") from exc
+            delay = wait_time(exc.headers.get("Retry-After") if exc.headers else None, attempt)
+            print(f"HTTP {exc.code}; retrying in {delay:.1f}s", flush=True); time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as exc:
+            if attempt >= retries: raise RuntimeError(f"Network failure after {attempt+1} attempts: {exc}") from exc
+            delay = wait_time(None, attempt)
+            print(f"Network error; retrying in {delay:.1f}s: {exc}", flush=True); time.sleep(delay)
+    raise RuntimeError("Request failed")
 
 def parse_time(match):
-    value = match.get('time') or match.get('date') or match.get('kickoff') or match.get('startTime')
-    if not value:
-        return None
+    value = match.get("time") or match.get("date") or match.get("kickoff") or match.get("startTime")
+    if not value: return None
     try:
-        parsed = dt.datetime.fromisoformat(str(value).replace('Z', '+00:00'))
-        if parsed.tzinfo is None:
-            parsed = parsed.replace(tzinfo=dt.timezone.utc)
-        return parsed.astimezone(dt.timezone.utc)
-    except (TypeError, ValueError):
+        d = dt.datetime.fromisoformat(str(value).replace("Z","+00:00"))
+        if d.tzinfo is None: d = d.replace(tzinfo=dt.timezone.utc)
+        return d.astimezone(dt.timezone.utc)
+    except (TypeError, ValueError, OverflowError): return None
+
+def make_record(item):
+    home, away = item.get("home"), item.get("away")
+    if isinstance(home, dict): home = home.get("name")
+    if isinstance(away, dict): away = away.get("name")
+    when = item.get("time") or item.get("date") or item.get("kickoff") or item.get("startTime")
+    if not isinstance(home,str) or not home.strip() or not isinstance(away,str) or not away.strip() or not when or parse_time(item) is None:
         return None
+    return {"home":home.strip(),"away":away.strip(),
+            "homeScore":item.get("home_score",item.get("homeScore")),
+            "awayScore":item.get("away_score",item.get("awayScore")),
+            "date":when,"status":item.get("status") or "",
+            "competition":item.get("competition") or ""}
 
-
-def status_of(match):
-    return str(match.get('status') or '').strip().casefold()
-
-
-def make_record(match):
-    home = match.get('home')
-    away = match.get('away')
-    if isinstance(home, dict): home = home.get('name')
-    if isinstance(away, dict): away = away.get('name')
-    when = match.get('time') or match.get('date') or match.get('kickoff') or match.get('startTime')
-    if not isinstance(home, str) or not isinstance(away, str) or not when:
-        return None
-    return {
-        'home': home,
-        'away': away,
-        'homeScore': match.get('home_score', match.get('homeScore')),
-        'awayScore': match.get('away_score', match.get('awayScore')),
-        'date': when,
-        'status': match.get('status') or '',
-        'competition': match.get('competition') or '',
-    }
-
-
-def fetch_fixtures(slug, start_date, end_date, delay):
-    found = []
-    day = start_date
-    while day <= end_date:
-        params = urllib.parse.urlencode({'sport': 'football', 'date': day.isoformat(), 'competition': slug, 'limit': 100})
-        url = API + '?' + params
-        matches = get_json(url)
-        for item in matches:
-            if isinstance(item, dict):
-                record = make_record(item)
-                if record:
-                    found.append(record)
-        if delay:
-            time.sleep(delay)
+def fetch_league(slug, start, end, delay, retries):
+    found = {}
+    day = start
+    while day <= end:
+        query = urllib.parse.urlencode({"sport":"football","date":day.isoformat(),"competition":slug,"limit":100})
+        for item in get_matches(API+"?"+query,retries=retries):
+            rec = make_record(item)
+            if rec:
+                key=(norm(rec["home"]),norm(rec["away"]),rec["date"],norm(rec["competition"]))
+                found[key]=rec
+        if delay and day < end: time.sleep(delay)
         day += dt.timedelta(days=1)
-    return found
+    return list(found.values())
 
+def without_target_arrays(data):
+    result=copy.deepcopy(data)
+    for league in result["leagues"].values():
+        for team in league["teams"]:
+            if isinstance(team.get("matches"),dict):
+                team["matches"].pop("recent",None); team["matches"].pop("upcoming",None)
+    return result
 
-def main():
-    parser = argparse.ArgumentParser(description='Update only recent/upcoming team fixtures in Football 99.')
-    parser.add_argument('--data', default='data/teams.json', help='Path to teams.json (default: data/teams.json)')
-    parser.add_argument('--past-days', type=int, default=10, help='Days back to collect completed matches (default: 10)')
-    parser.add_argument('--future-days', type=int, default=14, help='Days ahead to collect upcoming matches (default: 14)')
-    parser.add_argument('--delay', type=float, default=0.15, help='Delay between API requests in seconds')
-    args = parser.parse_args()
-    if args.past_days < 0 or args.future_days < 0 or args.delay < 0:
-        parser.error('day counts and delay cannot be negative')
-
-    path = Path(args.data)
-    if not path.is_file():
-        raise SystemExit(f'ERROR: data file not found: {path}')
-    original_bytes = path.read_bytes()
-    data = json.loads(original_bytes.decode('utf-8-sig'))
-    if not isinstance(data, dict) or not isinstance(data.get('leagues'), dict):
-        raise SystemExit('ERROR: teams.json must contain a leagues object')
-    if set(data['leagues']) != set(LEAGUES):
-        raise SystemExit('ERROR: competition keys do not match the seven Football 99 leagues; refusing to write')
-
-    today = dt.datetime.now(dt.timezone.utc).date()
-    start = today - dt.timedelta(days=args.past_days)
-    end = today + dt.timedelta(days=args.future_days)
-    fixtures_by_league = {}
-    # Fetch and validate ALL leagues before changing anything in memory.
-    for slug in LEAGUES:
-        fixtures_by_league[slug] = fetch_fixtures(slug, start, end, args.delay)
-        print(f'{slug}: received {len(fixtures_by_league[slug])} fixtures')
-
-    updated = 0
-    for slug in LEAGUES:
-        teams = data['leagues'][slug].get('teams')
-        if not isinstance(teams, list):
-            raise SystemExit(f'ERROR: {slug}.teams is not a list; refusing to write')
-        for club in teams:
-            if not isinstance(club, dict) or not isinstance(club.get('name'), str):
-                raise SystemExit(f'ERROR: invalid club record in {slug}; refusing to write')
-            aliases = {norm(club.get('name')), norm(club.get('nameFa'))}
-            aliases.update(norm(x) for x in (club.get('aliases') or []) if isinstance(x, str))
-            aliases.discard('')
-            recent, upcoming = [], []
-            for fixture in fixtures_by_league[slug]:
-                h, a = norm(fixture['home']), norm(fixture['away'])
-                if not (aliases.intersection({h, a})):
-                    continue
-                parsed = parse_time(fixture)
-                status = status_of(fixture)
-                if parsed and status in {'finished', 'ft', 'after_extra_time', 'after_penalties', 'ended'}:
-                    recent.append(fixture)
-                elif parsed and status in {'upcoming', 'not_started', 'scheduled'}:
-                    upcoming.append(fixture)
-            recent.sort(key=lambda x: parse_time(x) or dt.datetime.min.replace(tzinfo=dt.timezone.utc), reverse=True)
-            upcoming.sort(key=lambda x: parse_time(x) or dt.datetime.max.replace(tzinfo=dt.timezone.utc))
-            # Preserve match container and all other club fields; only these two arrays are replaced.
-            if not isinstance(club.get('matches'), dict):
-                club['matches'] = {}
-            club['matches']['recent'] = recent[:3]
-            club['matches']['upcoming'] = upcoming[:2]
-            updated += 1
-
-    # Atomic replacement: original remains intact if serialization/write fails.
-    output = (json.dumps(data, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
-    fd, temp_name = tempfile.mkstemp(prefix=path.name + '.', suffix='.tmp', dir=str(path.parent))
+def atomic_save(path,data,unchanged):
+    raw=(json.dumps(data,ensure_ascii=False,indent=2)+"\\n").encode("utf-8")
+    fd,temp=tempfile.mkstemp(prefix=path.name+".",suffix=".tmp",dir=str(path.parent))
     try:
-        with os.fdopen(fd, 'wb') as temp:
-            temp.write(output)
-            temp.flush()
-            os.fsync(temp.fileno())
-        # Re-read generated JSON before replacing original.
-        check = json.loads(Path(temp_name).read_text(encoding='utf-8'))
-        if len(check['leagues']) != 7:
-            raise ValueError('post-write validation failed')
-        os.replace(temp_name, path)
+        with os.fdopen(fd,"wb") as stream:
+            stream.write(raw); stream.flush(); os.fsync(stream.fileno())
+        check=json.loads(Path(temp).read_text(encoding="utf-8"))
+        if set(check.get("leagues",{})) != set(LEAGUES): raise ValueError("Validation failed: league keys changed")
+        if without_target_arrays(check) != unchanged: raise ValueError("Validation failed: non-match data changed")
+        os.replace(temp,path)
     except Exception:
-        try: os.unlink(temp_name)
+        try: os.unlink(temp)
         except OSError: pass
         raise
-    print(f'OK: updated matches for {updated} clubs. Other team fields were not intentionally changed.')
 
+def main():
+    p=argparse.ArgumentParser(description="Safely update Football 99 team matches")
+    p.add_argument("--data",default="data/teams.json"); p.add_argument("--past-days",type=int,default=10)
+    p.add_argument("--future-days",type=int,default=14); p.add_argument("--delay",type=float,default=1.0)
+    p.add_argument("--retries",type=int,default=5); a=p.parse_args()
+    if min(a.past_days,a.future_days,a.delay,a.retries)<0 or a.retries>10: p.error("invalid day/delay/retry value")
+    path=Path(a.data)
+    if not path.is_file(): raise SystemExit(f"ERROR: data file not found: {path}")
+    try: data=json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError,UnicodeError,json.JSONDecodeError) as exc: raise SystemExit(f"ERROR: cannot read teams.json: {exc}")
+    if not isinstance(data,dict) or not isinstance(data.get("leagues"),dict) or set(data["leagues"])!=set(LEAGUES):
+        raise SystemExit("ERROR: unexpected teams.json structure or league keys; refusing to write")
+    for slug,league in data["leagues"].items():
+        if not isinstance(league,dict) or not isinstance(league.get("teams"),list): raise SystemExit(f"ERROR: invalid teams list in {slug}")
+        for team in league["teams"]:
+            if not isinstance(team,dict) or not isinstance(team.get("name"),str): raise SystemExit(f"ERROR: invalid team record in {slug}")
+            if "matches" in team and not isinstance(team["matches"],dict): raise SystemExit(f"ERROR: invalid matches object for {team['name']}")
+    unchanged=without_target_arrays(data)
+    today=dt.datetime.now(dt.timezone.utc).date()
+    start,end=today-dt.timedelta(days=a.past_days),today+dt.timedelta(days=a.future_days)
+    all_fixtures={}; total=0
+    # All API calls must succeed before any file modification.
+    for slug in LEAGUES:
+        fixtures=fetch_league(slug,start,end,a.delay,a.retries)
+        all_fixtures[slug]=fixtures; total+=len(fixtures)
+        print(f"{slug}: {len(fixtures)} valid fixtures",flush=True)
+    if total==0: raise SystemExit("ERROR: no valid fixtures received; original file preserved")
+    changed=matched_total=0
+    for slug in LEAGUES:
+        for team in data["leagues"][slug]["teams"]:
+            aliases={norm(team.get("name")),norm(team.get("nameFa"))}
+            if isinstance(team.get("aliases"),list): aliases.update(norm(x) for x in team["aliases"] if isinstance(x,str))
+            aliases.discard(""); recent=[]; upcoming=[]; matched=False
+            for fixture in all_fixtures[slug]:
+                if not aliases.intersection((norm(fixture["home"]),norm(fixture["away"]))): continue
+                matched=True; matched_total+=1
+                status=re.sub(r"[\\s-]+","_",str(fixture["status"]).strip().casefold())
+                if status in FINISHED: recent.append(fixture)
+                elif status in UPCOMING: upcoming.append(fixture)
+            # Do not erase existing arrays when API names do not match this team.
+            if not matched: continue
+            recent.sort(key=parse_time,reverse=True); upcoming.sort(key=parse_time)
+            matches=team.setdefault("matches",{})
+            matches["recent"]=recent[:3]; matches["upcoming"]=upcoming[:2]; changed+=1
+    if matched_total==0: raise SystemExit("ERROR: no fixtures matched any team; original file preserved")
+    atomic_save(path,data,unchanged)
+    print(f"OK: updated {changed} teams from {matched_total} team-fixture matches.")
+    print("VERIFIED: all fields outside matches.recent/upcoming were preserved.")
 
-if __name__ == '__main__':
-    try:
-        main()
-    except (urllib.error.URLError, TimeoutError, ValueError, RuntimeError, json.JSONDecodeError) as exc:
-        print(f'ERROR: {exc}', file=sys.stderr)
-        raise SystemExit(1)
+if __name__=="__main__":
+    try: main()
+    except (urllib.error.URLError,TimeoutError,ValueError,RuntimeError) as exc:
+        print(f"ERROR: {exc}",file=sys.stderr); raise SystemExit(1)
