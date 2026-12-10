@@ -182,6 +182,15 @@
                 "date": "2026-12-17T13:30:00+00:00",
                 "status": "upcoming",
                 "competition": "Iran Pro League"
+              },
+              {
+                "home": "Paykan",
+                "away": "Sepahan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-24T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
               }
             ]
           },
@@ -1882,6 +1891,15 @@
                 "date": "2026-12-18T12:00:00+00:00",
                 "status": "upcoming",
                 "competition": "Iran Pro League"
+              },
+              {
+                "home": "Zob Ahan",
+                "away": "Kheybar Khorramabad",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-24T11:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
               }
             ]
           },
@@ -1983,6 +2001,15 @@
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2026-12-19T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Zob Ahan",
+                "away": "Kheybar Khorramabad",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-24T11:30:00+00:00",
                 "status": "upcoming",
                 "competition": "Iran Pro League"
               }
@@ -2402,6 +2429,15 @@
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2026-12-18T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Paykan",
+                "away": "Sepahan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-24T13:00:00+00:00",
                 "status": "upcoming",
                 "competition": "Iran Pro League"
               }
@@ -3284,15 +3320,6 @@
                 "date": "2026-12-06T13:00:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Valencia CF",
-                "away": "CA Osasuna",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-11-29T13:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
               }
             ],
             "upcoming": [
@@ -3353,15 +3380,6 @@
                 "homeScore": "4",
                 "awayScore": "1",
                 "date": "2026-12-05T20:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
-              },
-              {
-                "home": "RC Celta",
-                "away": "Villarreal CF",
-                "homeScore": "1",
-                "awayScore": "2",
-                "date": "2026-11-29T17:30:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
               }
@@ -3550,15 +3568,6 @@
                 "homeScore": "2",
                 "awayScore": "1",
                 "date": "2026-12-02T20:30:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
-              },
-              {
-                "home": "RC Deportivo",
-                "away": "FC Barcelona",
-                "homeScore": "1",
-                "awayScore": "5",
-                "date": "2026-11-29T15:15:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
               }
@@ -3943,15 +3952,6 @@
                 "date": "2026-12-05T13:00:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
-              },
-              {
-                "home": "RC Deportivo",
-                "away": "FC Barcelona",
-                "homeScore": "1",
-                "awayScore": "5",
-                "date": "2026-11-29T15:15:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
               }
             ],
             "upcoming": [
@@ -4217,15 +4217,6 @@
                 "date": "2026-12-02T18:00:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Real Sociedad",
-                "away": "Sevilla FC",
-                "homeScore": "2",
-                "awayScore": "4",
-                "date": "2026-11-29T20:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
               }
             ],
             "upcoming": [
@@ -4283,15 +4274,6 @@
                 "homeScore": "6",
                 "awayScore": "1",
                 "date": "2026-12-07T20:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Real Sociedad",
-                "away": "Sevilla FC",
-                "homeScore": "2",
-                "awayScore": "4",
-                "date": "2026-11-29T20:00:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
               }
@@ -4353,15 +4335,6 @@
                 "date": "2026-12-06T17:30:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Valencia CF",
-                "away": "CA Osasuna",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-11-29T13:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
               }
             ],
             "upcoming": [
@@ -4419,15 +4392,6 @@
                 "homeScore": "3",
                 "awayScore": "1",
                 "date": "2026-12-05T17:30:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
-              },
-              {
-                "home": "RC Celta",
-                "away": "Villarreal CF",
-                "homeScore": "1",
-                "awayScore": "2",
-                "date": "2026-11-29T17:30:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
               }
@@ -4613,15 +4577,6 @@
                 "homeScore": "1",
                 "awayScore": "1",
                 "date": "2026-12-02T20:15:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Arsenal",
-                "away": "Manchester City",
-                "homeScore": "2",
-                "awayScore": "2",
-                "date": "2026-11-29T16:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -4967,15 +4922,6 @@
                 "date": "2026-12-02T20:15:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Fulham",
-                "away": "Bournemouth AFC",
-                "homeScore": "1",
-                "awayScore": "2",
-                "date": "2026-11-29T14:05:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -5301,15 +5247,6 @@
                 "homeScore": "0",
                 "awayScore": "0",
                 "date": "2026-12-02T20:15:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Brighton Hove Albion",
-                "away": "Newcastle United",
-                "homeScore": "0",
-                "awayScore": "1",
-                "date": "2026-11-29T14:05:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -5841,15 +5778,6 @@
                 "date": "2026-12-02T19:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Crystal Palace",
-                "away": "Hull City",
-                "homeScore": "2",
-                "awayScore": "3",
-                "date": "2026-11-29T14:05:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -6003,15 +5931,6 @@
                 "homeScore": "2",
                 "awayScore": "1",
                 "date": "2026-12-02T20:15:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Everton",
-                "away": "Liverpool",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-11-29T12:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -6181,15 +6100,6 @@
                 "date": "2026-12-03T20:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Fulham",
-                "away": "Bournemouth AFC",
-                "homeScore": "1",
-                "awayScore": "2",
-                "date": "2026-11-29T14:05:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -6350,15 +6260,6 @@
                 "homeScore": "1",
                 "awayScore": "1",
                 "date": "2026-12-02T19:30:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Crystal Palace",
-                "away": "Hull City",
-                "homeScore": "2",
-                "awayScore": "3",
-                "date": "2026-11-29T14:05:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -6910,15 +6811,6 @@
                 "date": "2026-12-02T19:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Everton",
-                "away": "Liverpool",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-11-29T12:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -7092,15 +6984,6 @@
                 "homeScore": "2",
                 "awayScore": "0",
                 "date": "2026-12-02T19:30:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Arsenal",
-                "away": "Manchester City",
-                "homeScore": "2",
-                "awayScore": "2",
-                "date": "2026-11-29T16:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -7461,15 +7344,6 @@
                 "date": "2026-12-02T20:15:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Brighton Hove Albion",
-                "away": "Newcastle United",
-                "homeScore": "0",
-                "awayScore": "1",
-                "date": "2026-11-29T14:05:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -7824,15 +7698,6 @@
                 "date": "2026-12-02T19:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Sunderland",
-                "away": "Tottenham Hotspur",
-                "homeScore": "0",
-                "awayScore": "2",
-                "date": "2026-11-29T14:05:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -8026,15 +7891,6 @@
                 "homeScore": "1",
                 "awayScore": "1",
                 "date": "2026-12-03T20:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Sunderland",
-                "away": "Tottenham Hotspur",
-                "homeScore": "0",
-                "awayScore": "2",
-                "date": "2026-11-29T14:05:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -8903,15 +8759,6 @@
                 "date": "2026-12-05T14:00:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
-              },
-              {
-                "home": "Como",
-                "away": "Juventus",
-                "homeScore": "3",
-                "awayScore": "0",
-                "date": "2026-11-29T19:45:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
               }
             ],
             "upcoming": [
@@ -9165,15 +9012,6 @@
                 "homeScore": "3",
                 "awayScore": "1",
                 "date": "2026-12-07T19:45:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Udinese",
-                "away": "Fiorentina",
-                "homeScore": "1",
-                "awayScore": "0",
-                "date": "2026-11-29T11:30:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
@@ -9967,15 +9805,6 @@
                 "homeScore": "4",
                 "awayScore": "0",
                 "date": "2026-12-06T17:00:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Como",
-                "away": "Juventus",
-                "homeScore": "3",
-                "awayScore": "0",
-                "date": "2026-11-29T19:45:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
@@ -10798,15 +10627,6 @@
                 "date": "2026-12-05T14:00:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
-              },
-              {
-                "home": "AS Roma",
-                "away": "Monza",
-                "homeScore": "4",
-                "awayScore": "0",
-                "date": "2026-11-29T17:00:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
               }
             ],
             "upcoming": [
@@ -11060,15 +10880,6 @@
                 "homeScore": "0",
                 "awayScore": "1",
                 "date": "2026-12-05T19:45:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Sassuolo",
-                "away": "Napoli",
-                "homeScore": "0",
-                "awayScore": "0",
-                "date": "2026-11-29T14:00:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
@@ -11471,15 +11282,6 @@
                 "date": "2026-12-04T19:45:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
-              },
-              {
-                "home": "AS Roma",
-                "away": "Monza",
-                "homeScore": "4",
-                "awayScore": "0",
-                "date": "2026-11-29T17:00:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
               }
             ],
             "upcoming": [
@@ -11720,15 +11522,6 @@
                 "homeScore": "2",
                 "awayScore": "1",
                 "date": "2026-12-07T17:30:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Sassuolo",
-                "away": "Napoli",
-                "homeScore": "0",
-                "awayScore": "0",
-                "date": "2026-11-29T14:00:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
@@ -12127,15 +11920,6 @@
                 "homeScore": "4",
                 "awayScore": "0",
                 "date": "2026-12-06T17:00:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Udinese",
-                "away": "Fiorentina",
-                "homeScore": "1",
-                "awayScore": "0",
-                "date": "2026-11-29T11:30:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
@@ -12737,15 +12521,6 @@
                 "date": "2026-12-06T14:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
-              },
-              {
-                "home": "Borussia Dortmund",
-                "away": "Bayer 04 Leverkusen",
-                "homeScore": "1",
-                "awayScore": "2",
-                "date": "2026-11-29T18:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
               }
             ],
             "upcoming": [
@@ -12925,15 +12700,6 @@
                 "homeScore": "1",
                 "awayScore": "3",
                 "date": "2026-12-05T14:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
-              },
-              {
-                "home": "SC Freiburg",
-                "away": "RB Leipzig",
-                "homeScore": "2",
-                "awayScore": "2",
-                "date": "2026-11-29T14:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
               }
@@ -13330,15 +13096,6 @@
                 "date": "2026-12-05T14:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
-              },
-              {
-                "home": "TSG Hoffenheim",
-                "away": "FC Augsburg",
-                "homeScore": "0",
-                "awayScore": "4",
-                "date": "2026-11-29T16:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
               }
             ],
             "upcoming": [
@@ -13524,15 +13281,6 @@
                 "date": "2026-12-05T14:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
-              },
-              {
-                "home": "Borussia Dortmund",
-                "away": "Bayer 04 Leverkusen",
-                "homeScore": "1",
-                "awayScore": "2",
-                "date": "2026-11-29T18:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
               }
             ],
             "upcoming": [
@@ -13705,15 +13453,6 @@
                 "homeScore": "1",
                 "awayScore": "1",
                 "date": "2026-12-05T14:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
-              },
-              {
-                "home": "SC Freiburg",
-                "away": "RB Leipzig",
-                "homeScore": "2",
-                "awayScore": "2",
-                "date": "2026-11-29T14:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
               }
@@ -14064,15 +13803,6 @@
                 "homeScore": "2",
                 "awayScore": "0",
                 "date": "2026-12-05T14:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
-              },
-              {
-                "home": "TSG Hoffenheim",
-                "away": "FC Augsburg",
-                "homeScore": "0",
-                "awayScore": "4",
-                "date": "2026-11-29T16:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
               }
@@ -16074,15 +15804,6 @@
                 "date": "2026-12-05T16:15:00+00:00",
                 "status": "finished",
                 "competition": "French Ligue 1"
-              },
-              {
-                "home": "AJ Auxerre",
-                "away": "Marseille",
-                "homeScore": "0",
-                "awayScore": "2",
-                "date": "2026-11-29T14:00:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
               }
             ],
             "upcoming": [
@@ -17146,15 +16867,6 @@
                 "date": "2026-12-06T14:00:00+00:00",
                 "status": "finished",
                 "competition": "French Ligue 1"
-              },
-              {
-                "home": "Lyon",
-                "away": "AS Monaco",
-                "homeScore": "1",
-                "awayScore": "3",
-                "date": "2026-11-29T19:45:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
               }
             ],
             "upcoming": [
@@ -17297,15 +17009,6 @@
                 "date": "2026-12-06T19:45:00+00:00",
                 "status": "finished",
                 "competition": "French Ligue 1"
-              },
-              {
-                "home": "AJ Auxerre",
-                "away": "Marseille",
-                "homeScore": "0",
-                "awayScore": "2",
-                "date": "2026-11-29T14:00:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
               }
             ],
             "upcoming": [
@@ -17445,15 +17148,6 @@
                 "homeScore": "2",
                 "awayScore": "1",
                 "date": "2026-12-05T19:45:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
-              },
-              {
-                "home": "Lyon",
-                "away": "AS Monaco",
-                "homeScore": "1",
-                "awayScore": "3",
-                "date": "2026-11-29T19:45:00+00:00",
                 "status": "finished",
                 "competition": "French Ligue 1"
               }
@@ -18053,15 +17747,6 @@
                 "date": "2026-12-06T16:15:00+00:00",
                 "status": "finished",
                 "competition": "French Ligue 1"
-              },
-              {
-                "home": "Toulouse FC",
-                "away": "Stade Rennais FC",
-                "homeScore": "3",
-                "awayScore": "2",
-                "date": "2026-11-29T16:15:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
               }
             ],
             "upcoming": [
@@ -18354,15 +18039,6 @@
                 "homeScore": "0",
                 "awayScore": "2",
                 "date": "2026-12-04T19:45:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
-              },
-              {
-                "home": "Toulouse FC",
-                "away": "Stade Rennais FC",
-                "homeScore": "3",
-                "awayScore": "2",
-                "date": "2026-11-29T16:15:00+00:00",
                 "status": "finished",
                 "competition": "French Ligue 1"
               }
