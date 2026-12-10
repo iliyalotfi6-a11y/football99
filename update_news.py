@@ -6,6 +6,7 @@ import urllib.request
 from pathlib import Path
 from datetime import datetime, timezone
 from html.parser import HTMLParser
+from xml.etree import ElementTree as ET
 from urllib.parse import urljoin, urlparse, urldefrag
 
 OUTPUT = Path("data/news.json")
@@ -14,9 +15,11 @@ LIMIT = 60
 MAX_CANDIDATES_PER_SOURCE = 50
 
 SOURCES = [
-    {"name": "فوتبالی", "domain": "footballi.net", "url": "https://footballi.net/", "weight": 40},
-    {"name": "فوتبال ۱۱", "domain": "football11.net", "url": "https://www.football11.net/", "weight": 35},
-    {"name": "سرپوش", "domain": "sarpoosh.com", "url": "https://www.sarpoosh.com/", "weight": 25},
+    {"name": "فوتبالی", "domain": "footballi.net", "url": "https://footballi.net/", "weight": 35, "kind": "html"},
+    {"name": "فوتبال ۳۶۰", "domain": "football360.ir", "url": "https://football360.ir/", "weight": 30, "kind": "html"},
+    # صفحهٔ دستهٔ فوتبال انتخاب شده تا خبرهای سایر رشته‌ها از ابتدا وارد صف نشوند.
+    {"name": "اسپورت پرشین", "domain": "sportpersian.com", "url": "https://sportpersian.com/category/football", "weight": 25, "kind": "html"},
+    {"name": "سرپوش", "domain": "sarpoosh.com", "url": "https://www.sarpoosh.com/", "weight": 10, "kind": "html"},
 ]
 
 HEADERS = {
@@ -25,8 +28,8 @@ HEADERS = {
     "Accept-Language": "fa-IR,fa;q=0.9,en;q=0.7",
 }
 
-# فیلتر موضوعی خبرها. برای فوتبال ۱۱، عنوان و توضیح متای همان مقاله
-# با هم بررسی می‌شوند؛ متن عمومی قالب سایت وارد این بررسی نمی‌شود.
+# فیلتر موضوعی خبرها. برای منابعی که پوشش موضوعی‌شان در صفحهٔ دسته‌بندی
+# یا ساختار سایت متفاوت است، عنوان و توضیح همان مقاله بررسی می‌شود.
 FOOTBALL_TITLE_TERMS = re.compile(
     r"(فوتبال|فوتبالی|لیگ برتر|لیگ قهرمانان|جام حذفی|جام جهانی|نقل.?وانتقالات|"
     r"دروازه.?بان|گلزن|گلزنی|تیم ملی فوتبال|استقلال|پرسپولیس|سپاهان|تراکتور|"
@@ -51,6 +54,13 @@ FOOTBALL_CONTEXT_TERMS = re.compile(
     r"تاتنهام|اتلتیکو|دورتموند|ناپولی|رم|فیفا|یوفا|فدراسیون فوتبال|"
     r"مهاجم|مدافع|هافبک|وینگر|سرمربی فوتبال|بازیکن فوتبال|"
     r"fifa|uefa|football|soccer|champions league|premier league|transfer|goalkeeper)", re.I
+)
+ENGLISH_FOOTBALL_TERMS = re.compile(
+    r"\b(football|soccer|premier league|champions league|europa league|fa cup|"
+    r"world cup|fifa|uefa|transfer|striker|goalkeeper|midfielder|defender|"
+    r"manager|club|fc|afc|bundesliga|la liga|serie a|ligue 1|match|goal|"
+    r"arsenal|chelsea|liverpool|manchester|barcelona|real madrid|bayern|"
+    r"juventus|inter milan|ac milan|tottenham|newcastle|everton|aston villa)\b", re.I
 )
 
 NOISE_WORDS = re.compile(
@@ -273,7 +283,69 @@ def extract_article_metadata(link, source):
     return title, description[:500], image if valid_image_url(image) else "", published
 
 
+def collect_rss_source(source):
+    """خواندن RSS؛ عنوان، خلاصه، لینک و تاریخ از خود فید گرفته می‌شود."""
+    xml_text = fetch_page(source["url"])
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as error:
+        raise ValueError(f"ساختار RSS نامعتبر است: {error}")
+
+    articles = []
+    seen_links = set()
+    seen_titles = set()
+    rejected = []
+    for item in root.findall(".//item")[:MAX_CANDIDATES_PER_SOURCE]:
+        title = clean_text(item.findtext("title", default=""))
+        link = normalize_url(item.findtext("link", default=""), source["url"])
+        description = clean_text(item.findtext("description", default=""))
+        published = parse_date(item.findtext("pubDate", default=""))
+        if not title or not link or not allowed_url(link, source["domain"]):
+            continue
+        if not looks_like_news_title(title, source["name"]):
+            continue
+        if NON_FOOTBALL_TITLE_TERMS.search(title):
+            rejected.append(title[:90])
+            continue
+        if not ENGLISH_FOOTBALL_TERMS.search(title + " " + description):
+            rejected.append(title[:90])
+            continue
+        title_key = re.sub(r"\W+", "", title.lower())
+        if link in seen_links or title_key in seen_titles:
+            continue
+        seen_links.add(link)
+        seen_titles.add(title_key)
+        image = ""
+        enclosure = item.find("enclosure")
+        if enclosure is not None:
+            image = enclosure.attrib.get("url", "")
+        if not image:
+            for child in item:
+                if child.tag.lower().endswith("thumbnail"):
+                    image = child.attrib.get("url", "")
+                    if image:
+                        break
+        articles.append({
+            "title": title[:220],
+            "description": description[:500],
+            "image": image if valid_image_url(image) else "",
+            "link": link,
+            "source": source["name"],
+            "source_domain": source["domain"],
+            "published": published,
+        })
+    if not articles:
+        sample = " | ".join(rejected[:4])
+        raise ValueError(
+            f"RSS دریافت شد اما خبر فوتبالی معتبر پیدا نشد؛ "
+            f"آیتم‌ها: {len(root.findall('.//item'))}؛ ردشده‌ها: {len(rejected)}؛ نمونه: {sample}"
+        )
+    return articles
+
+
 def collect_source(source):
+    if source.get("kind") == "rss":
+        return collect_rss_source(source)
     page = fetch_page(source["url"])
     parser = PageParser()
     parser.feed(page)
@@ -314,12 +386,10 @@ def collect_source(source):
                     rejected_samples.append(f"ورزش غیر‌فوتبالی: {title[:100]!r}")
                 continue
 
-            if source["domain"] == "football11.net":
-                # مهم‌ترین اصلاح: فوتبال ۱۱ دیگر بدون هیچ نشانه فوتبالی
-                # همه عنوان‌های عمومی/غیرورزشی را قبول نمی‌کند.
-                # خلاصه فقط از متادیتای صفحه همان مقاله گرفته شده است.
-                football_evidence = f"{title} {description}"
-                is_football = bool(FOOTBALL_CONTEXT_TERMS.search(football_evidence))
+            if source["domain"] in {"football360.ir", "sportpersian.com"}:
+                # برای این دو منبع، عنوان و خلاصهٔ همان مقاله بررسی می‌شود؛
+                # اشارهٔ عمومی قالب سایت در این تصمیم دخالت ندارد.
+                is_football = bool(FOOTBALL_CONTEXT_TERMS.search(f"{title} {description}"))
             else:
                 is_football = bool(FOOTBALL_TITLE_TERMS.search(title))
 
