@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر انگلیس",
   "competition_slug": "english-premier-league",
   "competition_logo": "https://img.thesports.com/football/competition/ec6a685bcbc7413d9165918787e889fd.png",
-  "updated": "2026-12-10T07:52:43.352161+00:00",
+  "updated": "2026-12-10T08:53:41.374260+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=english-premier-league",
   "teams": [
