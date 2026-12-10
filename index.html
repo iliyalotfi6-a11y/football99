@@ -1432,110 +1432,171 @@ function renderMatches(){
 const matchDetailCache = new Map();
 let activeMatchDetail = null;
 function detailEnvelope(payload){
- return payload?.match || payload?.data?.match || payload?.data?.fixture || payload?.data || payload?.fixture || payload;
+ // پاسخ‌ها ممکن است با envelopeهای متفاوتی برگردند؛ فقط پوسته را باز می‌کنیم.
+ let value=payload;
+ for(let i=0;i<5&&value&&typeof value==='object'&&!Array.isArray(value);i++){
+  const next=value.match||value.fixture||value.event||value.details||value.result||value.data?.match||value.data?.fixture||value.data?.event||value.data;
+  if(!next||next===value||Array.isArray(next)||typeof next!=='object')break;
+  value=next;
+ }
+ return value||{};
 }
 function detailArray(value){
- if(Array.isArray(value)) return value;
- if(Array.isArray(value?.items)) return value.items;
- if(Array.isArray(value?.data)) return value.data;
- if(Array.isArray(value?.events)) return value.events;
- if(Array.isArray(value?.players)) return value.players;
+ if(Array.isArray(value))return value;
+ if(!value||typeof value!=='object')return [];
+ for(const key of ['items','data','results','events','incidents','players','starting_xi','startingXI','startXI','starters']){
+  if(Array.isArray(value[key]))return value[key];
+ }
  return [];
 }
 function detailLineupSide(value){
- if(Array.isArray(value)) return value;
- if(!value||typeof value!=="object") return [];
- return detailArray(value.starting||value.startXI||value.starting_xi||value.players||value.lineup||value.substitutes);
+ if(Array.isArray(value))return value;
+ if(!value||typeof value!=='object')return [];
+ for(const key of ['starting','startingXI','starting_xi','startXI','start_xi','starters','starting_players','players','lineup']){
+  const list=detailArray(value[key]);
+  if(list.length)return list;
+ }
+ return detailArray(value);
 }
 function detailPlayerName(player){
- if(typeof player==="string") return player;
- return player?.name||player?.player?.name||player?.display_name||player?.full_name||"بازیکن";
+ if(typeof player==='string')return player;
+ return player?.name||player?.player?.name||player?.display_name||player?.full_name||player?.player_name||'بازیکن';
+}
+function detailPlayerNumber(player){return player?.number??player?.shirt_number??player?.jersey_number??player?.shirtNumber??'';}
+function detailPlayerPosition(player){
+ const value=player?.position||player?.pos||player?.role||'';
+ return typeof value==='object'?(value.name||value.short_name||''):value;
 }
 function renderLineupTeam(title,team){
- if(!team||typeof team!=="object") return `<section class="card"><b>${escapeHtml(title)}</b><p class="match-detail-note">ترکیب این تیم در پاسخ منبع موجود نیست.</p></section>`;
- const formation=team.formation||team.formations?.[0]?.formation||"";
- const starting=detailLineupSide(team.starting||team.startXI||team.starting_xi||team.players||team.lineup);
- const substitutes=detailLineupSide(team.substitutes||team.bench);
- const list=players=>players.length?`<ol>${players.map(player=>`<li>${escapeHtml(detailPlayerName(player))}${player?.number||player?.shirt_number?` · شماره ${escapeHtml(player.number||player.shirt_number)}`:""}${player?.position||player?.pos?` · ${escapeHtml(player.position||player.pos)}`:""}</li>`).join("")}</ol>`:'<p class="match-detail-note">اطلاعات بازیکنان در دسترس نیست.</p>';
- return `<section class="card" style="margin-bottom:12px"><b>${escapeHtml(title)}</b>${formation?`<p class="match-detail-note">آرایش: ${escapeHtml(formation)}</p>`:""}<h4>ترکیب اصلی</h4>${list(starting)}<h4>بازیکنان ذخیره</h4>${list(substitutes)}</section>`;
+ if(Array.isArray(team))team={players:team};
+ if(!team||typeof team!=='object')return `<section class="card" style="margin-bottom:12px"><b>${escapeHtml(title)}</b><p class="match-detail-note">ترکیب این تیم در پاسخ منبع موجود نیست.</p></section>`;
+ const formation=team.formation||team.formations?.[0]?.formation||team.formation_name||'';
+ let starting=detailLineupSide(team);
+ let substitutes=detailArray(team.substitutes||team.subs||team.bench||team.substitute_players);
+ // بعضی پاسخ‌ها همهٔ بازیکنان را یکجا می‌فرستند و نقش هر نفر را روی خود بازیکن می‌گذارند.
+ if(!substitutes.length&&starting.length){
+  const bench=starting.filter(player=>/sub|bench/i.test(String(player?.type||player?.status||player?.role||'')));
+  if(bench.length){substitutes=bench;starting=starting.filter(player=>!bench.includes(player));}
+ }
+ const list=players=>players.length?`<ol>${players.map(player=>`<li>${escapeHtml(detailPlayerName(player))}${detailPlayerNumber(player)!==''?` · شماره ${escapeHtml(detailPlayerNumber(player))}`:''}${detailPlayerPosition(player)?` · ${escapeHtml(detailPlayerPosition(player))}`:''}</li>`).join('')}</ol>`:'<p class="match-detail-note">اطلاعات بازیکنان در دسترس نیست.</p>';
+ const availability=team.available===false||team.availability?.available===false?`<p class="match-detail-note">${escapeHtml(team.reason||team.availability?.reason||'ترکیب هنوز از سوی منبع منتشر نشده است.')}</p>`:'';
+ return `<section class="card" style="margin-bottom:12px"><b>${escapeHtml(title)}</b>${formation?`<p class="match-detail-note">آرایش: ${escapeHtml(formation)}</p>`:''}${availability}<h4>ترکیب اصلی</h4>${list(starting)}<h4>بازیکنان ذخیره</h4>${list(substitutes)}</section>`;
 }
 function detailEventText(event){
- const type=event.type?.name||event.type||event.kind||event.incident||event.action||event.name||"رویداد";
- const player=event.player?.name||event.player_name||event.player||event.scorer?.name||"";
- const detail=event.detail||event.description||event.text||event.comments||"";
- const team=event.team?.name||event.team_name||"";
- return [type,player,detail,team].filter(v=>typeof v==="string"&&v.trim()).join(" · ")||"رویداد مسابقه";
+ const rawType=event?.type?.name||event?.type?.description||event?.type||event?.kind||event?.incident||event?.action||event?.event_type||event?.name||'رویداد';
+ const type=typeof rawType==='object'?(rawType.name||rawType.description||'رویداد'):String(rawType);
+ const player=event?.player?.name||event?.player_name||event?.player?.display_name||(typeof event?.player==='string'?event.player:'')||event?.scorer?.name||event?.detail?.player?.name||'';
+ const assist=event?.assist?.name||event?.assist?.player?.name||event?.detail?.assist?.name||'';
+ const detail=typeof event?.detail==='string'?event.detail:(event?.detail?.name||event?.detail?.description||event?.description||event?.text||event?.comments||'');
+ const team=event?.team?.name||event?.team_name||event?.side?.name||'';
+ const parts=[type,player,assist?`پاس گل: ${assist}`:'',detail,team].filter(v=>typeof v==='string'&&v.trim());
+ return parts.join(' · ')||'رویداد مسابقه';
 }
 function detailMinute(event){
- const raw=event.minute??event.time?.elapsed??event.time??event.event_time??event.elapsed??"";
- if(raw&&typeof raw==="object") return raw.elapsed??raw.minute??"";
- return String(raw||"").replace(/[^0-9+:'’]/g,"");
+ const raw=event?.minute??event?.time?.elapsed??event?.time?.minute??event?.time_display??event?.minute_display??event?.time??event?.event_time??event?.elapsed??'';
+ if(raw&&typeof raw==='object')return raw.elapsed??raw.minute??raw.display??'';
+ return String(raw||'').replace(/[^0-9+:'’]/g,'');
 }
 function renderMatchDetailTab(tab){
- ["events","lineups","stats","info"].forEach(name=>{
-  const panel=$("matchDetail"+name[0].toUpperCase()+name.slice(1));
+ ['events','lineups','stats','info'].forEach(name=>{
+  const panel=$('matchDetail'+name[0].toUpperCase()+name.slice(1));
   const button=document.querySelector(`[data-match-tab="${name}"]`);
-  panel.classList.toggle("hidden",name!==tab);
-  button.classList.toggle("active",name===tab);
-  button.setAttribute("aria-selected",String(name===tab));
+  if(panel)panel.classList.toggle('hidden',name!==tab);
+  if(button){button.classList.toggle('active',name===tab);button.setAttribute('aria-selected',String(name===tab));}
  });
 }
 function showMatchDetailError(message){
- $("matchDetailLoading").textContent=message;
- $("matchDetailEvents").innerHTML='<p class="match-detail-note">اطلاعات رویدادها در دسترس نیست.</p>';
- $("matchDetailStats").innerHTML='<p class="match-detail-note">آمار این مسابقه در پاسخ منبع موجود نیست.</p>';
+ $('matchDetailLoading').textContent=message;
+ $('matchDetailEvents').innerHTML='<p class="match-detail-note">اطلاعات رویدادها در دسترس نیست.</p>';
+ $('matchDetailLineups').innerHTML='<p class="match-detail-note">اطلاعات ترکیب در دسترس نیست.</p>';
+ $('matchDetailStats').innerHTML='<p class="match-detail-note">آمار این مسابقه در پاسخ منبع موجود نیست.</p>';
 }
-function renderMatchDetail(payload, match){
+function detailValueText(value){
+ if(value===null||value===undefined||value==='')return '';
+ if(typeof value==='object')return value.name||value.display_name||value.description||'';
+ return String(value);
+}
+function detailStatRows(source){
+ if(!source)return [];
+ if(Array.isArray(source))return source;
+ if(typeof source!=='object')return [];
+ const rows=[];
+ for(const [group,value] of Object.entries(source)){
+  if(Array.isArray(value)){value.forEach(item=>rows.push({...item,group:item.group||group}));continue;}
+  if(value&&typeof value==='object'){
+   const home=value.home??value.home_value??value.values?.home;
+   const away=value.away??value.away_value??value.values?.away;
+   if(home!==undefined||away!==undefined)rows.push({name:value.name||value.label||group,home,away});
+   else Object.entries(value).forEach(([name,val])=>rows.push({name,value:val,group}));
+  }else rows.push({name:group,value});
+ }
+ return rows;
+}
+function renderMatchDetail(payload,match){
  const detail=detailEnvelope(payload)||{};
- const events=detailArray(detail.events||detail.timeline||detail.incidents||detail.match_events||detail.commentary||payload?.events||payload?.timeline);
- const statsSource=detail.statistics||detail.stats||detail.team_statistics||detail.match_statistics||payload?.statistics||payload?.stats;
- const stats=Array.isArray(statsSource)?statsSource:(statsSource&&typeof statsSource==="object"?Object.entries(statsSource).flatMap(([group,value])=>Array.isArray(value)?value.map(item=>({...item,group})):typeof value==="object"&&value!==null?Object.entries(value).map(([name,val])=>({name,value:val,group})): [{name:group,value} ]):[]);
- const homeName=detail.home?.name||detail.home_team?.name||detail.teams?.home?.name||match.home;
- const awayName=detail.away?.name||detail.away_team?.name||detail.teams?.away?.name||match.away;
- const homeScore=detail.home_score??detail.home?.score??detail.teams?.home?.score??detail.score?.home;
- const awayScore=detail.away_score??detail.away?.score??detail.teams?.away?.score??detail.score?.away;
- const score=homeScore!=null&&awayScore!=null?`${escapeHtml(homeScore)} - ${escapeHtml(awayScore)}`:escapeHtml(match.score);
- $("matchDetailSummary").innerHTML=`<span>${escapeHtml(homeName)}</span><strong>${score}</strong><span>${escapeHtml(awayName)}</span>`;
- $("matchDetailEvents").innerHTML=events.length?events.map(event=>`<div class="match-detail-event"><span class="match-detail-minute">${escapeHtml(detailMinute(event)||"—")}${detailMinute(event)?"′":""}</span><div>${escapeHtml(detailEventText(event))}</div></div>`).join("" ):'<p class="match-detail-note">رویدادی برای این مسابقه در پاسخ منبع ثبت نشده است یا هنوز اطلاعاتی ارائه نشده.</p>';
+ const timeline=detail.timeline||detail.incidents||detail.events||detail.match_events||detail.commentary||payload?.timeline||payload?.incidents||payload?.events;
+ const events=detailArray(timeline);
+ const statsSource=detail.statistics||detail.stats||detail.team_statistics||detail.match_statistics||detail.team_stats||payload?.statistics||payload?.stats;
+ const stats=detailStatRows(statsSource);
+ const homeTeam=detail.home||detail.home_team||detail.teams?.home||detail.competitors?.home||{};
+ const awayTeam=detail.away||detail.away_team||detail.teams?.away||detail.competitors?.away||{};
+ const homeName=detailValueText(homeTeam.name||homeTeam.display_name)||match.home;
+ const awayName=detailValueText(awayTeam.name||awayTeam.display_name)||match.away;
+ const scoreObject=detail.score||detail.scores||{};
+ const homeScore=detail.home_score??homeTeam.score??scoreObject.home??scoreObject.home_score??null;
+ const awayScore=detail.away_score??awayTeam.score??scoreObject.away??scoreObject.away_score??null;
+ const score=homeScore!==null&&awayScore!==null?`${escapeHtml(homeScore)} - ${escapeHtml(awayScore)}`:escapeHtml(match.score);
+ $('matchDetailSummary').innerHTML=`<span>${escapeHtml(homeName)}</span><strong>${score}</strong><span>${escapeHtml(awayName)}</span>`;
+ $('matchDetailEvents').innerHTML=events.length?events.map(event=>`<div class="match-detail-event"><span class="match-detail-minute">${escapeHtml(detailMinute(event)||'—')}${detailMinute(event)?'′':''}</span><div>${escapeHtml(detailEventText(event))}</div></div>`).join(''):'<p class="match-detail-note">رویدادی برای این مسابقه در پاسخ منبع ثبت نشده است. برای بازی‌های شروع‌نشده طبیعی است که هنوز رویدادی وجود نداشته باشد.</p>';
  const lineups=detail.lineups||detail.lineup||detail.teams?.lineups||payload?.lineups||{};
- const homeLineup=lineups.home||lineups.home_team||detail.home_lineup||detail.home?.lineup||{};
- const awayLineup=lineups.away||lineups.away_team||detail.away_lineup||detail.away?.lineup||{};
- $("matchDetailLineups").innerHTML=renderLineupTeam(homeName,homeLineup)+renderLineupTeam(awayName,awayLineup);
- const statLabel=item=>item.name||item.type?.name||item.type||item.label||item.stat||item.group||"شاخص";
+ const homeLineup=lineups.home||lineups.home_team||lineups.homeTeam||detail.home_lineup||homeTeam.lineup||homeTeam.players||{};
+ const awayLineup=lineups.away||lineups.away_team||lineups.awayTeam||detail.away_lineup||awayTeam.lineup||awayTeam.players||{};
+ $('matchDetailLineups').innerHTML=renderLineupTeam(homeName,homeLineup)+renderLineupTeam(awayName,awayLineup);
+ const statLabel=item=>detailValueText(item.name||item.type?.name||item.type||item.label||item.stat||item.group)||'شاخص';
  const statValue=item=>{
   const home=item.home_value??item.home??item.value?.home??item.values?.home;
   const away=item.away_value??item.away??item.value?.away??item.values?.away;
-  if(home!==undefined&&away!==undefined)return `${home} - ${away}`;
-  return item.value??item.total??home??away??"—";
+  if(home!==undefined&&away!==undefined)return `${detailValueText(home)} - ${detailValueText(away)}`;
+  return detailValueText(item.value??item.total??home??away)||'—';
  };
- $("matchDetailStats").innerHTML=stats.length?stats.map(item=>`<div class="match-detail-stat"><span>${escapeHtml(statLabel(item))}</span><b>${escapeHtml(statValue(item))}</b></div>`).join(""):'<p class="match-detail-note">آمار فنی این مسابقه در پاسخ SportScore موجود نیست. منبع فعلی برای فوتبال ممکن است آمار تیمی ارائه نکند.</p>';
- const date=detail.date||detail.time||detail.start_time||detail.kickoff||match.date;
- const venue=detail.venue?.name||detail.stadium||detail.venue||match.stadium;
- const referee=detail.referee?.name||detail.referee||"";
+ $('matchDetailStats').innerHTML=stats.length?stats.map(item=>`<div class="match-detail-stat"><span>${escapeHtml(statLabel(item))}</span><b>${escapeHtml(statValue(item))}</b></div>`).join(''):'<p class="match-detail-note">آمار فنی تیم‌ها برای این مسابقه در پاسخ SportScore ارائه نشده است. اعداد حدسی نمایش داده نمی‌شوند.</p>';
+ const date=detail.date||detail.time||detail.start_time||detail.kickoff||detail.start_at||match.date;
+ const venue=detail.venue||detail.stadium||detail.ground||detail.location||match.stadium;
+ const referee=detail.referee||detail.officials?.referee||'';
  const status=detail.status?.description||detail.status?.name||detail.status||match.status;
- $("matchDetailInfo").innerHTML=`<div class="match-detail-stat"><span>رقابت</span><b>${escapeHtml(match.league)}</b></div><div class="match-detail-stat"><span>وضعیت</span><b>${escapeHtml(typeof status==="object"?JSON.stringify(status):status||"نامشخص")}</b></div><div class="match-detail-stat"><span>زمان</span><b>${escapeHtml(date?matchDate(date)+" · "+matchTime(date):"نامشخص")}</b></div><div class="match-detail-stat"><span>ورزشگاه</span><b>${escapeHtml(typeof venue==="object"?(venue.name||"اطلاعات در دسترس نیست"):venue||"اطلاعات در دسترس نیست")}</b></div>${referee?`<div class="match-detail-stat"><span>داور</span><b>${escapeHtml(typeof referee==="object"?referee.name||"":referee)}</b></div>`:""}<div class="match-detail-stat"><span>شناسه</span><b>${escapeHtml(match.id||match.matchSlug||"از منبع دریافت نشده")}</b></div>`;
- $("matchDetailLoading").textContent="پاسخ SportScore دریافت شد؛ اطلاعاتی که منبع ارائه نکرده، ناموجود نمایش داده می‌شود.";
+ const attendance=detail.attendance??detail.spectators??'';
+ const round=detail.round?.name||detail.round||detail.stage?.name||detail.stage||'';
+ const halftime=detail.half_time_score||detail.halftime_score||detail.score?.halftime||detail.scores?.halftime||null;
+ const venueName=typeof venue==='object'?(venue.name||venue.display_name||'اطلاعات در دسترس نیست'):venue||'اطلاعات در دسترس نیست';
+ const venueCity=typeof venue==='object'?(venue.city?.name||venue.city||''):'';
+ const refereeName=typeof referee==='object'?(referee.name||referee.display_name||''):referee;
+ const statusText=typeof status==='object'?(status.description||status.name||'نامشخص'):status||'نامشخص';
+ const infoRows=[['رقابت',match.league],['وضعیت',statusText],['زمان',date?matchDate(date)+' · '+matchTime(date):'نامشخص'],['ورزشگاه',venueName],['شهر ورزشگاه',venueCity],['داور',refereeName],['مرحله',detailValueText(round)],['تماشاگران',attendance],['نتیجه نیمه اول',halftime&&typeof halftime==='object'?`${halftime.home??halftime.home_score??'—'} - ${halftime.away??halftime.away_score??'—'}`:detailValueText(halftime)],['شناسه مسابقه',detail.id||detail.match_id||match.id||match.matchSlug||'از منبع دریافت نشده']].filter(row=>row[1]!==''&&row[1]!==null&&row[1]!==undefined);
+ $('matchDetailInfo').innerHTML=infoRows.map(([label,value])=>`<div class="match-detail-stat"><span>${escapeHtml(label)}</span><b>${escapeHtml(value)}</b></div>`).join('');
+ $('matchDetailLoading').textContent='جزئیات از SportScore دریافت شد؛ رویدادها و ترکیب فقط در صورت ارائهٔ منبع نمایش داده می‌شوند.';
 }
 function normalizedMatchTeamName(value){
  return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").replace(/\b(fc|cf|sc|afc|club)\b/g," ").replace(/\s+/g," ").trim();
 }
 function detailMatchesSelectedFixture(payload,match){
- if(match.id!==null&&match.id!==undefined&&String(match.id).trim()!=="") return true;
- if(!match.matchSlugGenerated) return true;
  const detail=detailEnvelope(payload)||{};
- const home=detail.home?.name||detail.home_team?.name||detail.teams?.home?.name||"";
- const away=detail.away?.name||detail.away_team?.name||detail.teams?.away?.name||"";
- if(!home||!away) return false;
- const expectedHome=normalizedMatchTeamName(match.homeRawName||match.home);
- const expectedAway=normalizedMatchTeamName(match.awayRawName||match.away);
- const actualHome=normalizedMatchTeamName(home);
- const actualAway=normalizedMatchTeamName(away);
- const close=(a,b)=>a===b||(a.length>=5&&b.includes(a))||(b.length>=5&&a.includes(b));
- if(!close(expectedHome,actualHome)||!close(expectedAway,actualAway)) return false;
- const returnedDate=detail.date||detail.time||detail.start_time||detail.kickoff;
+ const home=detail.home?.name||detail.home_team?.name||detail.teams?.home?.name||detail.competitors?.home?.name||"";
+ const away=detail.away?.name||detail.away_team?.name||detail.teams?.away?.name||detail.competitors?.away?.name||"";
+ const returnedId=detail.id??detail.match_id??detail.fixture_id??detail.event_id??null;
+ if(match.id&&returnedId&&String(match.id)!==String(returnedId))return false;
+ // اگر پاسخ نام تیم‌ها را دارد، همیشه آن‌ها را تطبیق می‌دهیم؛ حتی وقتی شناسه موجود است.
+ if(home&&away){
+  const expectedHome=normalizedMatchTeamName(match.homeRawName||match.home);
+  const expectedAway=normalizedMatchTeamName(match.awayRawName||match.away);
+  const actualHome=normalizedMatchTeamName(home);
+  const actualAway=normalizedMatchTeamName(away);
+  const close=(a,b)=>a===b||(a.length>=5&&b.includes(a))||(b.length>=5&&a.includes(b));
+  if(!close(expectedHome,actualHome)||!close(expectedAway,actualAway))return false;
+ }else if(!match.id&&!match.matchSlug)return false;
+ const returnedDate=detail.date||detail.time||detail.start_time||detail.kickoff||detail.start_at;
  if(returnedDate&&match.date){
   const a=new Date(returnedDate),b=new Date(match.date);
-  if(Number.isFinite(a.getTime())&&Number.isFinite(b.getTime())&&Math.abs(a.getTime()-b.getTime())>36*60*60*1000) return false;
+  if(Number.isFinite(a.getTime())&&Number.isFinite(b.getTime())&&Math.abs(a.getTime()-b.getTime())>36*60*60*1000)return false;
  }
  return true;
 }
@@ -1562,16 +1623,24 @@ async function openMatchDetail(matchOrId){
   const cacheKey=hasId?`id:${match.id}`:`slug:${match.matchSlug}`;
   let payload=matchDetailCache.get(cacheKey);
   if(!payload){
-   const query=hasId?`id=${encodeURIComponent(match.id)}`:`slug=${encodeURIComponent(match.matchSlug)}`;
-   const response=await fetchWithTimeout(`https://sportscore.com/api/widget/match/?sport=football&${query}`,12000);
-   if(!response.ok) throw new Error(`SportScore HTTP ${response.status}`);
-   payload=await response.json();
-   if(!detailMatchesSelectedFixture(payload,match)){
-    throw new Error("پاسخ اسلاگ ساخته‌شده با همین مسابقه تطبیق نداشت؛ برای جلوگیری از نمایش اطلاعات بازی اشتباه، جزئیات نشان داده نشد.");
+   const queries=[];
+   if(hasId)queries.push(`id=${encodeURIComponent(match.id)}`);
+   if(hasSlug)queries.push(`slug=${encodeURIComponent(match.matchSlug)}`);
+   let lastError=null;
+   for(const query of queries){
+    try{
+     const response=await fetchWithTimeout(`https://sportscore.com/api/widget/match/?sport=football&${query}`,12000);
+     if(!response.ok)throw new Error(`SportScore HTTP ${response.status}`);
+     const candidate=await response.json();
+     if(!detailMatchesSelectedFixture(candidate,match))throw new Error('اطلاعات برگشتی با تیم‌ها یا شناسهٔ این مسابقه تطبیق ندارد.');
+     payload=candidate;
+     matchDetailCache.set(cacheKey,payload);
+     break;
+    }catch(error){lastError=error;}
    }
-   matchDetailCache.set(cacheKey,payload);
+   if(!payload)throw lastError||new Error('شناسه یا اسلاگ رسمی برای دریافت جزئیات وجود ندارد.');
   }
-  if(activeMatchDetail!==match) return;
+  if(activeMatchDetail!==match)return;
   renderMatchDetail(payload,match);
  }catch(error){
   if(activeMatchDetail!==match) return;
