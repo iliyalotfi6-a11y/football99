@@ -1431,9 +1431,7 @@ function renderNews(items){
   const summary = escapeHtml(item.summary ? item.summary.slice(0,300) : "خلاصه‌ای برای این خبر ثبت نشده است.");
   const source = escapeHtml(item.source);
   const date = escapeHtml(newsDate(item.date));
-  const titleContent = item.link ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">${title}</a>` : title;
-  const readMore = item.link ? `<a href="${escapeHtml(item.link)}" target="_blank" rel="noopener noreferrer" class="news-read-more">مطالعه خبر ←</a>` : "";
-  return `<article class="card news-card">${image}<span class="pill">${source}</span><h3 style="margin-top:9px">${titleContent}</h3><p class="muted">${summary}</p><div class="muted" style="font-size:12px;margin:8px 0">${date}</div>${readMore}</article>`;
+  return `<article class="card news-card">${image}<span class="pill">${source}</span><h3 style="margin-top:9px">${title}</h3><p class="muted">${summary}</p><div class="muted" style="font-size:12px;margin:8px 0">${date}</div></article>`;
  }).join("");
  $("newsStatus").textContent = `${items.length} خبر از فایل محلی دریافت شد`;
 }
