@@ -7,6 +7,7 @@
 <title>فوتبال ۹۹ | Football 99</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root{--bg:#071426;--panel:#10233d;--panel2:#142c4b;--line:#294463;--text:#f4f8ff;--muted:#a9bad0;--blue:#1687ff;--cyan:#42c7ff;--gold:#ffca62}
@@ -640,12 +641,27 @@ button,select,input{font-weight:800}
 .support-phone:focus-visible{outline:3px solid #83c4ff;outline-offset:3px}
 @media(max-width:680px){.settings-grid{grid-template-columns:1fr}.settings-card{padding:18px}}
 
+/* Header wordmark: elegant Nastaliq lettering */
+.brand,
+.brand span {
+  font-family: 'Noto Nastaliq Urdu', serif !important;
+  font-size: 39px !important;
+  font-weight: 700 !important;
+  line-height: 2.05 !important;
+  letter-spacing: 0 !important;
+  color: #ffffff !important;
+  text-shadow: 0 3px 16px rgba(0,0,0,.24);
+}
+.brand span { color: #8edcff !important; }
+@media (max-width: 700px) {
+  .brand, .brand span { font-size: 33px !important; line-height: 2.1 !important; }
+}
+
 </style>
 </head>
 <body>
 <header>
   <div><div class="brand">فوتبال <span>۹۹</span></div><div class="tag">همه‌چیز درباره فوتبال، در یک زمین</div></div>
-  <span class="pill">نسخه یکپارچه</span>
 </header>
 
 <nav id="mainNav" aria-label="منوی اصلی">
