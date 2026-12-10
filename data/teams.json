@@ -162,8 +162,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Persepolis",
+                "away": "Sepahan",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-04T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Sepahan",
+                "away": "Aluminium Arak FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-17T13:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Paykan",
+                "away": "Sepahan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-24T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -346,8 +375,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Persepolis",
+                "away": "Sepahan",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-04T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Persepolis",
+                "away": "Gol Gohar FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -495,8 +544,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Zob Ahan",
+                "away": "Esteghlal Tehran",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-03T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Esteghlal Tehran",
+                "away": "Shams Azar Qazvin",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Esteghlal Tehran",
+                "away": "Fajr Sepasi",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -664,8 +742,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Foolad Khozestan",
+                "away": "Tractor S.C.",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-02T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Esteghlal Khozestan",
+                "away": "Foolad Khozestan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -801,8 +899,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Foolad Khozestan",
+                "away": "Tractor S.C.",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-02T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Fajr Sepasi",
+                "away": "Tractor S.C.",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Tractor S.C.",
+                "away": "Nassaji Mazandaran",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-17T11:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -993,8 +1120,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Aluminium Arak FC",
+                "away": "Paykan",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-04T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Sepahan",
+                "away": "Aluminium Arak FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-17T13:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Aluminium Arak FC",
+                "away": "Tractor S.C.",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-23T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -1124,8 +1280,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Fajr Sepasi",
+                "away": "Esteghlal Khozestan",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-06T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Gol Gohar FC",
+                "away": "Fajr Sepasi",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-11-30T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Fajr Sepasi",
+                "away": "Tractor S.C.",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Esteghlal Tehran",
+                "away": "Fajr Sepasi",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -1312,8 +1506,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Mes Shahr Babak FC",
+                "away": "Gol Gohar FC",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-04T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Gol Gohar FC",
+                "away": "Fajr Sepasi",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-11-30T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Sanat-Naft",
+                "away": "Gol Gohar FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Persepolis",
+                "away": "Gol Gohar FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -1464,8 +1696,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Nassaji Mazandaran",
+                "away": "Chadormalu SC",
+                "homeScore": "4",
+                "awayScore": "0",
+                "date": "2026-12-04T12:30:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Chadormalu SC",
+                "away": "Paykan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -1628,8 +1880,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Sanat-Naft",
+                "away": "Kheybar Khorramabad",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-05T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Kheybar Khorramabad",
+                "away": "Malavan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T12:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Zob Ahan",
+                "away": "Kheybar Khorramabad",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-24T11:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -1711,8 +1992,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Zob Ahan",
+                "away": "Esteghlal Tehran",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-03T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Sanat-Naft",
+                "away": "Zob Ahan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Zob Ahan",
+                "away": "Kheybar Khorramabad",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-24T11:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -1911,8 +2221,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Nassaji Mazandaran",
+                "away": "Chadormalu SC",
+                "homeScore": "4",
+                "awayScore": "0",
+                "date": "2026-12-04T12:30:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Tractor S.C.",
+                "away": "Nassaji Mazandaran",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-17T11:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -2090,8 +2420,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Aluminium Arak FC",
+                "away": "Paykan",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-04T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Chadormalu SC",
+                "away": "Paykan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Paykan",
+                "away": "Sepahan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-24T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -2179,8 +2538,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Fajr Sepasi",
+                "away": "Esteghlal Khozestan",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-06T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Esteghlal Khozestan",
+                "away": "Foolad Khozestan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Mes Shahr Babak FC",
+                "away": "Esteghlal Khozestan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-23T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -2295,8 +2683,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Sanat-Naft",
+                "away": "Kheybar Khorramabad",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-05T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Sanat-Naft",
+                "away": "Gol Gohar FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Sanat-Naft",
+                "away": "Zob Ahan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -2370,8 +2787,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Malavan",
+                "away": "Shams Azar Qazvin",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-05T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Kheybar Khorramabad",
+                "away": "Malavan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T12:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Malavan",
+                "away": "Esteghlal Tehran",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-23T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -2490,8 +2936,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Malavan",
+                "away": "Shams Azar Qazvin",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-05T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Esteghlal Tehran",
+                "away": "Shams Azar Qazvin",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Shams Azar Qazvin",
+                "away": "Mes Shahr Babak FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-17T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -2650,8 +3125,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Mes Shahr Babak FC",
+                "away": "Gol Gohar FC",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-04T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Shams Azar Qazvin",
+                "away": "Mes Shahr Babak FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-17T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Mes Shahr Babak FC",
+                "away": "Esteghlal Khozestan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-23T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -2686,8 +3190,46 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Rayo Vallecano",
+                "away": "Athletic Club",
+                "homeScore": "0",
+                "awayScore": "5",
+                "date": "2026-12-09T19:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Athletic Club",
+                "away": "Real Madrid",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-06T15:15:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "RC Deportivo",
+                "away": "Athletic Club",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T15:15:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Athletic Club",
+                "away": "Real Betis",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-21T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -2907,8 +3449,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Atletico Madrid",
+                "away": "Real Betis",
+                "homeScore": "5",
+                "awayScore": "6",
+                "date": "2026-12-06T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "FC Barcelona",
+                "away": "Atletico Madrid",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-02T20:30:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Atletico Madrid",
+                "away": "Valencia CF",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "RC Celta",
+                "away": "Atletico Madrid",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T15:15:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available_with_official_squad_snapshot",
           "sources": [
@@ -2943,8 +3523,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "CA Osasuna",
+                "away": "Elche CF",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-06T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Real Madrid",
+                "away": "CA Osasuna",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "CA Osasuna",
+                "away": "Villarreal CF",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -2976,8 +3585,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "FC Barcelona",
+                "away": "RC Celta",
+                "homeScore": "4",
+                "awayScore": "1",
+                "date": "2026-12-05T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "RCD Espanyol de Barcelona",
+                "away": "RC Celta",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "RC Celta",
+                "away": "Atletico Madrid",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T15:15:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3008,8 +3646,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Deportivo Alavés",
+                "away": "RCD Espanyol de Barcelona",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-04T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Levante",
+                "away": "Deportivo Alavés",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Deportivo Alavés",
+                "away": "Elche CF",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3038,8 +3705,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "CA Osasuna",
+                "away": "Elche CF",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-06T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Elche CF",
+                "away": "Sevilla FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-11T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Deportivo Alavés",
+                "away": "Elche CF",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3205,8 +3901,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "FC Barcelona",
+                "away": "RC Celta",
+                "homeScore": "4",
+                "awayScore": "1",
+                "date": "2026-12-05T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "FC Barcelona",
+                "away": "Atletico Madrid",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-02T20:30:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Malaga",
+                "away": "FC Barcelona",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "FC Barcelona",
+                "away": "Real Sociedad",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available_with_official_squad_snapshot",
           "sources": [
@@ -3241,8 +3975,46 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Getafe",
+                "away": "Valencia CF",
+                "homeScore": "0",
+                "awayScore": "3",
+                "date": "2026-12-06T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "RCD Espanyol de Barcelona",
+                "away": "Getafe",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-11-30T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Real Sociedad",
+                "away": "Getafe",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Getafe",
+                "away": "Levante",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3272,8 +4044,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Rayo Vallecano",
+                "away": "Levante",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-05T15:15:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Levante",
+                "away": "Deportivo Alavés",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Getafe",
+                "away": "Levante",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3304,8 +4105,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Sevilla FC",
+                "away": "Malaga",
+                "homeScore": "6",
+                "awayScore": "1",
+                "date": "2026-12-07T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Malaga",
+                "away": "FC Barcelona",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Rayo Vallecano",
+                "away": "Malaga",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3337,8 +4167,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Racing Santander",
+                "away": "RC Deportivo",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-05T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Real Betis",
+                "away": "Racing Santander",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Sevilla FC",
+                "away": "Racing Santander",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3367,8 +4226,46 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Rayo Vallecano",
+                "away": "Athletic Club",
+                "homeScore": "0",
+                "awayScore": "5",
+                "date": "2026-12-09T19:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Rayo Vallecano",
+                "away": "Levante",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-05T15:15:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Villarreal CF",
+                "away": "Rayo Vallecano",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T15:15:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Rayo Vallecano",
+                "away": "Malaga",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3400,8 +4297,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Racing Santander",
+                "away": "RC Deportivo",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-05T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "RC Deportivo",
+                "away": "Athletic Club",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T15:15:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "RC Deportivo",
+                "away": "Real Madrid",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3432,8 +4358,46 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Deportivo Alavés",
+                "away": "RCD Espanyol de Barcelona",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-04T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "RCD Espanyol de Barcelona",
+                "away": "Getafe",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-11-30T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "RCD Espanyol de Barcelona",
+                "away": "RC Celta",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Valencia CF",
+                "away": "RCD Espanyol de Barcelona",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T15:15:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3462,8 +4426,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Atletico Madrid",
+                "away": "Real Betis",
+                "homeScore": "5",
+                "awayScore": "6",
+                "date": "2026-12-06T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Real Betis",
+                "away": "Racing Santander",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Athletic Club",
+                "away": "Real Betis",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-21T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3613,8 +4606,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Athletic Club",
+                "away": "Real Madrid",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-06T15:15:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Real Sociedad",
+                "away": "Real Madrid",
+                "homeScore": "0",
+                "awayScore": "4",
+                "date": "2026-12-02T18:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Real Madrid",
+                "away": "CA Osasuna",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "RC Deportivo",
+                "away": "Real Madrid",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available_with_official_squad_snapshot",
           "sources": [
@@ -3648,8 +4679,46 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Villarreal CF",
+                "away": "Real Sociedad",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-05T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Real Sociedad",
+                "away": "Real Madrid",
+                "homeScore": "0",
+                "awayScore": "4",
+                "date": "2026-12-02T18:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Real Sociedad",
+                "away": "Getafe",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "FC Barcelona",
+                "away": "Real Sociedad",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3678,8 +4747,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Sevilla FC",
+                "away": "Malaga",
+                "homeScore": "6",
+                "awayScore": "1",
+                "date": "2026-12-07T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Elche CF",
+                "away": "Sevilla FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-11T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Sevilla FC",
+                "away": "Racing Santander",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3708,8 +4806,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Getafe",
+                "away": "Valencia CF",
+                "homeScore": "0",
+                "awayScore": "3",
+                "date": "2026-12-06T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Atletico Madrid",
+                "away": "Valencia CF",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "Valencia CF",
+                "away": "RCD Espanyol de Barcelona",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T15:15:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3738,8 +4865,37 @@
           "honorsNote": "تعداد قهرمانی‌های لیگ اسپانیا؛ سایر جام‌ها در این بخش شمرده نشده‌اند.",
           "players": [],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Villarreal CF",
+                "away": "Real Sociedad",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-05T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Villarreal CF",
+                "away": "Rayo Vallecano",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T15:15:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              },
+              {
+                "home": "CA Osasuna",
+                "away": "Villarreal CF",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Spanish La Liga"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -3885,8 +5041,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Tottenham Hotspur",
+                "away": "Arsenal",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-06T16:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Brentford",
+                "away": "Arsenal",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-02T20:15:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Arsenal",
+                "away": "Bournemouth AFC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Arsenal",
+                "away": "Manchester United",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T16:30:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -4034,8 +5228,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Aston Villa",
+                "away": "Crystal Palace",
+                "homeScore": "3",
+                "awayScore": "3",
+                "date": "2026-12-05T15:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Aston Villa",
+                "away": "Everton",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-02T20:15:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Coventry City",
+                "away": "Aston Villa",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T16:30:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Chelsea",
+                "away": "Aston Villa",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-21T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -4152,8 +5384,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Bournemouth AFC",
+                "away": "Hull City",
+                "homeScore": "0",
+                "awayScore": "2",
+                "date": "2026-12-05T15:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Bournemouth AFC",
+                "away": "Brighton Hove Albion",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-02T20:15:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Arsenal",
+                "away": "Bournemouth AFC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Bournemouth AFC",
+                "away": "Coventry City",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -4276,8 +5546,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Brentford",
+                "away": "Manchester City",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-05T20:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Brentford",
+                "away": "Arsenal",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-02T20:15:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Fulham",
+                "away": "Brentford",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Brentford",
+                "away": "Newcastle United",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T12:30:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -4403,8 +5711,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Nottingham Forest",
+                "away": "Brighton Hove Albion",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-05T17:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Bournemouth AFC",
+                "away": "Brighton Hove Albion",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-02T20:15:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Brighton Hove Albion",
+                "away": "Everton",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Brighton Hove Albion",
+                "away": "Ipswich Town",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -4552,8 +5898,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Chelsea",
+                "away": "Liverpool",
+                "homeScore": "3",
+                "awayScore": "0",
+                "date": "2026-12-05T12:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Chelsea",
+                "away": "Crystal Palace",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-02T19:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Manchester City",
+                "away": "Chelsea",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Chelsea",
+                "away": "Aston Villa",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-21T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -4677,8 +6061,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Manchester United",
+                "away": "Coventry City",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-05T16:35:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Coventry City",
+                "away": "Ipswich Town",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-01T20:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Coventry City",
+                "away": "Aston Villa",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T16:30:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Bournemouth AFC",
+                "away": "Coventry City",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -4818,8 +6240,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Aston Villa",
+                "away": "Crystal Palace",
+                "homeScore": "3",
+                "awayScore": "3",
+                "date": "2026-12-05T15:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Chelsea",
+                "away": "Crystal Palace",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-02T19:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Crystal Palace",
+                "away": "Manchester United",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T19:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Sunderland",
+                "away": "Crystal Palace",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -4935,8 +6395,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Everton",
+                "away": "Fulham",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-06T14:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Aston Villa",
+                "away": "Everton",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-02T20:15:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Brighton Hove Albion",
+                "away": "Everton",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Nottingham Forest",
+                "away": "Everton",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -5064,8 +6562,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Everton",
+                "away": "Fulham",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-06T14:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Tottenham Hotspur",
+                "away": "Fulham",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-03T20:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Fulham",
+                "away": "Brentford",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Leeds United",
+                "away": "Fulham",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -5188,8 +6724,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Bournemouth AFC",
+                "away": "Hull City",
+                "homeScore": "0",
+                "awayScore": "2",
+                "date": "2026-12-05T15:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Hull City",
+                "away": "Nottingham Forest",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-02T19:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Hull City",
+                "away": "Tottenham Hotspur",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Manchester City",
+                "away": "Hull City",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -5325,8 +6899,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Leeds United",
+                "away": "Ipswich Town",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-05T15:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Coventry City",
+                "away": "Ipswich Town",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-01T20:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Ipswich Town",
+                "away": "Newcastle United",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Brighton Hove Albion",
+                "away": "Ipswich Town",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -5458,8 +7070,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Leeds United",
+                "away": "Ipswich Town",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-05T15:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Manchester City",
+                "away": "Leeds United",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-02T19:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Liverpool",
+                "away": "Leeds United",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Leeds United",
+                "away": "Fulham",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -5623,8 +7273,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Chelsea",
+                "away": "Liverpool",
+                "homeScore": "3",
+                "awayScore": "0",
+                "date": "2026-12-05T12:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Liverpool",
+                "away": "Sunderland",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-02T19:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Liverpool",
+                "away": "Leeds United",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Liverpool",
+                "away": "Tottenham Hotspur",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -5760,8 +7448,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Brentford",
+                "away": "Manchester City",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-05T20:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Manchester City",
+                "away": "Leeds United",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-02T19:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Manchester City",
+                "away": "Chelsea",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Manchester City",
+                "away": "Hull City",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -5917,8 +7643,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Manchester United",
+                "away": "Coventry City",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-05T16:35:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Newcastle United",
+                "away": "Manchester United",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-02T20:15:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Crystal Palace",
+                "away": "Manchester United",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T19:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Arsenal",
+                "away": "Manchester United",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T16:30:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -6042,8 +7806,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Newcastle United",
+                "away": "Sunderland",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-06T14:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Newcastle United",
+                "away": "Manchester United",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-02T20:15:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Ipswich Town",
+                "away": "Newcastle United",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T15:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Brentford",
+                "away": "Newcastle United",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T12:30:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -6191,8 +7993,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Nottingham Forest",
+                "away": "Brighton Hove Albion",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-05T17:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Hull City",
+                "away": "Nottingham Forest",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-02T19:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Sunderland",
+                "away": "Nottingham Forest",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Nottingham Forest",
+                "away": "Everton",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -6320,8 +8160,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Newcastle United",
+                "away": "Sunderland",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-06T14:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Liverpool",
+                "away": "Sunderland",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-02T19:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Sunderland",
+                "away": "Nottingham Forest",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Sunderland",
+                "away": "Crystal Palace",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -6477,8 +8355,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Tottenham Hotspur",
+                "away": "Arsenal",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-06T16:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Tottenham Hotspur",
+                "away": "Fulham",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-03T20:00:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Hull City",
+                "away": "Tottenham Hotspur",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Liverpool",
+                "away": "Tottenham Hotspur",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              }
+            ]
           },
           "dataStatus": "available",
           "sources": []
@@ -6676,8 +8592,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Lazio",
+                "away": "Atalanta",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-06T14:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Lecce",
+                "away": "Atalanta",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-11-30T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Atalanta",
+                "away": "Genoa",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Atalanta",
+                "away": "Napoli",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -6866,8 +8820,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Bologna",
+                "away": "AS Roma",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-04T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Como",
+                "away": "Bologna",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Fiorentina",
+                "away": "Bologna",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T11:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -7024,8 +9007,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Fiorentina",
+                "away": "Cagliari",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-07T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Cagliari",
+                "away": "AC Milan",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-11-30T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Cagliari",
+                "away": "Venezia",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Torino",
+                "away": "Cagliari",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -7209,8 +9230,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Monza",
+                "away": "Como",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-05T14:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Como",
+                "away": "Bologna",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "AC Milan",
+                "away": "Como",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T17:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -7435,8 +9485,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Fiorentina",
+                "away": "Cagliari",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-07T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Parma",
+                "away": "Fiorentina",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T17:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Fiorentina",
+                "away": "Bologna",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T11:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -7540,8 +9619,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Frosinone",
+                "away": "Inter Milan",
+                "homeScore": "4",
+                "awayScore": "4",
+                "date": "2026-12-05T17:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Udinese",
+                "away": "Frosinone",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-11T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Frosinone",
+                "away": "Lazio",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -7714,8 +9822,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Genoa",
+                "away": "Torino",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-06T11:30:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Atalanta",
+                "away": "Genoa",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Genoa",
+                "away": "Udinese",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T17:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -7902,8 +10039,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Frosinone",
+                "away": "Inter Milan",
+                "homeScore": "4",
+                "awayScore": "4",
+                "date": "2026-12-05T17:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Inter Milan",
+                "away": "Torino",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Lecce",
+                "away": "Inter Milan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -8112,8 +10278,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Juventus",
+                "away": "Udinese",
+                "homeScore": "4",
+                "awayScore": "0",
+                "date": "2026-12-06T17:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Juventus",
+                "away": "Monza",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "AS Roma",
+                "away": "Juventus",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -8290,8 +10485,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Lazio",
+                "away": "Atalanta",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-06T14:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Lazio",
+                "away": "AS Roma",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T11:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Frosinone",
+                "away": "Lazio",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -8459,8 +10683,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Napoli",
+                "away": "Lecce",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-05T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Lecce",
+                "away": "Atalanta",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-11-30T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Lecce",
+                "away": "Sassuolo",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T17:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Lecce",
+                "away": "Inter Milan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -8657,8 +10919,46 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "AC Milan",
+                "away": "Parma",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-06T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Cagliari",
+                "away": "AC Milan",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-11-30T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Napoli",
+                "away": "AC Milan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "AC Milan",
+                "away": "Como",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T17:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -8798,8 +11098,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Monza",
+                "away": "Como",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-05T14:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Juventus",
+                "away": "Monza",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Venezia",
+                "away": "Monza",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -9024,8 +11353,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Napoli",
+                "away": "Lecce",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-05T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Napoli",
+                "away": "AC Milan",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Atalanta",
+                "away": "Napoli",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -9194,8 +11552,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "AC Milan",
+                "away": "Parma",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-06T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Parma",
+                "away": "Fiorentina",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T17:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Sassuolo",
+                "away": "Parma",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -9366,8 +11753,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Bologna",
+                "away": "AS Roma",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-04T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Lazio",
+                "away": "AS Roma",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T11:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "AS Roma",
+                "away": "Juventus",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -9579,8 +11995,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Venezia",
+                "away": "Sassuolo",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-07T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Lecce",
+                "away": "Sassuolo",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T17:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Sassuolo",
+                "away": "Parma",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -9741,8 +12186,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Genoa",
+                "away": "Torino",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-06T11:30:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Inter Milan",
+                "away": "Torino",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Torino",
+                "away": "Cagliari",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -9919,8 +12393,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Juventus",
+                "away": "Udinese",
+                "homeScore": "4",
+                "awayScore": "0",
+                "date": "2026-12-06T17:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Udinese",
+                "away": "Frosinone",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-11T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Genoa",
+                "away": "Udinese",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T17:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -10117,8 +12620,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Venezia",
+                "away": "Sassuolo",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-07T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Cagliari",
+                "away": "Venezia",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Venezia",
+                "away": "Monza",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterNote": "فهرست بازیکنان، تصویر آغاز فصل ۲۰۲۶/۲۷ است؛ نام‌ها مطابق منبع ثبت شده‌اند.",
@@ -10279,8 +12811,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "FC Bayern Munich",
+                "away": "SC Paderborn 07",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-04T19:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "TSG Hoffenheim",
+                "away": "FC Bayern Munich",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T16:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "FC Bayern Munich",
+                "away": "SV Werder Bremen",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T19:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -10431,8 +12992,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Schalke 04",
+                "away": "Borussia Dortmund",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-06T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Borussia Dortmund",
+                "away": "FC Augsburg",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "RB Leipzig",
+                "away": "Borussia Dortmund",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -10583,8 +13173,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "RB Leipzig",
+                "away": "1. FSV Mainz 05",
+                "homeScore": "1",
+                "awayScore": "3",
+                "date": "2026-12-05T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "FC Köln",
+                "away": "RB Leipzig",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "RB Leipzig",
+                "away": "Borussia Dortmund",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -10747,8 +13366,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "SV 07 Elversberg",
+                "away": "VfB Stuttgart",
+                "homeScore": "5",
+                "awayScore": "2",
+                "date": "2026-12-06T16:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "VfB Stuttgart",
+                "away": "1. FC Union Berlin",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "SC Freiburg",
+                "away": "VfB Stuttgart",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -10919,8 +13567,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "SC Freiburg",
+                "away": "TSG Hoffenheim",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-05T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "TSG Hoffenheim",
+                "away": "FC Bayern Munich",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T16:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "1. FC Union Berlin",
+                "away": "TSG Hoffenheim",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T16:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -11075,8 +13752,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Bayer 04 Leverkusen",
+                "away": "Borussia Monchengladbach",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-05T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "SV Werder Bremen",
+                "away": "Bayer 04 Leverkusen",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T18:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "Bayer 04 Leverkusen",
+                "away": "Eintracht Frankfurt",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -11220,8 +13926,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "SC Freiburg",
+                "away": "TSG Hoffenheim",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-05T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "1. FSV Mainz 05",
+                "away": "SC Freiburg",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "SC Freiburg",
+                "away": "VfB Stuttgart",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -11364,8 +14099,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Eintracht Frankfurt",
+                "away": "SV Werder Bremen",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-05T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Borussia Monchengladbach",
+                "away": "Eintracht Frankfurt",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "Bayer 04 Leverkusen",
+                "away": "Eintracht Frankfurt",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -11512,8 +14276,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "FC Augsburg",
+                "away": "FC Köln",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-05T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Borussia Dortmund",
+                "away": "FC Augsburg",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "FC Augsburg",
+                "away": "SC Paderborn 07",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -11652,8 +14445,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "RB Leipzig",
+                "away": "1. FSV Mainz 05",
+                "homeScore": "1",
+                "awayScore": "3",
+                "date": "2026-12-05T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "1. FSV Mainz 05",
+                "away": "SC Freiburg",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "1. FSV Mainz 05",
+                "away": "FC Köln",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -11812,8 +14634,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "1. FC Union Berlin",
+                "away": "Hamburger SV",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-05T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "VfB Stuttgart",
+                "away": "1. FC Union Berlin",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "1. FC Union Berlin",
+                "away": "TSG Hoffenheim",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T16:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -11977,8 +14828,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Bayer 04 Leverkusen",
+                "away": "Borussia Monchengladbach",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-05T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Borussia Monchengladbach",
+                "away": "Eintracht Frankfurt",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "Schalke 04",
+                "away": "Borussia Monchengladbach",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T18:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -12137,8 +15017,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "1. FC Union Berlin",
+                "away": "Hamburger SV",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-05T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Hamburger SV",
+                "away": "Schalke 04",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-11T19:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "SV 07 Elversberg",
+                "away": "Hamburger SV",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -12302,8 +15211,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "FC Augsburg",
+                "away": "FC Köln",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-05T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "FC Köln",
+                "away": "RB Leipzig",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "1. FSV Mainz 05",
+                "away": "FC Köln",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -12478,8 +15416,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Eintracht Frankfurt",
+                "away": "SV Werder Bremen",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-05T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "SV Werder Bremen",
+                "away": "Bayer 04 Leverkusen",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T18:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "FC Bayern Munich",
+                "away": "SV Werder Bremen",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-18T19:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -12643,8 +15610,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Schalke 04",
+                "away": "Borussia Dortmund",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-06T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Hamburger SV",
+                "away": "Schalke 04",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-11T19:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "Schalke 04",
+                "away": "Borussia Monchengladbach",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-20T18:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -12784,8 +15780,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "SV 07 Elversberg",
+                "away": "VfB Stuttgart",
+                "homeScore": "5",
+                "awayScore": "2",
+                "date": "2026-12-06T16:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "SC Paderborn 07",
+                "away": "SV 07 Elversberg",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "SV 07 Elversberg",
+                "away": "Hamburger SV",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -12948,8 +15973,37 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "FC Bayern Munich",
+                "away": "SC Paderborn 07",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-04T19:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "SC Paderborn 07",
+                "away": "SV 07 Elversberg",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              },
+              {
+                "home": "FC Augsburg",
+                "away": "SC Paderborn 07",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-19T14:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Bundesliga"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -13072,8 +16126,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "AS Monaco",
+                "away": "Angers SCO",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-05T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Angers SCO",
+                "away": "RC Strasbourg Alsace",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -13201,8 +16275,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "LOSC Lille",
+                "away": "AJ Auxerre",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-05T16:15:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "AJ Auxerre",
+                "away": "Toulouse FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-11T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -13314,8 +16408,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Stade Rennais FC",
+                "away": "Stade Brestois 29",
+                "homeScore": "4",
+                "awayScore": "3",
+                "date": "2026-12-06T16:15:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Stade Brestois 29",
+                "away": "Troyes",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -13436,8 +16550,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "RC Lens",
+                "away": "Havre Athletic Club",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-05T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Havre Athletic Club",
+                "away": "Le Mans",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -13582,8 +16716,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Paris FC",
+                "away": "Le Mans",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-05T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Havre Athletic Club",
+                "away": "Le Mans",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -13719,8 +16873,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "RC Lens",
+                "away": "Havre Athletic Club",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-05T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "OGC Nice",
+                "away": "RC Lens",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -13848,8 +17022,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "LOSC Lille",
+                "away": "AJ Auxerre",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-05T16:15:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Lorient",
+                "away": "LOSC Lille",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -13982,8 +17176,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "RC Strasbourg Alsace",
+                "away": "Lorient",
+                "homeScore": "0",
+                "awayScore": "2",
+                "date": "2026-12-05T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Lorient",
+                "away": "LOSC Lille",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -14124,8 +17338,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Troyes",
+                "away": "Lyon",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-06T14:00:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Lyon",
+                "away": "Marseille",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -14246,8 +17480,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Marseille",
+                "away": "OGC Nice",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-06T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Lyon",
+                "away": "Marseille",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -14367,8 +17621,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "AS Monaco",
+                "away": "Angers SCO",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-05T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Stade Rennais FC",
+                "away": "AS Monaco",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T16:15:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -14496,8 +17770,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Marseille",
+                "away": "OGC Nice",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-06T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "OGC Nice",
+                "away": "RC Lens",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -14625,8 +17919,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Paris FC",
+                "away": "Le Mans",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-05T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Paris Saint Germain",
+                "away": "Paris FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T16:15:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -14751,8 +18065,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Toulouse FC",
+                "away": "Paris Saint Germain",
+                "homeScore": "0",
+                "awayScore": "2",
+                "date": "2026-12-04T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Paris Saint Germain",
+                "away": "Paris FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T16:15:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -14884,8 +18218,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Stade Rennais FC",
+                "away": "Stade Brestois 29",
+                "homeScore": "4",
+                "awayScore": "3",
+                "date": "2026-12-06T16:15:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Stade Rennais FC",
+                "away": "AS Monaco",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-13T16:15:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -15021,8 +18375,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "RC Strasbourg Alsace",
+                "away": "Lorient",
+                "homeScore": "0",
+                "awayScore": "2",
+                "date": "2026-12-05T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Angers SCO",
+                "away": "RC Strasbourg Alsace",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -15138,8 +18512,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Toulouse FC",
+                "away": "Paris Saint Germain",
+                "homeScore": "0",
+                "awayScore": "2",
+                "date": "2026-12-04T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "AJ Auxerre",
+                "away": "Toulouse FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-11T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -15260,8 +18654,28 @@
             }
           ],
           "matches": {
-            "recent": [],
-            "upcoming": []
+            "recent": [
+              {
+                "home": "Troyes",
+                "away": "Lyon",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-06T14:00:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              }
+            ],
+            "upcoming": [
+              {
+                "home": "Stade Brestois 29",
+                "away": "Troyes",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "French Ligue 1"
+              }
+            ]
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -15390,7 +18804,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "AEK Athens",
+                "away": "Galatasaray",
+                "homeScore": "3",
+                "awayScore": "3",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -15663,7 +19087,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Arsenal",
+                "away": "Real Madrid",
+                "homeScore": "2",
+                "awayScore": "4",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -15820,7 +19254,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Aston Villa",
+                "away": "Paris Saint Germain",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -16046,7 +19490,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "PSV Eindhoven",
+                "away": "Atletico Madrid",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -16228,7 +19682,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "FC Barcelona",
+                "away": "Manchester City",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -16394,7 +19858,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "FC Bayern Munich",
+                "away": "SK Slavia Praha",
+                "homeScore": "3",
+                "awayScore": "5",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -16557,7 +20031,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "RC Lens",
+                "away": "FK Bodo/Glimt",
+                "homeScore": "4",
+                "awayScore": "0",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -16705,7 +20189,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Borussia Dortmund",
+                "away": "Inter Milan",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -16851,7 +20345,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Napoli",
+                "away": "Club Brugge",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -17044,7 +20548,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Real Betis",
+                "away": "Como",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-09T17:45:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -17213,7 +20727,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "LASK Linz",
+                "away": "Fenerbahce",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -17430,7 +20954,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Viking",
+                "away": "Feyenoord",
+                "homeScore": "3",
+                "awayScore": "2",
+                "date": "2026-12-08T17:45:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -17595,7 +21129,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "AEK Athens",
+                "away": "Galatasaray",
+                "homeScore": "3",
+                "awayScore": "3",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -17789,7 +21333,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Borussia Dortmund",
+                "away": "Inter Milan",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -17950,7 +21504,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "LASK Linz",
+                "away": "Fenerbahce",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -18103,7 +21667,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Manchester United",
+                "away": "RB Leipzig",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -18240,7 +21814,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "RC Lens",
+                "away": "FK Bodo/Glimt",
+                "homeScore": "4",
+                "awayScore": "0",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -18370,7 +21954,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "VfB Stuttgart",
+                "away": "LOSC Lille",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -18544,7 +22138,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Liverpool",
+                "away": "FC Porto",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -18689,7 +22293,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "FC Barcelona",
+                "away": "Manchester City",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -18854,7 +22468,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Manchester United",
+                "away": "RB Leipzig",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -19086,7 +22710,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Napoli",
+                "away": "Club Brugge",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -19211,7 +22845,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Aston Villa",
+                "away": "Paris Saint Germain",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -19385,7 +23029,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Liverpool",
+                "away": "FC Porto",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -19626,7 +23280,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "PSV Eindhoven",
+                "away": "Atletico Madrid",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -19867,7 +23531,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Real Betis",
+                "away": "Como",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-09T17:45:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -20048,7 +23722,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Arsenal",
+                "away": "Real Madrid",
+                "homeScore": "2",
+                "awayScore": "4",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -20226,7 +23910,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "AS Roma",
+                "away": "Sporting CP",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -20367,7 +24061,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Villarreal CF",
+                "away": "Sabah Baku",
+                "homeScore": "4",
+                "awayScore": "2",
+                "date": "2026-12-08T17:45:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -20517,7 +24221,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Slovan Bratislava",
+                "away": "FC Shakhtar Donetsk",
+                "homeScore": "0",
+                "awayScore": "3",
+                "date": "2026-12-09T17:45:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -20732,7 +24446,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "FC Bayern Munich",
+                "away": "SK Slavia Praha",
+                "homeScore": "3",
+                "awayScore": "5",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -20886,7 +24610,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Slovan Bratislava",
+                "away": "FC Shakhtar Donetsk",
+                "homeScore": "0",
+                "awayScore": "3",
+                "date": "2026-12-09T17:45:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -21179,7 +24913,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "AS Roma",
+                "away": "Sporting CP",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-08T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -21344,7 +25088,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "VfB Stuttgart",
+                "away": "LOSC Lille",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-09T20:00:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -21497,7 +25251,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Viking",
+                "away": "Feyenoord",
+                "homeScore": "3",
+                "awayScore": "2",
+                "date": "2026-12-08T17:45:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -21662,7 +25426,17 @@
             }
           ],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Villarreal CF",
+                "away": "Sabah Baku",
+                "homeScore": "4",
+                "awayScore": "2",
+                "date": "2026-12-08T17:45:00+00:00",
+                "status": "finished",
+                "competition": "UEFA Champions League"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "available",
@@ -21733,7 +25507,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Al Hilal",
+                "away": "Al-Ain FC",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-07T18:15:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22040,7 +25824,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Al Ahli SC",
+                "away": "Shabab Al Ahli",
+                "homeScore": "4",
+                "awayScore": "0",
+                "date": "2026-12-08T18:15:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22397,7 +26191,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Pakhtakor",
+                "away": "Tractor S.C.",
+                "homeScore": "3",
+                "awayScore": "2",
+                "date": "2026-12-07T13:45:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22428,7 +26232,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Port FC",
+                "away": "Kashima Antlers",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-02T12:15:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22490,7 +26304,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Buriram United",
+                "away": "Kyoto Sanga",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-01T12:15:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22583,7 +26407,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Johor Darul Ta'zim FC",
+                "away": "Daejeon Hana Citizen",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-01T12:15:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22614,7 +26448,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Vissel Kobe",
+                "away": "Newcastle Jets",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-01T10:00:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22645,7 +26489,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Johor Darul Ta'zim FC",
+                "away": "Daejeon Hana Citizen",
+                "homeScore": "3",
+                "awayScore": "1",
+                "date": "2026-12-01T12:15:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22676,7 +26530,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Port FC",
+                "away": "Kashima Antlers",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-02T12:15:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22738,7 +26602,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Kashiwa Reysol",
+                "away": "Cong An Ha Noi FC",
+                "homeScore": "5",
+                "awayScore": "0",
+                "date": "2026-12-01T10:00:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22800,7 +26674,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Beijing Guoan",
+                "away": "Ratchaburi FC",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-01T12:15:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22862,7 +26746,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Jeonbuk Hyundai Motors",
+                "away": "Gamba Osaka",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-02T10:00:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
@@ -22893,7 +26787,17 @@
           "honorsNote": "افتخارات در این نسخه ثبت نشده‌اند؛ خالی بودن این بخش به معنی نداشتن جام نیست.",
           "players": [],
           "matches": {
-            "recent": [],
+            "recent": [
+              {
+                "home": "Kashiwa Reysol",
+                "away": "Cong An Ha Noi FC",
+                "homeScore": "5",
+                "awayScore": "0",
+                "date": "2026-12-01T10:00:00+00:00",
+                "status": "finished",
+                "competition": "AFC Champions League Elite"
+              }
+            ],
             "upcoming": []
           },
           "dataStatus": "participant_confirmed_profile_partial",
