@@ -661,10 +661,6 @@ button,select,input{font-weight:800}
 
 <main>
 <section id="home" class="page home-dashboard">
-  <a class="live-matches-link" id="liveMatchesLink" href="#matches" role="button" aria-pressed="false">
-    <span class="live-link-title"><span class="live-dot" aria-hidden="true"></span><span><b id="liveMatchesLinkTitle">مشاهده مسابقات زنده</b><br><small class="muted" id="liveMatchesLinkHint">فقط بازی‌هایی را ببین که در حال برگزاری هستند</small></span></span>
-    <span class="live-link-arrow" aria-hidden="true">←</span>
-  </a>
   <div class="home-hero">
     <div class="home-hero-copy">
       <span class="home-kicker"><i></i> دنیای فوتبال در یک نگاه</span>
@@ -724,6 +720,10 @@ button,select,input{font-weight:800}
 </section>
 
 <section id="matches" class="page hidden">
+  <a class="live-matches-link" id="liveMatchesLink" href="#matches" role="button" aria-pressed="false">
+    <span class="live-link-title"><span class="live-dot" aria-hidden="true"></span><span><b id="liveMatchesLinkTitle">مشاهده مسابقات زنده</b><br><small class="muted" id="liveMatchesLinkHint">فقط بازی‌هایی را ببین که در حال برگزاری هستند</small></span></span>
+    <span class="live-link-arrow" aria-hidden="true">←</span>
+  </a>
   <div class="section-title"><h2>مسابقات فوتبال</h2><div class="actions"><select id="matchLeague"><option value="">همه رقابت‌ها</option></select><button id="refreshMatches" type="button">↻ تازه‌سازی</button></div></div>
   <p class="muted" id="matchStatus" aria-live="polite">در حال دریافت مسابقات…</p>
   <div class="grid" id="matchesList"></div>
@@ -1340,7 +1340,6 @@ $("matchLeague").addEventListener("change",renderMatches);
 $("refreshMatches").addEventListener("click",loadMatches);
 $("liveMatchesLink").addEventListener("click",event=>{
  event.preventDefault();
- // این میان‌بر در صفحهٔ خانه هم در دسترس است؛ ابتدا بخش مسابقات را باز می‌کنیم.
  showPage("matches");
  showLiveMatchesOnly=!showLiveMatchesOnly;
  renderMatches();
