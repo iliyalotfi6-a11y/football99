@@ -995,12 +995,33 @@ function matchTime(value){
  const d=new Date(value);
  return Number.isNaN(d.getTime()) ? "ساعت نامشخص" : "ساعت "+d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit",hour12:false});
 }
-function sportScoreLeagueName(item){
- const competition=item?.competition||item?.league||item?.tournament||item?.competition_name||item?.competitionName||"";
- return typeof competition==="string"?competition:(competition.name||competition.title||competition.display_name||competition.short_name||"");
-}
 function normalizeCompetitionText(value){
  return String(value||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ");
+}
+function competitionObjects(item){
+ const values=[
+  item?.competition,item?.league,item?.tournament,item?.competition_name,item?.competitionName,
+  item?.fixture?.competition,item?.event?.competition,item?.match?.competition,item?.data?.competition,
+  item?.fixture?.league,item?.event?.league,item?.match?.league,item?.data?.league,
+  item?.competition_data,item?.tournament_data
+ ];
+ return values.filter(value=>value!==null&&value!==undefined&&value!=="");
+}
+function sportScoreLeagueName(item){
+ const nameKeys=["name","title","display_name","displayName","short_name","shortName","localized_name","competition_name","league_name"];
+ for(const value of competitionObjects(item)){
+  if(typeof value==="string"&&value.trim()) return value.trim();
+  if(typeof value==="object"){
+   for(const key of nameKeys){
+    const candidate=value[key];
+    if(typeof candidate==="string"&&candidate.trim()) return candidate.trim();
+   }
+  }
+ }
+ for(const key of ["competition_name","competitionName","league_name","leagueName","tournament_name","tournamentName"]){
+  if(typeof item?.[key]==="string"&&item[key].trim()) return item[key].trim();
+ }
+ return "";
 }
 function teamProfileLeague(leagueSlug, teamName){
  const normalized=normalizeCompetitionText(teamName);
@@ -1008,11 +1029,53 @@ function teamProfileLeague(leagueSlug, teamName){
  if(normalized==="esteghlal tehran" || normalized==="tractor s c" || normalized==="tractor sc") return "iran-pro-league";
  return leagueSlug;
 }
+function teamNameFromFixtureSide(value){
+ if(typeof value==="string") return value;
+ if(!value||typeof value!=="object") return "";
+ return value.name||value.display_name||value.displayName||value.title||value.short_name||value.team_name||value.club_name||"";
+}
+function inferLeagueFromFixtureTeams(item){
+ const home=teamNameFromFixtureSide(item?.home_team||item?.homeTeam||item?.home||item?.teams?.home||item?.participants?.home||item?.fixture?.home_team);
+ const away=teamNameFromFixtureSide(item?.away_team||item?.awayTeam||item?.away||item?.teams?.away||item?.participants?.away||item?.fixture?.away_team);
+ if(!home||!away) return "";
+ const aliases={
+  "hamburg":"hamburger sv","hamburger":"hamburger sv","schalke":"schalke 04","fc schalke 04":"schalke 04",
+  "udinese calcio":"udinese","frosinone calcio":"frosinone","aj auxerre":"auxerre","toulouse fc":"toulouse",
+  "paris saint germain":"paris saint germain","psg":"paris saint germain","borussia monchengladbach":"borussia monchengladbach",
+  "atletico madrid":"atletico madrid","atletico de madrid":"atletico madrid","sevilla fc":"sevilla",
+  "elche cf":"elche","fc barcelona":"barcelona","barca":"barcelona","bayern munich":"fc bayern munich",
+  "manchester city fc":"manchester city","man city":"manchester city","manchester united fc":"manchester united",
+  "inter":"inter milan","internazionale":"inter milan","ac milan":"ac milan","as roma":"roma",
+  "lazio roma":"lazio","olympique lyonnais":"lyon","olympique de marseille":"marseille",
+  "rc lens":"lens","rc strasbourg":"rc strasbourg alsace","strasbourg":"rc strasbourg alsace",
+  "real sociedad de futbol":"real sociedad","athletic bilbao":"athletic club","athletic club bilbao":"athletic club",
+  "borussia dortmund":"borussia dortmund","bvb":"borussia dortmund","1 fc union berlin":"1 fc union berlin"
+ };
+ const canonical=value=>{
+  const n=normalizeCompetitionText(value).replace(/\b(fc|cf|sc|afc)\b/g," ").replace(/\s+/g," ").trim();
+  return aliases[n]||n;
+ };
+ const h=canonical(home),a=canonical(away);
+ const candidates=[];
+ for(const league of leagues){
+  const roster=(league.teams||[]).map(canonical);
+  const homeFound=roster.some(name=>name===h||(h.length>=5&&name.includes(h))||(name.length>=5&&h.includes(name)));
+  const awayFound=roster.some(name=>name===a||(a.length>=5&&name.includes(a))||(name.length>=5&&a.includes(name)));
+  if(homeFound&&awayFound) candidates.push(league.slug);
+ }
+ // فقط وقتی هر دو باشگاه دقیقاً به یک رقابت مشترک تعلق داشته باشند، از نام تیم‌ها کمک می‌گیریم.
+ return candidates.length===1?candidates[0]:"";
+}
 function sportScoreLeagueSlug(item){
- const competition=item?.competition||item?.league||item?.tournament||{};
- const rawSlug=typeof competition==="object"
-  ? (competition.slug||competition.competition_slug||competition.key||item?.competition_slug||item?.league_slug||item?.tournament_slug||"")
-  : (item?.competition_slug||item?.league_slug||item?.tournament_slug||"");
+ const slugKeys=["slug","competition_slug","competitionSlug","league_slug","leagueSlug","tournament_slug","tournamentSlug","key","code","identifier"];
+ let rawSlug="";
+ for(const value of competitionObjects(item)){
+  if(typeof value==="object"){
+   for(const key of slugKeys){if(typeof value[key]==="string"&&value[key].trim()){rawSlug=value[key];break;}}
+  }
+  if(rawSlug) break;
+ }
+ rawSlug=rawSlug||item?.competition_slug||item?.competitionSlug||item?.league_slug||item?.leagueSlug||item?.tournament_slug||item?.tournamentSlug||"";
  const slug=normalizeCompetitionText(rawSlug).replace(/ /g,"-");
  const name=normalizeCompetitionText(sportScoreLeagueName(item));
  // اولویت با اسلاگ دقیق است؛ از تطبیق تکه‌ای جلوگیری می‌کنیم تا لیگ‌های دستهٔ دوم
@@ -1054,7 +1117,7 @@ function sportScoreLeagueSlug(item){
   "afc champions league elite":"afc-champions-league-elite",
   "afc champions league":"afc-champions-league-elite"
  };
- return exactNames[name]||"other";
+ return exactNames[name]||inferLeagueFromFixtureTeams(item)||"other";
 }
 const PERSIAN_TEAM_NAMES={
  "sepahan": "سپاهان",
@@ -1552,10 +1615,12 @@ async function loadMatches(){
   matches=[...new Map(recognized.map(match=>[String(match.id||match.matchSlug||`${match.date}|${match.homeRawName}|${match.awayRawName}`),match])).values()];
   if(!matches.length){
    const hasAny=received.length>0;
+   const unknown=received.filter(match=>!MATCH_LEAGUES.some(league=>league.slug===match.slug));
+   const sample=unknown.slice(0,3).map(match=>`${match.homeRawName||match.home} - ${match.awayRawName||match.away} (${match.league||"نام رقابت نامشخص"})`).join("؛ ");
    $("matchStatus").textContent=hasAny
     ?"SportScore مسابقه فرستاد، اما رقابت آن با هشت لیگ تعریف‌شده در فوتبال ۹۹ تطبیق نداشت."
     :"SportScore در حال حاضر مسابقهٔ زنده یا اخیر قابل‌نمایشی برنگرداند.";
-   $("matchesList").innerHTML='<div class="card muted">'+(hasAny?'مسابقه دریافت شد، اما نام رقابت آن در فهرست لیگ‌های فوتبال ۹۹ شناسایی نشد.':'در پاسخ فعلی SportScore مسابقه‌ای برای نمایش وجود ندارد. این منبع در این مسیر مسابقات زنده و اخیر را ارائه می‌کند، نه برنامهٔ کامل آینده.')+'</div>';
+   $("matchesList").innerHTML='<div class="card muted">'+(hasAny?'مسابقه دریافت شد، اما نام رقابت آن در فهرست لیگ‌های فوتبال ۹۹ شناسایی نشد.'+(sample?'<br><small>نمونهٔ مسابقه‌های شناسایی‌نشده: '+escapeHtml(sample)+'</small>':''):'در پاسخ فعلی SportScore مسابقه‌ای برای نمایش وجود ندارد. این منبع در این مسیر مسابقات زنده و اخیر را ارائه می‌کند، نه برنامهٔ کامل آینده.')+'</div>';
    const countEl=$("matchCount"); if(countEl) countEl.textContent="0";
    return;
   }
