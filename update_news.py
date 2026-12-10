@@ -284,17 +284,30 @@ def collect_source(source):
     seen_titles = set()
     fetch_errors = []
     rejected_titles = 0
+    rejected_samples = []
     for link, anchor_title in candidates:
         try:
             page_title, description, image, published = extract_article_metadata(link, source)
             title = page_title or anchor_title
             if not looks_like_news_title(title, source["name"]):
                 rejected_titles += 1
+                if len(rejected_samples) < 5:
+                    rejected_samples.append(f"عنوان نامعتبر: {title[:100]!r}")
                 continue
-            # عنوان به‌تنهایی باید نشانه روشن فوتبال داشته باشد؛ متن توضیحات
-            # برای تشخیص موضوع استفاده نمی‌شود تا اخبار سایر ورزش‌ها عبور نکنند.
-            if NON_FOOTBALL_TITLE_TERMS.search(title) or not FOOTBALL_TITLE_TERMS.search(title):
+            # خبرهای صریحاً مربوط به ورزش‌های دیگر در همه منابع رد می‌شوند.
+            if NON_FOOTBALL_TITLE_TERMS.search(title):
                 rejected_titles += 1
+                if len(rejected_samples) < 5:
+                    rejected_samples.append(f"ورزش غیر‌فوتبالی: {title[:100]!r}")
+                continue
+
+            # فوتبال ۱۱ عنوان‌های متنوع‌تری دارد؛ الزام وجود واژه‌های محدود
+            # فوتبال در عنوان آن باعث رد شدن خبرهای واقعی می‌شد.
+            # برای دو منبع دیگر، فیلتر مثبت قبلی حفظ می‌شود.
+            if source["domain"] != "football11.net" and not FOOTBALL_TITLE_TERMS.search(title):
+                rejected_titles += 1
+                if len(rejected_samples) < 5:
+                    rejected_samples.append(f"نشانه فوتبالی پیدا نشد: {title[:100]!r}")
                 continue
             key = re.sub(r"\W+", "", title.lower())
             if key in seen_titles:
@@ -322,6 +335,8 @@ def collect_source(source):
         )
         if fetch_errors:
             details += "؛ نمونه خطا: " + " | ".join(fetch_errors[:2])
+        if rejected_samples:
+            details += "؛ نمونه عنوان‌های ردشده: " + " | ".join(rejected_samples)
         raise ValueError("خبر معتبر پیدا نشد؛ " + details)
     return articles
 
