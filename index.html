@@ -1290,7 +1290,8 @@ function normalizeSportScoreFixtures(payload){
   const date=item.time||item.date||item.utc_date||item.kickoff||item.start_time||item.start_at||item.fixture?.date||"";
   const normalizedStatus=rawStatus.replace(/[ -]/g,"_");
   const upcoming=["upcoming","not_started","scheduled","pending","ns"].includes(normalizedStatus);
-  return {league: MATCH_LEAGUES.find(l=>l.slug===slug)?.name||leagueName,slug,home:toPersianTeamName(homeName),away:toPersianTeamName(awayName),homeLogo,awayLogo,score:(finished||live)&&hasScore?`${homeScore} - ${awayScore}`:"—",status:live?"زنده":finished?"پایان‌یافته":postponed?"تعویق/لغو":upcoming?"شروع‌نشده":"شروع‌نشده",date,stadium,id:item.id};
+  const matchId=item.id??item.match_id??item.fixture_id??item.event_id??item.game_id??item.fixture?.id??item.match?.id??item.event?.id??item.game?.id??item.data?.id??null;
+  return {league: MATCH_LEAGUES.find(l=>l.slug===slug)?.name||leagueName,slug,home:toPersianTeamName(homeName),away:toPersianTeamName(awayName),homeLogo,awayLogo,score:(finished||live)&&hasScore?`${homeScore} - ${awayScore}`:"—",status:live?"زنده":finished?"پایان‌یافته":postponed?"تعویق/لغو":upcoming?"شروع‌نشده":"شروع‌نشده",date,stadium,id:matchId};
  }).filter(Boolean);
 }
 function dateKey(date){return date.toISOString().slice(0,10);}
@@ -1306,7 +1307,7 @@ function renderMatches(){
   return a.status==="پایان‌یافته" ? timeOf(b.date)-timeOf(a.date) : timeOf(a.date)-timeOf(b.date);
  });
  const teamCell=(name,logo)=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0"><div style="height:58px;display:flex;align-items:center;justify-content:center"><img src="${escapeHtml(logo||"")}" alt="لوگوی ${escapeHtml(name)}" loading="lazy" referrerpolicy="no-referrer" style="display:${logo?"block":"none"};width:54px;height:54px;object-fit:contain" onerror="this.style.display='none'"></div><b style="overflow-wrap:anywhere">${escapeHtml(name)}</b></div>`;
- const html=rows.slice(0,40).map(m=>`<article class="card"><div class="muted" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px"><span>${escapeHtml(m.league)}</span><span>${escapeHtml(matchDate(m.date))} · ${escapeHtml(matchTime(m.date))}</span></div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:15px 0">${teamCell(m.home,m.homeLogo)}<strong style="font-size:20px;color:var(--cyan)">${escapeHtml(m.score)}</strong>${teamCell(m.away,m.awayLogo)}</div><div class="muted" style="text-align:center;font-size:12px">${escapeHtml(m.status)}</div><div class="muted" style="margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;text-align:center">🏟️ ${escapeHtml(m.stadium||"ورزشگاه نامشخص")}</div><button class="match-detail-button" type="button" data-match-detail="${escapeHtml(m.id||"")}" ${m.id?"":"disabled"}>مشاهده رویدادها و آمار مسابقه</button></article>`).join("");
+ const html=rows.slice(0,40).map(m=>`<article class="card"><div class="muted" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px"><span>${escapeHtml(m.league)}</span><span>${escapeHtml(matchDate(m.date))} · ${escapeHtml(matchTime(m.date))}</span></div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:15px 0">${teamCell(m.home,m.homeLogo)}<strong style="font-size:20px;color:var(--cyan)">${escapeHtml(m.score)}</strong>${teamCell(m.away,m.awayLogo)}</div><div class="muted" style="text-align:center;font-size:12px">${escapeHtml(m.status)}</div><div class="muted" style="margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;text-align:center">🏟️ ${escapeHtml(m.stadium||"ورزشگاه نامشخص")}</div><button class="match-detail-button" type="button" data-match-detail="${escapeHtml(m.id||"")}" data-match-index="${matches.indexOf(m)}">مشاهده رویدادها و آمار مسابقه</button></article>`).join("");
  $("matchesList").innerHTML=html||(showLiveMatchesOnly
   ?'<div class="card muted">در حال حاضر مسابقهٔ زنده‌ای برای نمایش پیدا نشد. برای بررسی دوباره، دکمهٔ تازه‌سازی را بزن.</div>'
   :'<div class="card muted">برای این رقابت مسابقه‌ای در بازهٔ دریافت‌شده پیدا نشد.</div>');
@@ -1377,9 +1378,9 @@ function renderMatchDetail(payload, match){
  $("matchDetailInfo").innerHTML=`<div class="match-detail-stat"><span>رقابت</span><b>${escapeHtml(match.league)}</b></div><div class="match-detail-stat"><span>وضعیت</span><b>${escapeHtml(status||"نامشخص")}</b></div><div class="match-detail-stat"><span>زمان</span><b>${escapeHtml(date?matchDate(date)+" · "+matchTime(date):"نامشخص")}</b></div><div class="match-detail-stat"><span>ورزشگاه</span><b>${escapeHtml(venue||"اطلاعات در دسترس نیست")}</b></div>`;
  $("matchDetailLoading").textContent="جزئیات دریافت شد؛ مواردی که منبع ارائه نکرده، خالی یا ناموجود نمایش داده شده‌اند.";
 }
-async function openMatchDetail(matchId){
- const match=matches.find(item=>String(item.id)===String(matchId));
- if(!match||!match.id) return;
+async function openMatchDetail(matchOrId){
+ const match=matchOrId&&typeof matchOrId==="object"?matchOrId:matches.find(item=>String(item.id)===String(matchOrId));
+ if(!match) return;
  activeMatchDetail=match;
  $("matchDetailTitle").textContent=`${match.home} - ${match.away}`;
  $("matchDetailSummary").innerHTML=`<span>${escapeHtml(match.home)}</span><strong>${escapeHtml(match.score)}</strong><span>${escapeHtml(match.away)}</span>`;
@@ -1390,6 +1391,11 @@ async function openMatchDetail(matchId){
  $("matchDetailModal").classList.remove("hidden");
  renderMatchDetailTab("events");
  try{
+  if(match.id===null||match.id===undefined||String(match.id).trim()===""){
+   showMatchDetailError("شناسهٔ اختصاصی این مسابقه از منبع دریافت نشده است؛ بنابراین رویدادها و آمار آن قابل دریافت نیستند.");
+   $("matchDetailInfo").innerHTML=`<div class="match-detail-stat"><span>رقابت</span><b>${escapeHtml(match.league)}</b></div><div class="match-detail-stat"><span>وضعیت</span><b>${escapeHtml(match.status)}</b></div><div class="match-detail-stat"><span>زمان</span><b>${escapeHtml(match.date?matchDate(match.date)+" · "+matchTime(match.date):"نامشخص")}</b></div><div class="match-detail-stat"><span>شناسه مسابقه</span><b>از منبع دریافت نشده</b></div>`;
+   return;
+  }
   let payload=matchDetailCache.get(String(match.id));
   if(!payload){
    const response=await fetchWithTimeout(`https://sportscore.com/api/widget/match/?sport=football&id=${encodeURIComponent(match.id)}`,12000);
@@ -1414,7 +1420,11 @@ $("matchDetailModal").addEventListener("click",event=>{if(event.target===$("matc
 document.querySelectorAll("[data-match-tab]").forEach(button=>button.addEventListener("click",()=>renderMatchDetailTab(button.dataset.matchTab)));
 $("matchesList").addEventListener("click",event=>{
  const button=event.target.closest("[data-match-detail]");
- if(button&&!button.disabled) openMatchDetail(button.dataset.matchDetail);
+ if(!button) return;
+ const index=Number(button.dataset.matchIndex);
+ const match=Number.isInteger(index)?matches[index]:null;
+ if(match) openMatchDetail(match);
+ else if(button.dataset.matchDetail) openMatchDetail(button.dataset.matchDetail);
 });
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("matchDetailModal").classList.contains("hidden"))closeMatchDetail();});
 
