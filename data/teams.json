@@ -1528,6 +1528,15 @@
             ],
             "upcoming": [
               {
+                "home": "Sanat-Naft",
+                "away": "Gol Gohar FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
                 "home": "Persepolis",
                 "away": "Gol Gohar FC",
                 "homeScore": null,
@@ -2686,6 +2695,15 @@
               }
             ],
             "upcoming": [
+              {
+                "home": "Sanat-Naft",
+                "away": "Gol Gohar FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-14T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
               {
                 "home": "Sanat-Naft",
                 "away": "Zob Ahan",

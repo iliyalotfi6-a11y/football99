@@ -3,7 +3,7 @@
   "competition_fa": "بوندسلیگا آلمان",
   "competition_slug": "bundesliga",
   "competition_logo": "https://img.thesports.com/football/competition/94e565f0182c459ab1d76bc2c67ba277.png",
-  "updated": "2026-12-10T06:26:37.228355+00:00",
+  "updated": "2026-12-10T06:44:02.485840+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=bundesliga",
   "teams": [
