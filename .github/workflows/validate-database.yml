@@ -1,0 +1,33 @@
+name: Validate Football 99 Database
+
+on:
+  push:
+    paths:
+      - "data/teams.json"
+      - "validate_data.py"
+      - ".github/workflows/validate-database.yml"
+  pull_request:
+    paths:
+      - "data/teams.json"
+      - "validate_data.py"
+      - ".github/workflows/validate-database.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-database:
+    name: Check teams.json
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate football database
+        run: python validate_data.py data/teams.json
