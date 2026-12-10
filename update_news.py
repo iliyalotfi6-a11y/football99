@@ -25,9 +25,8 @@ HEADERS = {
     "Accept-Language": "fa-IR,fa;q=0.9,en;q=0.7",
 }
 
-# واژه‌های کمکی برای حذف عنوان‌های نامرتبط و محتوای غیرخبری.
-# ارتباط خبر فقط از روی عنوان سنجیده می‌شود؛ توضیحات صفحه ممکن است
-# شامل متن‌های عمومی سایت یا اخبار ورزشی نامرتبط باشد.
+# فیلتر موضوعی خبرها. برای فوتبال ۱۱، عنوان و توضیح متای همان مقاله
+# با هم بررسی می‌شوند؛ متن عمومی قالب سایت وارد این بررسی نمی‌شود.
 FOOTBALL_TITLE_TERMS = re.compile(
     r"(فوتبال|فوتبالی|لیگ برتر|لیگ قهرمانان|جام حذفی|جام جهانی|نقل.?وانتقالات|"
     r"دروازه.?بان|گلزن|گلزنی|تیم ملی فوتبال|استقلال|پرسپولیس|سپاهان|تراکتور|"
@@ -39,6 +38,19 @@ NON_FOOTBALL_TITLE_TERMS = re.compile(
     r"(والیبال|بسکتبال|کشتی|تنیس|فوتسال? زنان|هندبال|شنا|دوومیدانی|فرمول.?یک|"
     r"بوکس|تکواندو|جودو|وزنه.?برداری|اسکی|پینگ.?پنگ|تنیس.?روی.?میز|"
     r"volleyball|basketball|wrestling|tennis|formula.?1|boxing|handball)", re.I
+)
+
+# نشانه‌های موضوعی تکمیلی برای خبرهایی که عنوانشان به‌تنهایی نام تیم یا
+# واژه «فوتبال» ندارد؛ این الگو فقط روی عنوان و خلاصه همان مقاله اجرا می‌شود.
+FOOTBALL_CONTEXT_TERMS = re.compile(
+    r"(فوتبال|فوتبالی|لیگ برتر|لیگ قهرمانان|جام حذفی|جام جهانی|نقل.?وانتقالات|"
+    r"دروازه.?بان|گلزن|گلزنی|گل.?به.?خودی|کارت زرد|کارت قرمز|آفساید|پنالتی|"
+    r"تیم ملی|استقلال|پرسپولیس|سپاهان|تراکتور|فولاد|ملوان|گل.?گهر|خیبر|نساجی|"
+    r"چادرملو|ذوب.?آهن|آلومینیوم اراک|مس رفسنجان|شمس.?آذر|بارسلونا|رئال مادرید|"
+    r"منچستر|لیورپول|آرسنال|بایرن|یوونتوس|پاری.?سن.?ژرمن|اینتر|میلان|چلسی|"
+    r"تاتنهام|اتلتیکو|دورتموند|ناپولی|رم|فیفا|یوفا|فدراسیون فوتبال|"
+    r"مهاجم|مدافع|هافبک|وینگر|سرمربی فوتبال|بازیکن فوتبال|"
+    r"fifa|uefa|football|soccer|champions league|premier league|transfer|goalkeeper)", re.I
 )
 
 NOISE_WORDS = re.compile(
@@ -294,20 +306,27 @@ def collect_source(source):
                 if len(rejected_samples) < 5:
                     rejected_samples.append(f"عنوان نامعتبر: {title[:100]!r}")
                 continue
-            # خبرهای صریحاً مربوط به ورزش‌های دیگر در همه منابع رد می‌شوند.
+            # اگر خود عنوان صریحاً درباره ورزش دیگری است، حتی با وجود اشاره
+            # اتفاقی به فوتبال در خلاصه، آن را وارد سایت نمی‌کنیم.
             if NON_FOOTBALL_TITLE_TERMS.search(title):
                 rejected_titles += 1
                 if len(rejected_samples) < 5:
                     rejected_samples.append(f"ورزش غیر‌فوتبالی: {title[:100]!r}")
                 continue
 
-            # فوتبال ۱۱ عنوان‌های متنوع‌تری دارد؛ الزام وجود واژه‌های محدود
-            # فوتبال در عنوان آن باعث رد شدن خبرهای واقعی می‌شد.
-            # برای دو منبع دیگر، فیلتر مثبت قبلی حفظ می‌شود.
-            if source["domain"] != "football11.net" and not FOOTBALL_TITLE_TERMS.search(title):
+            if source["domain"] == "football11.net":
+                # مهم‌ترین اصلاح: فوتبال ۱۱ دیگر بدون هیچ نشانه فوتبالی
+                # همه عنوان‌های عمومی/غیرورزشی را قبول نمی‌کند.
+                # خلاصه فقط از متادیتای صفحه همان مقاله گرفته شده است.
+                football_evidence = f"{title} {description}"
+                is_football = bool(FOOTBALL_CONTEXT_TERMS.search(football_evidence))
+            else:
+                is_football = bool(FOOTBALL_TITLE_TERMS.search(title))
+
+            if not is_football:
                 rejected_titles += 1
                 if len(rejected_samples) < 5:
-                    rejected_samples.append(f"نشانه فوتبالی پیدا نشد: {title[:100]!r}")
+                    rejected_samples.append(f"نشانه معتبر فوتبالی پیدا نشد: {title[:100]!r}")
                 continue
             key = re.sub(r"\W+", "", title.lower())
             if key in seen_titles:
