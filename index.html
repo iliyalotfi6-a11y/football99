@@ -598,10 +598,9 @@ button,select,input{font-weight:800}
 .home-competition-card>p{margin:0;color:#627a94;font-size:11px}
 .home-mini-bars{display:flex;gap:5px;margin-top:14px;height:4px}
 .home-mini-bars i{flex:1;border-radius:10px;background:linear-gradient(90deg,#1268d8,#68c7f5)}
-.settings-grid .f99-animation-preference{grid-column:1 / -1;align-items:center}
-.settings-grid .f99-preference-copy{flex:1;min-width:180px}
-.settings-grid .f99-preference-copy h3{margin:5px 0 3px}
-.settings-grid .f99-preference-copy p{font-size:12px!important}
+.home-info-grid .f99-animation-preference{height:100%;box-shadow:0 7px 22px #18395d0b}
+.home-info-grid .f99-preference-copy h3{margin:5px 0 3px}
+.home-info-grid .f99-preference-copy p{font-size:12px!important}
 .home-dashboard>.notice{margin-top:4px}
 @media(max-width:760px){
  .home-hero{grid-template-columns:1fr;min-height:520px}
@@ -658,6 +657,25 @@ button,select,input{font-weight:800}
   .brand, .brand span { font-size: 33px !important; line-height: 2.1 !important; }
 }
 
+
+/* Match details dialog */
+.match-detail-backdrop{position:fixed;inset:0;z-index:1000;background:rgba(8,20,38,.68);display:flex;align-items:center;justify-content:center;padding:14px}
+.match-detail-dialog{width:min(760px,100%);max-height:88vh;overflow:auto;background:#fff;color:#18324f;border:1px solid #dce6f2;border-radius:20px;padding:20px;box-shadow:0 24px 70px #07142655}
+.match-detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #e5edf6;padding-bottom:12px}
+.match-detail-close{border:1px solid #dce6f2;background:#f2f6fb;color:#18324f;border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit}
+.match-detail-teams{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;padding:18px 4px}
+.match-detail-teams strong{font-size:clamp(20px,5vw,30px);color:#1268d8}
+.match-detail-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.match-detail-panel{background:#f7faff;border:1px solid #e4edf7;border-radius:14px;padding:14px;min-height:90px}
+.match-detail-event{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid #e4edf7}
+.match-detail-event:last-child{border-bottom:0}
+.match-detail-minute{font-weight:900;color:#1268d8;direction:ltr;text-align:center}
+.match-detail-stat{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-bottom:1px solid #e4edf7}
+.match-detail-stat:last-child{border-bottom:0}
+.match-detail-note{color:#60748d;font-size:13px}
+.match-detail-button{width:100%;margin-top:12px;border:1px solid #b9d4f4;background:#edf5ff;color:#145da8;border-radius:11px;padding:9px 12px;font:inherit;font-weight:800;cursor:pointer}
+.match-detail-button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:520px){.match-detail-dialog{padding:14px}.match-detail-teams{font-size:13px}.match-detail-event{grid-template-columns:48px 1fr}}
 </style>
 </head>
 <body>
@@ -709,6 +727,19 @@ button,select,input{font-weight:800}
 
   <div class="home-info-grid">
     <div class="home-competition-card"><div class="home-info-top"><span>رقابت‌های تحت پوشش</span><span class="home-info-symbol">✦</span></div><strong>۰۸</strong><p>رقابت از ایران، اروپا و آسیا</p><div class="home-mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="card f99-animation-preference">
+      <div class="f99-preference-copy">
+        <span class="home-section-kicker">شخصی‌سازی تجربه</span>
+        <h3>انیمیشن جابه‌جایی بین بخش‌ها</h3>
+        <p class="muted">ورود سینمایی توپ هنگام رفتن به بخش‌های سایت.</p>
+        <span id="animationPreferenceStatus" class="pill" aria-live="polite">روشن</span>
+      </div>
+      <label class="f99-switch" for="animationToggle">
+        <input id="animationToggle" type="checkbox" checked aria-label="فعال یا غیرفعال کردن انیمیشن">
+        <span class="f99-switch-track" aria-hidden="true"></span>
+        <span class="f99-switch-label">فعال</span>
+      </label>
+    </div>
   </div>
   <div class="notice">برای جلوگیری از نمایش آمار ساختگی، تا زمان قرارگرفتن داده‌های کامل جدول، ستون‌های آماری با خط تیره نمایش داده می‌شوند.</div>
 </section>
@@ -735,6 +766,26 @@ button,select,input{font-weight:800}
   <div class="grid" id="matchesList"></div>
 </section>
 
+<div id="matchDetailModal" class="match-detail-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="matchDetailTitle">
+  <div class="match-detail-dialog">
+    <div class="match-detail-head">
+      <div><span class="home-section-kicker">مرکز مسابقه</span><h2 id="matchDetailTitle" style="margin:4px 0">جزئیات مسابقه</h2></div>
+      <button id="closeMatchDetail" class="match-detail-close" type="button">بستن ✕</button>
+    </div>
+    <div id="matchDetailSummary" class="match-detail-teams"></div>
+    <div id="matchDetailLoading" class="match-detail-note" aria-live="polite">در حال دریافت جزئیات مسابقه…</div>
+    <div class="match-detail-tabs" role="tablist" aria-label="بخش‌های جزئیات مسابقه">
+      <button class="tab active" type="button" data-match-tab="events" role="tab" aria-selected="true">رویدادها</button>
+      <button class="tab" type="button" data-match-tab="stats" role="tab" aria-selected="false">آمار</button>
+      <button class="tab" type="button" data-match-tab="info" role="tab" aria-selected="false">اطلاعات</button>
+    </div>
+    <div id="matchDetailEvents" class="match-detail-panel" role="tabpanel"></div>
+    <div id="matchDetailStats" class="match-detail-panel hidden" role="tabpanel"></div>
+    <div id="matchDetailInfo" class="match-detail-panel hidden" role="tabpanel"></div>
+    <p class="match-detail-note" style="margin-bottom:0">اطلاعات فقط از پاسخ واقعی SportScore نمایش داده می‌شود؛ دادهٔ موجودنبودن ساختگی نمی‌شود.</p>
+  </div>
+</div>
+
 <section id="news" class="page hidden">
   <div class="section-title">
     <div><h2>آخرین اخبار فوتبال</h2><div class="muted" id="newsUpdated">هنوز خبری دریافت نشده است.</div></div>
@@ -748,20 +799,6 @@ button,select,input{font-weight:800}
 <section id="settings" class="page hidden">
   <div class="hero"><h2>تنظیمات</h2><p>تنظیمات و راه‌های ارتباط با Football 99.</p></div>
   <div class="settings-grid">
-    <div class="card settings-card f99-animation-preference">
-      <div class="settings-card-icon" aria-hidden="true">✦</div>
-      <div class="f99-preference-copy">
-        <span class="home-section-kicker">شخصی‌سازی تجربه</span>
-        <h3>فعال یا غیرفعال کردن انیمیشن</h3>
-        <p class="muted">ورود سینمایی توپ هنگام رفتن به بخش‌های سایت.</p>
-        <span id="animationPreferenceStatus" class="pill" aria-live="polite">روشن</span>
-      </div>
-      <label class="f99-switch" for="animationToggle">
-        <input id="animationToggle" type="checkbox" checked aria-label="فعال یا غیرفعال کردن انیمیشن">
-        <span class="f99-switch-track" aria-hidden="true"></span>
-        <span class="f99-switch-label">فعال</span>
-      </label>
-    </div>
     <div class="card settings-card">
       <div class="settings-card-icon" aria-hidden="true">⚙</div>
       <div><h3>درباره داده‌ها</h3><p class="muted">داده‌های پایه تیم‌ها داخل همین فایل هستند. آمار دقیق جدول‌ها، مسابقات زنده و خبرها به داده‌های کامل و اتصال به منبع مربوط نیاز دارند.</p></div>
@@ -1269,7 +1306,7 @@ function renderMatches(){
   return a.status==="پایان‌یافته" ? timeOf(b.date)-timeOf(a.date) : timeOf(a.date)-timeOf(b.date);
  });
  const teamCell=(name,logo)=>`<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:0"><div style="height:58px;display:flex;align-items:center;justify-content:center"><img src="${escapeHtml(logo||"")}" alt="لوگوی ${escapeHtml(name)}" loading="lazy" referrerpolicy="no-referrer" style="display:${logo?"block":"none"};width:54px;height:54px;object-fit:contain" onerror="this.style.display='none'"></div><b style="overflow-wrap:anywhere">${escapeHtml(name)}</b></div>`;
- const html=rows.slice(0,40).map(m=>`<article class="card"><div class="muted" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px"><span>${escapeHtml(m.league)}</span><span>${escapeHtml(matchDate(m.date))} · ${escapeHtml(matchTime(m.date))}</span></div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:15px 0">${teamCell(m.home,m.homeLogo)}<strong style="font-size:20px;color:var(--cyan)">${escapeHtml(m.score)}</strong>${teamCell(m.away,m.awayLogo)}</div><div class="muted" style="text-align:center;font-size:12px">${escapeHtml(m.status)}</div><div class="muted" style="margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;text-align:center">🏟️ ${escapeHtml(m.stadium||"ورزشگاه نامشخص")}</div></article>`).join("");
+ const html=rows.slice(0,40).map(m=>`<article class="card"><div class="muted" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px"><span>${escapeHtml(m.league)}</span><span>${escapeHtml(matchDate(m.date))} · ${escapeHtml(matchTime(m.date))}</span></div><div style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;text-align:center;margin:15px 0">${teamCell(m.home,m.homeLogo)}<strong style="font-size:20px;color:var(--cyan)">${escapeHtml(m.score)}</strong>${teamCell(m.away,m.awayLogo)}</div><div class="muted" style="text-align:center;font-size:12px">${escapeHtml(m.status)}</div><div class="muted" style="margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:12px;text-align:center">🏟️ ${escapeHtml(m.stadium||"ورزشگاه نامشخص")}</div><button class="match-detail-button" type="button" data-match-detail="${escapeHtml(m.id||"")}" ${m.id?"":"disabled"}>مشاهده رویدادها و آمار مسابقه</button></article>`).join("");
  $("matchesList").innerHTML=html||(showLiveMatchesOnly
   ?'<div class="card muted">در حال حاضر مسابقهٔ زنده‌ای برای نمایش پیدا نشد. برای بررسی دوباره، دکمهٔ تازه‌سازی را بزن.</div>'
   :'<div class="card muted">برای این رقابت مسابقه‌ای در بازهٔ دریافت‌شده پیدا نشد.</div>');
@@ -1282,6 +1319,105 @@ function renderMatches(){
  }
  $("matchStatus").textContent=`${rows.length} مسابقه${showLiveMatchesOnly?" زنده":""} نمایش داده می‌شود · منبع اطلاعات: SportScore.`;
 }
+const matchDetailCache = new Map();
+let activeMatchDetail = null;
+function detailEnvelope(payload){
+ return payload?.match || payload?.data?.match || payload?.data || payload?.fixture || payload;
+}
+function detailArray(value){
+ if(Array.isArray(value)) return value;
+ if(Array.isArray(value?.items)) return value.items;
+ if(Array.isArray(value?.data)) return value.data;
+ return [];
+}
+function detailEventText(event){
+ const type=event.type?.name||event.type||event.kind||event.incident||event.action||event.name||"رویداد";
+ const player=event.player?.name||event.player_name||event.player||event.scorer?.name||"";
+ const detail=event.detail||event.description||event.text||event.comments||"";
+ const team=event.team?.name||event.team_name||"";
+ return [type,player,detail,team].filter(v=>typeof v==="string"&&v.trim()).join(" · ")||"رویداد مسابقه";
+}
+function detailMinute(event){
+ const raw=event.minute??event.time?.elapsed??event.time??event.event_time??event.elapsed??"";
+ if(raw&&typeof raw==="object") return raw.elapsed??raw.minute??"";
+ return String(raw||"").replace(/[^0-9+:'’]/g,"");
+}
+function renderMatchDetailTab(tab){
+ ["events","stats","info"].forEach(name=>{
+  const panel=$("matchDetail"+name[0].toUpperCase()+name.slice(1));
+  const button=document.querySelector(`[data-match-tab="${name}"]`);
+  panel.classList.toggle("hidden",name!==tab);
+  button.classList.toggle("active",name===tab);
+  button.setAttribute("aria-selected",String(name===tab));
+ });
+}
+function showMatchDetailError(message){
+ $("matchDetailLoading").textContent=message;
+ $("matchDetailEvents").innerHTML='<p class="match-detail-note">اطلاعات رویدادها در دسترس نیست.</p>';
+ $("matchDetailStats").innerHTML='<p class="match-detail-note">آمار این مسابقه در پاسخ منبع موجود نیست.</p>';
+}
+function renderMatchDetail(payload, match){
+ const detail=detailEnvelope(payload)||{};
+ const events=detailArray(detail.events||detail.timeline||detail.incidents||detail.match_events||payload?.events||payload?.timeline);
+ const statsSource=detail.statistics||detail.stats||detail.team_statistics||detail.match_statistics||payload?.statistics||payload?.stats;
+ const stats=Array.isArray(statsSource)?statsSource:(statsSource&&typeof statsSource==="object"?Object.entries(statsSource).flatMap(([group,value])=>Array.isArray(value)?value.map(item=>({...item,group})):typeof value==="object"&&value!==null?Object.entries(value).map(([name,val])=>({name,value:val,group})): [{name:group,value} ]):[]);
+ const homeName=detail.home?.name||detail.home_team?.name||match.home;
+ const awayName=detail.away?.name||detail.away_team?.name||match.away;
+ const homeScore=detail.home_score??detail.home?.score??detail.score?.home;
+ const awayScore=detail.away_score??detail.away?.score??detail.score?.away;
+ const score=homeScore!=null&&awayScore!=null?`${escapeHtml(homeScore)} - ${escapeHtml(awayScore)}`:escapeHtml(match.score);
+ $("matchDetailSummary").innerHTML=`<span>${escapeHtml(homeName)}</span><strong>${score}</strong><span>${escapeHtml(awayName)}</span>`;
+ $("matchDetailEvents").innerHTML=events.length?events.map(event=>`<div class="match-detail-event"><span class="match-detail-minute">${escapeHtml(detailMinute(event)||"—")}${detailMinute(event)?"′":""}</span><div>${escapeHtml(detailEventText(event))}</div></div>`).join(""):'<p class="match-detail-note">رویدادی برای این مسابقه در پاسخ منبع ثبت نشده است یا هنوز اطلاعاتی ارائه نشده.</p>';
+ const statLabel=item=>item.name||item.type?.name||item.type||item.label||item.stat||item.group||"شاخص";
+ const statValue=item=>item.value??item.home??item.home_value??item.total??item.away??item.away_value??"—";
+ $("matchDetailStats").innerHTML=stats.length?stats.map(item=>`<div class="match-detail-stat"><span>${escapeHtml(statLabel(item))}</span><b>${escapeHtml(statValue(item))}</b></div>`).join(""):'<p class="match-detail-note">آمار فنی این مسابقه در پاسخ SportScore موجود نیست.</p>';
+ const date=detail.date||detail.time||detail.start_time||match.date;
+ const venue=detail.venue?.name||detail.stadium||detail.venue||match.stadium;
+ const status=detail.status||match.status;
+ $("matchDetailInfo").innerHTML=`<div class="match-detail-stat"><span>رقابت</span><b>${escapeHtml(match.league)}</b></div><div class="match-detail-stat"><span>وضعیت</span><b>${escapeHtml(status||"نامشخص")}</b></div><div class="match-detail-stat"><span>زمان</span><b>${escapeHtml(date?matchDate(date)+" · "+matchTime(date):"نامشخص")}</b></div><div class="match-detail-stat"><span>ورزشگاه</span><b>${escapeHtml(venue||"اطلاعات در دسترس نیست")}</b></div>`;
+ $("matchDetailLoading").textContent="جزئیات دریافت شد؛ مواردی که منبع ارائه نکرده، خالی یا ناموجود نمایش داده شده‌اند.";
+}
+async function openMatchDetail(matchId){
+ const match=matches.find(item=>String(item.id)===String(matchId));
+ if(!match||!match.id) return;
+ activeMatchDetail=match;
+ $("matchDetailTitle").textContent=`${match.home} - ${match.away}`;
+ $("matchDetailSummary").innerHTML=`<span>${escapeHtml(match.home)}</span><strong>${escapeHtml(match.score)}</strong><span>${escapeHtml(match.away)}</span>`;
+ $("matchDetailLoading").textContent="در حال دریافت جزئیات مسابقه…";
+ $("matchDetailEvents").innerHTML='<p class="match-detail-note">در حال دریافت رویدادها…</p>';
+ $("matchDetailStats").innerHTML='<p class="match-detail-note">در حال دریافت آمار…</p>';
+ $("matchDetailInfo").innerHTML="";
+ $("matchDetailModal").classList.remove("hidden");
+ renderMatchDetailTab("events");
+ try{
+  let payload=matchDetailCache.get(String(match.id));
+  if(!payload){
+   const response=await fetchWithTimeout(`https://sportscore.com/api/widget/match/?sport=football&id=${encodeURIComponent(match.id)}`,12000);
+   if(!response.ok) throw new Error(`SportScore HTTP ${response.status}`);
+   payload=await response.json();
+   matchDetailCache.set(String(match.id),payload);
+  }
+  if(activeMatchDetail!==match) return;
+  renderMatchDetail(payload,match);
+ }catch(error){
+  if(activeMatchDetail!==match) return;
+  console.warn("Football 99 match detail unavailable:",error);
+  showMatchDetailError("دریافت جزئیات از SportScore ناموفق بود. اتصال را بررسی کن و دوباره امتحان کن.");
+ }
+}
+function closeMatchDetail(){
+ $("matchDetailModal").classList.add("hidden");
+ activeMatchDetail=null;
+}
+$("closeMatchDetail").addEventListener("click",closeMatchDetail);
+$("matchDetailModal").addEventListener("click",event=>{if(event.target===$("matchDetailModal"))closeMatchDetail();});
+document.querySelectorAll("[data-match-tab]").forEach(button=>button.addEventListener("click",()=>renderMatchDetailTab(button.dataset.matchTab)));
+$("matchesList").addEventListener("click",event=>{
+ const button=event.target.closest("[data-match-detail]");
+ if(button&&!button.disabled) openMatchDetail(button.dataset.matchDetail);
+});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!$("matchDetailModal").classList.contains("hidden"))closeMatchDetail();});
+
 let matchesLoading=false;
 async function fetchWithTimeout(url,timeoutMs=12000){
  const controller=new AbortController();
@@ -1598,6 +1734,6 @@ loadNews();
 setInterval(loadMatches,900000);
 setInterval(()=>loadNews(true),900000);
 </script>
-<script src="./team-pages.js?v=20261210-4" defer></script>
+<script src="./team-pages.js" defer></script>
 </body>
 </html>
