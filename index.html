@@ -845,14 +845,14 @@ function fillSelect(select){
 }
 fillSelect($("leagueSelect"));
 const MATCH_LEAGUES = [
- {slug:"iran-pro-league",name:"لیگ برتر ایران",aliases:["iran pro league","persian gulf pro league","iranian pro league"]},
- {slug:"english-premier-league",name:"لیگ برتر انگلیس",aliases:["premier league","english premier league"]},
- {slug:"spanish-la-liga",name:"لالیگا",aliases:["la liga","laliga","spanish la liga"]},
- {slug:"bundesliga",name:"بوندسلیگا",aliases:["bundesliga"]},
- {slug:"italian-serie-a",name:"سری آ",aliases:["serie a","italian serie a"]},
- {slug:"french-ligue-1",name:"لیگ یک فرانسه",aliases:["ligue 1","french ligue 1"]},
- {slug:"uefa-champions-league",name:"لیگ قهرمانان اروپا",aliases:["uefa champions league","champions league"]},
- {slug:"afc-champions-league-elite",name:"لیگ نخبگان آسیا",aliases:["afc champions league elite","afc champions league","asian champions league elite"]}
+ {slug:"iran-pro-league",apiSlug:"iran-pro-league",name:"لیگ برتر ایران",aliases:["iran pro league","persian gulf pro league","iranian pro league"]},
+ {slug:"english-premier-league",apiSlug:"english-premier-league",name:"لیگ برتر انگلیس",aliases:["premier league","english premier league"]},
+ {slug:"spanish-la-liga",apiSlug:"spanish-la-liga",name:"لالیگا",aliases:["la liga","laliga","spanish la liga"]},
+ {slug:"bundesliga",apiSlug:"bundesliga",name:"بوندسلیگا",aliases:["bundesliga"]},
+ {slug:"italian-serie-a",apiSlug:"italian-serie-a",name:"سری آ",aliases:["serie a","italian serie a"]},
+ {slug:"french-ligue-1",apiSlug:"french-ligue-1",name:"لیگ یک فرانسه",aliases:["ligue 1","french ligue 1"]},
+ {slug:"uefa-champions-league",apiSlug:"uefa-champions-league",name:"لیگ قهرمانان اروپا",aliases:["uefa champions league","champions league"]},
+ {slug:"afc-champions-league-elite",apiSlug:"afc-champions-league-elite",name:"لیگ نخبگان آسیا",aliases:["afc champions league elite","afc champions league","asian champions league elite"]}
 ];
 let matches=[];
 let showLiveMatchesOnly=false;
@@ -1329,7 +1329,7 @@ function toPersianTeamName(name){
  const compact=key.replace(/\b(fc|cf|sc|afc|s c)\b/g,"").replace(/\s+/g," ").trim();
  return PERSIAN_TEAM_NAMES[compact]||raw;
 }
-function normalizeSportScoreFixtures(payload){
+function normalizeSportScoreFixtures(payload, requestedLeague=null){
  // پاسخ رسمی /api/widget/matches/ با کلید matches برمی‌گردد؛ چند شکل تو‌در‌تو هم پشتیبانی می‌شود.
  const candidates=[payload?.matches,payload?.data?.matches,payload?.fixtures,payload?.data?.fixtures,payload?.results,payload?.data?.results,payload?.data?.items,payload?.data];
  const list=candidates.find(value=>Array.isArray(value)&&value.length)||candidates.find(Array.isArray)||[];
@@ -1367,8 +1367,17 @@ function normalizeSportScoreFixtures(payload){
   const homeScore=item.score?.home??item.scores?.home??item.home_score??item.homeScore??home.score??null;
   const awayScore=item.score?.away??item.scores?.away??item.away_score??item.awayScore??away.score??null;
   const hasScore=homeScore!==null&&homeScore!==undefined&&awayScore!==null&&awayScore!==undefined;
-  const leagueName=sportScoreLeagueName(item)||"سایر رقابت‌ها";
-  const slug=sportScoreLeagueSlug(item);
+  const leagueName=sportScoreLeagueName(item)||requestedLeague?.name||"سایر رقابت‌ها";
+  const detectedSlug=sportScoreLeagueSlug(item);
+  // اگر پاسخ فیلترشدهٔ یک رقابت، نام/شناسهٔ رقابت را اصلاً نفرستاده باشد،
+  // به رقابتِ درخواست‌شده نسبت می‌دهیم؛ اما رقابت ناشناختهٔ صریح را جعل نمی‌کنیم.
+  const nestedCompetitionIdentifier=competitionObjects(item).some(value=>{
+   if(typeof value==="string") return Boolean(value.trim());
+   if(!value||typeof value!=="object") return false;
+   return ["slug","competition_slug","competitionSlug","league_slug","leagueSlug","tournament_slug","tournamentSlug","key","code","identifier"].some(key=>typeof value[key]==="string"&&value[key].trim());
+  });
+  const hasCompetitionMetadata=Boolean(sportScoreLeagueName(item)||item.competition_slug||item.competitionSlug||item.league_slug||item.leagueSlug||item.tournament_slug||item.tournamentSlug||nestedCompetitionIdentifier);
+  const slug=detectedSlug==="other"&&!hasCompetitionMetadata&&requestedLeague?requestedLeague.slug:detectedSlug;
   const venue=item.venue||item.stadium||item.ground||item.location||item.fixture?.venue||{};
   const venueName=typeof venue==="string"?venue:(venue.name||venue.display_name||venue.title||venue.venue_name||"");
   const venueCity=typeof venue==="object"?(venue.city?.name||venue.city||venue.address?.city||""):"";
@@ -1594,38 +1603,75 @@ async function fetchWithTimeout(url,timeoutMs=12000){
  try{return await fetch(url,{cache:"no-store",signal:controller.signal});}
  finally{clearTimeout(timer);}
 }
-// فهرست رسمی SportScore طبق مستندات از /api/widget/matches/ دریافت می‌شود.
-// این endpoint مسابقات زنده و اخیر را می‌دهد؛ برنامهٔ کامل بازی‌های آینده در این endpoint تضمین نشده است.
-async function fetchCompetitionFixtures(){
- const response=await fetchWithTimeout("https://sportscore.com/api/widget/matches/?sport=football&limit=50",15000);
- if(!response.ok) throw new Error(`SportScore HTTP ${response.status}`);
+// دریافت برنامهٔ مسابقات به‌صورت جداگانه برای هر رقابت و هر روز.
+// /api/widget/matches/ فقط یک فهرست عمومی از بازی‌های زنده/اخیر می‌دهد و
+// ممکن است مسابقات کشورهای دیگر یا لیگ‌های نامرتبط را برگرداند.
+// /api/v1/fixtures/ طبق مستندات، فیلتر دقیق date و competition را پشتیبانی می‌کند.
+function utcDateOffset(offset){
+ const date=new Date();
+ date.setUTCHours(0,0,0,0);
+ date.setUTCDate(date.getUTCDate()+offset);
+ return date.toISOString().slice(0,10);
+}
+async function fetchCompetitionFixtures(date,league){
+ const params=new URLSearchParams({
+  sport:"football",
+  date,
+  competition:league.apiSlug||league.slug,
+  limit:"100"
+ });
+ const response=await fetchWithTimeout(`https://sportscore.com/api/v1/fixtures/?${params.toString()}`,15000);
+ if(!response.ok) throw new Error(`${league.slug} ${date}: SportScore HTTP ${response.status}`);
  const payload=await response.json();
- if(!payload||typeof payload!=="object") throw new Error("پاسخ نامعتبر از SportScore");
- return normalizeSportScoreFixtures(payload);
+ if(!payload||typeof payload!=="object") throw new Error(`${league.slug} ${date}: پاسخ نامعتبر`);
+ return normalizeSportScoreFixtures(payload,league).filter(match=>match.slug===league.slug);
 }
 async function loadMatches(){
  if(matchesLoading) return;
  matchesLoading=true;
  $("refreshMatches").disabled=true;
- $("matchStatus").textContent="در حال دریافت مسابقات زنده و اخیر از SportScore…";
+ $("matchStatus").textContent="در حال دریافت مسابقات هشت رقابت فوتبال ۹۹…";
  $("matchesList").innerHTML='<div class="card muted">در حال بارگذاری مسابقات…</div>';
  try{
-  const received=await fetchCompetitionFixtures();
+  const jobs=[];
+  // دیروز برای بازی‌های تازه‌تمام‌شده/درحال‌برگزاری و شش روز آینده برای برنامهٔ پیش‌رو.
+  for(let offset=-1;offset<=6;offset++){
+   const date=utcDateOffset(offset);
+   for(const league of MATCH_LEAGUES) jobs.push({date,league});
+  }
+  const received=[];
+  const errors=[];
+  let successfulQueries=0;
+  // حداکثر پنج درخواست هم‌زمان؛ از فشار بی‌مورد به سرویس جلوگیری می‌شود.
+  for(let i=0;i<jobs.length;i+=5){
+   const batch=jobs.slice(i,i+5);
+   const results=await Promise.allSettled(batch.map(job=>fetchCompetitionFixtures(job.date,job.league)));
+   results.forEach((result,index)=>{
+    if(result.status==="fulfilled"){
+     successfulQueries++;
+     received.push(...result.value);
+    }else{
+     errors.push({job:batch[index],error:result.reason});
+     console.warn("Football 99 fixture query failed:",batch[index],result.reason);
+    }
+   });
+  }
   const recognized=received.filter(match=>MATCH_LEAGUES.some(league=>league.slug===match.slug));
-  matches=[...new Map(recognized.map(match=>[String(match.id||match.matchSlug||`${match.date}|${match.homeRawName}|${match.awayRawName}`),match])).values()];
+  matches=[...new Map(recognized.map(match=>[String(match.id||match.matchSlug||`${match.date}|${match.slug}|${match.homeRawName}|${match.awayRawName}`),match])).values()];
   if(!matches.length){
-   const hasAny=received.length>0;
-   const unknown=received.filter(match=>!MATCH_LEAGUES.some(league=>league.slug===match.slug));
-   const sample=unknown.slice(0,3).map(match=>`${match.homeRawName||match.home} - ${match.awayRawName||match.away} (${match.league||"نام رقابت نامشخص"})`).join("؛ ");
-   $("matchStatus").textContent=hasAny
-    ?"SportScore مسابقه فرستاد، اما رقابت آن با هشت لیگ تعریف‌شده در فوتبال ۹۹ تطبیق نداشت."
-    :"SportScore در حال حاضر مسابقهٔ زنده یا اخیر قابل‌نمایشی برنگرداند.";
-   $("matchesList").innerHTML='<div class="card muted">'+(hasAny?'مسابقه دریافت شد، اما نام رقابت آن در فهرست لیگ‌های فوتبال ۹۹ شناسایی نشد.'+(sample?'<br><small>نمونهٔ مسابقه‌های شناسایی‌نشده: '+escapeHtml(sample)+'</small>':''):'در پاسخ فعلی SportScore مسابقه‌ای برای نمایش وجود ندارد. این منبع در این مسیر مسابقات زنده و اخیر را ارائه می‌کند، نه برنامهٔ کامل آینده.')+'</div>';
    const countEl=$("matchCount"); if(countEl) countEl.textContent="0";
+   if(successfulQueries===0){
+    $("matchStatus").textContent="ارتباط با سرویس مسابقات برقرار نشد؛ چند لحظه بعد دوباره تلاش کن.";
+    $("matchesList").innerHTML='<div class="card muted">هیچ‌یک از درخواست‌های برنامهٔ مسابقات موفق نبود. ممکن است سرویس موقتاً در دسترس نباشد یا شناسهٔ یکی از رقابت‌ها تغییر کرده باشد.</div>';
+   }else{
+    $("matchStatus").textContent=`درخواست‌های ${successfulQueries} مورد از ${jobs.length} روز/رقابت موفق بود؛ مسابقه‌ای در بازهٔ انتخاب‌شده برنگشت.`;
+    $("matchesList").innerHTML='<div class="card muted">در این بازه برای هشت رقابت فوتبال ۹۹ مسابقه‌ای از SportScore دریافت نشد. برای اطمینان، تاریخ و رقابت‌های انتخاب‌شده را دوباره بررسی کن.</div>';
+   }
    return;
   }
   renderMatches();
-  $("matchStatus").textContent=`${matches.length} مسابقه از هشت رقابت فوتبال ۹۹ دریافت شد · دادهٔ زنده و اخیر · منبع: SportScore.`;
+  const partialNote=errors.length?` · ${errors.length} درخواست ناموفق`:"";
+  $("matchStatus").textContent=`${matches.length} مسابقه از هشت رقابت فوتبال ۹۹ دریافت شد · ${successfulQueries} درخواست موفق${partialNote} · منبع: SportScore.`;
  }catch(error){
   console.error("Football 99 matches error:",error);
   $("matchStatus").textContent="دریافت مسابقات از SportScore ناموفق بود؛ اتصال را بررسی و دوباره تلاش کن.";
