@@ -598,9 +598,10 @@ button,select,input{font-weight:800}
 .home-competition-card>p{margin:0;color:#627a94;font-size:11px}
 .home-mini-bars{display:flex;gap:5px;margin-top:14px;height:4px}
 .home-mini-bars i{flex:1;border-radius:10px;background:linear-gradient(90deg,#1268d8,#68c7f5)}
-.home-info-grid .f99-animation-preference{height:100%;box-shadow:0 7px 22px #18395d0b}
-.home-info-grid .f99-preference-copy h3{margin:5px 0 3px}
-.home-info-grid .f99-preference-copy p{font-size:12px!important}
+.settings-grid .f99-animation-preference{grid-column:1 / -1;align-items:center}
+.settings-grid .f99-preference-copy{flex:1;min-width:180px}
+.settings-grid .f99-preference-copy h3{margin:5px 0 3px}
+.settings-grid .f99-preference-copy p{font-size:12px!important}
 .home-dashboard>.notice{margin-top:4px}
 @media(max-width:760px){
  .home-hero{grid-template-columns:1fr;min-height:520px}
@@ -708,19 +709,6 @@ button,select,input{font-weight:800}
 
   <div class="home-info-grid">
     <div class="home-competition-card"><div class="home-info-top"><span>رقابت‌های تحت پوشش</span><span class="home-info-symbol">✦</span></div><strong>۰۸</strong><p>رقابت از ایران، اروپا و آسیا</p><div class="home-mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-    <div class="card f99-animation-preference">
-      <div class="f99-preference-copy">
-        <span class="home-section-kicker">شخصی‌سازی تجربه</span>
-        <h3>انیمیشن جابه‌جایی بین بخش‌ها</h3>
-        <p class="muted">ورود سینمایی توپ هنگام رفتن به بخش‌های سایت.</p>
-        <span id="animationPreferenceStatus" class="pill" aria-live="polite">روشن</span>
-      </div>
-      <label class="f99-switch" for="animationToggle">
-        <input id="animationToggle" type="checkbox" checked aria-label="فعال یا غیرفعال کردن انیمیشن">
-        <span class="f99-switch-track" aria-hidden="true"></span>
-        <span class="f99-switch-label">فعال</span>
-      </label>
-    </div>
   </div>
   <div class="notice">برای جلوگیری از نمایش آمار ساختگی، تا زمان قرارگرفتن داده‌های کامل جدول، ستون‌های آماری با خط تیره نمایش داده می‌شوند.</div>
 </section>
@@ -760,6 +748,20 @@ button,select,input{font-weight:800}
 <section id="settings" class="page hidden">
   <div class="hero"><h2>تنظیمات</h2><p>تنظیمات و راه‌های ارتباط با Football 99.</p></div>
   <div class="settings-grid">
+    <div class="card settings-card f99-animation-preference">
+      <div class="settings-card-icon" aria-hidden="true">✦</div>
+      <div class="f99-preference-copy">
+        <span class="home-section-kicker">شخصی‌سازی تجربه</span>
+        <h3>فعال یا غیرفعال کردن انیمیشن</h3>
+        <p class="muted">ورود سینمایی توپ هنگام رفتن به بخش‌های سایت.</p>
+        <span id="animationPreferenceStatus" class="pill" aria-live="polite">روشن</span>
+      </div>
+      <label class="f99-switch" for="animationToggle">
+        <input id="animationToggle" type="checkbox" checked aria-label="فعال یا غیرفعال کردن انیمیشن">
+        <span class="f99-switch-track" aria-hidden="true"></span>
+        <span class="f99-switch-label">فعال</span>
+      </label>
+    </div>
     <div class="card settings-card">
       <div class="settings-card-icon" aria-hidden="true">⚙</div>
       <div><h3>درباره داده‌ها</h3><p class="muted">داده‌های پایه تیم‌ها داخل همین فایل هستند. آمار دقیق جدول‌ها، مسابقات زنده و خبرها به داده‌های کامل و اتصال به منبع مربوط نیاز دارند.</p></div>
