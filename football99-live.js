@@ -566,17 +566,29 @@ html+=`
 
 html+=group.teams.map((r,i)=>{
 
-const team=typeof r.team==='object'
-?(r.team.name||r.team.display_name||'ثبت نشده')
+const teamObject=typeof r.team==='object'
+?r.team
+:null;
+
+const team=teamObject
+?(teamObject.name||teamObject.display_name||'ثبت نشده')
 :r.team||r.name||'ثبت نشده';
 
 const t=findTeam(team,slug);
-const logo=r.team_logo||r.logo||'';
 
-const crest=logo
+const logo=
+r.team_logo||
+r.logo||
+teamObject?.logo||
+t?.logo||
+'';
+
+const validLogo=safeLink(logo);
+
+const crest=validLogo!=='#'
 ?`
 <img
-src="${esc(safeLink(logo))}"
+src="${esc(validLogo)}"
 alt=""
 loading="lazy"
 onerror="this.style.display='none';this.parentElement.textContent='⚽'">
