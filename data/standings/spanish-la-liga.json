@@ -3,7 +3,7 @@
   "competition_fa": "لالیگا اسپانیا",
   "competition_slug": "spanish-la-liga",
   "competition_logo": "https://img.thesports.com/football/competition/3f3a136c558e4aefa30f173ea58e8490.png",
-  "updated": "2026-12-11T16:07:53.335645+00:00",
+  "updated": "2026-12-11T18:02:52.004107+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=spanish-la-liga",
   "teams": [
@@ -100,7 +100,7 @@
     {
       "pos": 6,
       "team": "Athletic Club",
-      "team_logo": "https://img.thesports.com/football/team/4d118a2f138945929c2fef855f5ef10d.png",
+      "team_logo": "https://img.thesports.com/football/team/8481bb738ac4bcf8ebe707613d1577b0.png",
       "team_slug": "athletic-club",
       "team_url": "/football/team/athletic-club/",
       "p": 15,
