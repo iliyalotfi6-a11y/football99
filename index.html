@@ -797,27 +797,27 @@ footer{background:var(--navy)!important;color:#d7e5f7!important}
 @media(max-width:650px){header{padding:16px!important}#mainNav{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap}#mainNav button{white-space:nowrap;padding:9px 14px!important}main{width:calc(100% - 20px)!important;margin-top:16px!important}.home-hero{border-radius:20px!important}}
 </style>
 
-<style id="football99-news-theme-fix">
-/* NEWS LIST — هماهنگ با تم سرمه‌ای و آبی فوتبال ۹۹ */
-.news-list{
-  background:linear-gradient(145deg,#142f50,#0d2440) !important;
-  border:1px solid rgba(165,194,226,.18) !important;
-  border-radius:20px;
-  padding:8px 18px;
-  box-shadow:0 18px 45px rgba(0,0,0,.19);
+<style id="football99-news-graphite-fix">
+/* News-only theme correction: deliberately scoped to the news page. */
+#news #newsList .news-card{
+  background:linear-gradient(155deg,#102b4d 0%,#0b2342 100%)!important;
+  color:#f3f7ff!important;
+  border:1px solid #29496f!important;
+  border-top:3px solid #3988ff!important;
+  box-shadow:0 12px 28px rgba(4,20,42,.18)!important;
 }
-.news-row{
-  border-bottom:1px solid rgba(165,194,226,.15) !important;
-  transition:background .2s ease;
+#news #newsList .news-card h3{color:#f4f8ff!important}
+#news #newsList .news-card p.muted,
+#news #newsList .news-card div.muted{color:#bdcde2!important}
+#news #newsList .news-card .pill{
+  background:rgba(57,136,255,.18)!important;
+  color:#9fc8ff!important;
+  border:1px solid rgba(105,166,255,.32)!important;
 }
-.news-row h4{color:#f2f6fc !important;}
-.news-row small{color:#aebfd2 !important;}
-.news-index{
-  background:#263f5d !important;
-  color:#8fc2ff !important;
-  border:1px solid rgba(165,194,226,.13);
-}
-.news-row:hover{background:rgba(91,153,222,.10);}
+#news #newsList .news-card img{border:1px solid rgba(173,205,245,.18)}
+#news #newsList>.card{background:#102b4d!important;color:#f3f7ff!important}
+#news #newsList>.card h3{color:#f4f8ff!important}
+#news #newsList>.card p.muted{color:#bdcde2!important}
 </style>
 </head>
 <body>
@@ -1528,7 +1528,8 @@ $("liveMatchesLink").addEventListener("click",event=>{
 
 const ALLOWED_NEWS_SOURCES = new Set([
  "فوتبالی",
- "فوتبال ۱۱",
+ "فوتبال ۳۶۰",
+ "اسپورت پرشین",
  "سرپوش"
 ]);
 
