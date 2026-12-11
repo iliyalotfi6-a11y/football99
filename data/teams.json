@@ -3736,15 +3736,6 @@
             ],
             "upcoming": [
               {
-                "home": "Elche CF",
-                "away": "Sevilla FC",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-11T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "Spanish La Liga"
-              },
-              {
                 "home": "Deportivo Alavés",
                 "away": "Elche CF",
                 "homeScore": null,
@@ -4759,15 +4750,6 @@
               }
             ],
             "upcoming": [
-              {
-                "home": "Elche CF",
-                "away": "Sevilla FC",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-11T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "Spanish La Liga"
-              },
               {
                 "home": "Sevilla FC",
                 "away": "Racing Santander",
@@ -9614,15 +9596,6 @@
             ],
             "upcoming": [
               {
-                "home": "Udinese",
-                "away": "Frosinone",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-11T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "Italian Serie A"
-              },
-              {
                 "home": "Frosinone",
                 "away": "Lazio",
                 "homeScore": null,
@@ -12369,15 +12342,6 @@
               }
             ],
             "upcoming": [
-              {
-                "home": "Udinese",
-                "away": "Frosinone",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-11T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "Italian Serie A"
-              },
               {
                 "home": "Genoa",
                 "away": "Udinese",
@@ -16232,17 +16196,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "AJ Auxerre",
-                "away": "Toulouse FC",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-11T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -18469,17 +18423,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "AJ Auxerre",
-                "away": "Toulouse FC",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-11T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
