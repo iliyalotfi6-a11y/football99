@@ -3725,6 +3725,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Elche CF",
+                "away": "Sevilla FC",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-11T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
                 "home": "CA Osasuna",
                 "away": "Elche CF",
                 "homeScore": "2",
@@ -4739,6 +4748,15 @@
           "players": [],
           "matches": {
             "recent": [
+              {
+                "home": "Elche CF",
+                "away": "Sevilla FC",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-11T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
               {
                 "home": "Sevilla FC",
                 "away": "Malaga",
@@ -9585,6 +9603,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Udinese",
+                "away": "Frosinone",
+                "homeScore": "2",
+                "awayScore": "3",
+                "date": "2026-12-11T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
+              {
                 "home": "Frosinone",
                 "away": "Inter Milan",
                 "homeScore": "4",
@@ -12332,6 +12359,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Udinese",
+                "away": "Frosinone",
+                "homeScore": "2",
+                "awayScore": "3",
+                "date": "2026-12-11T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
+              {
                 "home": "Juventus",
                 "away": "Udinese",
                 "homeScore": "4",
@@ -14947,6 +14983,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Hamburger SV",
+                "away": "Schalke 04",
+                "homeScore": "1",
+                "awayScore": "3",
+                "date": "2026-12-11T19:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
+              {
                 "home": "1. FC Union Berlin",
                 "away": "Hamburger SV",
                 "homeScore": "1",
@@ -15530,6 +15575,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "Hamburger SV",
+                "away": "Schalke 04",
+                "homeScore": "1",
+                "awayScore": "3",
+                "date": "2026-12-11T19:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
               {
                 "home": "Schalke 04",
                 "away": "Borussia Dortmund",
@@ -16186,6 +16240,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "AJ Auxerre",
+                "away": "Toulouse FC",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-11T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              },
               {
                 "home": "LOSC Lille",
                 "away": "AJ Auxerre",
@@ -18413,6 +18476,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "AJ Auxerre",
+                "away": "Toulouse FC",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-11T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              },
               {
                 "home": "Toulouse FC",
                 "away": "Paris Saint Germain",

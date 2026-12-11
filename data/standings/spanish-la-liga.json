@@ -3,7 +3,7 @@
   "competition_fa": "لالیگا اسپانیا",
   "competition_slug": "spanish-la-liga",
   "competition_logo": "https://img.thesports.com/football/competition/3f3a136c558e4aefa30f173ea58e8490.png",
-  "updated": "2026-12-11T20:50:24.434427+00:00",
+  "updated": "2026-12-11T22:13:27.432324+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=spanish-la-liga",
   "teams": [
@@ -85,17 +85,17 @@
       "team_logo": "https://img.thesports.com/football/team/360f9f49de8244c09f74f32c5df6d548.png",
       "team_slug": "sevilla-fc",
       "team_url": "/football/team/sevilla-fc/",
-      "p": 15,
+      "p": 16,
       "w": 7,
-      "d": 4,
+      "d": 5,
       "l": 4,
       "gf": 28,
       "ga": 23,
       "gd": 5,
-      "pts": 25,
+      "pts": 26,
       "promo_color": "#41c3ff",
       "promo_name": "Europa League league stage",
-      "form": "LDDWW"
+      "form": "DDWWD"
     },
     {
       "pos": 6,
@@ -337,17 +337,17 @@
       "team_logo": "https://img.thesports.com/football/team/8ac0fa63d0d04be984b6f7ca57d854e1.png",
       "team_slug": "elche-cf",
       "team_url": "/football/team/elche-cf/",
-      "p": 15,
+      "p": 16,
       "w": 2,
-      "d": 5,
+      "d": 6,
       "l": 8,
       "gf": 17,
       "ga": 26,
       "gd": -9,
-      "pts": 11,
+      "pts": 12,
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
-      "form": "LLDLL"
+      "form": "LDLLD"
     },
     {
       "pos": 20,
