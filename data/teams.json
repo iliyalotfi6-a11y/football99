@@ -395,6 +395,15 @@
                 "date": "2026-12-19T13:00:00+00:00",
                 "status": "upcoming",
                 "competition": "Iran Pro League"
+              },
+              {
+                "home": "Persepolis",
+                "away": "Chadormalu SC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-25T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
               }
             ]
           },
@@ -760,6 +769,15 @@
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2026-12-18T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Foolad Khozestan",
+                "away": "Gol Gohar FC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-25T13:30:00+00:00",
                 "status": "upcoming",
                 "competition": "Iran Pro League"
               }
@@ -1289,15 +1307,6 @@
                 "date": "2026-12-06T13:00:00+00:00",
                 "status": "finished",
                 "competition": "Iran Pro League"
-              },
-              {
-                "home": "Gol Gohar FC",
-                "away": "Fajr Sepasi",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-11-30T12:45:00+00:00",
-                "status": "finished",
-                "competition": "Iran Pro League"
               }
             ],
             "upcoming": [
@@ -1515,15 +1524,6 @@
                 "date": "2026-12-04T12:45:00+00:00",
                 "status": "finished",
                 "competition": "Iran Pro League"
-              },
-              {
-                "home": "Gol Gohar FC",
-                "away": "Fajr Sepasi",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-11-30T12:45:00+00:00",
-                "status": "finished",
-                "competition": "Iran Pro League"
               }
             ],
             "upcoming": [
@@ -1714,6 +1714,15 @@
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2026-12-18T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Persepolis",
+                "away": "Chadormalu SC",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-25T12:45:00+00:00",
                 "status": "upcoming",
                 "competition": "Iran Pro League"
               }
@@ -2239,6 +2248,15 @@
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2026-12-17T11:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Nassaji Mazandaran",
+                "away": "Sanat-Naft",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-25T11:30:00+00:00",
                 "status": "upcoming",
                 "competition": "Iran Pro League"
               }
@@ -3984,15 +4002,6 @@
                 "date": "2026-12-06T17:30:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
-              },
-              {
-                "home": "RCD Espanyol de Barcelona",
-                "away": "Getafe",
-                "homeScore": "0",
-                "awayScore": "0",
-                "date": "2026-11-30T20:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
               }
             ],
             "upcoming": [
@@ -4365,15 +4374,6 @@
                 "homeScore": "2",
                 "awayScore": "2",
                 "date": "2026-12-04T20:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
-              },
-              {
-                "home": "RCD Espanyol de Barcelona",
-                "away": "Getafe",
-                "homeScore": "0",
-                "awayScore": "0",
-                "date": "2026-11-30T20:00:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
               }
@@ -8601,15 +8601,6 @@
                 "date": "2026-12-06T14:00:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
-              },
-              {
-                "home": "Lecce",
-                "away": "Atalanta",
-                "homeScore": "1",
-                "awayScore": "2",
-                "date": "2026-11-30T17:30:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
               }
             ],
             "upcoming": [
@@ -9014,15 +9005,6 @@
                 "homeScore": "3",
                 "awayScore": "1",
                 "date": "2026-12-07T19:45:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Cagliari",
-                "away": "AC Milan",
-                "homeScore": "0",
-                "awayScore": "1",
-                "date": "2026-11-30T19:45:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
@@ -10692,15 +10674,6 @@
                 "date": "2026-12-05T19:45:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
-              },
-              {
-                "home": "Lecce",
-                "away": "Atalanta",
-                "homeScore": "1",
-                "awayScore": "2",
-                "date": "2026-11-30T17:30:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
               }
             ],
             "upcoming": [
@@ -10926,15 +10899,6 @@
                 "homeScore": "1",
                 "awayScore": "0",
                 "date": "2026-12-06T19:45:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Cagliari",
-                "away": "AC Milan",
-                "homeScore": "0",
-                "awayScore": "1",
-                "date": "2026-11-30T19:45:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
