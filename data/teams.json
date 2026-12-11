@@ -14994,15 +14994,6 @@
             ],
             "upcoming": [
               {
-                "home": "Hamburger SV",
-                "away": "Schalke 04",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-11T19:30:00+00:00",
-                "status": "upcoming",
-                "competition": "Bundesliga"
-              },
-              {
                 "home": "SV 07 Elversberg",
                 "away": "Hamburger SV",
                 "homeScore": null,
@@ -15586,15 +15577,6 @@
               }
             ],
             "upcoming": [
-              {
-                "home": "Hamburger SV",
-                "away": "Schalke 04",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-11T19:30:00+00:00",
-                "status": "upcoming",
-                "competition": "Bundesliga"
-              },
               {
                 "home": "Schalke 04",
                 "away": "Borussia Monchengladbach",
