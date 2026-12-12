@@ -674,7 +674,7 @@ function matchPlayerName(value){
 function parseMatchEvent(event){
  if(!event||typeof event!=='object')return null;
  const timeObj=event.time&&typeof event.time==='object'?event.time:{};
- const minuteRaw=event.minute??event.elapsed??event.elapsed_time??event.event_time??event.match_time??timeObj.minute??event.time_minute??'';
+ const minuteRaw=event.minute??event.elapsed??event.elapsed_time??event.event_time??event.match_time??event.time_minute??(typeof event.time==='string'||typeof event.time==='number'?event.time:undefined)??timeObj.minute??timeObj.elapsed??timeObj.value??timeObj.display??'';
  const extraRaw=event.extra_minute??event.addedMinute??event.added_minute??timeObj.extra??'';
  const minuteText=String(minuteRaw||'').trim();
  const minuteNumber=Number((minuteText.match(/\d+/)||[])[0]||0);
