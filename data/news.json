@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12T01:46:27.608717+00:00",
+  "updated": "2026-12-12T03:37:51.019640+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 43,
+  "total": 44,
   "news": [
     {
       "title": "داور دیدار بارسلونا و مالاگا مشخص شد",
@@ -116,6 +116,15 @@
       "source": "فوتبالی",
       "source_domain": "footballi.net",
       "published": "2026-12-11T20:37:35+00:00"
+    },
+    {
+      "title": "باکتریوفاژها؛ ویروسهایی که میتوانند به مقابله با باکتریهای مقاوم کمک کنند",
+      "description": "پژوهشگران استفاده از ویروسهای هدفگیرنده باکتری را بهعنوان رویکردی مکمل در درمان عفونتهای مقاوم بررسی میکنند.",
+      "image": "https://media.sarpoosh.com/images/0509/sp-4673d3dff228ae5e044c87f6-m001.png",
+      "link": "https://www.sarpoosh.com/medical/medical-research/medical-research1405090882.html",
+      "source": "سرپوش",
+      "source_domain": "sarpoosh.com",
+      "published": "2026-12-11T08:20:46+00:00"
     },
     {
       "title": "ویدئوهای فوتبال",
