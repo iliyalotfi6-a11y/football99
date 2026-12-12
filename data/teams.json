@@ -6070,15 +6070,6 @@
                 "date": "2026-12-05T16:35:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Coventry City",
-                "away": "Ipswich Town",
-                "homeScore": "2",
-                "awayScore": "0",
-                "date": "2026-12-01T20:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -6906,15 +6897,6 @@
                 "homeScore": "2",
                 "awayScore": "1",
                 "date": "2026-12-05T15:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Coventry City",
-                "away": "Ipswich Town",
-                "homeScore": "2",
-                "awayScore": "0",
-                "date": "2026-12-01T20:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
