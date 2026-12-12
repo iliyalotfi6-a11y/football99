@@ -475,26 +475,53 @@ box.scrollIntoView({behavior:'smooth',block:'start'});
 
 /* تبدیل مسابقات */
 
+function matchApiReference(fixture){
+ // SportScore's fixtures may expose the canonical/provider IDs inside an ids block.
+ // Older code only checked fixture.id, which left every card without a detail ID.
+ const queue=[fixture];
+ const seen=new Set();
+ while(queue.length){
+  const item=queue.shift();
+  if(!item||typeof item!=='object'||seen.has(item))continue;
+  seen.add(item);
+  const ids=item.ids&&typeof item.ids==='object'?item.ids:{};
+  const candidates=[
+   item.id,item.match_id,item.matchId,item.fixture_id,item.fixtureId,
+   ids.match,ids.sofa_event,ids.odds_fixture,ids.sharp_match,ids.fotmob,
+   ids.id,item.event_id,item.eventId
+  ];
+  const id=candidates.find(v=>v!==undefined&&v!==null&&String(v).trim()!=='');
+  if(id!==undefined)return {id:String(id),slug:String(item.slug||item.match_slug||item.matchSlug||'')};
+  const slug=item.slug||item.match_slug||item.matchSlug;
+  if(slug)return {id:'',slug:String(slug)};
+  for(const key of ['fixture','match','event','data','result']){
+   if(item[key]&&typeof item[key]==='object')queue.push(item[key]);
+  }
+ }
+ return {id:'',slug:''};
+}
+
 function normalizeFixture(x,slug){
 
-const home=x.home_team||x.homeTeam||x.home||x.localteam||{};
-const away=x.away_team||x.awayTeam||x.away||x.visitorteam||{};
+const source=x.fixture||x.match||x.event||x;
+const home=source.home_team||source.homeTeam||source.home||source.localteam||x.home_team||x.homeTeam||x.home||x.localteam||{};
+const away=source.away_team||source.awayTeam||source.away||source.visitorteam||x.away_team||x.awayTeam||x.away||x.visitorteam||{};
 
 const name=v=>typeof v==='string'
 ?v
 :(v?.name||v?.display_name||v?.short_name||'');
 
-const rawStatus=String(x.status_text||x.status||x.state||x.match_status||'').toLowerCase();
+const rawStatus=String(source.status_text||source.status||source.state||source.match_status||x.status_text||x.status||x.state||x.match_status||'').toLowerCase();
 const live=/live|in.?play|1st|2nd|half|نیمه|زنده/.test(rawStatus);
 const done=/finished|complete|ended|full.?time|ft\b|پایان|تمام/.test(rawStatus);
 
-const hs=x.home_score??x.homeScore??x.scores?.home??x.score?.home??null;
-const as=x.away_score??x.awayScore??x.scores?.away??x.score?.away??null;
+const hs=source.home_score??source.homeScore??source.scores?.home??source.score?.home??x.home_score??x.homeScore??x.scores?.home??x.score?.home??null;
+const as=source.away_score??source.awayScore??source.scores?.away??source.score?.away??x.away_score??x.awayScore??x.scores?.away??x.score?.away??null;
 
 // تاریخ و ساعت را جداگانه هم می‌خوانیم؛ در پاسخ SportScore ممکن است
 // date شامل روز و time فقط شامل ساعت باشد.
-const rawDate=x.date??x.start_date??x.match_date??x.kickoff_date??null;
-const rawTime=x.time??x.start_time??x.startTime??x.kickoff_time??x.datetime??null;
+const rawDate=source.date??source.start_date??source.match_date??source.kickoff_date??x.date??x.start_date??x.match_date??x.kickoff_date??null;
+const rawTime=source.time??source.start_time??source.startTime??source.kickoff_time??source.datetime??x.time??x.start_time??x.startTime??x.kickoff_time??x.datetime??null;
 let date=null;
 const asDateValue=v=>{
  if(v==null||v==='')return null;
@@ -513,11 +540,14 @@ if(rawTime && typeof rawTime==='object'){
  date=asDateValue(rawDate??rawTime);
 }
 
-const apiId=x.id??x.fixture_id??x.match_id??x.matchId??null;
+const apiRef=matchApiReference(x);
+const apiId=apiRef.id;
+const apiSlug=apiRef.slug;
 
 return{
-id:apiId!=null?String(apiId):`${date}-${name(home)}-${name(away)}`,
-apiId:apiId!=null?String(apiId):'',
+id:apiId||apiSlug||`${date}-${name(home)}-${name(away)}`,
+apiId,
+apiSlug,
 raw:x,
 home:name(home)||'ثبت نشده',
 away:name(away)||'ثبت نشده',
@@ -731,9 +761,12 @@ async function openMatchDetails(match){
   // اگر خود پاسخ فهرست مسابقات رویداد داشته باشد، از همان داده استفاده می‌شود.
   const localEvents=findMatchEvents(match.raw);
   if(localEvents.length){payload=match.raw;}
-  else if(match.apiId){
+  else if(match.apiId||match.apiSlug){
    const url=new URL('https://sportscore.com/api/widget/match/');
-   url.search=new URLSearchParams({sport:'football',id:match.apiId});
+   const params={sport:'football'};
+   if(match.apiId)params.id=match.apiId;
+   else params.slug=match.apiSlug;
+   url.search=new URLSearchParams(params);
    payload=await json(url.href);
   }
   if(modal.hidden||requestId!==matchDetailsRequest)return;
