@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر ایران",
   "competition_slug": "iran-pro-league",
   "competition_logo": "https://img.thesports.com/football/competition/613992f25f20f204d13e4b690e25d840.png",
-  "updated": "2026-12-12T14:02:20.953650+00:00",
+  "updated": "2026-12-12T15:10:47.120090+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=iran-pro-league",
   "teams": [
@@ -49,17 +49,17 @@
       "team_logo": "https://img.thesports.com/football/team/48f908d6c42e0bf4e9f83c4841d76bea.png",
       "team_slug": "esteghlal-tehran",
       "team_url": "/football/team/esteghlal-tehran/",
-      "p": 13,
-      "w": 7,
+      "p": 14,
+      "w": 8,
       "d": 6,
       "l": 0,
-      "gf": 17,
+      "gf": 19,
       "ga": 6,
-      "gd": 11,
-      "pts": 27,
+      "gd": 13,
+      "pts": 30,
       "promo_color": "",
       "promo_name": "",
-      "form": "WDDWW"
+      "form": "DDWWW"
     },
     {
       "pos": 4,
@@ -95,7 +95,7 @@
       "pts": 24,
       "promo_color": "",
       "promo_name": "",
-      "form": "DWWLD"
+      "form": "WWLDD"
     },
     {
       "pos": 6,
@@ -131,7 +131,7 @@
       "pts": 20,
       "promo_color": "",
       "promo_name": "",
-      "form": "DWDDD"
+      "form": "WDDDD"
     },
     {
       "pos": 8,
@@ -283,17 +283,17 @@
       "team_logo": "https://img.thesports.com/football/team/12d300c48b873b0e6b84cbb933605f36.png",
       "team_slug": "shams-azar-qazvin",
       "team_url": "/football/team/shams-azar-qazvin/",
-      "p": 14,
+      "p": 15,
       "w": 2,
       "d": 4,
-      "l": 8,
+      "l": 9,
       "gf": 9,
-      "ga": 18,
-      "gd": -9,
+      "ga": 20,
+      "gd": -11,
       "pts": 10,
       "promo_color": "",
       "promo_name": "",
-      "form": "LLLLW"
+      "form": "LLLWL"
     },
     {
       "pos": 17,
