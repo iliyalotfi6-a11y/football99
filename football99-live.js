@@ -23,19 +23,23 @@ let teams=[];
 let matches=[];
 let news=[];
 let filter='all';
+let leagueFilter='all';
+let allMatchesExpanded=false;
 let activeTeam=null;
 let activeLeagueSlug='iran-pro-league';
 
-const faDate=v=>{
+const validDate=v=>{
+if(v==null||v==='')return null;
 const d=new Date(v);
-return isNaN(d)?'تاریخ نامشخص':
-d.toLocaleDateString('fa-IR',{month:'short',day:'numeric'});
+return Number.isNaN(d.getTime())?null:d;
 };
-
+const faDate=v=>{
+const d=validDate(v);
+return d?d.toLocaleDateString('fa-IR',{month:'short',day:'numeric'}):'تاریخ نامشخص';
+};
 const faTime=v=>{
-const d=new Date(v);
-return isNaN(d)?'':
-d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+const d=validDate(v);
+return d?d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):'';
 };
 
 async function json(url){
@@ -299,27 +303,46 @@ const away=x.away_team||x.awayTeam||x.away||x.visitorteam||{};
 
 const name=v=>typeof v==='string'
 ?v
-:(v.name||v.display_name||v.short_name||'');
+:(v?.name||v?.display_name||v?.short_name||'');
 
-const status=String(x.status||x.state||'').toLowerCase();
-
-const live=/live|in.?play|1st|2nd|half|توقف/.test(status);
-const done=/finished|complete|ended|full.?time/.test(status);
+const rawStatus=String(x.status_text||x.status||x.state||x.match_status||'').toLowerCase();
+const live=/live|in.?play|1st|2nd|half|نیمه|زنده/.test(rawStatus);
+const done=/finished|complete|ended|full.?time|ft\b|پایان|تمام/.test(rawStatus);
 
 const hs=x.home_score??x.homeScore??x.scores?.home??x.score?.home??null;
 const as=x.away_score??x.awayScore??x.scores?.away??x.score?.away??null;
 
-const date=x.start_time||x.startTime||x.date||x.kickoff||x.datetime;
+// تاریخ و ساعت را جداگانه هم می‌خوانیم؛ در پاسخ SportScore ممکن است
+// date شامل روز و time فقط شامل ساعت باشد.
+const rawDate=x.date??x.start_date??x.match_date??x.kickoff_date??null;
+const rawTime=x.time??x.start_time??x.startTime??x.kickoff_time??x.datetime??null;
+let date=null;
+const asDateValue=v=>{
+ if(v==null||v==='')return null;
+ if(typeof v==='number'||/^\d{10,13}$/.test(String(v))){
+  const n=Number(v);return new Date(n<1e12?n*1000:n).toISOString();
+ }
+ return String(v);
+};
+if(rawTime && typeof rawTime==='object'){
+ date=rawTime.timestamp??rawTime.datetime??rawTime.date_time??rawTime.utc??null;
+ if(!date&&rawTime.date&&rawTime.time)date=`${rawTime.date}T${rawTime.time}`;
+ date=asDateValue(date??rawTime.date);
+}else if(rawDate && rawTime && /^\d{1,2}:\d{2}/.test(String(rawTime))){
+ date=asDateValue(`${rawDate}T${rawTime}`);
+}else{
+ date=asDateValue(rawDate??rawTime);
+}
 
 return{
 id:x.id||x.fixture_id||`${date}-${name(home)}-${name(away)}`,
 home:name(home)||'ثبت نشده',
 away:name(away)||'ثبت نشده',
-homeLogo:home.logo||home.image||'',
-awayLogo:away.logo||away.image||'',
-date,
+homeLogo:typeof home==='object'?(home.logo||home.image||''):(x.home_logo||''),
+awayLogo:typeof away==='object'?(away.logo||away.image||''):(x.away_logo||''),
+date:date||null,
 slug,
-league:leagues.find(l=>l[0]===slug)?.[1]||slug,
+league:leagues.find(l=>l[0]===slug)?.[1]||x.competition||slug,
 live,
 done,
 score:hs!=null&&as!=null?`${hs} - ${as}`:'— : —',
@@ -327,23 +350,29 @@ status:live?'زنده':done?'پایان‌یافته':'شروع‌نشده'
 };
 }
 
+// شناسه‌های رقابت در SportScore با شناسه‌های داخلی فیلترهای سایت یکسان نیستند.
+const sportScoreLeagueSlugs={
+'iran-pro-league':'iran-pro-league',
+'english-premier-league':'premier-league',
+'spanish-la-liga':'la-liga',
+'bundesliga':'bundesliga',
+'italian-serie-a':'italian-serie-a',
+'french-ligue-1':'french-ligue-1',
+'uefa-champions-league':'uefa-champions-league',
+'afc-champions-league-elite':'afc-champions-league-elite'
+};
+
 async function fetchFixtures(slug,date){
 
 const u=new URL('https://sportscore.com/api/v1/fixtures/');
-
 u.search=new URLSearchParams({
-sport:'football',
-date,
-competition:slug,
+sport:'football',date,
+competition:sportScoreLeagueSlugs[slug]||slug,
 limit:'100'
 });
 
 const d=await json(u.href);
-
-const arr=Array.isArray(d)
-?d
-:d.fixtures||d.matches||d.data||d.results||[];
-
+const arr=Array.isArray(d)?d:d.fixtures||d.matches||d.data||d.results||[];
 return arr.map(x=>normalizeFixture(x,slug))
 .filter(x=>x.home!=='ثبت نشده'&&x.away!=='ثبت نشده');
 }
@@ -355,13 +384,26 @@ function renderScores(){
 const el=$('#scoreGrid');
 if(!el)return;
 
-let list=matches.filter(m=>
+let list=matches.filter(m=>{
+const statusMatch=
 filter==='all'||
 (filter==='live'&&m.live)||
 (filter==='upcoming'&&!m.live&&!m.done)||
+(filter==='past'&&m.done)||
 (filter==='today'&&new Date(m.date).toDateString()===new Date().toDateString())||
-(filter==='iran'&&m.slug==='iran-pro-league')
-);
+(filter==='iran'&&m.slug==='iran-pro-league');
+const leagueMatch=leagueFilter==='all'||m.slug===leagueFilter;
+return statusMatch&&leagueMatch;
+});
+
+if(!allMatchesExpanded){
+const seen=new Set();
+list=list.filter(m=>{
+if(seen.has(m.slug))return false;
+seen.add(m.slug);
+return true;
+}).slice(0,5);
+}
 
 el.innerHTML=list.length
 ?list.map(m=>`
@@ -375,9 +417,9 @@ ${m.live?'● زنده':esc(faDate(m.date)+' '+faTime(m.date))}
 </div>
 
 <div class="teams">
-<div class="team">${esc(m.home)}</div>
+<div class="team home-team">${esc(m.home)}</div>
 <div class="score ${m.score.includes('—')?'pending':''}">${esc(m.score)}</div>
-<div class="team">${esc(m.away)}</div>
+<div class="team away-team">${esc(m.away)}</div>
 </div>
 
 <div class="score-foot">${esc(m.status)}</div>
@@ -446,7 +488,10 @@ const dates=[];
 for(let i=-1;i<=5;i++){
 const d=new Date(today);
 d.setDate(d.getDate()+i);
-dates.push(d.toISOString().slice(0,10));
+const y=d.getFullYear();
+const m=String(d.getMonth()+1).padStart(2,'0');
+const day=String(d.getDate()).padStart(2,'0');
+dates.push(`${y}-${m}-${day}`);
 }
 
 const jobs=[];
@@ -752,12 +797,43 @@ block:'start'
 
 function setupFilters(){
 
+const showAll=$('#showAllMatches');
+showAll?.addEventListener('click',e=>{
+ e.preventDefault();
+ allMatchesExpanded=true;
+ showAll.setAttribute('aria-expanded','true');
+ showAll.hidden=true;
+ const leagueFilters=$('.score-league-filters');
+ const statusFilters=$('.score-status-filters');
+ if(leagueFilters)leagueFilters.hidden=false;
+ if(statusFilters)statusFilters.hidden=false;
+ filter='all';
+ leagueFilter='all';
+ $$('.filter[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
+ $$('.filter[data-league-filter]').forEach(x=>x.classList.toggle('active',x.dataset.leagueFilter==='all'));
+ renderScores();
+});
+
 $$('.filter[data-filter]').forEach(b=>
 b.addEventListener('click',()=>{
 
 filter=b.dataset.filter;
 
 $$('.filter[data-filter]').forEach(x=>
+x.classList.toggle('active',x===b)
+);
+
+renderScores();
+
+})
+);
+
+$$('.filter[data-league-filter]').forEach(b=>
+b.addEventListener('click',()=>{
+
+leagueFilter=b.dataset.leagueFilter;
+
+$$('.filter[data-league-filter]').forEach(x=>
 x.classList.toggle('active',x===b)
 );
 
