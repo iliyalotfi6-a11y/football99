@@ -353,8 +353,8 @@ status:live?'زنده':done?'پایان‌یافته':'شروع‌نشده'
 // شناسه‌های رقابت در SportScore با شناسه‌های داخلی فیلترهای سایت یکسان نیستند.
 const sportScoreLeagueSlugs={
 'iran-pro-league':'iran-pro-league',
-'english-premier-league':'premier-league',
-'spanish-la-liga':'la-liga',
+'english-premier-league':'english-premier-league',
+'spanish-la-liga':'spanish-la-liga',
 'bundesliga':'bundesliga',
 'italian-serie-a':'italian-serie-a',
 'french-ligue-1':'french-ligue-1',
@@ -498,21 +498,38 @@ const jobs=[];
 
 for(const slug of leagues.map(x=>x[0])){
 for(const date of dates){
-jobs.push(fetchFixtures(slug,date));
+jobs.push({slug,date});
 }
 }
 
 let all=[];
+let failedRequests=0;
 
 for(let i=0;i<jobs.length;i+=6){
 
-const results=await Promise.allSettled(jobs.slice(i,i+6));
+const batch=jobs.slice(i,i+6);
+const results=await Promise.allSettled(
+ batch.map(job=>fetchFixtures(job.slug,job.date))
+);
 
-results.forEach(r=>{
+results.forEach((r,index)=>{
 if(r.status==='fulfilled'){
 all.push(...r.value);
+}else{
+failedRequests++;
+const job=batch[index];
+console.error(
+`[Football 99] دریافت مسابقات ناموفق بود | لیگ: ${job.slug} | تاریخ: ${job.date}`,
+r.reason
+);
 }
 });
+}
+
+if(failedRequests){
+console.warn(`[Football 99] تعداد درخواست‌های ناموفق مسابقات: ${failedRequests} از ${jobs.length}`);
+}else{
+console.info(`[Football 99] همهٔ ${jobs.length} درخواست مسابقات با موفقیت پاسخ دادند.`);
 }
 
 matches=[...new Map(all.map(m=>[String(m.id),m])).values()]
