@@ -513,13 +513,39 @@ if(rawTime && typeof rawTime==='object'){
  date=asDateValue(rawDate??rawTime);
 }
 
-// شناسه در نسخه‌های مختلف پاسخ ممکن است در شیء fixture یا match قرار بگیرد.
-const apiId=x.id??x.match_id??x.matchId??x.fixture_id??x.fixtureId??
- x.match?.id??x.match?.match_id??x.fixture?.id??x.fixture?.fixture_id??
- x.event?.id??x.data?.id??null;
-const explicitSlug=x.slug??x.match_slug??x.matchSlug??x.fixture_slug??
- x.match?.slug??x.fixture?.slug??'';
-const teamSlug=v=>typeof v==='object'?(v.slug||v.team_slug||v.short_name||v.name||''):String(v||'');
+// پاسخ‌های فهرست مسابقات ممکن است شناسه را در لایه‌های تو‌در‌تو یا URL قرار دهند.
+// فقط فیلدهای شناسهٔ خود مسابقه بررسی می‌شوند تا شناسهٔ تیم اشتباهاً استفاده نشود.
+const idKeys=['match_id','matchId','fixture_id','fixtureId','event_id','eventId','game_id','gameId','id'];
+const slugKeys=['match_slug','matchSlug','fixture_slug','event_slug','slug'];
+const urlKeys=['match_url','matchUrl','fixture_url','event_url','url','href','permalink'];
+const queue=[x], visited=new Set();
+let apiId=null, explicitSlug='', matchUrl='';
+for(let depth=0;queue.length&&depth<5;depth++){
+ const next=[];
+ for(const obj of queue){
+  if(!obj||typeof obj!=='object'||Array.isArray(obj)||visited.has(obj))continue;
+  visited.add(obj);
+  if(apiId==null){
+   for(const key of idKeys){
+    const value=obj[key];
+    if(value!=null&&String(value).trim()&&!['home_team','away_team'].includes(key)){
+     apiId=String(value).trim();break;
+    }
+   }
+  }
+  if(!explicitSlug){for(const key of slugKeys){if(typeof obj[key]==='string'&&obj[key].trim()){explicitSlug=obj[key].trim();break;}}}
+  if(!matchUrl){for(const key of urlKeys){if(typeof obj[key]==='string'&&/^https?:\/\//i.test(obj[key])){matchUrl=obj[key];break;}}}
+  for(const [key,value] of Object.entries(obj)){
+   if(value&&typeof value==='object'&&!['home_team','away_team','homeTeam','awayTeam','localteam','visitorteam'].includes(key))next.push(value);
+  }
+ }
+ queue.splice(0,queue.length,...next);
+}
+// اگر منبع فقط URL مسابقه را داده باشد، آخرین بخش مسیر همان شناسهٔ پایدار است.
+if(!apiId&&matchUrl){
+ try{const parts=new URL(matchUrl).pathname.split('/').filter(Boolean);if(parts.length)apiId=parts.at(-1);}catch{}
+}
+const teamSlug=v=>typeof v==='object'?(v.slug||v.team_slug||v.teamSlug||v.short_name||v.name_en||v.nameEn||v.english_name||v.name||''):String(v||'');
 const generatedSlug=[teamSlug(home),teamSlug(away)].filter(Boolean).join('-vs-')
  .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
  .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
@@ -529,6 +555,7 @@ return{
 id:apiId!=null?String(apiId):(matchSlug||`${date}-${name(home)}-${name(away)}`),
 apiId:apiId!=null?String(apiId):'',
 matchSlug,
+matchUrl,
 raw:x,
 home:name(home)||'ثبت نشده',
 away:name(away)||'ثبت نشده',
@@ -729,7 +756,7 @@ async function openMatchDetails(match){
   }
   if(modal.hidden||requestId!==matchDetailsRequest)return;
   if(!payload){
-   content.querySelector('.f99-match-loading').outerHTML='<div class="f99-match-empty">شناسه یا نشانی اختصاصی این مسابقه در پاسخ فهرست مسابقات موجود نبود؛ جزئیات از منبع قابل بازیابی نیست.</div>';
+   content.querySelector('.f99-match-loading').outerHTML='<div class="f99-match-empty">منبع مسابقات برای این بازی شناسه یا نشانی اختصاصی نفرستاده است؛ برای نمایش جزئیات واقعی باید شناسهٔ اصلی از پاسخ مسابقه دریافت شود.</div>';
    return;
   }
   const root=matchDetailRoot(payload);
