@@ -23,6 +23,7 @@ let teams=[];
 let matches=[];
 let news=[];
 let filter='all';
+let leagueFilter='all';
 let activeTeam=null;
 let activeLeagueSlug='iran-pro-league';
 
@@ -355,13 +356,16 @@ function renderScores(){
 const el=$('#scoreGrid');
 if(!el)return;
 
-let list=matches.filter(m=>
+let list=matches.filter(m=>{
+const statusMatch=
 filter==='all'||
 (filter==='live'&&m.live)||
 (filter==='upcoming'&&!m.live&&!m.done)||
 (filter==='today'&&new Date(m.date).toDateString()===new Date().toDateString())||
-(filter==='iran'&&m.slug==='iran-pro-league')
-);
+(filter==='iran'&&m.slug==='iran-pro-league');
+const leagueMatch=leagueFilter==='all'||m.slug===leagueFilter;
+return statusMatch&&leagueMatch;
+});
 
 el.innerHTML=list.length
 ?list.map(m=>`
@@ -758,6 +762,20 @@ b.addEventListener('click',()=>{
 filter=b.dataset.filter;
 
 $$('.filter[data-filter]').forEach(x=>
+x.classList.toggle('active',x===b)
+);
+
+renderScores();
+
+})
+);
+
+$$('.filter[data-league-filter]').forEach(b=>
+b.addEventListener('click',()=>{
+
+leagueFilter=b.dataset.leagueFilter;
+
+$$('.filter[data-league-filter]').forEach(x=>
 x.classList.toggle('active',x===b)
 );
 
