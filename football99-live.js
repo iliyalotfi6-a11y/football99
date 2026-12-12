@@ -1064,6 +1064,126 @@ if(box)box.hidden=true;
 
 });
 
+/* مقایسه دو باشگاه — فقط بر پایه داده‌های موجود در دیتابیس محلی */
+function ensureTeamCompareUI(){
+ if(document.getElementById('f99-team-compare-panel'))return;
+ const clubs=$('#clubs');
+ if(!clubs)return;
+ const panel=document.createElement('section');
+ panel.className='panel f99-team-compare-panel';
+ panel.id='f99-team-compare-panel';
+ panel.innerHTML=`
+  <div class="f99-compare-heading">
+   <div><span class="f99-compare-kicker">FOOTBALL 99 · CLUB FACE-OFF</span><h3>مقایسه دو تیم</h3><p>دو باشگاه را انتخاب کن و اطلاعات ثبت‌شده‌شان را کنار هم ببین.</p></div>
+   <span class="f99-compare-mark">VS</span>
+  </div>
+  <div class="f99-compare-pickers">
+   <label>تیم اول<select id="f99-compare-team-a"><option value="">انتخاب باشگاه اول</option></select></label>
+   <span class="f99-compare-vs">VS</span>
+   <label>تیم دوم<select id="f99-compare-team-b"><option value="">انتخاب باشگاه دوم</option></select></label>
+  </div>
+  <button type="button" class="f99-compare-submit" id="f99-compare-submit">⚖️ مقایسه دو تیم</button>
+  <div id="f99-compare-result" class="f99-compare-result" aria-live="polite"><div class="f99-compare-empty"><span>⚽</span><b>آمادهٔ شروع مقایسه‌ای؟</b><small>دو باشگاه را انتخاب کن تا اطلاعات موجود نمایش داده شود.</small></div></div>`;
+ const favorites=$('#f99-favorites-panel');
+ const profile=$('#f99-team-profile');
+ if(favorites&&favorites.parentElement===clubs)favorites.insertAdjacentElement('afterend',panel);
+ else if(profile&&profile.parentElement===clubs)clubs.insertBefore(panel,profile);
+ else clubs.appendChild(panel);
+ const style=document.createElement('style');
+ style.id='f99-team-compare-styles';
+ style.textContent=`
+ .f99-team-compare-panel{position:relative;overflow:hidden;margin-top:20px;padding:22px;background:radial-gradient(ellipse at 100% 0%,rgba(38,126,255,.16),transparent 40%),linear-gradient(145deg,#1d344c,#102235);border:1px solid rgba(147,190,239,.2);border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.18)}
+ .f99-compare-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid rgba(165,194,226,.14)}
+ .f99-compare-kicker{display:block;color:#75b5ff;font-size:8px;font-weight:900;letter-spacing:1.6px;direction:ltr;text-align:right}
+ .f99-compare-heading h3{margin:5px 0;color:#f5f8ff;font-size:17px;font-weight:900}.f99-compare-heading p{margin:0;color:#aebfd2;font-size:10px;line-height:1.9}
+ .f99-compare-mark{width:48px;height:48px;display:grid;place-items:center;flex:none;border-radius:15px;background:linear-gradient(145deg,#287ff0,#164b91);border:1px solid rgba(126,185,255,.3);color:#fff;font-size:15px;font-weight:1000;font-style:italic;box-shadow:0 8px 20px rgba(15,100,220,.2)}
+ .f99-compare-pickers{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);align-items:end;gap:12px;margin:18px 0}
+ .f99-compare-pickers label{display:grid;gap:8px;color:#c5d5e8;font-size:10px;font-weight:800}
+ .f99-compare-pickers select{width:100%;min-width:0;padding:12px 11px;border:1px solid rgba(135,180,232,.25);border-radius:12px;background:#172d44;color:#f4f8ff;font:inherit;font-size:11px;outline:none}
+ .f99-compare-pickers select:focus{border-color:#65aaff;box-shadow:0 0 0 3px rgba(45,133,255,.13)}
+ .f99-compare-vs{align-self:end;margin-bottom:12px;text-align:center;color:#75b5ff;font-size:12px;font-weight:1000}
+ .f99-compare-submit{width:100%;padding:12px 16px;border:1px solid rgba(126,185,255,.25);border-radius:12px;background:linear-gradient(120deg,#287ff0,#1555ad);color:#fff;font:inherit;font-size:11px;font-weight:900;cursor:pointer;box-shadow:0 7px 17px rgba(15,100,220,.16);transition:filter .2s,transform .2s}
+ .f99-compare-submit:hover{filter:brightness(1.1);transform:translateY(-1px)}
+ .f99-compare-result{margin-top:16px}.f99-compare-empty{display:grid;justify-items:center;gap:7px;padding:25px 12px;border:1px dashed rgba(139,177,220,.27);border-radius:15px;background:rgba(12,29,47,.34);text-align:center}.f99-compare-empty span{font-size:25px}.f99-compare-empty b{color:#edf5ff;font-size:12px}.f99-compare-empty small{color:#a8bbd1;font-size:10px;line-height:1.9}
+ .f99-compare-teams{display:grid;grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:10px;align-items:center;margin-bottom:13px}
+ .f99-compare-team{min-width:0;padding:13px 9px;border:1px solid rgba(165,194,226,.16);border-radius:14px;background:linear-gradient(135deg,rgba(48,72,98,.78),rgba(27,45,65,.92));text-align:center}
+ .f99-compare-team strong{display:block;color:#f4f8ff;font-size:12px;line-height:1.9;overflow-wrap:anywhere}.f99-compare-team small{display:block;color:#a8bbd1;font-size:9px;line-height:1.8}.f99-compare-vs-badge{color:#75b5ff;text-align:center;font-size:12px;font-weight:1000}
+ .f99-compare-table{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:10px}.f99-compare-table th{padding:8px 5px;color:#8fbfff;font-weight:800}.f99-compare-table td{padding:10px 7px;background:rgba(10,26,43,.52);color:#e8f1fc;text-align:center;line-height:1.8}.f99-compare-table td:first-child{border-radius:0 9px 9px 0;color:#aebfd2;text-align:right}.f99-compare-table td:last-child{border-radius:9px 0 0 9px}.f99-compare-table .f99-compare-better{color:#9fe0b5;font-weight:900}.f99-compare-note{margin:10px 2px 0;color:#9eb2ca;font-size:9px;line-height:1.9}
+ .f99-h2h{margin-top:16px;padding:13px;border:1px solid rgba(135,180,232,.17);border-radius:14px;background:rgba(10,26,43,.35)}.f99-h2h h4{margin:0 0 10px;color:#eaf3ff;font-size:11px}.f99-h2h-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.f99-h2h-item{padding:9px 4px;border-radius:10px;background:rgba(41,72,105,.45);text-align:center}.f99-h2h-item b{display:block;color:#fff;font-size:15px}.f99-h2h-item small{color:#aebfd2;font-size:8px}
+ @media(max-width:600px){.f99-team-compare-panel{padding:17px 13px}.f99-compare-pickers{grid-template-columns:minmax(0,1fr);gap:10px}.f99-compare-vs{display:none}.f99-compare-teams{grid-template-columns:minmax(0,1fr) 30px minmax(0,1fr);gap:6px}.f99-compare-team{padding:11px 6px}.f99-compare-table{font-size:9px}.f99-compare-table td{padding:8px 4px}}
+ `;
+ document.head.appendChild(style);
+ populateCompareSelects();
+}
+
+function populateCompareSelects(){
+ const a=$('#f99-compare-team-a'),b=$('#f99-compare-team-b');
+ if(!a||!b)return;
+ const options=teams.map((t,i)=>`<option value="${i}">${esc(teamName(t))} — ${esc(t.leagueName||leagues.find(x=>x[0]===t.league)?.[1]||'')}</option>`).join('');
+ a.innerHTML='<option value="">انتخاب باشگاه اول</option>'+options;
+ b.innerHTML='<option value="">انتخاب باشگاه دوم</option>'+options;
+}
+
+function compareTeamNames(t){
+ return [teamName(t),t.name,t.id,...(Array.isArray(t.aliases)?t.aliases:[])].filter(Boolean).map(v=>String(v).trim().toLocaleLowerCase());
+}
+function isFixtureTeam(name,t){
+ const n=String(name||'').trim().toLocaleLowerCase();
+ return !!n&&compareTeamNames(t).some(alias=>alias===n||alias.length>3&&(n.includes(alias)||alias.includes(n)));
+}
+function getHeadToHead(a,b){
+ const rows=matches.filter(m=>m.done&&((isFixtureTeam(m.home,a)&&isFixtureTeam(m.away,b))||(isFixtureTeam(m.home,b)&&isFixtureTeam(m.away,a))));
+ let winsA=0,winsB=0,draws=0,goalsA=0,goalsB=0,scored=0;
+ rows.forEach(m=>{
+  const match=String(m.score||'').match(/(\d+)\s*[-–:]\s*(\d+)/);
+  if(!match)return;
+  const home=Number(match[1]),away=Number(match[2]);
+  const aHome=isFixtureTeam(m.home,a);
+  const ga=aHome?home:away,gb=aHome?away:home;
+  goalsA+=ga;goalsB+=gb;scored++;
+  if(ga>gb)winsA++;else if(gb>ga)winsB++;else draws++;
+ });
+ return {matches:scored,winsA,winsB,draws,goalsA,goalsB};
+}
+function compareMetric(label,aValue,bValue,kind='text'){
+ const av=aValue==null||aValue===''?'—':String(aValue);
+ const bv=bValue==null||bValue===''?'—':String(bValue);
+ let aClass='',bClass='';
+ if(kind==='number'&&Number.isFinite(Number(aValue))&&Number.isFinite(Number(bValue))){
+  if(Number(aValue)>Number(bValue))aClass='f99-compare-better';
+  else if(Number(bValue)>Number(aValue))bClass='f99-compare-better';
+ }
+ return `<tr><td>${esc(label)}</td><td class="${aClass}">${esc(av)}</td><td class="${bClass}">${esc(bv)}</td></tr>`;
+}
+function renderTeamComparison(){
+ const aSelect=$('#f99-compare-team-a'),bSelect=$('#f99-compare-team-b'),out=$('#f99-compare-result');
+ if(!aSelect||!bSelect||!out)return;
+ if(!aSelect.value||!bSelect.value){out.innerHTML='<div class="f99-compare-empty"><span>⚠️</span><b>لطفاً هر دو باشگاه را انتخاب کن.</b><small>برای شروع مقایسه باید دو تیم مشخص شده باشند.</small></div>';return;}
+ const a=teams[Number(aSelect.value)],b=teams[Number(bSelect.value)];
+ if(!a||!b){out.innerHTML='<div class="f99-compare-empty"><b>اطلاعات یکی از باشگاه‌ها در دسترس نیست.</b></div>';return;}
+ if(a===b){out.innerHTML='<div class="f99-compare-empty"><b>برای مقایسه، دو باشگاه متفاوت انتخاب کن.</b></div>';return;}
+ const playersA=Array.isArray(a.players)?a.players:[],playersB=Array.isArray(b.players)?b.players:[];
+ const honoursA=Array.isArray(a.honors)?a.honors:[],honoursB=Array.isArray(b.honors)?b.honors:[];
+ const leagueA=a.leagueName||leagues.find(x=>x[0]===a.league)?.[1]||'—';
+ const leagueB=b.leagueName||leagues.find(x=>x[0]===b.league)?.[1]||'—';
+ const h=getHeadToHead(a,b);
+ const year=v=>{const m=String(v??'').match(/\b(\d{4})\b/);return m?m[1]:(v||'—');};
+ out.innerHTML=`
+  <div class="f99-compare-teams"><div class="f99-compare-team"><strong>${esc(teamName(a))}</strong><small>${esc(leagueA)}</small></div><div class="f99-compare-vs-badge">VS</div><div class="f99-compare-team"><strong>${esc(teamName(b))}</strong><small>${esc(leagueB)}</small></div></div>
+  <table class="f99-compare-table"><thead><tr><th>شاخص</th><th>${esc(teamName(a))}</th><th>${esc(teamName(b))}</th></tr></thead><tbody>
+   ${compareMetric('سال تأسیس',year(a.founded),year(b.founded))}
+   ${compareMetric('کشور',a.country||'—',b.country||'—')}
+   ${compareMetric('شهر',a.city||'—',b.city||'—')}
+   ${compareMetric('ورزشگاه',a.stadium||'—',b.stadium||'—')}
+   ${compareMetric('تعداد بازیکنان ثبت‌شده',playersA.length||'ثبت نشده',playersB.length||'ثبت نشده','number')}
+   ${compareMetric('موارد افتخار ثبت‌شده',honoursA.length||'ثبت نشده',honoursB.length||'ثبت نشده','number')}
+  </tbody></table>
+  <div class="f99-h2h"><h4>⚔️ آمار رودررو در مسابقات دریافت‌شده</h4>
+   ${h.matches?`<div class="f99-h2h-grid"><div class="f99-h2h-item"><b>${h.winsA}</b><small>برد ${esc(teamName(a))}</small></div><div class="f99-h2h-item"><b>${h.draws}</b><small>مساوی</small></div><div class="f99-h2h-item"><b>${h.winsB}</b><small>برد ${esc(teamName(b))}</small></div></div><p class="f99-compare-note">در ${h.matches} مسابقهٔ پایان‌یافتهٔ دارای نتیجه، گل‌ها: ${esc(teamName(a))} ${h.goalsA} — ${h.goalsB} ${esc(teamName(b))}.</p>`:'<p class="f99-compare-note">مسابقهٔ رودرروی پایان‌یافته با نتیجهٔ قابل‌خواندن برای این دو تیم در داده‌های فعلی پیدا نشد.</p>'}
+  </div>
+  <p class="f99-compare-note">فقط اطلاعات ثبت‌شده در دیتابیس محلی و مسابقات دریافت‌شده نمایش داده شده‌اند. «ثبت نشده» به معنی صفر یا نداشتن آن ویژگی نیست؛ تعداد افتخارات، تعداد موارد ثبت‌شده در دیتابیس است نه لزوماً مجموع قهرمانی‌های تاریخی.</p>`;
+}
+
 /* شروع سایت */
 
 async function init(){
@@ -1072,15 +1192,18 @@ setupSearch();
 setupLeagueCards();
 setupFilters();
 setupFavorites();
+document.addEventListener('click',e=>{if(e.target.closest('#f99-compare-submit'))renderTeamComparison();});
 
 try{
 teams=allTeams(await json('./data/teams.json'));
+populateCompareSelects();
 }catch(e){
 console.error('teams database',e);
 }
 
 ensureFavoritesUI();
 renderFavoriteTeams();
+ensureTeamCompareUI();
 
 try{
 
