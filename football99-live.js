@@ -678,11 +678,27 @@ function findMatchEvents(payload){
 function parseMatchEvent(event){
  if(!event||typeof event!=='object')return null;
  const timeObj=event.time&&typeof event.time==='object'?event.time:{};
- const minuteRaw=event.minute??event.elapsed??event.elapsed_time??timeObj.minute??event.time_minute??'';
- const extraRaw=event.extra_minute??event.addedMinute??event.added_minute??timeObj.extra??'';
- const minuteText=String(minuteRaw||'').trim();
- const minuteNumber=Number((minuteText.match(/\d+/)||[])[0]||0);
- const minute=minuteText?(minuteText.includes("′")?minuteText:`${minuteText}${extraRaw&&!minuteText.includes('+')?`+${extraRaw}`:''}′`):'—';
+ // SportScore and other feeds use several different names/shapes for event clocks.
+ const minuteRaw=event.minute??event.elapsed??event.elapsed_time??event.time_minute??
+  timeObj.minute??timeObj.elapsed??timeObj.elapsed_time??timeObj.value??
+  (typeof event.time==='string'||typeof event.time==='number'?event.time:'')??
+  event.clock??event.match_time??event.game_time??'';
+ const extraRaw=event.extra_minute??event.addedMinute??event.added_minute??
+  timeObj.extra??timeObj.injury_time??timeObj.added??event.injury_time??'';
+ const minuteText=String(minuteRaw??'').trim();
+ const minuteMatch=minuteText.match(/\d+/);
+ const minuteNumber=minuteMatch?Number(minuteMatch[0]):0;
+ let minute='—';
+ if(minuteText){
+  const normalized=minuteText.replace(/\s/g,'').replace(/[’']/g,'′');
+  if(/[′’']/.test(normalized)) minute=normalized;
+  else if(/\d{1,2}:\d{2}/.test(normalized)) minute=`${normalized}`;
+  else minute=`${normalized}${extraRaw!==''&&extraRaw!=null&&!normalized.includes('+')?`+${extraRaw}`:''}′`;
+ } else if(event.timestamp||event.date){
+  const stamp=event.timestamp||event.date;
+  const parsedDate=new Date(stamp);
+  if(!Number.isNaN(parsedDate.getTime())) minute=parsedDate.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});
+ }
  const type=String([event.type,event.kind,event.event_type,event.incident_type,event.action,event.name,event.description,event.detail,event.card,event.card_type].filter(Boolean).join(' ')).toLowerCase();
  const playerObj=event.player&&typeof event.player==='object'?event.player:{};
  const scorerObj=event.scorer&&typeof event.scorer==='object'?event.scorer:{};
