@@ -363,8 +363,6 @@ filter==='all'||
 (filter==='iran'&&m.slug==='iran-pro-league')
 );
 
-list=list.slice(0,8);
-
 el.innerHTML=list.length
 ?list.map(m=>`
 <article class="score-card" data-kind="${m.live?'live':m.done?'finished':'upcoming'}">
