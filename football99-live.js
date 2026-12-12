@@ -23,8 +23,6 @@ let teams=[];
 let matches=[];
 let news=[];
 let filter='all';
-let leagueFilter='all';
-let allMatchesExpanded=false;
 let activeTeam=null;
 let activeLeagueSlug='iran-pro-league';
 
@@ -357,26 +355,13 @@ function renderScores(){
 const el=$('#scoreGrid');
 if(!el)return;
 
-let list=matches.filter(m=>{
-const statusMatch=
+let list=matches.filter(m=>
 filter==='all'||
 (filter==='live'&&m.live)||
 (filter==='upcoming'&&!m.live&&!m.done)||
-(filter==='past'&&m.done)||
 (filter==='today'&&new Date(m.date).toDateString()===new Date().toDateString())||
-(filter==='iran'&&m.slug==='iran-pro-league');
-const leagueMatch=leagueFilter==='all'||m.slug===leagueFilter;
-return statusMatch&&leagueMatch;
-});
-
-if(!allMatchesExpanded){
-const seen=new Set();
-list=list.filter(m=>{
-if(seen.has(m.slug))return false;
-seen.add(m.slug);
-return true;
-}).slice(0,5);
-}
+(filter==='iran'&&m.slug==='iran-pro-league')
+);
 
 el.innerHTML=list.length
 ?list.map(m=>`
@@ -767,40 +752,12 @@ block:'start'
 
 function setupFilters(){
 
-const showAll=$('#showAllMatches');
-showAll?.addEventListener('click',()=>{
-allMatchesExpanded=true;
-showAll.setAttribute('aria-expanded','true');
-showAll.hidden=true;
-$('.score-league-filters')?.removeAttribute('hidden');
-$('.score-status-filters')?.removeAttribute('hidden');
-filter='all';
-leagueFilter='all';
-$$('.filter[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
-$$('.filter[data-league-filter]').forEach(x=>x.classList.toggle('active',x.dataset.leagueFilter==='all'));
-renderScores();
-});
-
 $$('.filter[data-filter]').forEach(b=>
 b.addEventListener('click',()=>{
 
 filter=b.dataset.filter;
 
 $$('.filter[data-filter]').forEach(x=>
-x.classList.toggle('active',x===b)
-);
-
-renderScores();
-
-})
-);
-
-$$('.filter[data-league-filter]').forEach(b=>
-b.addEventListener('click',()=>{
-
-leagueFilter=b.dataset.leagueFilter;
-
-$$('.filter[data-league-filter]').forEach(x=>
 x.classList.toggle('active',x===b)
 );
 
