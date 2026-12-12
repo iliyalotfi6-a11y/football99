@@ -24,6 +24,7 @@ let matches=[];
 let news=[];
 let filter='all';
 let leagueFilter='all';
+let allMatchesExpanded=false;
 let activeTeam=null;
 let activeLeagueSlug='iran-pro-league';
 
@@ -361,11 +362,21 @@ const statusMatch=
 filter==='all'||
 (filter==='live'&&m.live)||
 (filter==='upcoming'&&!m.live&&!m.done)||
+(filter==='past'&&m.done)||
 (filter==='today'&&new Date(m.date).toDateString()===new Date().toDateString())||
 (filter==='iran'&&m.slug==='iran-pro-league');
 const leagueMatch=leagueFilter==='all'||m.slug===leagueFilter;
 return statusMatch&&leagueMatch;
 });
+
+if(!allMatchesExpanded){
+const seen=new Set();
+list=list.filter(m=>{
+if(seen.has(m.slug))return false;
+seen.add(m.slug);
+return true;
+}).slice(0,5);
+}
 
 el.innerHTML=list.length
 ?list.map(m=>`
@@ -755,6 +766,20 @@ block:'start'
 /* فیلتر مسابقات */
 
 function setupFilters(){
+
+const showAll=$('#showAllMatches');
+showAll?.addEventListener('click',()=>{
+allMatchesExpanded=true;
+showAll.setAttribute('aria-expanded','true');
+showAll.hidden=true;
+$('.score-league-filters')?.removeAttribute('hidden');
+$('.score-status-filters')?.removeAttribute('hidden');
+filter='all';
+leagueFilter='all';
+$$('.filter[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
+$$('.filter[data-league-filter]').forEach(x=>x.classList.toggle('active',x.dataset.leagueFilter==='all'));
+renderScores();
+});
 
 $$('.filter[data-filter]').forEach(b=>
 b.addEventListener('click',()=>{
