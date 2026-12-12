@@ -90,25 +90,36 @@ if(!document.getElementById('f99-favorites-styles')){
 const style=document.createElement('style');
 style.id='f99-favorites-styles';
 style.textContent=`
+/* Favorites — هماهنگ با پوسته آبی/گرافیتی Football 99 */
+.f99-favorites-panel{margin-top:18px;overflow:hidden;background:linear-gradient(145deg,rgba(35,57,80,.98),rgba(18,34,52,.99));border:1px solid rgba(135,180,232,.2);box-shadow:0 18px 42px rgba(0,0,0,.2)}
+.f99-favorites-panel .panel-head{padding-bottom:15px;border-bottom:1px solid rgba(165,194,226,.15)}
+.f99-favorites-panel .panel-head h3{display:flex;align-items:center;gap:9px;color:#f5f8ff;font-size:15px;font-weight:900}
+.f99-favorites-panel .panel-head h3:before{content:"★";width:29px;height:29px;display:grid;place-items:center;border-radius:9px;color:#8fc4ff;background:rgba(35,119,255,.17);border:1px solid rgba(111,174,255,.2);font-size:14px}
+.f99-favorites-panel .panel-head span{color:#aebfd2;font-size:10px}
+.f99-favorites-panel .panel-head b{color:#8fc2ff;font-size:13px}
 .f99-favorite-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 18px}
-.f99-favorite-toolbar>span{font-size:10px;color:#8796aa}
-.f99-favorite-toggle{border:1px solid #cfe0ff;background:#edf4ff;color:#175fc9;border-radius:10px;padding:10px 15px;font-size:11px;font-weight:800;cursor:pointer}
-.f99-favorite-toggle.active{background:#fff5df;border-color:#f0d28e;color:#9a6a0a}
-#f99-favorites-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.f99-favorite-card{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;border:1px solid #e4ebf4;border-radius:13px;background:linear-gradient(140deg,#fff,#f8fbff);min-width:0}
-.f99-favorite-info{display:flex;align-items:center;gap:10px;min-width:0}
-.f99-favorite-icon{width:38px;height:38px;flex:none;display:grid;place-items:center;background:#edf4ff;border-radius:11px;font-size:19px}
-.f99-favorite-info h4{margin:0;font-size:11px;overflow-wrap:anywhere}
-.f99-favorite-info small{display:block;margin-top:5px;font-size:9px;color:#8998aa}
-.f99-favorite-actions{display:flex;align-items:center;gap:6px;flex:none}
-.f99-favorite-actions button{border:0;border-radius:8px;padding:8px 10px;font-size:9px;cursor:pointer;white-space:nowrap}
-.f99-favorite-open{background:#eaf2ff;color:#155fc9}
-.f99-favorite-remove{background:#fff0f0;color:#d34c5b}
-.f99-favorites-empty{grid-column:1/-1;text-align:center;padding:25px 12px;border:1px dashed #d5e1f1;border-radius:14px;background:#f9fbff}
-.f99-favorites-empty>div{font-size:32px}
-.f99-favorites-empty h4{font-size:13px}
-.f99-favorites-empty p{font-size:10px;color:#8998aa;line-height:2}
-@media(max-width:600px){#f99-favorites-list{grid-template-columns:1fr}.f99-favorite-card{align-items:flex-start;flex-direction:column}.f99-favorite-actions{width:100%}.f99-favorite-actions button{flex:1}}
+.f99-favorite-toolbar>span{font-size:10px;color:#9eb2ca}
+.f99-favorite-toggle{border:1px solid rgba(111,174,255,.34);background:linear-gradient(135deg,rgba(29,111,225,.24),rgba(24,66,119,.4));color:#b9d8ff;border-radius:11px;padding:10px 15px;font-size:11px;font-weight:800;cursor:pointer;transition:.2s ease}
+.f99-favorite-toggle:hover{border-color:#69adff;transform:translateY(-1px);box-shadow:0 7px 18px rgba(15,100,220,.2)}
+.f99-favorite-toggle.active{background:rgba(233,189,114,.13);border-color:rgba(233,189,114,.4);color:#f1ce8e}
+#f99-favorites-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding-top:15px}
+.f99-favorite-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid rgba(165,194,226,.16);border-radius:15px;background:linear-gradient(135deg,rgba(43,66,91,.82),rgba(27,45,65,.92));min-width:0;transition:border-color .2s,transform .2s,box-shadow .2s}
+.f99-favorite-card:hover{border-color:rgba(105,173,255,.48);transform:translateY(-2px);box-shadow:0 12px 25px rgba(0,0,0,.2)}
+.f99-favorite-info{display:flex;align-items:center;gap:11px;min-width:0}
+.f99-favorite-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;background:linear-gradient(145deg,rgba(37,126,255,.25),rgba(34,70,111,.65));border:1px solid rgba(112,177,255,.2);border-radius:12px;font-size:20px}
+.f99-favorite-info h4{margin:0;color:#f4f8ff;font-size:12px;font-weight:800;overflow-wrap:anywhere}
+.f99-favorite-info small{display:block;margin-top:5px;font-size:9px;color:#a8bbd1}
+.f99-favorite-actions{display:flex;align-items:center;gap:7px;flex:none}
+.f99-favorite-actions button{border:1px solid transparent;border-radius:9px;padding:8px 11px;font-size:9px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.2s ease}
+.f99-favorite-open{background:linear-gradient(135deg,#2378e8,#1555ad);border-color:rgba(126,185,255,.24)!important;color:#fff}
+.f99-favorite-open:hover{filter:brightness(1.13)}
+.f99-favorite-remove{background:rgba(222,89,105,.1);border-color:rgba(235,120,133,.18)!important;color:#ffabb5}
+.f99-favorite-remove:hover{background:rgba(222,89,105,.2)}
+.f99-favorites-empty{grid-column:1/-1;text-align:center;padding:29px 14px;border:1px dashed rgba(139,177,220,.28);border-radius:15px;background:rgba(12,29,47,.42)}
+.f99-favorites-empty>div{font-size:29px;filter:drop-shadow(0 5px 12px rgba(23,119,255,.25))}
+.f99-favorites-empty h4{font-size:13px;color:#edf5ff;margin:9px 0 3px}
+.f99-favorites-empty p{font-size:10px;color:#a8bbd1;line-height:2;margin:0}
+@media(max-width:600px){#f99-favorites-list{grid-template-columns:1fr}.f99-favorite-card{align-items:center;flex-wrap:wrap}.f99-favorite-actions{width:100%}.f99-favorite-actions button{flex:1}}
 `;
 document.head.appendChild(style);
 }
