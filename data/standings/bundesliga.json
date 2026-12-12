@@ -3,7 +3,7 @@
   "competition_fa": "بوندسلیگا آلمان",
   "competition_slug": "bundesliga",
   "competition_logo": "https://img.thesports.com/football/competition/94e565f0182c459ab1d76bc2c67ba277.png",
-  "updated": "2026-12-12T18:07:16.832782+00:00",
+  "updated": "2026-12-12T21:10:23.836913+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=bundesliga",
   "teams": [
@@ -99,6 +99,24 @@
     },
     {
       "pos": 6,
+      "team": "Eintracht Frankfurt",
+      "team_logo": "https://img.thesports.com/football/team/e128d7b1a15940bb8e526fae5ce87ddc.png",
+      "team_slug": "eintracht-frankfurt",
+      "team_url": "/football/team/eintracht-frankfurt/",
+      "p": 13,
+      "w": 5,
+      "d": 5,
+      "l": 3,
+      "gf": 22,
+      "ga": 25,
+      "gd": -3,
+      "pts": 20,
+      "promo_color": "#ffff00",
+      "promo_name": "UEFA ECL Qualification",
+      "form": "DWDWD"
+    },
+    {
+      "pos": 7,
       "team": "SV Werder Bremen",
       "team_logo": "https://img.thesports.com/football/team/54a9f7be8dcf4bbdb76187f4f8e6400d.png",
       "team_slug": "sv-werder-bremen",
@@ -111,12 +129,12 @@
       "ga": 20,
       "gd": 5,
       "pts": 19,
-      "promo_color": "#ffff00",
-      "promo_name": "UEFA ECL Qualification",
+      "promo_color": "",
+      "promo_name": "",
       "form": "WLWDL"
     },
     {
-      "pos": 7,
+      "pos": 8,
       "team": "SV 07 Elversberg",
       "team_logo": "https://img.thesports.com/football/team/177a253775bc4daa93ea802a574055d3.png",
       "team_slug": "sv-07-elversberg",
@@ -132,24 +150,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "LLLWW"
-    },
-    {
-      "pos": 8,
-      "team": "Eintracht Frankfurt",
-      "team_logo": "https://img.thesports.com/football/team/e128d7b1a15940bb8e526fae5ce87ddc.png",
-      "team_slug": "eintracht-frankfurt",
-      "team_url": "/football/team/eintracht-frankfurt/",
-      "p": 12,
-      "w": 5,
-      "d": 4,
-      "l": 3,
-      "gf": 20,
-      "ga": 23,
-      "gd": -3,
-      "pts": 19,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "WDWDW"
     },
     {
       "pos": 9,
@@ -319,17 +319,17 @@
       "team_logo": "https://img.thesports.com/football/team/999c033d7cd14dc38d05a0957f3230b4.png",
       "team_slug": "borussia-monchengladbach",
       "team_url": "/football/team/borussia-monchengladbach/",
-      "p": 12,
+      "p": 13,
       "w": 1,
-      "d": 2,
+      "d": 3,
       "l": 9,
-      "gf": 16,
-      "ga": 32,
+      "gf": 18,
+      "ga": 34,
       "gd": -16,
-      "pts": 5,
+      "pts": 6,
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
-      "form": "DLLDL"
+      "form": "LLDLD"
     }
   ]
 }

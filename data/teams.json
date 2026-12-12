@@ -3957,6 +3957,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Malaga",
+                "away": "FC Barcelona",
+                "homeScore": "0",
+                "awayScore": "6",
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
                 "home": "FC Barcelona",
                 "away": "RC Celta",
                 "homeScore": "4",
@@ -4143,6 +4152,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Malaga",
+                "away": "FC Barcelona",
+                "homeScore": "0",
+                "awayScore": "6",
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
                 "home": "Sevilla FC",
                 "away": "Malaga",
                 "homeScore": "6",
@@ -4206,15 +4224,6 @@
               }
             ],
             "upcoming": [
-              {
-                "home": "Real Betis",
-                "away": "Racing Santander",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "Spanish La Liga"
-              },
               {
                 "home": "Sevilla FC",
                 "away": "Racing Santander",
@@ -4456,15 +4465,6 @@
               }
             ],
             "upcoming": [
-              {
-                "home": "Real Betis",
-                "away": "Racing Santander",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T20:00:00+00:00",
-                "status": "upcoming",
-                "competition": "Spanish La Liga"
-              },
               {
                 "home": "Athletic Club",
                 "away": "Real Betis",
@@ -5926,6 +5926,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "Manchester City",
+                "away": "Chelsea",
+                "homeScore": "3",
+                "awayScore": "3",
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
               {
                 "home": "Chelsea",
                 "away": "Liverpool",
@@ -7486,6 +7495,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Manchester City",
+                "away": "Chelsea",
+                "homeScore": "3",
+                "awayScore": "3",
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "finished",
+                "competition": "English Premier League"
+              },
+              {
                 "home": "Brentford",
                 "away": "Manchester City",
                 "homeScore": "1",
@@ -8869,15 +8887,6 @@
             ],
             "upcoming": [
               {
-                "home": "Como",
-                "away": "Bologna",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "Italian Serie A"
-              },
-              {
                 "home": "Fiorentina",
                 "away": "Bologna",
                 "homeScore": null,
@@ -9269,15 +9278,6 @@
               }
             ],
             "upcoming": [
-              {
-                "home": "Como",
-                "away": "Bologna",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "Italian Serie A"
-              },
               {
                 "home": "AC Milan",
                 "away": "Como",
@@ -10712,6 +10712,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Lecce",
+                "away": "Sassuolo",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-12T17:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
+              {
                 "home": "Napoli",
                 "away": "Lecce",
                 "homeScore": "0",
@@ -11996,6 +12005,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "Lecce",
+                "away": "Sassuolo",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-12T17:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
               {
                 "home": "Venezia",
                 "away": "Sassuolo",
@@ -14092,6 +14110,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Borussia Monchengladbach",
+                "away": "Eintracht Frankfurt",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
+              {
                 "home": "Eintracht Frankfurt",
                 "away": "SV Werder Bremen",
                 "homeScore": "2",
@@ -14811,6 +14838,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "Borussia Monchengladbach",
+                "away": "Eintracht Frankfurt",
+                "homeScore": "2",
+                "awayScore": "2",
+                "date": "2026-12-12T17:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
               {
                 "home": "Bayer 04 Leverkusen",
                 "away": "Borussia Monchengladbach",
@@ -16110,17 +16146,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "Angers SCO",
-                "away": "RC Strasbourg Alsace",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -16391,17 +16417,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "Stade Brestois 29",
-                "away": "Troyes",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -16533,17 +16549,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "Havre Athletic Club",
-                "away": "Le Mans",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -16699,17 +16705,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "Havre Athletic Club",
-                "away": "Le Mans",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -16856,17 +16852,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "OGC Nice",
-                "away": "RC Lens",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -17753,17 +17739,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "OGC Nice",
-                "away": "RC Lens",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -18356,17 +18332,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "Angers SCO",
-                "away": "RC Strasbourg Alsace",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -18634,17 +18600,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "Stade Brestois 29",
-                "away": "Troyes",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T19:45:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
