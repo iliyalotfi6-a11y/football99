@@ -555,6 +555,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Esteghlal Tehran",
+                "away": "Shams Azar Qazvin",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-12T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              },
+              {
                 "home": "Zob Ahan",
                 "away": "Esteghlal Tehran",
                 "homeScore": "1",
@@ -918,6 +927,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "Fajr Sepasi",
+                "away": "Tractor S.C.",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-12T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              },
               {
                 "home": "Foolad Khozestan",
                 "away": "Tractor S.C.",
@@ -1299,6 +1317,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "Fajr Sepasi",
+                "away": "Tractor S.C.",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-12T13:00:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              },
               {
                 "home": "Fajr Sepasi",
                 "away": "Esteghlal Khozestan",
@@ -2955,6 +2982,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "Esteghlal Tehran",
+                "away": "Shams Azar Qazvin",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-12T12:45:00+00:00",
+                "status": "finished",
+                "competition": "Iran Pro League"
+              },
               {
                 "home": "Malavan",
                 "away": "Shams Azar Qazvin",
@@ -8964,6 +9000,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Cagliari",
+                "away": "Venezia",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-12T14:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
+              {
                 "home": "Fiorentina",
                 "away": "Cagliari",
                 "homeScore": "3",
@@ -12541,6 +12586,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Cagliari",
+                "away": "Venezia",
+                "homeScore": "0",
+                "awayScore": "0",
+                "date": "2026-12-12T14:00:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
+              {
                 "home": "Venezia",
                 "away": "Sassuolo",
                 "homeScore": "2",
@@ -12904,6 +12958,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Borussia Dortmund",
+                "away": "FC Augsburg",
+                "homeScore": "4",
+                "awayScore": "2",
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
+              {
                 "home": "Schalke 04",
                 "away": "Borussia Dortmund",
                 "homeScore": "0",
@@ -13075,6 +13138,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "FC Köln",
+                "away": "RB Leipzig",
+                "homeScore": "4",
+                "awayScore": "1",
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
               {
                 "home": "RB Leipzig",
                 "away": "1. FSV Mainz 05",
@@ -13259,6 +13331,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "VfB Stuttgart",
+                "away": "1. FC Union Berlin",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
               {
                 "home": "SV 07 Elversberg",
                 "away": "VfB Stuttgart",
@@ -14161,6 +14242,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Borussia Dortmund",
+                "away": "FC Augsburg",
+                "homeScore": "4",
+                "awayScore": "2",
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
+              {
                 "home": "FC Augsburg",
                 "away": "FC Köln",
                 "homeScore": "2",
@@ -14509,6 +14599,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "VfB Stuttgart",
+                "away": "1. FC Union Berlin",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
               {
                 "home": "1. FC Union Berlin",
                 "away": "Hamburger SV",
@@ -15078,6 +15177,15 @@
           "matches": {
             "recent": [
               {
+                "home": "FC Köln",
+                "away": "RB Leipzig",
+                "homeScore": "4",
+                "awayScore": "1",
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
+              {
                 "home": "FC Augsburg",
                 "away": "FC Köln",
                 "homeScore": "2",
@@ -15638,6 +15746,15 @@
           "matches": {
             "recent": [
               {
+                "home": "SC Paderborn 07",
+                "away": "SV 07 Elversberg",
+                "homeScore": "1",
+                "awayScore": "4",
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
+              {
                 "home": "SV 07 Elversberg",
                 "away": "VfB Stuttgart",
                 "homeScore": "5",
@@ -15821,6 +15938,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "SC Paderborn 07",
+                "away": "SV 07 Elversberg",
+                "homeScore": "1",
+                "awayScore": "4",
+                "date": "2026-12-12T14:30:00+00:00",
+                "status": "finished",
+                "competition": "Bundesliga"
+              },
               {
                 "home": "FC Bayern Munich",
                 "away": "SC Paderborn 07",
@@ -17767,17 +17893,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "Paris Saint Germain",
-                "away": "Paris FC",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T16:15:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",
@@ -17913,17 +18029,7 @@
                 "competition": "French Ligue 1"
               }
             ],
-            "upcoming": [
-              {
-                "home": "Paris Saint Germain",
-                "away": "Paris FC",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T16:15:00+00:00",
-                "status": "upcoming",
-                "competition": "French Ligue 1"
-              }
-            ]
+            "upcoming": []
           },
           "dataStatus": "available",
           "rosterStatus": "complete_snapshot",

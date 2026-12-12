@@ -3,7 +3,7 @@
   "competition_fa": "سری آ ایتالیا",
   "competition_slug": "italian-serie-a",
   "competition_logo": "https://img.thesports.com/football/competition/9fb71d5c81624eed8c9a3cfa301fc19a.png",
-  "updated": "2026-12-12T15:10:47.843478+00:00",
+  "updated": "2026-12-12T16:40:29.259020+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=italian-serie-a",
   "teams": [
@@ -211,17 +211,17 @@
       "team_logo": "https://img.thesports.com/football/team/bbe4920c1e3346f693b3c02f8cb38fa1.png",
       "team_slug": "cagliari",
       "team_url": "/football/team/cagliari/",
-      "p": 14,
+      "p": 15,
       "w": 5,
-      "d": 1,
+      "d": 2,
       "l": 8,
       "gf": 11,
       "ga": 21,
       "gd": -10,
-      "pts": 16,
+      "pts": 17,
       "promo_color": "",
       "promo_name": "",
-      "form": "LWLLL"
+      "form": "WLLLD"
     },
     {
       "pos": 13,
@@ -301,17 +301,17 @@
       "team_logo": "https://img.thesports.com/football/team/217846278dae47c8955cf5eaa230e6e8.png",
       "team_slug": "venezia",
       "team_url": "/football/team/venezia/",
-      "p": 14,
+      "p": 15,
       "w": 3,
-      "d": 1,
+      "d": 2,
       "l": 10,
       "gf": 10,
       "ga": 26,
       "gd": -16,
-      "pts": 10,
+      "pts": 11,
       "promo_color": "",
       "promo_name": "",
-      "form": "LWLDW"
+      "form": "WLDWD"
     },
     {
       "pos": 18,
