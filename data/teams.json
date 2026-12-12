@@ -4214,6 +4214,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Real Betis",
+                "away": "Racing Santander",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-12T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
+              {
                 "home": "Racing Santander",
                 "away": "RC Deportivo",
                 "homeScore": "1",
@@ -4454,6 +4463,15 @@
           "players": [],
           "matches": {
             "recent": [
+              {
+                "home": "Real Betis",
+                "away": "Racing Santander",
+                "homeScore": "1",
+                "awayScore": "1",
+                "date": "2026-12-12T20:00:00+00:00",
+                "status": "finished",
+                "competition": "Spanish La Liga"
+              },
               {
                 "home": "Atletico Madrid",
                 "away": "Real Betis",
@@ -8876,6 +8894,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Como",
+                "away": "Bologna",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
+              {
                 "home": "Bologna",
                 "away": "AS Roma",
                 "homeScore": "1",
@@ -9267,6 +9294,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "Como",
+                "away": "Bologna",
+                "homeScore": "2",
+                "awayScore": "1",
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "finished",
+                "competition": "Italian Serie A"
+              },
               {
                 "home": "Monza",
                 "away": "Como",
@@ -16137,6 +16173,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Angers SCO",
+                "away": "RC Strasbourg Alsace",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              },
+              {
                 "home": "AS Monaco",
                 "away": "Angers SCO",
                 "homeScore": "2",
@@ -16408,6 +16453,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Stade Brestois 29",
+                "away": "Troyes",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              },
+              {
                 "home": "Stade Rennais FC",
                 "away": "Stade Brestois 29",
                 "homeScore": "4",
@@ -16539,6 +16593,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "Havre Athletic Club",
+                "away": "Le Mans",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              },
               {
                 "home": "RC Lens",
                 "away": "Havre Athletic Club",
@@ -16696,6 +16759,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Havre Athletic Club",
+                "away": "Le Mans",
+                "homeScore": "2",
+                "awayScore": "0",
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              },
+              {
                 "home": "Paris FC",
                 "away": "Le Mans",
                 "homeScore": "0",
@@ -16842,6 +16914,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "OGC Nice",
+                "away": "RC Lens",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              },
               {
                 "home": "RC Lens",
                 "away": "Havre Athletic Club",
@@ -17730,6 +17811,15 @@
           "matches": {
             "recent": [
               {
+                "home": "OGC Nice",
+                "away": "RC Lens",
+                "homeScore": "1",
+                "awayScore": "2",
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              },
+              {
                 "home": "Marseille",
                 "away": "OGC Nice",
                 "homeScore": "1",
@@ -18323,6 +18413,15 @@
           "matches": {
             "recent": [
               {
+                "home": "Angers SCO",
+                "away": "RC Strasbourg Alsace",
+                "homeScore": "1",
+                "awayScore": "0",
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              },
+              {
                 "home": "RC Strasbourg Alsace",
                 "away": "Lorient",
                 "homeScore": "0",
@@ -18590,6 +18689,15 @@
           ],
           "matches": {
             "recent": [
+              {
+                "home": "Stade Brestois 29",
+                "away": "Troyes",
+                "homeScore": "0",
+                "awayScore": "1",
+                "date": "2026-12-12T19:45:00+00:00",
+                "status": "finished",
+                "competition": "French Ligue 1"
+              },
               {
                 "home": "Troyes",
                 "away": "Lyon",
