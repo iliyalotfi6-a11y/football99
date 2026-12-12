@@ -606,7 +606,7 @@ function ensureMatchDetailsUI(){
   .f99-match-dialog{position:relative;width:min(680px,100%);max-height:88vh;overflow:auto;padding:23px;background:radial-gradient(ellipse at 50% 0%,rgba(44,125,225,.16),transparent 42%),linear-gradient(145deg,#1d344c,#102235);border:1px solid rgba(147,190,239,.25);border-radius:22px;color:#f5f8ff;box-shadow:0 25px 80px #0009;outline:none}
   .f99-match-close{position:sticky;float:left;top:0;z-index:2;width:36px;height:36px;margin:-8px -8px 0 0;border:1px solid #ffffff25;border-radius:11px;background:#ffffff12;color:white;font-size:25px;line-height:1;cursor:pointer}
   .f99-match-title{text-align:center;margin:3px 42px 12px;color:#f5f8ff;font-size:16px;font-weight:900}
-  .f99-match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;text-align:center;padding:20px 0;border-bottom:1px solid #ffffff20}
+  .f99-match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;text-align:center;padding:20px 0;border-bottom:1px solid #ffffff20;direction:ltr}.f99-match-team{direction:rtl}
   .f99-match-team{font-size:14px;font-weight:900;overflow-wrap:anywhere;line-height:1.9}
   .f99-match-score{font-size:23px;font-weight:1000;color:#8fc4ff;direction:ltr;white-space:nowrap}
   .f99-match-meta{text-align:center;color:#b5c8dd;font-size:11px;line-height:2.2;margin:12px 0 18px}
