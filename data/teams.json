@@ -567,19 +567,19 @@
             "upcoming": [
               {
                 "home": "Esteghlal Tehran",
-                "away": "Shams Azar Qazvin",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T12:45:00+00:00",
-                "status": "upcoming",
-                "competition": "Iran Pro League"
-              },
-              {
-                "home": "Esteghlal Tehran",
                 "away": "Fajr Sepasi",
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2026-12-18T12:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Malavan",
+                "away": "Esteghlal Tehran",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-23T13:00:00+00:00",
                 "status": "upcoming",
                 "competition": "Iran Pro League"
               }
@@ -2967,20 +2967,20 @@
             ],
             "upcoming": [
               {
-                "home": "Esteghlal Tehran",
-                "away": "Shams Azar Qazvin",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T12:45:00+00:00",
-                "status": "upcoming",
-                "competition": "Iran Pro League"
-              },
-              {
                 "home": "Shams Azar Qazvin",
                 "away": "Mes Shahr Babak FC",
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2026-12-17T13:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Iran Pro League"
+              },
+              {
+                "home": "Fajr Sepasi",
+                "away": "Shams Azar Qazvin",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-24T13:00:00+00:00",
                 "status": "upcoming",
                 "competition": "Iran Pro League"
               }
@@ -3677,15 +3677,6 @@
             ],
             "upcoming": [
               {
-                "home": "Levante",
-                "away": "Deportivo Alavés",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T13:00:00+00:00",
-                "status": "upcoming",
-                "competition": "Spanish La Liga"
-              },
-              {
                 "home": "Deportivo Alavés",
                 "away": "Elche CF",
                 "homeScore": null,
@@ -4065,15 +4056,6 @@
               }
             ],
             "upcoming": [
-              {
-                "home": "Levante",
-                "away": "Deportivo Alavés",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T13:00:00+00:00",
-                "status": "upcoming",
-                "competition": "Spanish La Liga"
-              },
               {
                 "home": "Getafe",
                 "away": "Levante",
@@ -8993,15 +8975,6 @@
             ],
             "upcoming": [
               {
-                "home": "Cagliari",
-                "away": "Venezia",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T14:00:00+00:00",
-                "status": "upcoming",
-                "competition": "Italian Serie A"
-              },
-              {
                 "home": "Torino",
                 "away": "Cagliari",
                 "homeScore": null,
@@ -12578,15 +12551,6 @@
               }
             ],
             "upcoming": [
-              {
-                "home": "Cagliari",
-                "away": "Venezia",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-12T14:00:00+00:00",
-                "status": "upcoming",
-                "competition": "Italian Serie A"
-              },
               {
                 "home": "Venezia",
                 "away": "Monza",
