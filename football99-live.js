@@ -476,91 +476,75 @@ box.scrollIntoView({behavior:'smooth',block:'start'});
 /* تبدیل مسابقات */
 
 function matchApiReference(fixture){
- // SportScore's fixtures may expose the canonical/provider IDs inside an ids block.
- // Older code only checked fixture.id, which left every card without a detail ID.
- const queue=[fixture];
- const seen=new Set();
- while(queue.length){
-  const item=queue.shift();
-  if(!item||typeof item!=='object'||seen.has(item))continue;
-  seen.add(item);
-  const ids=item.ids&&typeof item.ids==='object'?item.ids:{};
-  const candidates=[
-   item.id,item.match_id,item.matchId,item.fixture_id,item.fixtureId,
-   ids.match,ids.sofa_event,ids.odds_fixture,ids.sharp_match,ids.fotmob,
-   ids.id,item.event_id,item.eventId
-  ];
-  const id=candidates.find(v=>v!==undefined&&v!==null&&String(v).trim()!=='');
-  if(id!==undefined)return {id:String(id),slug:String(item.slug||item.match_slug||item.matchSlug||'')};
-  const slug=item.slug||item.match_slug||item.matchSlug;
-  if(slug)return {id:'',slug:String(slug)};
-  for(const key of ['fixture','match','event','data','result']){
-   if(item[key]&&typeof item[key]==='object')queue.push(item[key]);
-  }
- }
- return {id:'',slug:''};
+ const first=(...values)=>values.find(v=>v!==undefined&&v!==null&&String(v).trim()!=='');
+ const direct=first(
+  fixture?.id,fixture?.match_id,fixture?.matchId,
+  fixture?.fixture_id,fixture?.fixtureId,
+  fixture?.event_id,fixture?.eventId,
+  fixture?.match?.id,fixture?.fixture?.id,fixture?.event?.id
+ );
+ const ids=fixture?.ids||fixture?.match?.ids||fixture?.fixture?.ids||fixture?.event?.ids||{};
+ const provider=first(
+  ids.match,ids.match_id,ids.matchId,ids.fixture,ids.fixture_id,ids.event,ids.event_id,
+  ids.sofa_event,ids.sofascore,ids.sofaScore,ids.fotmob,ids.odds_fixture,
+  ids.sharp_match,ids.id
+ );
+ const id=first(direct,provider);
+ const slug=first(
+  fixture?.slug,fixture?.match_slug,fixture?.matchSlug,fixture?.event_slug,fixture?.eventSlug,
+  fixture?.match?.slug,fixture?.fixture?.slug,fixture?.event?.slug,
+  fixture?.data?.slug,fixture?.result?.slug
+ );
+ return {id:id!=null?String(id):'',slug:slug!=null?String(slug):''};
 }
 
 function normalizeFixture(x,slug){
-
-const source=x.fixture||x.match||x.event||x;
-const home=source.home_team||source.homeTeam||source.home||source.localteam||x.home_team||x.homeTeam||x.home||x.localteam||{};
-const away=source.away_team||source.awayTeam||source.away||source.visitorteam||x.away_team||x.awayTeam||x.away||x.visitorteam||{};
-
-const name=v=>typeof v==='string'
-?v
-:(v?.name||v?.display_name||v?.short_name||'');
-
-const rawStatus=String(source.status_text||source.status||source.state||source.match_status||x.status_text||x.status||x.state||x.match_status||'').toLowerCase();
-const live=/live|in.?play|1st|2nd|half|نیمه|زنده/.test(rawStatus);
-const done=/finished|complete|ended|full.?time|ft\b|پایان|تمام/.test(rawStatus);
-
-const hs=source.home_score??source.homeScore??source.scores?.home??source.score?.home??x.home_score??x.homeScore??x.scores?.home??x.score?.home??null;
-const as=source.away_score??source.awayScore??source.scores?.away??source.score?.away??x.away_score??x.awayScore??x.scores?.away??x.score?.away??null;
-
-// تاریخ و ساعت را جداگانه هم می‌خوانیم؛ در پاسخ SportScore ممکن است
-// date شامل روز و time فقط شامل ساعت باشد.
-const rawDate=source.date??source.start_date??source.match_date??source.kickoff_date??x.date??x.start_date??x.match_date??x.kickoff_date??null;
-const rawTime=source.time??source.start_time??source.startTime??source.kickoff_time??source.datetime??x.time??x.start_time??x.startTime??x.kickoff_time??x.datetime??null;
-let date=null;
-const asDateValue=v=>{
- if(v==null||v==='')return null;
- if(typeof v==='number'||/^\d{10,13}$/.test(String(v))){
-  const n=Number(v);return new Date(n<1e12?n*1000:n).toISOString();
+ const source=x?.fixture||x?.match||x?.event||x;
+ const home=source.home_team||source.homeTeam||source.home||source.localteam||source.home_competitor||{};
+ const away=source.away_team||source.awayTeam||source.away||source.visitorteam||source.away_competitor||{};
+ const name=v=>typeof v==='string'?v:(v?.name||v?.display_name||v?.short_name||v?.displayName||'');
+ const rawStatus=String(source.status_text||source.status||source.state||source.match_status||'').toLowerCase();
+ const live=/live|in.?play|1st|2nd|half|نیمه|زنده/.test(rawStatus);
+ const done=/finished|complete|ended|full.?time|ft\b|پایان|تمام/.test(rawStatus);
+ const hs=source.home_score??source.homeScore??source.scores?.home??source.score?.home??null;
+ const as=source.away_score??source.awayScore??source.scores?.away??source.score?.away??null;
+ const rawDate=source.date??source.start_date??source.match_date??source.kickoff_date??null;
+ const rawTime=source.time??source.start_time??source.startTime??source.kickoff_time??source.datetime??null;
+ let date=null;
+ const asDateValue=v=>{
+  if(v==null||v==='')return null;
+  if(typeof v==='number'||/^\d{10,13}$/.test(String(v))){
+   const n=Number(v);return new Date(n<1e12?n*1000:n).toISOString();
+  }
+  return String(v);
+ };
+ if(rawTime&&typeof rawTime==='object'){
+  date=rawTime.timestamp??rawTime.datetime??rawTime.date_time??rawTime.utc??null;
+  if(!date&&rawTime.date&&rawTime.time)date=`${rawTime.date}T${rawTime.time}`;
+  date=asDateValue(date??rawTime.date);
+ }else if(rawDate&&rawTime&&/^\d{1,2}:\d{2}/.test(String(rawTime))){
+  date=asDateValue(`${rawDate}T${rawTime}`);
+ }else{
+  date=asDateValue(rawDate??rawTime);
  }
- return String(v);
-};
-if(rawTime && typeof rawTime==='object'){
- date=rawTime.timestamp??rawTime.datetime??rawTime.date_time??rawTime.utc??null;
- if(!date&&rawTime.date&&rawTime.time)date=`${rawTime.date}T${rawTime.time}`;
- date=asDateValue(date??rawTime.date);
-}else if(rawDate && rawTime && /^\d{1,2}:\d{2}/.test(String(rawTime))){
- date=asDateValue(`${rawDate}T${rawTime}`);
-}else{
- date=asDateValue(rawDate??rawTime);
-}
-
-const apiRef=matchApiReference(x);
-const apiId=apiRef.id;
-const apiSlug=apiRef.slug;
-
-return{
-id:apiId||apiSlug||`${date}-${name(home)}-${name(away)}`,
-apiId,
-apiSlug,
-raw:x,
-home:name(home)||'ثبت نشده',
-away:name(away)||'ثبت نشده',
-homeLogo:typeof home==='object'?(home.logo||home.image||''):(x.home_logo||''),
-awayLogo:typeof away==='object'?(away.logo||away.image||''):(x.away_logo||''),
-date:date||null,
-slug,
-league:leagues.find(l=>l[0]===slug)?.[1]||x.competition||slug,
-live,
-done,
-score:hs!=null&&as!=null?`${hs} - ${as}`:'— : —',
-status:live?'زنده':done?'پایان‌یافته':'شروع‌نشده'
-};
+ const apiRef=matchApiReference(x);
+ const fallbackId=`${date||'no-date'}-${name(home)}-${name(away)}`;
+ return{
+  id:apiRef.id||apiRef.slug||fallbackId,
+  apiId:apiRef.id,
+  apiSlug:apiRef.slug,
+  raw:x,
+  home:name(home)||'ثبت نشده',
+  away:name(away)||'ثبت نشده',
+  homeLogo:typeof home==='object'?(home.logo||home.image||''):(source.home_logo||''),
+  awayLogo:typeof away==='object'?(away.logo||away.image||''):(source.away_logo||''),
+  date:date||null,
+  slug,
+  league:leagues.find(l=>l[0]===slug)?.[1]||source.competition||slug,
+  live,done,
+  score:hs!=null&&as!=null?`${hs} - ${as}`:'— : —',
+  status:live?'زنده':done?'پایان‌یافته':'شروع‌نشده'
+ };
 }
 
 // شناسه‌های رقابت در SportScore با شناسه‌های داخلی فیلترهای سایت یکسان نیستند.
@@ -667,50 +651,26 @@ function findMatchEvents(payload){
  return [];
 }
 
-function matchPlayerName(value){
- if(value==null)return '';
- if(typeof value==='string'||typeof value==='number')return String(value).trim();
- if(Array.isArray(value))return value.map(matchPlayerName).filter(Boolean).join('، ');
- if(typeof value==='object'){
-  const direct=value.name??value.display_name??value.displayName??value.full_name??value.fullName??value.short_name??value.player_name??value.playerName??value.subparticipant_name??value.subparticipantName;
-  if(direct!=null&&String(direct).trim())return String(direct).trim();
-  return matchPlayerName(value.player??value.participant??value.person??value.athlete??value.subparticipant);
- }
- return '';
-}
-
 function parseMatchEvent(event){
  if(!event||typeof event!=='object')return null;
  const timeObj=event.time&&typeof event.time==='object'?event.time:{};
- const minuteRaw=event.minute??event.elapsed??event.elapsed_time??event.event_time??event.match_time??timeObj.minute??event.time_minute??'';
+ const minuteRaw=event.minute??event.elapsed??event.elapsed_time??timeObj.minute??event.time_minute??'';
  const extraRaw=event.extra_minute??event.addedMinute??event.added_minute??timeObj.extra??'';
  const minuteText=String(minuteRaw||'').trim();
  const minuteNumber=Number((minuteText.match(/\d+/)||[])[0]||0);
  const minute=minuteText?(minuteText.includes("′")?minuteText:`${minuteText}${extraRaw&&!minuteText.includes('+')?`+${extraRaw}`:''}′`):'—';
- const type=String([event.type,event.kind,event.event_type,event.incident_type,event.action,event.name,event.description,event.detail,event.incident_name,event.card,event.card_type].filter(Boolean).join(' ')).toLowerCase();
- const sub=event.substitution&&typeof event.substitution==='object'?event.substitution:{};
- const players=Array.isArray(event.players)?event.players:[];
- const inPlayer=players.find(p=>/in|substituted_in|player_in/i.test(String(p?.type||p?.role||p?.kind||'')));
- const outPlayer=players.find(p=>/out|substituted_out|player_out/i.test(String(p?.type||p?.role||p?.kind||'')));
- const player=matchPlayerName(event.player_name??event.playerName??event.player??event.scorer_name??event.scorer??event.actor??event.participant??event.subparticipant_name??event.subparticipantName);
- const assist=matchPlayerName(event.assist??event.assist_name??event.assist_player??event.assists?.[0]);
- const incoming=matchPlayerName(event.player_in??event.playerIn??event.in_player??event.substitute??event.incoming_player??event.player_in_name??event.playerInName??event.subparticipant_in??event.substitution_in??sub.player_in??sub.playerIn??inPlayer);
- const outgoing=matchPlayerName(event.player_out??event.playerOut??event.out_player??event.outgoing_player??event.player_out_name??event.playerOutName??event.subparticipant_out??event.substitution_out??sub.player_out??sub.playerOut??outPlayer);
- const team=matchPlayerName(event.team??event.team_name??event.competitor??event.participant_name??event.teamName);
+ const type=String([event.type,event.kind,event.event_type,event.incident_type,event.action,event.name,event.description,event.detail,event.card,event.card_type].filter(Boolean).join(' ')).toLowerCase();
+ const playerObj=event.player&&typeof event.player==='object'?event.player:{};
+ const scorerObj=event.scorer&&typeof event.scorer==='object'?event.scorer:{};
+ const player=event.player_name||event.playerName||playerObj.name||(typeof event.player==='string'?event.player:'')||event.scorer_name||scorerObj.name||event.actor?.name||'';
+ const assist=event.assist?.name||event.assist_name||event.assist_player?.name||event.assists?.[0]?.name||'';
+ const incoming=event.player_in?.name||event.playerIn?.name||event.in_player?.name||event.substitute?.name||event.incoming_player?.name||event.player_in_name||'';
+ const outgoing=event.player_out?.name||event.playerOut?.name||event.out_player?.name||event.outgoing_player?.name||event.player_out_name||player;
+ const team=event.team?.name||event.team_name||event.competitor?.name||'';
  let icon='',title='';
- if(/substitut|substitution|تعویض|\bsub[ _-]?(in|out)\b/.test(type)||incoming||outgoing){
+ if(/substitut|substitution|تعویض/.test(type)||incoming||outgoing&&/sub/.test(type)){
   icon='🔄';
-  const isIn=/substitut(ed)?[_ -]?in|sub[ _-]?in|player[_ -]?in|وارد/.test(type);
-  const isOut=/substitut(ed)?[_ -]?out|sub[ _-]?out|player[_ -]?out|خارج/.test(type);
-  if(incoming||outgoing){
-   title=`ورود: ${incoming||'ثبت نشده'} · خروج: ${outgoing||'ثبت نشده'}`;
-  }else if(isIn){
-   title=`ورود: ${player||'نام بازیکن ثبت نشده'}`;
-  }else if(isOut){
-   title=`خروج: ${player||'نام بازیکن ثبت نشده'}`;
-  }else{
-   title=`تعویض · ${player||'نام بازیکن ثبت نشده'}`;
-  }
+  title=`ورود: ${incoming||'ثبت نشده'} · خروج: ${outgoing||'ثبت نشده'}`;
  }else if(/red.?card|second.?yellow|کارت قرمز/.test(type)){
   icon='🟥';title=`کارت قرمز · ${player||'نام بازیکن ثبت نشده'}`;
  }else if(/yellow.?card|کارت زرد/.test(type)){
@@ -722,6 +682,7 @@ function parseMatchEvent(event){
  }else{return null;}
  return {icon,title,minute,minuteNumber,team};
 }
+
 function renderMatchTimeline(events){
  const parsed=(Array.isArray(events)?events:[]).map(parseMatchEvent).filter(Boolean)
   .sort((a,b)=>a.minuteNumber-b.minuteNumber);
