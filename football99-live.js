@@ -513,11 +513,22 @@ if(rawTime && typeof rawTime==='object'){
  date=asDateValue(rawDate??rawTime);
 }
 
-const apiId=x.id??x.fixture_id??x.match_id??x.matchId??null;
+// شناسه در نسخه‌های مختلف پاسخ ممکن است در شیء fixture یا match قرار بگیرد.
+const apiId=x.id??x.match_id??x.matchId??x.fixture_id??x.fixtureId??
+ x.match?.id??x.match?.match_id??x.fixture?.id??x.fixture?.fixture_id??
+ x.event?.id??x.data?.id??null;
+const explicitSlug=x.slug??x.match_slug??x.matchSlug??x.fixture_slug??
+ x.match?.slug??x.fixture?.slug??'';
+const teamSlug=v=>typeof v==='object'?(v.slug||v.team_slug||v.short_name||v.name||''):String(v||'');
+const generatedSlug=[teamSlug(home),teamSlug(away)].filter(Boolean).join('-vs-')
+ .toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+ .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const matchSlug=String(explicitSlug||generatedSlug||'');
 
 return{
-id:apiId!=null?String(apiId):`${date}-${name(home)}-${name(away)}`,
+id:apiId!=null?String(apiId):(matchSlug||`${date}-${name(home)}-${name(away)}`),
 apiId:apiId!=null?String(apiId):'',
+matchSlug,
 raw:x,
 home:name(home)||'ثبت نشده',
 away:name(away)||'ثبت نشده',
@@ -708,14 +719,17 @@ async function openMatchDetails(match){
   // اگر خود پاسخ فهرست مسابقات رویداد داشته باشد، از همان داده استفاده می‌شود.
   const localEvents=findMatchEvents(match.raw);
   if(localEvents.length){payload=match.raw;}
-  else if(match.apiId){
+  else if(match.apiId||match.matchSlug){
    const url=new URL('https://sportscore.com/api/widget/match/');
-   url.search=new URLSearchParams({sport:'football',id:match.apiId});
+   const params={sport:'football'};
+   if(match.apiId)params.id=match.apiId;
+   else params.slug=match.matchSlug;
+   url.search=new URLSearchParams(params);
    payload=await json(url.href);
   }
   if(modal.hidden||requestId!==matchDetailsRequest)return;
   if(!payload){
-   content.querySelector('.f99-match-loading').outerHTML='<div class="f99-match-empty">برای این مسابقه شناسهٔ معتبر یا اطلاعات جزئیات در دسترس نیست.</div>';
+   content.querySelector('.f99-match-loading').outerHTML='<div class="f99-match-empty">شناسه یا نشانی اختصاصی این مسابقه در پاسخ فهرست مسابقات موجود نبود؛ جزئیات از منبع قابل بازیابی نیست.</div>';
    return;
   }
   const root=matchDetailRoot(payload);
