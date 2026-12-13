@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 API = "https://www.wikidata.org/w/api.php"
-SPARQL = "https://query.wikidata.org/sparql"
+SPARQL = "https://query-next.wikidata.org/sparql"  # WDQS v2 (QLever)
 USER_AGENT = "Football99DataEnrichment/2.0 (Football 99 educational project)"
 HUMAN = "Q5"
 SOCCER_PLAYER = "Q937857"
@@ -60,6 +60,53 @@ def request_json(url, params, timeout=50, retries=3):
     raise RuntimeError("request failed after retries")
 
 
+def request_sparql(query_text, timeout=120, retries=3):
+    """POST a SPARQL query to WDQS v2 and cache the exact query response."""
+    key = hashlib.sha256((SPARQL + "\\n" + query_text).encode("utf-8")).hexdigest()
+    cache = CACHE_DIR / ("sparql-v2-" + key + ".json")
+    if cache.exists():
+        try:
+            return json.loads(cache.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            cache.unlink(missing_ok=True)
+
+    body = urllib.parse.urlencode({"query": query_text, "format": "json", "timeout": "90s"}).encode("utf-8")
+    last_error = None
+    for attempt in range(retries):
+        req = urllib.request.Request(
+            SPARQL,
+            data=body,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "application/sparql-results+json, application/json",
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            if not isinstance(payload, dict) or not isinstance(payload.get("results"), dict):
+                raise ValueError("WDQS v2 returned an unexpected JSON structure")
+            cache.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            time.sleep(0.35)
+            return payload
+        except urllib.error.HTTPError as exc:
+            last_error = exc
+            if exc.code not in (429, 500, 502, 503, 504) or attempt == retries - 1:
+                raise RuntimeError(f"WDQS v2 HTTP {exc.code}: {exc.reason}") from exc
+            retry_after = exc.headers.get("Retry-After") if exc.headers else None
+            delay = int(retry_after) if retry_after and retry_after.isdigit() else min(60, 5 * (attempt + 1))
+            print(f"WDQS v2 HTTP {exc.code}; retrying in {delay}s", file=sys.stderr, flush=True)
+            time.sleep(delay)
+        except (urllib.error.URLError, TimeoutError, ValueError) as exc:
+            last_error = exc
+            if attempt == retries - 1:
+                raise RuntimeError(f"WDQS v2 request failed: {exc}") from exc
+            time.sleep(min(30, 3 * (attempt + 1)))
+    raise RuntimeError(f"WDQS v2 request failed: {last_error}")
+
+
 def claim_qids(entity, prop):
     out = []
     for claim in entity.get("claims", {}).get(prop, []):
@@ -90,33 +137,61 @@ def batched_entities(qids, batch_size=50):
     return entities
 
 
-def find_players(names, batch_size=55):
-    """One SPARQL query per modest name batch; never fall back to per-player calls."""
+def find_players(names, contexts=None, batch_size=180):
+    """Resolve exact names through WDQS v2 in larger POST batches.
+
+    Existing wikidataId values in teams.json are reused, so subsequent runs
+    only query genuinely new player names.
+    """
     unique = list(dict.fromkeys(str(n).strip() for n in names if str(n).strip()))
+    known_by_label = {}
+    known_qids = set()
+    if contexts:
+        for player in contexts:
+            name = player.get("name") or player.get("fullName") or ""
+            qid = str(player.get("wikidataId") or "")
+            if name and re.fullmatch(r"Q\d+", qid):
+                known_by_label.setdefault(norm(name), set()).add(qid)
+                known_qids.add(qid)
+
     matches = {}
-    for start in range(0, len(unique), batch_size):
-        batch = unique[start:start + batch_size]
+    unresolved = []
+    for name in unique:
+        ids = known_by_label.get(norm(name), set())
+        if len(ids) == 1:
+            matches[norm(name)] = next(iter(ids))
+        else:
+            unresolved.append(name)
+
+    print(f"WIKIDATA V2: {len(matches)} names reused from teams.json; {len(unresolved)} new names", flush=True)
+    for start in range(0, len(unresolved), batch_size):
+        batch = unresolved[start:start + batch_size]
         values = " ".join(json.dumps(n, ensure_ascii=False) + "@en" for n in batch)
         query = (
+            "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n"
+            "PREFIX wd: <http://www.wikidata.org/entity/>\n"
+            "PREFIX wdt: <http://www.wikidata.org/prop/direct/>\n"
             "SELECT ?label ?item WHERE { VALUES ?label { " + values + " } "
             "?item rdfs:label ?label; wdt:P31 wd:Q5; wdt:P106 wd:Q937857. }"
         )
-        result = request_json(SPARQL, {"query": query, "format": "json"}, timeout=65, retries=2)
+        result = request_sparql(query, timeout=150, retries=3)
+        found = {}
         for row in result.get("results", {}).get("bindings", []):
             label = row.get("label", {}).get("value", "")
             uri = row.get("item", {}).get("value", "")
             qid = uri.rsplit("/", 1)[-1]
             if label and re.fullmatch(r"Q\d+", qid):
-                matches.setdefault(norm(label), set()).add(qid)
-        print(f"WIKIDATA SEARCH: {min(start + len(batch), len(unique))}/{len(unique)} names", flush=True)
-    # Ambiguous labels are intentionally excluded.
-    unique_qids = [next(iter(ids)) for ids in matches.values() if len(ids) == 1]
-    entities = batched_entities(unique_qids)
+                found.setdefault(norm(label), set()).add(qid)
+        for label, ids in found.items():
+            if len(ids) == 1:
+                matches[label] = next(iter(ids))
+        print(f"WIKIDATA V2 SEARCH: {min(start + len(batch), len(unresolved))}/{len(unresolved)} new names", flush=True)
+
+    # Exclude ambiguous names and validate the item type from entity claims.
+    qids = sorted(set(matches.values()))
+    entities = batched_entities(qids)
     resolved = {}
-    for label, ids in matches.items():
-        if len(ids) != 1:
-            continue
-        qid = next(iter(ids))
+    for label, qid in matches.items():
         ent = entities.get(qid, {})
         if HUMAN in claim_qids(ent, "P31") and SOCCER_PLAYER in claim_qids(ent, "P106"):
             resolved[label] = (qid, ent)
@@ -201,7 +276,7 @@ def main():
                 contexts.append(player)
     names = [p.get("name") or p.get("fullName") or "" for p in contexts]
     print(f"PLAYER ENRICHMENT: {len(contexts)} player records; resolving exact names", flush=True)
-    matches = find_players(names)
+    matches = find_players(names, contexts=contexts)
     # Nationality/foot labels are fetched in batches, not once per player.
     related = set()
     for _, entity in matches.values():
@@ -235,9 +310,9 @@ def main():
     data["updatedAt"] = now
     data.setdefault("audit", {})["playerProfileFieldCoverage"] = coverage
     data["audit"]["wikidataEnrichment"] = {
-        "source": "Wikidata", "checkedPlayers": total,
+        "source": "Wikidata Query Service v2 (QLever)", "checkedPlayers": total,
         "matchedPlayers": matched, "recordsUpdated": updated,
-        "method": "batched exact English labels; no per-player network fallback; ambiguous/missing facts left blank",
+        "method": "WDQS v2 POST batches; existing QIDs reused; exact English labels; ambiguous/missing facts left blank",
         "runAt": now,
     }
     tmp = path.with_suffix(path.suffix + ".tmp")
