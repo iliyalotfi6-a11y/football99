@@ -1,27 +1,25 @@
 import json
 import os
 import sys
-import urllib.parse
 import urllib.request
 import urllib.error
 
 API_KEY = os.getenv("API_FOOTBALL_KEY")
 
 if not API_KEY:
-    print("ERROR: API_FOOTBALL_KEY is not configured.")
+    print("ERROR: API key is missing.")
     sys.exit(1)
 
-BASE_URL = "https://v3.football.api-sports.io/players/profiles"
+PLAYER_ID = 154
 
-params = urllib.parse.urlencode({
-    "search": "Messi"
-})
+url = (
+    "https://v3.football.api-sports.io/players/teams"
+    f"?player={PLAYER_ID}"
+)
 
 request = urllib.request.Request(
-    f"{BASE_URL}?{params}",
-    headers={
-        "x-apisports-key": API_KEY
-    }
+    url,
+    headers={"x-apisports-key": API_KEY}
 )
 
 try:
@@ -29,28 +27,22 @@ try:
         data = json.loads(response.read().decode("utf-8"))
 
     if data.get("errors"):
-        print("API returned an error.")
-        print(data["errors"])
+        print("API error:", data["errors"])
         sys.exit(1)
 
-    players = data.get("response", [])
+    teams = data.get("response", [])
 
-    for item in players:
-        player = item.get("player", {})
+    print("PLAYER ID:", PLAYER_ID)
+    print("TOTAL TEAM RECORDS:", len(teams))
+
+    for item in teams:
+        team = item.get("team", {})
 
         print(
-            "Name:", player.get("name"),
-            "| ID:", player.get("id"),
-            "| Nationality:", player.get("nationality")
+            "TEAM:", team.get("name"),
+            "| SEASONS:", item.get("seasons", [])
         )
 
-    if not players:
-        print("No players found.")
-
-except urllib.error.HTTPError as error:
-    print("HTTP error:", error.code)
-    sys.exit(1)
-
 except Exception as error:
-    print("Connection failed:", type(error).__name__)
+    print("ERROR:", type(error).__name__)
     sys.exit(1)
