@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "provider": "API-Football",
+  "generated_at": null,
+  "last_refresh": null,
+  "players": [
+    {"key":"messi","name":"لیونل مسی","aliases":["Lionel Messi","L. Messi","مسی"],"nationality":"Argentina","player_id":154,"status":"identified","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"ronaldo","name":"کریستیانو رونالدو","aliases":["Cristiano Ronaldo","C. Ronaldo","رونالدو"],"nationality":"Portugal","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"mbappe","name":"کیلیان امباپه","aliases":["Kylian Mbappe","Kylian Mbappé","امباپه"],"nationality":"France","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"yamal","name":"لامین یامال","aliases":["Lamine Yamal","یامال"],"nationality":"Spain","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"raphinha","name":"رافینیا","aliases":["Raphinha","Raphael Dias Belloli"],"nationality":"Brazil","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"bellingham","name":"جود بلینگام","aliases":["Jude Bellingham","بلینگام"],"nationality":"England","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"asani","name":"جاسیر آسانی","aliases":["Jasir Asani","اسانی","آسنی"],"nationality":"Albania","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"alipour","name":"علی علیپور","aliases":["Ali Alipour","علیپور"],"nationality":"Iran","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"haaland","name":"ارلینگ هالند","aliases":["Erling Haaland","هالند"],"nationality":"Norway","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"pedri","name":"پدری","aliases":["Pedri","Pedro González López"],"nationality":"Spain","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"rodri","name":"رودری","aliases":["Rodri","Rodrigo Hernández Cascante"],"nationality":"Spain","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"vinicius","name":"وینیسیوس","aliases":["Vinicius Junior","Vinícius Júnior","Vinicius Jr"],"nationality":"Brazil","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"dembele","name":"عثمان دمبله","aliases":["Ousmane Dembele","Ousmane Dembélé","دمبله"],"nationality":"France","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"olise","name":"مایکل اولیسه","aliases":["Michael Olise","اولیسه"],"nationality":"France","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"kane","name":"هری کین","aliases":["Harry Kane"],"nationality":"England","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"isak","name":"الکساندر ایساک","aliases":["Alexander Isak","ایساک"],"nationality":"Sweden","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"lautaro","name":"لائوتارو مارتینز","aliases":["Lautaro Martinez","Lautaro Martínez","مارتینز"],"nationality":"Argentina","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"odegaard","name":"مارتین اودگارد","aliases":["Martin Odegaard","Martin Ødegaard","اودگارد"],"nationality":"Norway","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"gyokeres","name":"ویکتور گیوکرش","aliases":["Viktor Gyokeres","Viktor Gyökeres","گیوکرش"],"nationality":"Sweden","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"adeyemi","name":"کریم ادیمی","aliases":["Karim Adeyemi","Karim-David Adeyemi","ادیمی"],"nationality":"Germany","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"gordon","name":"آنتونی گوردون","aliases":["Anthony Gordon","گوردون"],"nationality":"England","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}},
+    {"key":"diomande","name":"یان دیومانده","aliases":["Yan Diomande","دیومانده"],"nationality":"Côte d'Ivoire","status":"pending_identification","total_goals":null,"seasons_expected":[],"seasons_covered":[],"pending_seasons":[],"unavailable_seasons":[],"season_stats":{}}
+  ]
+}
