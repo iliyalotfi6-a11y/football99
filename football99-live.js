@@ -456,14 +456,15 @@ ${honours.length
 <h4>بازیکنان</h4>
 
 ${players.length
-?'<div class="event-list">'+players.map(p=>`
-<div class="event">
-<div class="event-date"><b>⚽</b></div>
-<div>
-<h4>${esc(p.nameFa||p.name||'نام ثبت نشده')}</h4>
-<p>${esc(p.positionFa||p.position||'')}</p>
+?'<div class="event-list f99-roster-list">'+players.map((p,index)=>`
+<article class="event f99-roster-card">
+<div class="event-date"><b>${esc(p.number??p.jerseyNumber??'⚽')}</b></div>
+<div class="f99-roster-main">
+<button type="button" class="f99-player-profile-open" data-player-index="${index}">${esc(p.nameFa||p.name||p.fullName||'نام ثبت نشده')}</button>
+<p>${esc(p.positionFa||p.position||p.positionName||'پست ثبت نشده')}${p.nationality?` · ${esc(p.nationality)}`:''}</p>
 </div>
-</div>
+<span class="f99-roster-arrow" aria-hidden="true">‹</span>
+</article>
 `).join('')+'</div>'
 :'<p>فهرست بازیکنان این تیم در دیتابیس فعلی موجود نیست؛ این به معنی نداشتن بازیکن نیست.</p>'}
 
@@ -474,6 +475,60 @@ ${teamFixturesMarkup(t)}
 
 box.hidden=false;
 box.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* پروفایل بازیکن — فقط بر پایه اطلاعات موجود در بانک محلی */
+function renderPlayerProfile(player,team){
+ const value=(...items)=>items.find(v=>v!==undefined&&v!==null&&String(v).trim()!=='');
+ const name=value(player.nameFa,player.name,player.fullName,player.displayName)||'نام ثبت نشده';
+ const position=value(player.positionFa,player.position,player.positionName)||'ثبت نشده';
+ const teamLabel=teamName(team);
+ const leagueLabel=team.leagueName||leagues.find(x=>x[0]===team.league)?.[1]||team.league||'ثبت نشده';
+ const birth=value(player.dateOfBirth,player.birthDate,player.dob);
+ const facts=[
+  ['نام کامل',name],['پست تخصصی',position],['باشگاه',teamLabel],['رقابت',leagueLabel],
+  ['شماره پیراهن',value(player.number,player.jerseyNumber,player.jersey)],
+  ['ملیت',value(player.nationality,player.citizenship,player.country)],
+  ['تاریخ تولد',birth],['سن',player.age],['قد',player.height],
+  ['پای تخصصی',value(player.foot,player.preferredFoot)],['وضعیت',player.status]
+ ];
+ const factHtml=facts.map(([label,val])=>`<div class="f99-player-fact"><small>${esc(label)}</small><strong>${esc(val===undefined?'ثبت نشده':val)}</strong></div>`).join('');
+ const stats=player.seasonStats||player.statistics||player.stats||{};
+ const statMap=[['بازی',['appearances','apps','matches']],['حضور در ترکیب اصلی',['starts']],['دقایق بازی',['minutes','minutesPlayed']],['گل',['goals']],['پاس گل',['assists']],['کلین‌شیت',['cleanSheets']],['کارت زرد',['yellowCards']],['کارت قرمز',['redCards']]];
+ const statRows=statMap.map(([label,keys])=>{const key=keys.find(k=>stats[k]!==undefined&&stats[k]!==null&&stats[k]!=='');return key?`<tr><th>${esc(label)}</th><td>${esc(stats[key])}</td></tr>`:''}).filter(Boolean).join('');
+ const honors=Array.isArray(player.honors)?player.honors:(Array.isArray(player.achievements)?player.achievements:[]);
+ const honorsHtml=honors.length?`<ul>${honors.map(x=>`<li>${esc(typeof x==='string'?x:(x.title||x.name||x.competition||'افتخار'))}${typeof x==='object'&&x.year?` — ${esc(x.year)}`:''}</li>`).join('')}</ul>`:'<p>افتخار فردی معتبری در بانک اطلاعاتی ثبت نشده است.</p>';
+ const image='<div class="f99-player-profile-fallback" aria-hidden="true">⚽</div>';
+ const styleId='f99-player-profile-style';
+ if(!document.getElementById(styleId)){
+  const style=document.createElement('style');style.id=styleId;style.textContent=`
+  .f99-roster-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+  .f99-roster-card{display:flex;align-items:center;gap:12px;margin:0;min-width:0}
+  .f99-roster-main{min-width:0;flex:1}.f99-roster-main p{margin:4px 0 0;color:#aebfd2;font-size:11px}
+  .f99-player-profile-open{padding:0;border:0;background:transparent;color:#f5f8ff;font:inherit;font-weight:900;text-align:right;cursor:pointer;overflow-wrap:anywhere}
+  .f99-player-profile-open:hover{color:#75b5ff}.f99-roster-arrow{color:#75b5ff;font-size:24px}
+  .f99-player-profile-panel{margin-top:14px;padding:16px;border:1px solid rgba(135,180,232,.22);border-radius:16px;background:linear-gradient(145deg,#172f49,#102235)}
+  .f99-player-profile-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px;border-radius:13px;background:linear-gradient(120deg,#0b4a96,#0878d1);color:white}
+  .f99-player-profile-top h3{margin:0;color:white;font-size:19px}.f99-player-profile-top p{margin:5px 0 0;color:#e3f1ff}
+  .f99-player-profile-image,.f99-player-profile-fallback{width:82px;height:82px;flex:none;border-radius:50%;object-fit:cover;border:2px solid #8bdcff;background:#0b1b30}
+  .f99-player-profile-fallback{display:grid;place-items:center;font-size:34px}
+  .f99-player-profile-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin-top:12px}
+  .f99-player-profile-facts>div{padding:10px;border:1px solid rgba(135,180,232,.18);border-radius:10px;background:#10243a;min-width:0;overflow-wrap:anywhere}
+  .f99-player-profile-facts small{display:block;color:#aebfd2;margin-bottom:5px}.f99-player-profile-facts strong{color:#f4f8ff;font-size:12px}
+  .f99-player-profile-section{margin-top:14px;padding:13px;border:1px solid rgba(135,180,232,.18);border-radius:12px;background:#10243a}
+  .f99-player-profile-section h4{margin:0 0 9px;color:#8bdcff}.f99-player-profile-section table{width:100%;border-collapse:collapse}
+  .f99-player-profile-section td,.f99-player-profile-section th{padding:8px;text-align:right;border-bottom:1px solid rgba(135,180,232,.16)}
+  .f99-player-profile-back{margin-top:12px;padding:9px 14px;border:1px solid #47719a;border-radius:9px;background:#173653;color:white;font:inherit;cursor:pointer}
+  `;document.head.appendChild(style);
+ }
+ return `<section class="f99-player-profile-panel" aria-live="polite">
+  <button type="button" class="f99-player-profile-back">← بازگشت به فهرست بازیکنان</button>
+  <header class="f99-player-profile-top">${image}<div><h3>${esc(name)}</h3><p>${esc(position)} · ${esc(teamLabel)}</p><small>پروفایل بازیکن در فوتبال ۹۹</small></div></header>
+  <div class="f99-player-profile-facts">${factHtml}</div>
+  <section class="f99-player-profile-section"><h4>آمار فصل</h4>${statRows?`<table><tbody>${statRows}</tbody></table>`:'<p>آمار فصل در بانک اطلاعاتی ثبت نشده است.</p>'}</section>
+  <section class="f99-player-profile-section"><h4>افتخارات فردی</h4>${honorsHtml}</section>
+  <p class="f99-team-muted">فقط اطلاعات ثبت‌شده نمایش داده می‌شود؛ موارد ناموجود حدس زده نشده‌اند.</p>
+ </section>`;
 }
 
 /* تبدیل مسابقات */
@@ -1771,6 +1826,30 @@ findTeam(b.dataset.teamName);
 
 openTeam(t);
 
+});
+
+/* باز کردن و بستن پروفایل بازیکن درون پروفایل باشگاه */
+document.addEventListener('click',e=>{
+ const playerButton=e.target.closest('.f99-player-profile-open');
+ if(playerButton){
+  const index=Number(playerButton.dataset.playerIndex);
+  const player=Number.isInteger(index)?activeTeam?.players?.[index]:null;
+  if(!player||!activeTeam)return;
+  const box=$('#f99-team-profile');
+  const content=$('#f99-profile-content');
+  if(!box||!content)return;
+  const old=content.querySelector('.f99-player-profile-panel');
+  if(old)old.remove();
+  content.insertAdjacentHTML('beforeend',renderPlayerProfile(player,activeTeam));
+  content.querySelector('.f99-player-profile-panel')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+  return;
+ }
+ if(e.target.closest('.f99-player-profile-back')){
+  const panel=e.target.closest('.f99-player-profile-panel');
+  panel?.remove();
+  const roster=$('.f99-roster-list');
+  roster?.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }
 });
 
 /* بستن پروفایل */
