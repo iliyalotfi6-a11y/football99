@@ -402,14 +402,31 @@ try:
         [sys.executable, "update_wikidata_players.py", "data/teams.json"],
         text=True, capture_output=True, timeout=900,
     )
+    # Echo the captured child-process output into the GitHub Actions log.
+    # Previously capture_output=True hid the real traceback from the Actions page.
     if enrichment.stdout.strip():
-        REPORT.append("PLAYER PROFILE ENRICHMENT: " + enrichment.stdout.strip()[-5000:])
+        print("--- PLAYER PROFILE ENRICHMENT OUTPUT ---", flush=True)
+        print(enrichment.stdout[-12000:], flush=True)
+        REPORT.append("PLAYER PROFILE ENRICHMENT: " + enrichment.stdout.strip()[-12000:])
     if enrichment.stderr.strip():
-        REPORT.append("PLAYER PROFILE ENRICHMENT ERRORS: " + enrichment.stderr.strip()[-2500:])
+        print("--- PLAYER PROFILE ENRICHMENT ERROR DETAILS ---", file=sys.stderr, flush=True)
+        print(enrichment.stderr[-12000:], file=sys.stderr, flush=True)
+        REPORT.append("PLAYER PROFILE ENRICHMENT ERRORS: " + enrichment.stderr.strip()[-12000:])
     ENRICHMENT_OK = enrichment.returncode == 0
     if not ENRICHMENT_OK:
         REPORT.append(f"ERROR: player profile enrichment exited with code {enrichment.returncode}.")
+except subprocess.TimeoutExpired as enrichment_error:
+    detail = ""
+    if getattr(enrichment_error, "stdout", None):
+        raw = enrichment_error.stdout
+        detail += raw.decode("utf-8", "replace") if isinstance(raw, bytes) else str(raw)
+    if getattr(enrichment_error, "stderr", None):
+        raw = enrichment_error.stderr
+        detail += "\nSTDERR:\n" + (raw.decode("utf-8", "replace") if isinstance(raw, bytes) else str(raw))
+    print(f"PLAYER PROFILE ENRICHMENT TIMEOUT: {enrichment_error}\n{detail[-12000:]}", file=sys.stderr, flush=True)
+    REPORT.append(f"ERROR: player profile enrichment timed out: {enrichment_error}. {detail[-12000:]}")
 except Exception as enrichment_error:
+    print(f"PLAYER PROFILE ENRICHMENT LAUNCH ERROR: {enrichment_error}", file=sys.stderr, flush=True)
     REPORT.append(f"ERROR: player profile enrichment failed: {enrichment_error}")
 
 Path("data/update-report.txt").write_text(
