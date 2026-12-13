@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 API = "https://www.wikidata.org/w/api.php"
-SPARQL = "https://query-next.wikidata.org/sparql"  # WDQS v2 (QLever)
+SPARQL = "https://query-next.wikidata.org/sparql"  # Official WDQS v2 (QLever)
 USER_AGENT = "Football99DataEnrichment/2.0 (Football 99 educational project)"
 HUMAN = "Q5"
 SOCCER_PLAYER = "Q937857"
@@ -61,7 +61,7 @@ def request_json(url, params, timeout=50, retries=3):
 
 
 def request_sparql(query_text, timeout=120, retries=3):
-    """POST a SPARQL query to WDQS v2 and cache the exact query response."""
+    """POST raw SPARQL to WDQS v2; include the server response body on errors."""
     key = hashlib.sha256((SPARQL + "\\n" + query_text).encode("utf-8")).hexdigest()
     cache = CACHE_DIR / ("sparql-v2-" + key + ".json")
     if cache.exists():
@@ -70,16 +70,18 @@ def request_sparql(query_text, timeout=120, retries=3):
         except (OSError, ValueError):
             cache.unlink(missing_ok=True)
 
-    body = urllib.parse.urlencode({"query": query_text, "format": "json", "timeout": "90s"}).encode("utf-8")
+    # QLever v2 accepts raw SPARQL POST. Keep timeout in the URL (not the form body).
+    endpoint = SPARQL + "?timeout=90s"
+    body = query_text.encode("utf-8")
     last_error = None
     for attempt in range(retries):
         req = urllib.request.Request(
-            SPARQL,
+            endpoint,
             data=body,
             headers={
                 "User-Agent": USER_AGENT,
-                "Accept": "application/sparql-results+json, application/json",
-                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+                "Accept": "application/sparql-results+json",
+                "Content-Type": "application/sparql-query; charset=UTF-8",
             },
             method="POST",
         )
@@ -89,12 +91,17 @@ def request_sparql(query_text, timeout=120, retries=3):
             if not isinstance(payload, dict) or not isinstance(payload.get("results"), dict):
                 raise ValueError("WDQS v2 returned an unexpected JSON structure")
             cache.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-            time.sleep(0.35)
+            time.sleep(1.0)
             return payload
         except urllib.error.HTTPError as exc:
             last_error = exc
+            try:
+                error_body = exc.read().decode("utf-8", errors="replace")[:3000]
+            except Exception:
+                error_body = "<response body unavailable>"
             if exc.code not in (429, 500, 502, 503, 504) or attempt == retries - 1:
-                raise RuntimeError(f"WDQS v2 HTTP {exc.code}: {exc.reason}") from exc
+                preview = re.sub(r"\s+", " ", error_body).strip()
+                raise RuntimeError(f"WDQS v2 HTTP {exc.code}: {exc.reason}; response={preview}; query_start={query_text[:500]!r}") from exc
             retry_after = exc.headers.get("Retry-After") if exc.headers else None
             delay = int(retry_after) if retry_after and retry_after.isdigit() else min(60, 5 * (attempt + 1))
             print(f"WDQS v2 HTTP {exc.code}; retrying in {delay}s", file=sys.stderr, flush=True)
@@ -137,7 +144,7 @@ def batched_entities(qids, batch_size=50):
     return entities
 
 
-def find_players(names, contexts=None, batch_size=180):
+def find_players(names, contexts=None, batch_size=60):
     """Resolve exact names through WDQS v2 in larger POST batches.
 
     Existing wikidataId values in teams.json are reused, so subsequent runs
@@ -312,7 +319,7 @@ def main():
     data["audit"]["wikidataEnrichment"] = {
         "source": "Wikidata Query Service v2 (QLever)", "checkedPlayers": total,
         "matchedPlayers": matched, "recordsUpdated": updated,
-        "method": "WDQS v2 POST batches; existing QIDs reused; exact English labels; ambiguous/missing facts left blank",
+        "method": "WDQS v2 raw SPARQL POST batches; existing QIDs reused; exact English labels; ambiguous/missing facts left blank",
         "runAt": now,
     }
     tmp = path.with_suffix(path.suffix + ".tmp")
