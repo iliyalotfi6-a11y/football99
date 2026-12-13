@@ -400,7 +400,7 @@ try:
     import subprocess
     enrichment = subprocess.run(
         [sys.executable, "update_wikidata_players.py", "data/teams.json"],
-        text=True, capture_output=True, timeout=900,
+        text=True, capture_output=True, timeout=1800,
     )
     # Echo the captured child-process output into the GitHub Actions log.
     # Previously capture_output=True hid the real traceback from the Actions page.
