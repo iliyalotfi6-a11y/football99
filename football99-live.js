@@ -1709,7 +1709,7 @@ function ensurePlayerLeadersUI(){
  if(!$('#f99-player-leaders-style')){
   const style=document.createElement('style');style.id='f99-player-leaders-style';
   style.textContent=`
-  .f99-leaders-panel{padding:18px 20px}.f99-leaders-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.f99-leaders-controls label{font-size:11px;font-weight:800;color:#526781}.f99-leaders-controls select{min-width:210px;max-width:100%;border:1px solid #dce6f3;border-radius:10px;background:#f9fbff;padding:10px 13px;color:#183454;font:inherit;font-size:11px;outline:none}.f99-leaders-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #eaf0f7;padding-bottom:13px}.f99-leaders-tabs .filter{font-size:11px;padding:9px 14px}.f99-leaders-caption{font-size:10px;color:#7e8da2;padding:13px 2px 8px}.f99-leaders-table-wrap{overflow-x:auto}.f99-leaders-table{width:100%;border-collapse:collapse;min-width:420px;font-size:11px}.f99-leaders-table th{background:#f5f8fd;color:#8190a4;font-weight:700;padding:11px 9px;text-align:right;white-space:nowrap}.f99-leaders-table td{padding:12px 9px;border-bottom:1px solid #edf1f6;text-align:right}.f99-leaders-table tr:last-child td{border-bottom:0}.f99-leaders-table td:first-child{width:48px;color:#2168c9;font-weight:900}.f99-leaders-table td:last-child{font-weight:900;color:#155fc5;text-align:center}.f99-leaders-player{font-weight:800;color:#2168c9}.f99-leaders-empty{text-align:center!important;color:#8998ab;padding:24px!important}.f99-leaders-credit{font-size:9px;color:#9aa7b8;margin-top:12px}.f99-leaders-credit a{color:#2469c8;text-decoration:underline}@media(max-width:620px){.f99-leaders-panel{padding:14px}.f99-leaders-controls{align-items:flex-start;flex-direction:column;gap:7px}.f99-leaders-controls select{width:100%}.f99-leaders-table{font-size:10px}.f99-leaders-table td,.f99-leaders-table th{padding:10px 7px}}
+  .f99-leaders-panel{padding:18px 20px}.f99-leaders-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.f99-leaders-controls label{font-size:11px;font-weight:800;color:#526781}.f99-leaders-controls select{min-width:210px;max-width:100%;border:1px solid #dce6f3;border-radius:10px;background:#f9fbff;padding:10px 13px;color:#183454;font:inherit;font-size:11px;outline:none}.f99-leaders-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #eaf0f7;padding-bottom:13px}.f99-leaders-tabs .filter{font-size:11px;padding:9px 14px}.f99-leaders-caption{font-size:10px;color:#7e8da2;padding:13px 2px 8px}.f99-leaders-table-wrap{overflow-x:auto}.f99-leaders-table{width:100%;border-collapse:collapse;min-width:420px;font-size:11px}.f99-leaders-table th{background:#f5f8fd;color:#8190a4;font-weight:700;padding:11px 9px;text-align:right;white-space:nowrap}.f99-leaders-table td{padding:12px 9px;border-bottom:1px solid #edf1f6;text-align:right}.f99-leaders-table tr:last-child td{border-bottom:0}.f99-leaders-table td:first-child{width:48px;color:#2168c9;font-weight:900}.f99-leaders-table td:last-child{font-weight:900;color:#155fc5;text-align:center}.f99-leaders-player{font-weight:900;color:#0645ad !important}.f99-leaders-empty{text-align:center!important;color:#8998ab;padding:24px!important}.f99-leaders-credit{font-size:9px;color:#9aa7b8;margin-top:12px}.f99-leaders-credit a{color:#2469c8;text-decoration:underline}@media(max-width:620px){.f99-leaders-panel{padding:14px}.f99-leaders-controls{align-items:flex-start;flex-direction:column;gap:7px}.f99-leaders-controls select{width:100%}.f99-leaders-table{font-size:10px}.f99-leaders-table td,.f99-leaders-table th{padding:10px 7px}}
   `;
   document.head.appendChild(style);
  }
@@ -1758,6 +1758,125 @@ async function loadPlayerLeaders(){
  }
 }
 
+
+/* صفحات داخلی رنکینگ تیمی و ملی فوتبال ۹۹ */
+let f99RankingPreviousHash = '#home';
+let f99RankingCurrent = '';
+let f99RankingRows = [];
+
+function ensureF99RankingPagesUI(){
+ if(document.getElementById('f99-ranking-overlay'))return;
+ const worldCol=$$('.footer-col').find(col=>/دنیای فوتبال/.test(col.querySelector('h4')?.textContent||''));
+ if(worldCol){
+  const links=document.createElement('div');
+  links.className='f99-ranking-footer-links';
+  links.innerHTML='<a href="#club-ranking" data-f99-ranking="clubs">رنکینگ تیمی</a><a href="#national-ranking" data-f99-ranking="national">رنکینگ ملی</a>';
+  worldCol.appendChild(links);
+ }
+ const overlay=document.createElement('section');
+ overlay.id='f99-ranking-overlay';
+ overlay.hidden=true;
+ overlay.setAttribute('aria-modal','true');
+ overlay.setAttribute('role','dialog');
+ overlay.setAttribute('aria-labelledby','f99-ranking-title');
+ overlay.innerHTML=`
+  <div class="f99-ranking-shell">
+   <div class="f99-ranking-topbar">
+    <button type="button" class="f99-ranking-back" id="f99-ranking-back">← بازگشت</button>
+    <span class="f99-ranking-brand">FOOTBALL <b>99</b></span>
+   </div>
+   <div class="f99-ranking-heading"><span class="f99-ranking-kicker">FOOTBALL 99 / RANKINGS</span><h2 id="f99-ranking-title">رنکینگ فوتبال</h2><p id="f99-ranking-subtitle">رتبه‌بندی بر اساس داده‌های منتشرشده</p></div>
+   <div class="f99-ranking-tools"><input id="f99-ranking-search" type="search" placeholder="جست‌وجوی تیم..." aria-label="جست‌وجوی تیم"><button type="button" id="f99-ranking-refresh">تازه‌سازی</button></div>
+   <div id="f99-ranking-meta" class="f99-ranking-meta" aria-live="polite">در حال دریافت اطلاعات...</div>
+   <div class="f99-ranking-table-wrap"><table class="f99-ranking-table"><thead id="f99-ranking-head"></thead><tbody id="f99-ranking-body"><tr><td>در حال دریافت اطلاعات...</td></tr></tbody></table></div>
+   <p class="f99-ranking-source" id="f99-ranking-source"></p>
+   <p class="f99-ranking-note">این فهرست، آخرین نسخهٔ ذخیره‌شده در داده‌های سایت است؛ در صورت انتشار رتبه‌بندی جدید، فایل داده باید به‌روزرسانی شود.</p>
+  </div>`;
+ document.body.appendChild(overlay);
+ const style=document.createElement('style');
+ style.id='f99-ranking-style';
+ style.textContent=`
+ #f99-ranking-overlay{position:fixed;inset:0;z-index:99999;overflow:auto;background:#f4f8ff;color:#102b4b;padding:0 0 34px;direction:rtl}
+ #f99-ranking-overlay[hidden]{display:none!important}
+ .f99-ranking-shell{max-width:1080px;margin:auto;padding:18px 20px 36px}
+ .f99-ranking-topbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dce8f8;padding:8px 0 16px}
+ .f99-ranking-back,.f99-ranking-tools button{border:0;border-radius:10px;background:#0756bd;color:#fff;padding:10px 16px;font:inherit;font-weight:800;cursor:pointer}
+ .f99-ranking-brand{font-weight:1000;letter-spacing:1px;color:#153a66}.f99-ranking-brand b{color:#075bd2}
+ .f99-ranking-heading{padding:30px 0 18px}.f99-ranking-kicker{font-size:10px;font-weight:900;letter-spacing:2px;color:#2874d3}.f99-ranking-heading h2{margin:8px 0;color:#073f91;font-size:clamp(25px,5vw,38px);font-weight:1000}.f99-ranking-heading p{margin:0;color:#637995;font-size:13px}
+ .f99-ranking-tools{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}.f99-ranking-tools input{flex:1;min-width:190px;border:1px solid #d3e1f3;border-radius:10px;padding:12px 14px;font:inherit;background:#fff;color:#12375f;outline:none}
+ .f99-ranking-meta{font-size:12px;color:#607793;padding:10px 2px}.f99-ranking-table-wrap{overflow:auto;background:#fff;border:1px solid #e0eafa;border-radius:14px;box-shadow:0 8px 26px #174b8010}
+ .f99-ranking-table{width:100%;border-collapse:collapse;min-width:480px;font-size:13px}.f99-ranking-table th{background:#eaf2ff;color:#476483;padding:13px 12px;text-align:right;white-space:nowrap}.f99-ranking-table td{padding:13px 12px;border-bottom:1px solid #edf2f9;text-align:right}.f99-ranking-table tr:last-child td{border-bottom:0}.f99-ranking-table td:first-child{width:58px;color:#075bc9;font-weight:1000}.f99-ranking-team{font-weight:950;color:#0645ad}.f99-ranking-score{font-weight:950;color:#075bc9;direction:ltr;unicode-bidi:isolate;white-space:nowrap}.f99-ranking-note,.f99-ranking-source{font-size:10px;line-height:1.9;color:#71849d;margin:12px 2px}.f99-ranking-empty{text-align:center!important;color:#788ba4;padding:26px!important}
+ .f99-ranking-footer-links{display:grid;gap:8px;margin-top:8px}.f99-ranking-footer-links a{color:inherit;text-decoration:none}.f99-ranking-footer-links a:hover{color:#075bc9}
+ @media(max-width:600px){.f99-ranking-shell{padding:12px 12px 28px}.f99-ranking-table{font-size:11px}.f99-ranking-table th,.f99-ranking-table td{padding:11px 8px}.f99-ranking-back{padding:9px 12px}}
+ `;
+ document.head.appendChild(style);
+ const close=()=>closeF99RankingPage();
+ $('#f99-ranking-back')?.addEventListener('click',close);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('[data-f99-ranking]');
+  if(!link)return;
+  e.preventDefault();
+  openF99RankingPage(link.dataset.f99Ranking);
+ });
+ $('#f99-ranking-search')?.addEventListener('input',renderF99RankingRows);
+ $('#f99-ranking-refresh')?.addEventListener('click',()=>loadF99Ranking(f99RankingCurrent));
+}
+
+function openF99RankingPage(type){
+ const overlay=$('#f99-ranking-overlay');if(!overlay)return;
+ f99RankingPreviousHash=location.hash||'#home';
+ f99RankingCurrent=type;
+ overlay.hidden=false;
+ document.body.style.overflow='hidden';
+ history.pushState({f99Ranking:true},'',type==='clubs'?'#club-ranking':'#national-ranking');
+ loadF99Ranking(type);
+}
+function closeF99RankingPage(){
+ const overlay=$('#f99-ranking-overlay');if(!overlay||overlay.hidden)return;
+ overlay.hidden=true;document.body.style.overflow='';
+ history.replaceState(null,'',f99RankingPreviousHash||'#home');
+}
+
+async function loadF99Ranking(type){
+ if(!type)return;
+ const title=$('#f99-ranking-title'),subtitle=$('#f99-ranking-subtitle'),meta=$('#f99-ranking-meta'),head=$('#f99-ranking-head'),body=$('#f99-ranking-body'),source=$('#f99-ranking-source');
+ const isClub=type==='clubs';
+ title.textContent=isClub?'رنکینگ جهانی باشگاه‌ها':'رنکینگ جهانی تیم‌های ملی';
+ subtitle.textContent=isClub?'قدرت باشگاه‌های فوتبال جهان بر اساس Opta Power Rankings':'رده‌بندی رسمی تیم‌های ملی مردان بر اساس امتیاز فیفا';
+ head.innerHTML=isClub?'<tr><th>رتبه</th><th>باشگاه</th><th>امتیاز قدرت</th></tr>':'<tr><th>رتبه</th><th>تیم ملی</th><th>کنفدراسیون</th><th>امتیاز فیفا</th></tr>';
+ meta.textContent='در حال خواندن داده‌های رنکینگ...';
+ body.innerHTML='<tr><td colspan="4" class="f99-ranking-empty">در حال دریافت اطلاعات...</td></tr>';
+ try{
+  const path=isClub?'./data/rankings/clubs.json':'./data/rankings/national.json';
+  const response=await fetch(path,{cache:'no-store',headers:{Accept:'application/json'}});
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const payload=await response.json();
+  if(f99RankingCurrent!==type)return;
+  f99RankingRows=Array.isArray(payload.rows)?payload.rows:[];
+  if(!f99RankingRows.length)throw new Error('Empty ranking data');
+  meta.textContent=`${payload.title||title.textContent} · تاریخ داده: ${payload.updated||'نامشخص'} · ${f99RankingRows.length} تیم نمایش داده می‌شود`;
+  source.textContent=`منبع داده: ${payload.source||'منبع ثبت‌شده در فایل داده'}${payload.method?' · '+payload.method:''}`;
+  renderF99RankingRows();
+ }catch(error){
+  console.warn('[Football 99] ranking data unavailable:',error);
+  meta.textContent='دریافت اطلاعات رنکینگ ناموفق بود.';
+  source.textContent='برای نمایش رتبه‌بندی، فایل JSON مربوط به این بخش باید در مسیر data/rankings قرار داشته باشد.';
+  body.innerHTML='<tr><td colspan="4" class="f99-ranking-empty">اطلاعات این رنکینگ در دسترس نیست. لطفاً فایل‌های پوشهٔ data/rankings را بررسی کن.</td></tr>';
+ }
+}
+function renderF99RankingRows(){
+ const body=$('#f99-ranking-body');if(!body)return;
+ const query=String($('#f99-ranking-search')?.value||'').trim().toLocaleLowerCase();
+ const isClub=f99RankingCurrent==='clubs';
+ const rows=f99RankingRows.filter(row=>!query||[row.name,row.confederation].some(v=>String(v||'').toLocaleLowerCase().includes(query)));
+ if(!rows.length){body.innerHTML=`<tr><td colspan="4" class="f99-ranking-empty">موردی پیدا نشد.</td></tr>`;return;}
+ body.innerHTML=rows.map(row=>isClub
+  ?`<tr><td>${esc(row.rank)}</td><td><span class="f99-ranking-team">${esc(row.name)}</span></td><td><span class="f99-ranking-score">${esc(row.score)}</span></td></tr>`
+  :`<tr><td>${esc(row.rank)}</td><td><span class="f99-ranking-team">${esc(row.name)}</span></td><td>${esc(row.confederation||'—')}</td><td><span class="f99-ranking-score">${esc(row.score)}</span></td></tr>`).join('');
+}
+
 /* شروع سایت */
 
 async function init(){
@@ -1768,6 +1887,7 @@ setupFilters();
 setupFavorites();
 setupMatchDetails();
 ensurePlayerLeadersUI();
+ensureF99RankingPagesUI();
 document.addEventListener('click',e=>{if(e.target.closest('#f99-compare-submit'))renderTeamComparison();});
 
 try{
