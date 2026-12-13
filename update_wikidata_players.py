@@ -71,7 +71,7 @@ def request_sparql(query_text, timeout=120, retries=3):
             cache.unlink(missing_ok=True)
 
     # QLever v2 accepts raw SPARQL POST. Keep timeout in the URL (not the form body).
-    endpoint = SPARQL + "?timeout=90s"
+    endpoint = SPARQL + "?timeout=55s"  # WDQS v2 hard limit is 60000ms
     body = query_text.encode("utf-8")
     last_error = None
     for attempt in range(retries):
@@ -181,7 +181,7 @@ def find_players(names, contexts=None, batch_size=60):
             "SELECT ?label ?item WHERE { VALUES ?label { " + values + " } "
             "?item rdfs:label ?label; wdt:P31 wd:Q5; wdt:P106 wd:Q937857. }"
         )
-        result = request_sparql(query, timeout=150, retries=3)
+        result = request_sparql(query, timeout=70, retries=3)
         found = {}
         for row in result.get("results", {}).get("bindings", []):
             label = row.get("label", {}).get("value", "")
