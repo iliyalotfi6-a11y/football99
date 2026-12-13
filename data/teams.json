@@ -10371,15 +10371,6 @@
             ],
             "upcoming": [
               {
-                "home": "Lazio",
-                "away": "AS Roma",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-13T11:30:00+00:00",
-                "status": "upcoming",
-                "competition": "Italian Serie A"
-              },
-              {
                 "home": "Frosinone",
                 "away": "Lazio",
                 "homeScore": null,
@@ -11620,15 +11611,6 @@
               }
             ],
             "upcoming": [
-              {
-                "home": "Lazio",
-                "away": "AS Roma",
-                "homeScore": null,
-                "awayScore": null,
-                "date": "2026-12-13T11:30:00+00:00",
-                "status": "upcoming",
-                "competition": "Italian Serie A"
-              },
               {
                 "home": "AS Roma",
                 "away": "Juventus",
