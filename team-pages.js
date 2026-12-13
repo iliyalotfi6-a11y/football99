@@ -225,9 +225,11 @@
       ? `ظرفیت: ${Number(capacityValue).toLocaleString("fa-IR")}` : "";
     const meta = [
       team.city && team.country ? `${team.city}، ${team.country}` : (team.city || team.country || ""),
-      team.stadium || "",
+      team.stadium ? `ورزشگاه خانگی: ${team.stadium}` : "",
       capacity,
-      team.founded ? `تأسیس: ${team.founded}` : ""
+      team.founded ? `سال تأسیس: ${team.founded}` : "",
+      team.conference ? `کنفرانس: ${team.conference}` : "",
+      team.competitionLabel || LEAGUE_LABELS[team.league] || team.league || ""
     ].filter(Boolean);
 
     const players = Array.isArray(team.players) ? team.players : [];
@@ -262,6 +264,7 @@
         ${logo ? `<img src="${esc(logo)}" alt="لوگوی ${esc(name)}" loading="lazy">` : ""}
         <div><h2>${esc(name)}</h2><div class="f99-team-meta">${meta.map(value => `<span>${esc(value)}</span>`).join("")}</div></div>
       </div>
+      ${team.profileIntro ? `<section class="f99-team-card f99-team-section"><h3>🏟️ معرفی باشگاه</h3><p>${esc(team.profileIntro)}</p></section>` : ""}
       ${rosterNote}
       <div class="f99-team-columns f99-team-section">
         <section class="f99-team-card"><h3>⏮️ سه بازی قبلی</h3>${renderMatches(recent, "recent")}</section>
