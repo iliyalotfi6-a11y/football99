@@ -138,7 +138,6 @@ const keys=getFavoriteKeys();
 const favorites=keys.map(key=>teams.find(t=>favoriteTeamKey(t)===key)).filter(Boolean);
 // کلیدهای مربوط به تیم‌هایی که دیگر در دیتابیس نیستند، در شمارش نشان داده نمی‌شوند.
 if(count)count.textContent=String(favorites.length).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
-updateGoalAlertControls();
 if(!favorites.length){
 list.innerHTML=`<div class="f99-favorites-empty"><div>⭐</div><h4>هنوز تیم محبوبی انتخاب نکرده‌ای!</h4><p>از پروفایل هر باشگاه، آن را به فهرست محبوب‌ها اضافه کن.</p></div>`;
 return;
@@ -521,7 +520,7 @@ const name=v=>typeof v==='string'
 :(v?.name||v?.display_name||v?.short_name||'');
 
 const rawStatus=String(source.status_text||source.status||source.state||source.match_status||'').toLowerCase();
-const live=/live|in.?play|1st|2nd|\b1h\b|\b2h\b|\bht\b|half|break|نیمه|زنده/.test(rawStatus);
+const live=/live|in.?play|1st|2nd|half|نیمه|زنده/.test(rawStatus);
 const done=/finished|complete|ended|full.?time|ft\b|پایان|تمام/.test(rawStatus);
 
 const hs=source.home_score??source.homeScore??source.scores?.home??source.score?.home??null;
@@ -788,288 +787,6 @@ function renderMatchTimeline(events){
    <span class="f99-match-event-icon" aria-hidden="true">${item.icon}</span>
    <div class="f99-match-event-text">${esc(item.title)}${item.team?`<small>${esc(item.team)}</small>`:''}</div>
   </div>`).join('');
-}
-
-/* اعلان گل — فقط بر اساس رویداد واقعی دریافتی از SportScore */
-const GOAL_ALERT_STORAGE_KEY='football99.goalAlerts.seen.v1';
-const GOAL_ALERT_SETTINGS_KEY='football99.goalAlerts.settings.v1';
-let goalAlertSeen={};
-let goalAlertSettings={enabled:true,sound:false,browser:false,favoriteOnly:false};
-let goalAlertQueue=[];
-let goalAlertToastTimer=null;
-let goalAlertCheckRunning=false;
-let goalAlertRefreshRunning=false;
-let goalAlertAudioContext=null;
-const recentlyLiveMatches=new Map();
-
-function loadGoalAlertState(){
- try{
-  const seen=JSON.parse(localStorage.getItem(GOAL_ALERT_STORAGE_KEY)||'{}');
-  if(seen&&typeof seen==='object'&&!Array.isArray(seen))goalAlertSeen=seen;
- }catch(error){console.warn('[Football 99] خواندن سابقهٔ اعلان گل ناموفق بود:',error);}
- try{
-  const settings=JSON.parse(localStorage.getItem(GOAL_ALERT_SETTINGS_KEY)||'{}');
-  if(settings&&typeof settings==='object')goalAlertSettings={...goalAlertSettings,...settings};
- }catch(error){console.warn('[Football 99] خواندن تنظیمات اعلان گل ناموفق بود:',error);}
-}
-
-function saveGoalAlertState(){
- try{localStorage.setItem(GOAL_ALERT_STORAGE_KEY,JSON.stringify(goalAlertSeen));}catch(error){console.warn('[Football 99] ذخیرهٔ سابقهٔ اعلان گل ناموفق بود:',error);}
-}
-
-function saveGoalAlertSettings(){
- try{localStorage.setItem(GOAL_ALERT_SETTINGS_KEY,JSON.stringify(goalAlertSettings));}catch(error){console.warn('[Football 99] ذخیرهٔ تنظیمات اعلان گل ناموفق بود:',error);}
-}
-
-function updateGoalAlertControls(){
- const enabled=$('#f99-goal-alert-toggle');
- const sound=$('#f99-goal-sound-toggle');
- const browser=$('#f99-goal-browser-toggle');
- const favoriteOnly=$('#f99-favorite-goal-toggle');
- const favoriteCount=$('#f99-favorite-goal-count');
- if(enabled){enabled.textContent=`اعلان گل: ${goalAlertSettings.enabled?'روشن':'خاموش'}`;enabled.setAttribute('aria-pressed',String(goalAlertSettings.enabled));}
- if(sound){sound.textContent=`صدای اعلان: ${goalAlertSettings.sound?'روشن':'خاموش'}`;sound.setAttribute('aria-pressed',String(goalAlertSettings.sound));}
- if(favoriteOnly){favoriteOnly.textContent=`اعلان تیم‌های مورد علاقه من: ${goalAlertSettings.favoriteOnly?'روشن':'خاموش'}`;favoriteOnly.setAttribute('aria-pressed',String(goalAlertSettings.favoriteOnly));}
- if(favoriteCount){const count=getFavoriteKeys().length;favoriteCount.textContent=count?`تیم محبوب ثبت‌شده: ${count}`:'هنوز تیم محبوبی انتخاب نشده است؛ از بخش تیم‌های محبوب، تیم اضافه کن.';}
- if(browser){
-  const permission=typeof Notification==='undefined'?'unsupported':Notification.permission;
-  browser.textContent=permission==='granted'?(goalAlertSettings.browser?'اعلان مرورگر: روشن':'اعلان مرورگر: خاموش'):permission==='denied'?'اعلان مرورگر: مسدود':'فعال‌سازی اعلان مرورگر';
-  browser.disabled=permission==='unsupported'||permission==='denied';
- }
-}
-
-function ensureGoalAlertsUI(){
- if($('#f99-goal-alert-controls'))return;
- const grid=$('#scoreGrid');
- if(!grid||!grid.parentElement)return;
- const panel=document.createElement('div');
- panel.id='f99-goal-alert-controls';
- panel.className='f99-goal-alert-controls';
- panel.innerHTML=`
-  <div class="f99-goal-alert-copy"><strong>اعلان گل</strong><small>گل‌های مسابقات زنده را دنبال کن</small></div>
-  <div class="f99-goal-alert-actions">
-   <button type="button" id="f99-goal-alert-toggle" aria-pressed="true">اعلان گل: روشن</button>
-   <button type="button" id="f99-goal-sound-toggle" aria-pressed="false">صدای اعلان: خاموش</button>
-   <button type="button" id="f99-goal-browser-toggle">فعال‌سازی اعلان مرورگر</button>
-  </div>`;
- const favoritePanel=document.createElement('section');
- favoritePanel.id='f99-favorite-goal-controls';
- favoritePanel.className='f99-favorite-goal-controls';
- favoritePanel.innerHTML=`
-  <div class="f99-goal-alert-copy"><strong>★ اعلان تیم‌های مورد علاقه من</strong><small id="f99-favorite-goal-count">تیم‌های محبوبت را انتخاب کن تا فقط گل‌های آن‌ها اعلام شود.</small></div>
-  <div class="f99-goal-alert-actions"><button type="button" id="f99-favorite-goal-toggle" aria-pressed="false">اعلان تیم‌های مورد علاقه من: خاموش</button></div>`;
- const row=document.createElement('div');
- row.id='f99-goal-alerts-row';
- row.className='f99-goal-alerts-row';
- grid.parentElement.insertBefore(row,grid);
- row.append(panel,favoritePanel);
- if(!$('#f99-goal-alert-styles')){
-  const style=document.createElement('style');
-  style.id='f99-goal-alert-styles';
-  style.textContent=`
-  .f99-goal-alerts-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
-  .f99-goal-alert-controls,.f99-favorite-goal-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0;margin:0;padding:13px 15px;border:1px solid rgba(80,145,220,.25);border-radius:15px;background:linear-gradient(120deg,rgba(18,54,91,.92),rgba(8,29,53,.94));color:#f5f8ff}
-  .f99-favorite-goal-controls{border-color:rgba(111,174,255,.3);background:linear-gradient(120deg,rgba(25,63,93,.96),rgba(12,39,62,.96))}
-  .f99-goal-alert-copy{display:grid;gap:4px}.f99-goal-alert-copy strong{font-size:13px}.f99-goal-alert-copy small{font-size:10px;color:#a9c2dd}
-  .f99-goal-alert-actions{display:flex;gap:7px;flex-wrap:wrap}
-  .f99-goal-alert-actions button{border:1px solid #ffffff2b;border-radius:9px;padding:8px 10px;background:#ffffff10;color:#eaf4ff;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
-  .f99-goal-alert-actions button[aria-pressed="true"]{border-color:#69b5ff;background:#1765ad;color:#fff}
-  .f99-goal-alert-actions button:disabled{opacity:.55;cursor:not-allowed}
-  #f99-goal-alert-toast{position:fixed;z-index:100005;left:14px;right:14px;bottom:18px;max-width:440px;margin:auto;padding:14px 16px;border:1px solid #62b4ff66;border-radius:16px;background:linear-gradient(135deg,#173e63,#0a2139);color:#fff;box-shadow:0 15px 45px #0008;direction:rtl;animation:f99GoalToastIn .25s ease-out}
-  #f99-goal-alert-toast[hidden]{display:none}
-  #f99-goal-alert-toast strong{display:block;color:#9bd0ff;font-size:13px;margin-bottom:5px}
-  #f99-goal-alert-toast span{display:block;font-size:11px;line-height:1.9}
-  #f99-goal-alert-toast button{margin-top:9px;border:1px solid #ffffff35;border-radius:8px;background:#ffffff12;color:white;padding:6px 10px;font:inherit;font-size:10px;cursor:pointer}
-  @keyframes f99GoalToastIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-  @media(max-width:700px){.f99-goal-alerts-row{grid-template-columns:minmax(0,1fr)}}
-  @media(max-width:480px){.f99-goal-alert-controls,.f99-favorite-goal-controls{align-items:flex-start}.f99-goal-alert-actions{width:100%}.f99-goal-alert-actions button{flex:1}}
-  `;
-  document.head.appendChild(style);
- }
- if(!$('#f99-goal-alert-toast')){
-  const toast=document.createElement('div');
-  toast.id='f99-goal-alert-toast';toast.hidden=true;
-  toast.innerHTML='<strong>⚽ گل!</strong><span id="f99-goal-alert-toast-text"></span><button type="button" id="f99-goal-alert-open">مشاهدهٔ جزئیات مسابقه</button>';
-  document.body.appendChild(toast);
- }
- updateGoalAlertControls();
-}
-
-function playGoalAlertSound(){
- if(!goalAlertSettings.sound)return;
- try{
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!AudioContextClass)return;
-  goalAlertAudioContext=goalAlertAudioContext||new AudioContextClass();
-  if(goalAlertAudioContext.state==='suspended')goalAlertAudioContext.resume();
-  const start=goalAlertAudioContext.currentTime;
-  [660,880].forEach((frequency,index)=>{
-   const oscillator=goalAlertAudioContext.createOscillator();
-   const gain=goalAlertAudioContext.createGain();
-   oscillator.type='sine';oscillator.frequency.value=frequency;
-   gain.gain.setValueAtTime(.0001,start+index*.13);
-   gain.gain.exponentialRampToValueAtTime(.12,start+index*.13+.025);
-   gain.gain.exponentialRampToValueAtTime(.0001,start+index*.13+.19);
-   oscillator.connect(gain);gain.connect(goalAlertAudioContext.destination);
-   oscillator.start(start+index*.13);oscillator.stop(start+index*.13+.2);
-  });
- }catch(error){console.info('[Football 99] پخش صدای اعلان در این مرورگر ممکن نشد:',error);}
-}
-
-function normalizeFavoriteTeamLabel(value){
- const raw=value&&typeof value==='object'?teamName(value):String(value??'');
- return raw.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[\u200c\s\-_.،,]+/g,'').replace(/[^\p{L}\p{N}]/gu,'');
-}
-
-function isFavoriteGoalEvent(match,event){
- const eventTeam=normalizeFavoriteTeamLabel(event?.team);
- if(!eventTeam)return false;
- const favoriteKeys=new Set(getFavoriteKeys());
- const favorites=teams.filter(team=>favoriteKeys.has(favoriteTeamKey(team)));
- return favorites.some(team=>{
-  const labels=[teamName(team),team.name,team.nameEn,team.englishName,team.shortName,team.slug,team.id];
-  return labels.some(label=>{
-   const normalized=normalizeFavoriteTeamLabel(label);
-   return normalized&&(normalized===eventTeam||normalized.includes(eventTeam)||eventTeam.includes(normalized));
-  });
- });
-}
-
-function showGoalAlert(match,event){
- if(!goalAlertSettings.enabled)return;
- if(goalAlertSettings.favoriteOnly&&!isFavoriteGoalEvent(match,event))return;
- const team=event.team||'تیم گل‌زننده';
- const detail=[event.title,event.minute&&event.minute!=='—'?event.minute:''].filter(Boolean).join(' · ');
- const score=match.score&& !String(match.score).includes('—')?`نتیجه: ${match.score}`:'';
- const message=[detail,score,`${match.home} — ${match.away}`].filter(Boolean).join(' | ');
- goalAlertQueue.push({match,event,team,message});
- if(goalAlertSettings.browser&&typeof Notification!=='undefined'&&Notification.permission==='granted'&&document.hidden){
-  try{
-   const notification=new Notification(`⚽ گل برای ${team}`,{body:message,tag:`f99-goal-${match.id}-${event.minute}-${event.title}`,renotify:false});
-   notification.onclick=()=>{window.focus();const target=matches.find(m=>String(m.id)===String(match.id));if(target)openMatchDetails(target);notification.close();};
-  }catch(error){console.info('[Football 99] اعلان سیستم در دسترس نبود:',error);}
- }
- playGoalAlertSound();
- showNextGoalToast();
-}
-
-function showNextGoalToast(){
- const toast=$('#f99-goal-alert-toast');
- if(!toast||toast.hidden===false||!goalAlertQueue.length)return;
- const item=goalAlertQueue.shift();
- const title=toast.querySelector('strong');
- const textEl=$('#f99-goal-alert-toast-text');
- if(title)title.textContent=`⚽ گل برای ${item.team}!`;
- if(textEl)textEl.textContent=item.message;
- const button=$('#f99-goal-alert-open');
- if(button)button.dataset.matchId=String(item.match.id);
- toast.hidden=false;
- clearTimeout(goalAlertToastTimer);
- goalAlertToastTimer=setTimeout(()=>{toast.hidden=true;showNextGoalToast();},7000);
-}
-
-function goalEventSignature(raw,parsed){
- const id=raw?.id??raw?.event_id??raw?.eventId??raw?.incident_id??raw?.incidentId??raw?.uid;
- if(id!=null&&String(id).trim())return `id:${String(id).trim()}`;
- return JSON.stringify([parsed.minute,parsed.team,parsed.title,raw?.timestamp??raw?.created_at??raw?.time_stamp??'']);
-}
-
-async function checkLiveGoalEvents(){
- if(goalAlertCheckRunning)return;
- goalAlertCheckRunning=true;
- try{
-  const now=Date.now();
-  const candidates=matches.filter(m=>{
-   if(m.live)recentlyLiveMatches.set(String(m.id),now);
-   const last=recentlyLiveMatches.get(String(m.id));
-   return !!m.apiId&&(m.live||(last&&now-last<5*60*1000));
-  });
-  for(let i=0;i<candidates.length;i+=4){
-   const batch=candidates.slice(i,i+4);
-   const results=await Promise.allSettled(batch.map(async match=>{
-    const url=new URL('https://sportscore.com/api/widget/match/');
-    url.search=new URLSearchParams({sport:'football',id:match.apiId});
-    const payload=await json(url.href);
-    const detailRoot=matchDetailRoot(payload);
-    const detailHomeScore=detailRoot?.home_score??detailRoot?.homeScore??detailRoot?.scores?.home??detailRoot?.score?.home;
-    const detailAwayScore=detailRoot?.away_score??detailRoot?.awayScore??detailRoot?.scores?.away??detailRoot?.score?.away;
-    if(detailHomeScore!=null&&detailAwayScore!=null)match.score=`${detailHomeScore} - ${detailAwayScore}`;
-    const rawEvents=findMatchEvents(payload);
-    if(!rawEvents.length)return;
-    const goals=rawEvents.map(raw=>{
-     const parsed=parseMatchEvent(raw);
-     return parsed?{raw,parsed}:null;
-    }).filter(item=>item&&item.parsed.icon==='⚽');
-    if(!goals.length)return;
-    const signatures=goals.map(item=>goalEventSignature(item.raw,item.parsed));
-    const key=String(match.apiId);
-    const previous=Array.isArray(goalAlertSeen[key])?goalAlertSeen[key]:null;
-    if(previous){
-     const known=new Set(previous);
-     goals.forEach((item,index)=>{
-      if(!known.has(signatures[index]))showGoalAlert(match,item.parsed);
-     });
-    }
-    goalAlertSeen[key]=[...new Set([...(previous||[]),...signatures])].slice(-80);
-    saveGoalAlertState();
-   }));
-   results.forEach((result,index)=>{if(result.status==='rejected')console.info('[Football 99] بررسی اعلان گل برای این مسابقه ناموفق بود:',batch[index]?.id,result.reason);});
-  }
-  for(const [id,time] of recentlyLiveMatches){if(now-time>5*60*1000)recentlyLiveMatches.delete(id);}
- }finally{goalAlertCheckRunning=false;}
-}
-
-async function refreshTodayFixturesForGoalAlerts(){
- if(goalAlertRefreshRunning)return;
- goalAlertRefreshRunning=true;
- try{
-  const d=new Date();
-  const date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  const results=await Promise.allSettled(leagues.map(([slug])=>fetchFixtures(slug,date)));
-  const updates=results.filter(r=>r.status==='fulfilled').flatMap(r=>r.value);
-  if(updates.length){
-   const byId=new Map(matches.map(m=>[String(m.id),m]));
-   updates.forEach(m=>byId.set(String(m.id),m));
-   matches=[...byId.values()].sort((a,b)=>new Date(a.date)-new Date(b.date));
-   renderScores();renderEvents();
-  }
- }catch(error){console.info('[Football 99] تازه‌سازی مسابقات زنده ناموفق بود:',error);}
- finally{goalAlertRefreshRunning=false;}
-}
-
-function setupGoalAlerts(){
- loadGoalAlertState();
- ensureGoalAlertsUI();
- document.addEventListener('click',async e=>{
-  if(e.target.closest('#f99-goal-alert-toggle')){
-   goalAlertSettings.enabled=!goalAlertSettings.enabled;saveGoalAlertSettings();updateGoalAlertControls();return;
-  }
-  if(e.target.closest('#f99-goal-sound-toggle')){
-   goalAlertSettings.sound=!goalAlertSettings.sound;saveGoalAlertSettings();updateGoalAlertControls();
-   if(goalAlertSettings.sound)playGoalAlertSound();return;
-  }
-  if(e.target.closest('#f99-favorite-goal-toggle')){
-   goalAlertSettings.favoriteOnly=!goalAlertSettings.favoriteOnly;
-   saveGoalAlertSettings();updateGoalAlertControls();return;
-  }
-  if(e.target.closest('#f99-goal-browser-toggle')){
-   if(typeof Notification==='undefined')return;
-   if(Notification.permission==='granted'){
-    goalAlertSettings.browser=!goalAlertSettings.browser;
-   }else if(Notification.permission==='default'){
-    try{goalAlertSettings.browser=(await Notification.requestPermission())==='granted';}catch(error){console.info('[Football 99] اجازهٔ اعلان مرورگر دریافت نشد:',error);}
-   }
-   saveGoalAlertSettings();updateGoalAlertControls();return;
-  }
-  const open=e.target.closest('#f99-goal-alert-open');
-  if(open){
-   const match=matches.find(m=>String(m.id)===open.dataset.matchId);
-   const toast=$('#f99-goal-alert-toast');if(toast)toast.hidden=true;
-   if(match)openMatchDetails(match);
-   showNextGoalToast();
-  }
- });
- updateGoalAlertControls();
 }
 
 function lineupPosition(position){
@@ -1902,6 +1619,145 @@ function renderTeamComparison(){
   <p class="f99-compare-note">فقط اطلاعات ثبت‌شده در دیتابیس محلی و مسابقات دریافت‌شده نمایش داده شده‌اند. «ثبت نشده» به معنی صفر یا نداشتن آن ویژگی نیست؛ تعداد افتخارات، تعداد موارد ثبت‌شده در دیتابیس است نه لزوماً مجموع قهرمانی‌های تاریخی.</p>`;
 }
 
+/* جدول گلزنان و پاس‌گل‌دهندگان — دادهٔ واقعی SportScore */
+const f99LeaderCache=new Map();
+let f99LeaderLeague='english-premier-league';
+let f99LeaderStat='goals';
+let f99LeaderRequest=0;
+
+function f99LeaderValue(obj,keys){
+ if(!obj||typeof obj!=='object')return undefined;
+ for(const key of keys){
+  const value=obj[key];
+  if(value!==undefined&&value!==null&&value!=='')return value;
+ }
+ return undefined;
+}
+
+function f99LeaderName(value){
+ if(typeof value==='string')return value.trim();
+ if(value&&typeof value==='object')return String(f99LeaderValue(value,['name','display_name','displayName','full_name','fullName','player_name','title','name_fa'])||'').trim();
+ return '';
+}
+
+function f99LeaderRows(payload,stat){
+ const keys=stat==='goals'?['goals','goal','total_goals','goals_count','goal_count','goals_scored','value','total','count','stat_value']:['assists','assist','total_assists','assists_count','assist_count','assists_made','value','total','count','stat_value'];
+ const arrays=[];
+ const seen=new Set();
+ function walk(node,depth=0){
+  if(!node||depth>6)return;
+  if(Array.isArray(node)){
+   if(node.length&&node.some(x=>x&&typeof x==='object'&&(x.player||x.team||x.player_name||x.name||x.full_name)))arrays.push(node);
+   node.forEach(x=>walk(x,depth+1));
+   return;
+  }
+  if(typeof node!=='object')return;
+  for(const [key,value] of Object.entries(node)){
+   if(Array.isArray(value)&&/player|scorer|assist|goal|rank|leader|result|item|data/i.test(key))arrays.push(value);
+   walk(value,depth+1);
+  }
+ }
+ walk(payload);
+ const source=arrays.sort((a,b)=>b.length-a.length)[0]||[];
+ const out=[];
+ for(const row of source){
+  if(!row||typeof row!=='object')continue;
+  const playerObj=row.player||row.athlete||row;
+  const teamObj=row.team||row.club||row.squad||{};
+  const player=f99LeaderName(playerObj)||f99LeaderName(row.player_name)||f99LeaderName(row.name);
+  const team=f99LeaderName(teamObj)||f99LeaderName(row.team_name)||f99LeaderName(row.club_name);
+  const raw=f99LeaderValue(row,keys)??f99LeaderValue(row.stats,keys)??f99LeaderValue(row.statistics,keys);
+  const amount=Number(raw);
+  if(!player||!Number.isFinite(amount)||amount<0)continue;
+  const rank=Number(f99LeaderValue(row,['position','rank','rank_no','pos','place'])||out.length+1);
+  const key=(player+'|'+team).toLocaleLowerCase();
+  if(seen.has(key))continue;
+  seen.add(key);
+  out.push({rank:Number.isFinite(rank)?rank:out.length+1,player,team:team||'ثبت نشده',value:amount,photo:f99LeaderValue(playerObj,['photo','image','logo'])||''});
+ }
+ return out.sort((a,b)=>a.rank-b.rank||b.value-a.value).slice(0,20);
+}
+
+function ensurePlayerLeadersUI(){
+ if($('#f99-player-leaders'))return;
+ const leaguesSection=$('#leagues');
+ if(!leaguesSection)return;
+ const section=document.createElement('section');
+ section.className='section';
+ section.id='player-leaders';
+ section.innerHTML=`
+  <div class="wrap">
+   <div class="section-head">
+    <div class="section-title"><span class="bar"></span><div><h2>آمار بازیکنان</h2><p>برترین گلزنان و پاس‌گل‌دهندگان رقابت‌ها</p></div></div>
+    <span class="more">فصل جاری</span>
+   </div>
+   <div class="panel f99-leaders-panel" id="f99-player-leaders">
+    <div class="f99-leaders-controls">
+     <label for="f99-leaders-league">انتخاب رقابت</label>
+     <select id="f99-leaders-league">${leagues.map(([slug,name])=>`<option value="${esc(slug)}">${esc(name)}</option>`).join('')}</select>
+    </div>
+    <div class="f99-leaders-tabs" role="tablist" aria-label="نوع آمار بازیکنان">
+     <button type="button" class="filter active" data-f99-leader-stat="goals" role="tab" aria-selected="true">⚽ گلزنان برتر</button>
+     <button type="button" class="filter" data-f99-leader-stat="assists" role="tab" aria-selected="false">🎯 پاس‌گل‌دهندگان</button>
+    </div>
+    <div class="f99-leaders-caption" id="f99-leaders-caption">در حال دریافت آمار معتبر...</div>
+    <div class="f99-leaders-table-wrap"><table class="f99-leaders-table"><thead><tr><th>رتبه</th><th>بازیکن</th><th>تیم</th><th id="f99-leaders-value-head">گل</th></tr></thead><tbody id="f99-leaders-body"><tr><td colspan="4">در حال دریافت اطلاعات...</td></tr></tbody></table></div>
+    <div class="f99-leaders-credit">داده‌ها از SportScore دریافت می‌شوند · <a href="https://sportscore.com/" target="_blank" rel="noopener noreferrer">Powered by SportScore</a></div>
+   </div>
+  </div>`;
+ leaguesSection.insertAdjacentElement('afterend',section);
+ if(!$('#f99-player-leaders-style')){
+  const style=document.createElement('style');style.id='f99-player-leaders-style';
+  style.textContent=`
+  .f99-leaders-panel{padding:18px 20px}.f99-leaders-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.f99-leaders-controls label{font-size:11px;font-weight:800;color:#526781}.f99-leaders-controls select{min-width:210px;max-width:100%;border:1px solid #dce6f3;border-radius:10px;background:#f9fbff;padding:10px 13px;color:#183454;font:inherit;font-size:11px;outline:none}.f99-leaders-tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid #eaf0f7;padding-bottom:13px}.f99-leaders-tabs .filter{font-size:11px;padding:9px 14px}.f99-leaders-caption{font-size:10px;color:#7e8da2;padding:13px 2px 8px}.f99-leaders-table-wrap{overflow-x:auto}.f99-leaders-table{width:100%;border-collapse:collapse;min-width:420px;font-size:11px}.f99-leaders-table th{background:#f5f8fd;color:#8190a4;font-weight:700;padding:11px 9px;text-align:right;white-space:nowrap}.f99-leaders-table td{padding:12px 9px;border-bottom:1px solid #edf1f6;text-align:right}.f99-leaders-table tr:last-child td{border-bottom:0}.f99-leaders-table td:first-child{width:48px;color:#2168c9;font-weight:900}.f99-leaders-table td:last-child{font-weight:900;color:#155fc5;text-align:center}.f99-leaders-player{font-weight:800;color:#193654}.f99-leaders-empty{text-align:center!important;color:#8998ab;padding:24px!important}.f99-leaders-credit{font-size:9px;color:#9aa7b8;margin-top:12px}.f99-leaders-credit a{color:#2469c8;text-decoration:underline}@media(max-width:620px){.f99-leaders-panel{padding:14px}.f99-leaders-controls{align-items:flex-start;flex-direction:column;gap:7px}.f99-leaders-controls select{width:100%}.f99-leaders-table{font-size:10px}.f99-leaders-table td,.f99-leaders-table th{padding:10px 7px}}
+  `;
+  document.head.appendChild(style);
+ }
+ const nav=$('.mainnav');
+ if(nav&&!nav.querySelector('a[href="#player-leaders"]')){
+  const link=document.createElement('a');link.href='#player-leaders';link.textContent='آمار بازیکنان';nav.appendChild(link);
+ }
+ $('#f99-leaders-league')?.addEventListener('change',e=>{f99LeaderLeague=e.target.value;loadPlayerLeaders();});
+ $$('.f99-leaders-tabs [data-f99-leader-stat]').forEach(button=>button.addEventListener('click',()=>{
+  f99LeaderStat=button.dataset.f99LeaderStat;
+  $$('.f99-leaders-tabs [data-f99-leader-stat]').forEach(x=>{const active=x===button;x.classList.toggle('active',active);x.setAttribute('aria-selected',String(active));});
+  loadPlayerLeaders();
+ }));
+ loadPlayerLeaders();
+}
+
+async function loadPlayerLeaders(){
+ const body=$('#f99-leaders-body'),caption=$('#f99-leaders-caption'),head=$('#f99-leaders-value-head');
+ if(!body||!caption)return;
+ const request=++f99LeaderRequest;
+ const league=leagues.find(x=>x[0]===f99LeaderLeague);
+ const stat=f99LeaderStat;
+ if(head)head.textContent=stat==='goals'?'گل':'پاس گل';
+ caption.textContent=`${league?.[1]||'رقابت انتخاب‌شده'} · ${stat==='goals'?'جدول گلزنان':'جدول پاس‌گل‌دهندگان'}`;
+ body.innerHTML='<tr><td colspan="4" class="f99-leaders-empty">در حال دریافت اطلاعات از منبع...</td></tr>';
+ const cacheKey=f99LeaderLeague+'|'+stat;
+ try{
+  let rows=f99LeaderCache.get(cacheKey);
+  if(!rows){
+   const url=new URL('https://sportscore.com/api/widget/topscorers/');
+   url.search=new URLSearchParams({sport:'football',slug:f99LeaderLeague,limit:'20',stat});
+   const response=await fetch(url.href,{headers:{Accept:'application/json'},cache:'no-store'});
+   if(!response.ok)throw new Error('HTTP '+response.status);
+   const payload=await response.json();
+   rows=f99LeaderRows(payload,stat);
+   if(!rows.length)throw new Error('No validated player rows in response');
+   f99LeaderCache.set(cacheKey,rows);
+  }
+  if(request!==f99LeaderRequest)return;
+  body.innerHTML=rows.map((row,i)=>`<tr><td>${esc(row.rank||i+1)}</td><td><span class="f99-leaders-player">${esc(row.player)}</span></td><td>${esc(row.team)}</td><td>${esc(row.value)}</td></tr>`).join('');
+  caption.textContent=`${league?.[1]||''} · ${rows.length} بازیکن برتر · اطلاعات دریافت‌شده از SportScore`;
+ }catch(error){
+  if(request!==f99LeaderRequest)return;
+  console.warn('[Football 99] player leaders unavailable:',error);
+  body.innerHTML='<tr><td colspan="4" class="f99-leaders-empty">اطلاعات این جدول در حال حاضر از منبع دریافت نشد. کمی بعد دوباره تلاش کن.</td></tr>';
+ }
+}
+
 /* شروع سایت */
 
 async function init(){
@@ -1911,6 +1767,7 @@ setupLeagueCards();
 setupFilters();
 setupFavorites();
 setupMatchDetails();
+ensurePlayerLeadersUI();
 document.addEventListener('click',e=>{if(e.target.closest('#f99-compare-submit'))renderTeamComparison();});
 
 try{
@@ -1923,7 +1780,6 @@ console.error('teams database',e);
 ensureFavoritesUI();
 renderFavoriteTeams();
 ensureTeamCompareUI();
-setupGoalAlerts();
 
 try{
 
@@ -1967,11 +1823,6 @@ renderStandings('iran-pro-league');
 setInterval(()=>{
 loadMatches().catch(()=>{});
 },15*60*1000);
-
-// دریافت تازهٔ برنامهٔ امروز و بررسی رویدادهای مسابقات زنده؛ بدون اعلان گل‌های قدیمی در بارگذاری نخست.
-setTimeout(()=>checkLiveGoalEvents().catch(()=>{}),2500);
-setInterval(()=>refreshTodayFixturesForGoalAlerts().then(()=>checkLiveGoalEvents()).catch(()=>{}),90*1000);
-setInterval(()=>checkLiveGoalEvents().catch(()=>{}),30*1000);
 
 }
 
