@@ -49,13 +49,11 @@ PLAYERS = {
     "diomande": ("Diomande", "Côte d'Ivoire")
 }
 
-
 YOUTH_PATTERN = re.compile(
     r"\b(u\s?\d{2}|under\s?\d{2}|youth|academy|"
     r"olympic|reserves?|b team|ii)\b",
     re.IGNORECASE
 )
-
 
 request_count = 0
 last_request_time = 0
@@ -108,6 +106,53 @@ def save_database(data):
     )
 
     temporary.replace(DATA_FILE)
+
+
+def prepare_records(database):
+    records = {}
+
+    for player in database["players"]:
+
+        key = player.get("key")
+
+        if not key:
+            names = [
+                player.get("name", ""),
+                *(player.get("aliases") or [])
+            ]
+
+            for candidate_key in PLAYERS:
+                if any(
+                    normalize(candidate) == normalize(alias)
+                    for candidate in names
+                    for alias in [candidate_key]
+                ):
+                    key = candidate_key
+                    break
+
+        if not key:
+            for candidate_key, (search, _) in PLAYERS.items():
+                aliases = player.get("aliases") or []
+
+                if any(
+                    normalize(alias) == normalize(search)
+                    for alias in aliases
+                ):
+                    key = candidate_key
+                    break
+
+        if key in PLAYERS:
+            player["key"] = key
+            records[key] = player
+
+    missing = set(PLAYERS) - set(records)
+
+    if missing:
+        raise RuntimeError(
+            "Missing player records: " + ", ".join(sorted(missing))
+        )
+
+    return records
 
 
 def api_get(endpoint, params):
@@ -218,9 +263,10 @@ def identify_player(player, key):
         person = get_player_object(item)
 
         player_id = person.get("id")
-        name = person.get("name", "")
-        first = person.get("firstname", "")
-        last = person.get("lastname", "")
+
+        name = str(person.get("name") or "")
+        first = str(person.get("firstname") or "")
+        last = str(person.get("lastname") or "")
 
         full_name = normalize(
             name + " " + first + " " + last
@@ -241,7 +287,7 @@ def identify_player(player, key):
 
         candidates[int(player_id)] = {
             "id": int(player_id),
-            "name": name or f"{first} {last}",
+            "name": name or (first + " " + last).strip(),
             "nationality": person.get("nationality")
         }
 
@@ -252,6 +298,8 @@ def identify_player(player, key):
         player["player_id"] = selected["id"]
         player["api_name"] = selected["name"]
         player["status"] = "identified"
+
+        player.pop("identity_candidates", None)
 
         print(
             "IDENTIFIED:",
@@ -369,8 +417,6 @@ def fetch_season(player, season):
             error
         )
 
-        # خطاهای ارتباطی را حذف نمی‌کنیم؛
-        # فصل در صف باقی می‌ماند تا دوباره امتحان شود.
         return False
 
     response = result.get("response", [])
@@ -397,6 +443,7 @@ def fetch_season(player, season):
     total_goals = 0
     accepted_rows = 0
     excluded_rows = 0
+    seen = set()
 
     for item in response:
 
@@ -411,6 +458,16 @@ def fetch_season(player, season):
             if is_youth(team_name) or is_youth(league_name):
                 excluded_rows += 1
                 continue
+
+            league_id = league.get("id")
+            team_id = team.get("id")
+
+            identity = (league_id, team_id, season)
+
+            if identity in seen:
+                continue
+
+            seen.add(identity)
 
             goals = (statistic.get("goals") or {}).get("total")
 
@@ -459,11 +516,7 @@ def fetch_season(player, season):
 
 def main():
     database = load_database()
-
-    records = {
-        player["key"]: player
-        for player in database["players"]
-    }
+    records = prepare_records(database)
 
     # مرحله اول: شناسایی بازیکنان
     for key in PLAYERS:
@@ -485,6 +538,8 @@ def main():
 
         identify_player(player, key)
 
+    save_database(database)
+
     # مرحله دوم: دریافت فصل‌های هر بازیکن
     for key in PLAYERS:
 
@@ -501,7 +556,9 @@ def main():
 
         get_player_seasons(player)
 
-    # مرحله سوم: بررسی هفتگی آخرین فصل برای آمار جدید
+    save_database(database)
+
+    # مرحله سوم: بررسی هفتگی آخرین فصل
     last_refresh = database.get("last_refresh")
 
     refresh_due = True
@@ -549,6 +606,8 @@ def main():
         if refresh_complete:
             database["last_refresh"] = date.today().isoformat()
 
+    save_database(database)
+
     # مرحله چهارم: دریافت آمار فصل‌ها
     for key in PLAYERS:
 
@@ -564,10 +623,12 @@ def main():
 
             success = fetch_season(player, season)
 
+            save_database(database)
+
             if not success:
                 break
 
-    # مرحله پنجم: محاسبه مجموع آمار دریافت‌شده
+    # مرحله پنجم: محاسبه مجموع گل‌ها
     for player in database["players"]:
 
         stats = player.get("season_stats", {})
@@ -614,6 +675,7 @@ def main():
 
     save_database(database)
 
+    # گزارش نهایی
     print("\n================================")
     print("FOOTBALL 99 PLAYER GOALS REPORT")
     print("================================")
@@ -632,7 +694,7 @@ def main():
         coverage = player.get("coverage", {})
 
         print(
-            player["name"],
+            player.get("name", "Unknown"),
             "| Goals:", player.get("total_goals"),
             "| Status:", player.get("status"),
             "| Seasons:",
