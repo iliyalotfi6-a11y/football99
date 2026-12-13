@@ -393,6 +393,23 @@ except Exception as roster_error:
     ROSTER_OK = False
     REPORT.append(f"ERROR roster: {roster_error}")
 
+# Enrich all ten competitions' existing player records. The script uses
+# exact-name football-player matches only; missing/ambiguous values stay blank.
+try:
+    import subprocess
+    enrichment = subprocess.run(
+        [sys.executable, "update_wikidata_players.py", "data/teams.json"],
+        text=True, capture_output=True, timeout=900,
+    )
+    if enrichment.stdout.strip():
+        REPORT.append("PLAYER PROFILE ENRICHMENT: " + enrichment.stdout.strip()[-1800:])
+    if enrichment.stderr.strip():
+        REPORT.append("PLAYER PROFILE ENRICHMENT WARNINGS: " + enrichment.stderr.strip()[-1200:])
+    if enrichment.returncode != 0:
+        REPORT.append(f"WARNING: enrichment script exited with code {enrichment.returncode}; existing player records preserved where unmatched.")
+except Exception as enrichment_error:
+    REPORT.append(f"WARNING: player profile enrichment unavailable: {enrichment_error}")
+
 Path("data/update-report.txt").write_text(
     "\n".join(REPORT),
     encoding="utf-8",
