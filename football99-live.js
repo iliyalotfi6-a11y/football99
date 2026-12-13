@@ -683,17 +683,27 @@ function matchDetailRoot(payload){
 
 function getMatchStats(root,payload){
  const candidates=[
-  root?.stats,root?.statistics,root?.match_stats,root?.matchStats,
-  payload?.stats,payload?.statistics,payload?.match_stats,payload?.matchStats
+  root?.stats,
+  root?.statistics,
+  root?.match_stats,
+  root?.matchStats,
+  payload?.stats,
+  payload?.statistics,
+  payload?.match_stats,
+  payload?.matchStats
  ];
+
  for(const value of candidates){
-  if(Array.isArray(value))return value;
+  if(Array.isArray(value)&&value.length)return value;
+
   if(value&&typeof value==='object'){
-   if(Array.isArray(value.items))return value.items;
-   if(Array.isArray(value.stats))return value.stats;
-   if(Array.isArray(value.statistics))return value.statistics;
+   const nested=[value.items,value.stats,value.statistics];
+   for(const item of nested){
+    if(Array.isArray(item)&&item.length)return item;
+   }
   }
  }
+
  return [];
 }
 
