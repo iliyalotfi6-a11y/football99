@@ -634,6 +634,16 @@ function ensureMatchDetailsUI(){
   .f99-lineup-player-info strong{color:#f5f8ff;font-size:10px;overflow-wrap:anywhere;line-height:1.7}
   .f99-lineup-player-info small{color:#aebfd2;font-size:9px}
   .f99-lineup-captain{margin-right:auto;color:#ffd77b;font-size:8px;flex:none}
+  .f99-match-stats-content{display:grid;gap:12px;margin-top:12px}
+  .f99-stat-team-names{display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center;color:#f5f8ff;font-size:10px;line-height:1.8}
+  .f99-stat-row{padding:10px 11px;border:1px solid #ffffff18;border-radius:12px;background:#ffffff08}
+  .f99-stat-values{display:grid;grid-template-columns:minmax(35px,1fr) minmax(90px,1.5fr) minmax(35px,1fr);align-items:center;gap:7px;text-align:center}
+  .f99-stat-values strong{color:#f5f8ff;font-size:11px;font-weight:900;direction:ltr;unicode-bidi:isolate}
+  .f99-stat-values span{color:#b5c8dd;font-size:10px;line-height:1.7}
+  .f99-stat-bars{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:8px;direction:ltr}
+  .f99-stat-bar{height:6px;overflow:hidden;border-radius:8px;background:#ffffff20}
+  .f99-stat-bar span{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#287ff0,#78bdff)}
+  .f99-stat-away span{margin-left:auto;background:linear-gradient(90deg,#d99735,#ffd078)}
   @media(max-width:480px){.f99-lineups-grid{grid-template-columns:1fr}}
   .f99-match-credit{display:block;margin-top:16px;text-align:center;color:#8fa9c4;font-size:9px}
   .f99-match-credit a{color:#9bcaff;text-decoration:underline}
@@ -785,6 +795,59 @@ function renderMatchLineups(lineups,root,match){
    </div>`).join('')}</div>`;
 }
 
+function renderMatchStats(stats,match){
+ if(!Array.isArray(stats)||!stats.length){
+  return '<div class="f99-match-empty">اطلاعات آمار این مسابقه در دسترس نیست.</div>';
+ }
+ const labels={
+  'ball possession':'مالکیت توپ',
+  'possession':'مالکیت توپ',
+  'shots on target':'شوت در چارچوب',
+  'shots off target':'شوت خارج از چارچوب',
+  'attacks':'حملات',
+  'dangerous attacks':'حملات خطرناک'
+ };
+ const toPercent=value=>{
+  if(value==null||value==='')return NaN;
+  const n=Number(String(value).replace('%','').trim());
+  return Number.isFinite(n)?Math.max(0,Math.min(100,n)):NaN;
+ };
+ const rows=stats.map(item=>{
+  if(!item||typeof item!=='object')return '';
+  const label=labels[String(item.label||'').trim().toLowerCase()];
+  if(!label)return '';
+  const home=item.home,away=item.away;
+  const homeValue=home==null||home===''?'—':String(home);
+  const awayValue=away==null||away===''?'—':String(away);
+  const suffix=String(item.suffix||'');
+  let homeWidth=toPercent(item.home_pct),awayWidth=toPercent(item.away_pct);
+  if(!Number.isFinite(homeWidth)||!Number.isFinite(awayWidth)){
+   const h=Number(home),a=Number(away),total=h+a;
+   if(home!=null&&away!=null&&home!==''&&away!==''&&Number.isFinite(total)&&total>0){
+    homeWidth=Math.max(0,Math.min(100,h/total*100));
+    awayWidth=Math.max(0,Math.min(100,a/total*100));
+   }else{homeWidth=0;awayWidth=0;}
+  }
+  return `
+   <div class="f99-stat-row">
+    <div class="f99-stat-values">
+     <strong>${esc(homeValue)}${esc(suffix)}</strong>
+     <span>${esc(label)}</span>
+     <strong>${esc(awayValue)}${esc(suffix)}</strong>
+    </div>
+    <div class="f99-stat-bars" aria-hidden="true">
+     <div class="f99-stat-bar"><span style="width:${homeWidth}%"></span></div>
+     <div class="f99-stat-bar f99-stat-away"><span style="width:${awayWidth}%"></span></div>
+    </div>
+   </div>`;
+ }).filter(Boolean).join('');
+ if(!rows)return '<div class="f99-match-empty">آمار قابل‌نمایشی برای این مسابقه دریافت نشد.</div>';
+ return `<div class="f99-match-stats-content">
+  <div class="f99-stat-team-names"><strong>${esc(match.home)}</strong><strong>${esc(match.away)}</strong></div>
+  ${rows}
+ </div>`;
+}
+
 function closeMatchDetails(){
  matchDetailsRequest++;
  const modal=$('#f99-match-modal');
@@ -812,7 +875,8 @@ async function openMatchDetails(match){
   // اگر ترکیب در دادهٔ فهرست مسابقات نباشد، جزئیات کامل را با شناسهٔ مسابقه می‌گیریم.
   const localRoot=matchDetailRoot(match.raw);
   const localLineups=localRoot?.lineups||match.raw?.lineups;
-  if(!localLineups&&match.apiId){
+  const localStats=localRoot?.stats||match.raw?.stats;
+  if((!localLineups||!Array.isArray(localStats))&&match.apiId){
    const url=new URL('https://sportscore.com/api/widget/match/');
    url.search=new URLSearchParams({sport:'football',id:match.apiId});
    try{
@@ -837,6 +901,14 @@ async function openMatchDetails(match){
   const scoreEl=content.querySelector('.f99-match-score');
   if(scoreEl)scoreEl.textContent=score;
   if(timeline)timeline.innerHTML=`<h3>⚽ رویدادهای مسابقه</h3>${renderMatchTimeline(events)}`;
+  let statsSection=content.querySelector('.f99-match-stats');
+  if(!statsSection){
+   statsSection=document.createElement('section');
+   statsSection.className='f99-match-section f99-match-stats';
+   const credit=content.querySelector('.f99-match-credit');
+   content.insertBefore(statsSection,credit||null);
+  }
+  statsSection.innerHTML=`<h3>📊 آمار مسابقه</h3>${renderMatchStats(root.stats,match)}`;
   let lineupSection=content.querySelector('.f99-match-lineups');
   if(!lineupSection){
    lineupSection=document.createElement('section');
