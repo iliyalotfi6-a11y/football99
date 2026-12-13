@@ -619,6 +619,22 @@ function ensureMatchDetailsUI(){
   .f99-match-event-text small{display:block;color:#aebfd2}
   .f99-match-empty{padding:17px;text-align:center;border:1px dashed #ffffff30;border-radius:12px;color:#b5c8dd;font-size:11px;line-height:2}
   .f99-match-error{color:#ffd0d0}
+  .f99-lineups-status{text-align:center;padding:11px;margin-bottom:14px;border-radius:12px;background:#ffffff0b;color:#a9e8bc;font-size:11px;font-weight:900}
+  .f99-lineups-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .f99-lineup-team{min-width:0;padding:13px;border:1px solid #ffffff18;border-radius:15px;background:#ffffff08}
+  .f99-lineup-team-heading{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;text-align:center}
+  .f99-lineup-team-heading strong{color:#fff;font-size:12px;line-height:1.9}
+  .f99-lineup-team-heading span{color:#8fc4ff;font-size:11px;font-weight:900;direction:ltr}
+  .f99-lineup-team h4{margin:14px 0 9px;color:#9bcaff;font-size:11px}
+  .f99-lineup-sub-title{padding-top:12px;border-top:1px solid #ffffff18}
+  .f99-lineup-players{display:grid;gap:6px}
+  .f99-lineup-player{display:flex;align-items:center;gap:8px;min-width:0;padding:8px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff08}
+  .f99-lineup-number{display:grid;place-items:center;flex:none;width:27px;height:27px;border-radius:8px;background:#287ff0;color:white;font-size:10px;font-weight:900}
+  .f99-lineup-player-info{display:grid;min-width:0;gap:3px}
+  .f99-lineup-player-info strong{color:#f5f8ff;font-size:10px;overflow-wrap:anywhere;line-height:1.7}
+  .f99-lineup-player-info small{color:#aebfd2;font-size:9px}
+  .f99-lineup-captain{margin-right:auto;color:#ffd77b;font-size:8px;flex:none}
+  @media(max-width:480px){.f99-lineups-grid{grid-template-columns:1fr}}
   .f99-match-credit{display:block;margin-top:16px;text-align:center;color:#8fa9c4;font-size:9px}
   .f99-match-credit a{color:#9bcaff;text-decoration:underline}
   .f99-match-card{cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
@@ -726,6 +742,49 @@ function renderMatchTimeline(events){
   </div>`).join('');
 }
 
+function lineupPosition(position){
+ const positions={G:'دروازه‌بان',D:'مدافع',M:'هافبک',F:'مهاجم'};
+ return positions[String(position||'').toUpperCase()]||'نامشخص';
+}
+
+function renderLineupPlayers(players){
+ if(!Array.isArray(players)||!players.length){
+  return '<div class="f99-match-empty">اطلاعات بازیکنان موجود نیست.</div>';
+ }
+ return `<div class="f99-lineup-players">${players.map(player=>`
+  <div class="f99-lineup-player">
+   <span class="f99-lineup-number">${esc(player?.number??'—')}</span>
+   <div class="f99-lineup-player-info">
+    <strong>${esc(player?.name||'نامشخص')}</strong>
+    <small>${esc(lineupPosition(player?.position))}</small>
+   </div>
+   ${player?.captain?'<span class="f99-lineup-captain">کاپیتان</span>':''}
+  </div>`).join('')}</div>`;
+}
+
+function renderMatchLineups(lineups,root,match){
+ if(!lineups||typeof lineups!=='object'){
+  return '<div class="f99-match-empty">اطلاعات ترکیب این مسابقه در داده‌های دریافتی موجود نیست.</div>';
+ }
+ const sides=[
+  {name:root.home||match.home,formation:lineups.home_formation,xi:lineups.home_xi,subs:lineups.home_subs},
+  {name:root.away||match.away,formation:lineups.away_formation,xi:lineups.away_xi,subs:lineups.away_subs}
+ ];
+ return `
+  <div class="f99-lineups-status">${lineups.confirmed?'🟢 ترکیب رسمی تأیید شده':'ترکیب هنوز تأیید نشده'}</div>
+  <div class="f99-lineups-grid">${sides.map(team=>`
+   <div class="f99-lineup-team">
+    <div class="f99-lineup-team-heading">
+     <strong>${esc(team.name||'تیم')}</strong>
+     <span>${esc(team.formation||'آرایش ثبت نشده')}</span>
+    </div>
+    <h4>⚽ ترکیب اصلی</h4>
+    ${renderLineupPlayers(team.xi)}
+    <h4 class="f99-lineup-sub-title">🔄 بازیکنان ذخیره</h4>
+    ${renderLineupPlayers(team.subs)}
+   </div>`).join('')}</div>`;
+}
+
 function closeMatchDetails(){
  matchDetailsRequest++;
  const modal=$('#f99-match-modal');
@@ -749,14 +808,19 @@ async function openMatchDetails(match){
  const basicMeta=`${esc(match.league)}<br>${esc(faDate(match.date))}${faTime(match.date)?` · ${esc(faTime(match.date))}`:''}<br>وضعیت: ${esc(match.status)}`;
  content.innerHTML=`<h2 class="f99-match-title" id="f99-match-dialog-title">جزئیات مسابقه</h2><div class="f99-match-teams"><div class="f99-match-team">${esc(match.home)}</div><div class="f99-match-score">${esc(match.score)}</div><div class="f99-match-team">${esc(match.away)}</div></div><div class="f99-match-meta">${basicMeta}</div><section class="f99-match-section"><h3>⚽ رویدادهای مسابقه</h3><div class="f99-match-loading">در حال دریافت گل‌ها، تعویض‌ها و کارت‌ها...</div></section><a class="f99-match-credit" href="https://sportscore.com/" rel="dofollow" target="_blank">Powered by SportScore</a>`;
  try{
-  let payload=null;
-  // اگر خود پاسخ فهرست مسابقات رویداد داشته باشد، از همان داده استفاده می‌شود.
-  const localEvents=findMatchEvents(match.raw);
-  if(localEvents.length){payload=match.raw;}
-  else if(match.apiId){
+  let payload=match.raw||null;
+  // اگر ترکیب در دادهٔ فهرست مسابقات نباشد، جزئیات کامل را با شناسهٔ مسابقه می‌گیریم.
+  const localRoot=matchDetailRoot(match.raw);
+  const localLineups=localRoot?.lineups||match.raw?.lineups;
+  if(!localLineups&&match.apiId){
    const url=new URL('https://sportscore.com/api/widget/match/');
    url.search=new URLSearchParams({sport:'football',id:match.apiId});
-   payload=await json(url.href);
+   try{
+    payload=await json(url.href);
+   }catch(fetchError){
+    if(!payload)throw fetchError;
+    console.warn('[Football 99] جزئیات کامل دریافت نشد؛ از دادهٔ اولیهٔ مسابقه استفاده می‌شود:',fetchError);
+   }
   }
   if(modal.hidden||requestId!==matchDetailsRequest)return;
   if(!payload){
@@ -765,6 +829,7 @@ async function openMatchDetails(match){
   }
   const root=matchDetailRoot(payload);
   const events=findMatchEvents(payload);
+  const lineups=root.lineups??payload?.lineups??null;
   const hs=root.home_score??root.homeScore??root.scores?.home??root.score?.home;
   const as=root.away_score??root.awayScore??root.scores?.away??root.score?.away;
   const score=hs!=null&&as!=null?`${hs} - ${as}`:match.score;
@@ -772,6 +837,14 @@ async function openMatchDetails(match){
   const scoreEl=content.querySelector('.f99-match-score');
   if(scoreEl)scoreEl.textContent=score;
   if(timeline)timeline.innerHTML=`<h3>⚽ رویدادهای مسابقه</h3>${renderMatchTimeline(events)}`;
+  let lineupSection=content.querySelector('.f99-match-lineups');
+  if(!lineupSection){
+   lineupSection=document.createElement('section');
+   lineupSection.className='f99-match-section f99-match-lineups';
+   const credit=content.querySelector('.f99-match-credit');
+   content.insertBefore(lineupSection,credit||null);
+  }
+  lineupSection.innerHTML=`<h3>👥 ترکیب و بازیکنان مسابقه</h3>${renderMatchLineups(lineups,root,match)}`;
  }catch(error){
   console.error('[Football 99] دریافت جزئیات مسابقه ناموفق بود:',error);
   if(!modal.hidden&&requestId===matchDetailsRequest){
