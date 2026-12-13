@@ -1,0 +1,18 @@
+{
+  "title": "Opta Power Rankings — باشگاه‌های مردان",
+  "updated": "۱۳ دسامبر ۲۰۲۶",
+  "source": "Opta Analyst Power Rankings",
+  "method": "امتیاز قدرت از ۰ تا ۱۰۰؛ رتبه‌بندی جهانی باشگاه‌ها",
+  "rows": [
+    {"rank": 1, "name": "بارسلونا", "score": "100.0"},
+    {"rank": 2, "name": "پاری‌سن‌ژرمن", "score": "99.0"},
+    {"rank": 3, "name": "آرسنال", "score": "98.8"},
+    {"rank": 4, "name": "بایرن مونیخ", "score": "98.8"},
+    {"rank": 5, "name": "رئال مادرید", "score": "98.6"},
+    {"rank": 6, "name": "منچسترسیتی", "score": "97.0"},
+    {"rank": 7, "name": "اینتر", "score": "95.8"},
+    {"rank": 8, "name": "لیورپول", "score": "95.4"},
+    {"rank": 9, "name": "برایتون", "score": "94.8"},
+    {"rank": 10, "name": "اتلتیکو مادرید", "score": "93.9"}
+  ]
+}
