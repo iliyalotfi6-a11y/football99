@@ -65,3 +65,4 @@ OK roster: التعاون — 36 بازیکن
 OK roster: ال‌درعیه — 32 بازیکن
 OK roster: نئوم اس‌سی — 29 بازیکن
 ROSTER RESULT: 48 تیم تأیید شد؛ 1522 بازیکن وارد بانک محلی شد.
+WARNING: player profile enrichment unavailable: Command '['/opt/hostedtoolcache/Python/3.15.2/x64/bin/python', 'update_wikidata_players.py', 'data/teams.json']' timed out after 900 seconds
