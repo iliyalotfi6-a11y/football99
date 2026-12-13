@@ -393,8 +393,9 @@ except Exception as roster_error:
     ROSTER_OK = False
     REPORT.append(f"ERROR roster: {roster_error}")
 
-# Enrich all ten competitions' existing player records. The script uses
-# exact-name football-player matches only; missing/ambiguous values stay blank.
+# Enrich player profiles. A failed enrichment must make Actions red rather
+# than silently presenting an incomplete run as successful.
+ENRICHMENT_OK = False
 try:
     import subprocess
     enrichment = subprocess.run(
@@ -402,13 +403,14 @@ try:
         text=True, capture_output=True, timeout=900,
     )
     if enrichment.stdout.strip():
-        REPORT.append("PLAYER PROFILE ENRICHMENT: " + enrichment.stdout.strip()[-1800:])
+        REPORT.append("PLAYER PROFILE ENRICHMENT: " + enrichment.stdout.strip()[-5000:])
     if enrichment.stderr.strip():
-        REPORT.append("PLAYER PROFILE ENRICHMENT WARNINGS: " + enrichment.stderr.strip()[-1200:])
-    if enrichment.returncode != 0:
-        REPORT.append(f"WARNING: enrichment script exited with code {enrichment.returncode}; existing player records preserved where unmatched.")
+        REPORT.append("PLAYER PROFILE ENRICHMENT ERRORS: " + enrichment.stderr.strip()[-2500:])
+    ENRICHMENT_OK = enrichment.returncode == 0
+    if not ENRICHMENT_OK:
+        REPORT.append(f"ERROR: player profile enrichment exited with code {enrichment.returncode}.")
 except Exception as enrichment_error:
-    REPORT.append(f"WARNING: player profile enrichment unavailable: {enrichment_error}")
+    REPORT.append(f"ERROR: player profile enrichment failed: {enrichment_error}")
 
 Path("data/update-report.txt").write_text(
     "\n".join(REPORT),
@@ -422,4 +424,7 @@ if SUCCESS_COUNT == 0:
     sys.exit(1)
 if not ROSTER_OK:
     print("فهرست کامل بازیکنان ۴۸ تیم تأیید نشد؛ بانک قبلی حفظ شد.", file=sys.stderr)
+    sys.exit(1)
+if not ENRICHMENT_OK:
+    print("تکمیل اطلاعات پروفایل بازیکنان ناموفق بود؛ اجرای Actions باید ناموفق بماند.", file=sys.stderr)
     sys.exit(1)
