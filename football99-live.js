@@ -485,12 +485,51 @@ function renderPlayerProfile(player,team){
  const teamLabel=teamName(team);
  const leagueLabel=team.leagueName||leagues.find(x=>x[0]===team.league)?.[1]||team.league||'ثبت نشده';
  const birth=value(player.dateOfBirth,player.birthDate,player.dob);
+ const ageValue=()=>{
+  const raw=value(player.age,player.ageYears);
+  if(raw!==undefined&&raw!==null&&String(raw).trim()!==''&&Number.isFinite(Number(raw)))return Number(raw);
+  if(!birth)return undefined;
+  const m=String(birth).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(!m)return undefined;
+  const y=Number(m[1]),mo=Number(m[2])-1,d=Number(m[3]);
+  const now=new Date();let a=now.getFullYear()-y;
+  if(now.getMonth()<mo||(now.getMonth()===mo&&now.getDate()<d))a--;
+  return a>=0&&a<=100?a:undefined;
+ };
+ const dateValue=()=>{
+  if(!birth)return undefined;
+  const m=String(birth).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if(!m)return birth;
+  const dt=new Date(Date.UTC(Number(m[1]),Number(m[2])-1,Number(m[3])));
+  return new Intl.DateTimeFormat('fa-IR',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'}).format(dt);
+ };
+ const heightValue=()=>{
+  const raw=value(player.height,player.displayHeight,player.display_height);
+  if(raw===undefined)return undefined;
+  if(typeof raw==='number'){
+   if(raw>=45&&raw<=90)return `${Math.round(raw*2.54)} سانتی‌متر`;
+   if(raw>=130&&raw<=230)return `${raw} سانتی‌متر`;
+  }
+  const str=String(raw).trim();
+  const feet=str.match(/^(\d+)\s*['′]\s*(\d+)?/);
+  if(feet){const cm=Math.round((Number(feet[1])*12+Number(feet[2]||0))*2.54);return `${cm} سانتی‌متر`;}
+  return str;
+ };
+ const footValue=()=>{
+  const raw=value(player.preferredFoot,player.preferred_foot,player.foot,player.dominantFoot);
+  if(raw===undefined)return undefined;
+  const f=String(raw).toLowerCase();
+  if(/left|چپ/.test(f))return 'چپ‌پا';
+  if(/right|راست/.test(f))return 'راست‌پا';
+  if(/both|two.?foot|دوپا/.test(f))return 'دوپا';
+  return raw;
+ };
  const facts=[
   ['نام کامل',name],['پست تخصصی',position],['باشگاه',teamLabel],['رقابت',leagueLabel],
-  ['شماره پیراهن',value(player.number,player.jerseyNumber,player.jersey)],
-  ['ملیت',value(player.nationality,player.citizenship,player.country)],
-  ['تاریخ تولد',birth],['سن',player.age],['قد',player.height],
-  ['پای تخصصی',value(player.foot,player.preferredFoot)],['وضعیت',player.status]
+  ['شماره پیراهن',value(player.number,player.jerseyNumber,player.jersey,player.uniformNumber)],
+  ['ملیت',value(player.nationality,player.citizenship,player.country,player.nationalTeam)],
+  ['تاریخ تولد',dateValue()],['سن',ageValue()],['قد',heightValue()],
+  ['پای تخصصی',footValue()],['وضعیت',value(player.status,player.rosterStatus,player.availabilityStatus)]
  ];
  const factHtml=facts.map(([label,val])=>`<div class="f99-player-fact"><small>${esc(label)}</small><strong>${esc(val===undefined?'ثبت نشده':val)}</strong></div>`).join('');
  const stats=player.seasonStats||player.statistics||player.stats||{};
