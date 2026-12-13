@@ -1,0 +1,32 @@
+{
+  "title": "رنکینگ جهانی تیم‌های ملی مردان",
+  "updated": "۲۵ نوامبر ۲۰۲۶",
+  "source": "FIFA Men's World Ranking",
+  "rows": [
+    {"rank": 1, "name": "اسپانیا", "points": 2004.48},
+    {"rank": 2, "name": "آرژانتین", "points": 1966.13},
+    {"rank": 3, "name": "فرانسه", "points": 1950.82},
+    {"rank": 4, "name": "انگلیس", "points": 1938.90},
+    {"rank": 5, "name": "پرتغال", "points": 1801.28},
+    {"rank": 6, "name": "برزیل", "points": 1800.91},
+    {"rank": 7, "name": "مراکش", "points": 1791.35},
+    {"rank": 8, "name": "بلژیک", "points": 1790.37},
+    {"rank": 9, "name": "هلند", "points": 1774.06},
+    {"rank": 10, "name": "کلمبیا", "points": 1735.90},
+    {"rank": 11, "name": "آلمان", "points": 1730.22},
+    {"rank": 12, "name": "سوئیس", "points": 1726.15},
+    {"rank": 13, "name": "مکزیک", "points": 1723.64},
+    {"rank": 14, "name": "ایتالیا", "points": 1717.20},
+    {"rank": 15, "name": "کرواسی", "points": 1714.22},
+    {"rank": 16, "name": "آمریکا", "points": 1713.56},
+    {"rank": 17, "name": "ژاپن", "points": 1684.61},
+    {"rank": 18, "name": "سنگال", "points": 1680.44},
+    {"rank": 19, "name": "نروژ", "points": 1650.89},
+    {"rank": 20, "name": "اروگوئه", "points": 1644.48},
+    {"rank": 21, "name": "دانمارک", "points": 1622.41},
+    {"rank": 22, "name": "اتریش", "points": 1602.21},
+    {"rank": 23, "name": "ایران", "points": 1597.59},
+    {"rank": 24, "name": "اکوادور", "points": 1593.34},
+    {"rank": 25, "name": "کانادا", "points": 1586.12}
+  ]
+}
