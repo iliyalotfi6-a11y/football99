@@ -760,17 +760,7 @@
             }
           ],
           "matches": {
-            "recent": [
-              {
-                "home": "Foolad Khozestan",
-                "away": "Tractor S.C.",
-                "homeScore": "0",
-                "awayScore": "0",
-                "date": "2026-12-02T13:00:00+00:00",
-                "status": "finished",
-                "competition": "Iran Pro League"
-              }
-            ],
+            "recent": [],
             "upcoming": [
               {
                 "home": "Esteghlal Khozestan",
@@ -933,15 +923,6 @@
                 "homeScore": "0",
                 "awayScore": "0",
                 "date": "2026-12-12T13:00:00+00:00",
-                "status": "finished",
-                "competition": "Iran Pro League"
-              },
-              {
-                "home": "Foolad Khozestan",
-                "away": "Tractor S.C.",
-                "homeScore": "0",
-                "awayScore": "0",
-                "date": "2026-12-02T13:00:00+00:00",
                 "status": "finished",
                 "competition": "Iran Pro League"
               }
@@ -3512,15 +3493,6 @@
                 "date": "2026-12-06T20:00:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
-              },
-              {
-                "home": "FC Barcelona",
-                "away": "Atletico Madrid",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-02T20:30:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
               }
             ],
             "upcoming": [
@@ -3971,15 +3943,6 @@
                 "homeScore": "4",
                 "awayScore": "1",
                 "date": "2026-12-05T20:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
-              },
-              {
-                "home": "FC Barcelona",
-                "away": "Atletico Madrid",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-02T20:30:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
               }
@@ -4651,15 +4614,6 @@
                 "date": "2026-12-06T15:15:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Real Sociedad",
-                "away": "Real Madrid",
-                "homeScore": "0",
-                "awayScore": "4",
-                "date": "2026-12-02T18:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
               }
             ],
             "upcoming": [
@@ -4722,15 +4676,6 @@
                 "homeScore": "3",
                 "awayScore": "1",
                 "date": "2026-12-05T17:30:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Real Sociedad",
-                "away": "Real Madrid",
-                "homeScore": "0",
-                "awayScore": "4",
-                "date": "2026-12-02T18:00:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
               }
@@ -5086,15 +5031,6 @@
                 "date": "2026-12-06T16:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Brentford",
-                "away": "Arsenal",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-12-02T20:15:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -5273,15 +5209,6 @@
                 "date": "2026-12-05T15:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Aston Villa",
-                "away": "Everton",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-02T20:15:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -5427,15 +5354,6 @@
                 "homeScore": "0",
                 "awayScore": "2",
                 "date": "2026-12-05T15:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Bournemouth AFC",
-                "away": "Brighton Hove Albion",
-                "homeScore": "0",
-                "awayScore": "0",
-                "date": "2026-12-02T20:15:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -5600,15 +5518,6 @@
                 "date": "2026-12-05T20:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Brentford",
-                "away": "Arsenal",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-12-02T20:15:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -5763,15 +5672,6 @@
                 "homeScore": "0",
                 "awayScore": "0",
                 "date": "2026-12-05T17:30:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Bournemouth AFC",
-                "away": "Brighton Hove Albion",
-                "homeScore": "0",
-                "awayScore": "0",
-                "date": "2026-12-02T20:15:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -5961,15 +5861,6 @@
                 "date": "2026-12-05T12:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Chelsea",
-                "away": "Crystal Palace",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-02T19:30:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -5979,6 +5870,15 @@
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2026-12-21T20:00:00+00:00",
+                "status": "upcoming",
+                "competition": "English Premier League"
+              },
+              {
+                "home": "Coventry City",
+                "away": "Chelsea",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2026-12-27T14:00:00+00:00",
                 "status": "upcoming",
                 "competition": "English Premier League"
               }
@@ -6285,15 +6185,6 @@
                 "date": "2026-12-05T15:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Chelsea",
-                "away": "Crystal Palace",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-02T19:30:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -6438,15 +6329,6 @@
                 "homeScore": "2",
                 "awayScore": "2",
                 "date": "2026-12-06T14:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Aston Villa",
-                "away": "Everton",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-02T20:15:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -6776,15 +6658,6 @@
                 "homeScore": "0",
                 "awayScore": "2",
                 "date": "2026-12-05T15:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Hull City",
-                "away": "Nottingham Forest",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-12-02T19:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -7133,15 +7006,6 @@
                 "date": "2026-12-05T15:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Manchester City",
-                "away": "Leeds United",
-                "homeScore": "2",
-                "awayScore": "0",
-                "date": "2026-12-02T19:30:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -7345,15 +7209,6 @@
                 "date": "2026-12-05T12:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Liverpool",
-                "away": "Sunderland",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-02T19:30:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -7527,15 +7382,6 @@
                 "homeScore": "1",
                 "awayScore": "1",
                 "date": "2026-12-05T20:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Manchester City",
-                "away": "Leeds United",
-                "homeScore": "2",
-                "awayScore": "0",
-                "date": "2026-12-02T19:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -7724,15 +7570,6 @@
                 "date": "2026-12-05T16:35:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Newcastle United",
-                "away": "Manchester United",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-02T20:15:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -7894,15 +7731,6 @@
                 "homeScore": "0",
                 "awayScore": "1",
                 "date": "2026-12-06T14:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Newcastle United",
-                "away": "Manchester United",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-02T20:15:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -8083,15 +7911,6 @@
                 "date": "2026-12-05T17:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Hull City",
-                "away": "Nottingham Forest",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-12-02T19:30:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -8248,15 +8067,6 @@
                 "homeScore": "0",
                 "awayScore": "1",
                 "date": "2026-12-06T14:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Liverpool",
-                "away": "Sunderland",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-02T19:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
