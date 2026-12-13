@@ -1828,29 +1828,43 @@ openTeam(t);
 
 });
 
-/* باز کردن و بستن پروفایل بازیکن درون پروفایل باشگاه */
+/* پروفایل بازیکن به‌صورت پنجرهٔ مستقل و قابل مشاهده */
+function openF99PlayerProfile(player,team){
+ if(!player||!team)return;
+ document.getElementById('f99-player-profile-modal')?.remove();
+ const modal=document.createElement('div');
+ modal.id='f99-player-profile-modal';
+ modal.setAttribute('role','dialog');
+ modal.setAttribute('aria-modal','true');
+ modal.setAttribute('aria-label','پروفایل بازیکن');
+ modal.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:14px;background:rgba(2,9,20,.88);overflow:auto;';
+ modal.innerHTML=`<div style="width:min(760px,100%);max-height:92vh;overflow:auto;background:#0d1d30;border:1px solid #31577c;border-radius:18px;padding:12px;box-shadow:0 24px 80px #0009"><button type="button" class="f99-player-profile-back" style="display:block;margin:0 0 10px auto">✕ بستن پروفایل</button>${renderPlayerProfile(player,team)}</div>`;
+ document.body.appendChild(modal);
+ modal.querySelector('.f99-player-profile-panel .f99-player-profile-back')?.remove();
+ modal.querySelector('button')?.focus();
+}
+
 document.addEventListener('click',e=>{
- const playerButton=e.target.closest('.f99-player-profile-open');
+ const target=e.target instanceof Element?e.target:null;
+ if(!target)return;
+ const playerButton=target.closest('.f99-player-profile-open');
  if(playerButton){
-  const index=Number(playerButton.dataset.playerIndex);
-  const player=Number.isInteger(index)?activeTeam?.players?.[index]:null;
-  if(!player||!activeTeam)return;
-  const box=$('#f99-team-profile');
-  const content=$('#f99-profile-content');
-  if(!box||!content)return;
-  const old=content.querySelector('.f99-player-profile-panel');
-  if(old)old.remove();
-  content.insertAdjacentHTML('beforeend',renderPlayerProfile(player,activeTeam));
-  content.querySelector('.f99-player-profile-panel')?.scrollIntoView({behavior:'smooth',block:'nearest'});
+  e.preventDefault();
+  const team=activeTeam;
+  const index=Number(playerButton.getAttribute('data-player-index'));
+  const player=Number.isInteger(index)&&index>=0?team?.players?.[index]:null;
+  if(!player||!team){console.warn('[Football 99] اطلاعات این بازیکن در بانک محلی پیدا نشد.');return;}
+  openF99PlayerProfile(player,team);
   return;
  }
- if(e.target.closest('.f99-player-profile-back')){
-  const panel=e.target.closest('.f99-player-profile-panel');
-  panel?.remove();
-  const roster=$('.f99-roster-list');
-  roster?.scrollIntoView({behavior:'smooth',block:'nearest'});
+ if(target.closest('#f99-player-profile-modal .f99-player-profile-back')){
+  document.getElementById('f99-player-profile-modal')?.remove();
+  return;
  }
-});
+ if(target.id==='f99-player-profile-modal'){
+  target.remove();
+ }
+},true);
 
 /* بستن پروفایل */
 
