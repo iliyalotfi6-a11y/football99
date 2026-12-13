@@ -5,5 +5,14 @@ OK: بوندسلیگا آلمان - 18 تیم
 OK: سری آ ایتالیا - 20 تیم
 OK: لیگ یک فرانسه - 18 تیم
 OK: لیگ قهرمانان اروپا - 36 تیم
+OK: لیگ نخبگان آسیا - 32 تیم
+OK: لیگ MLS آمریکا - 30 تیم
+OK: لیگ حرفه‌ای عربستان - 18 تیم
+NEWS ERROR: ورزش سه - <urlopen error [Errno -2] Name or service not known>
+NEWS ERROR: فوتبالی - نشانی RSS/Atom در صفحه پیدا نشد
+NEWS ERROR: طرفداری - نشانی RSS/Atom در صفحه پیدا نشد
+NEWS ERROR: فوتبال ۱۱ - نشانی RSS/Atom در صفحه پیدا نشد
+NEWS ERROR: سرپوش - XML or text declaration not at start of entity: line 6, column 0
+NEWS RESULT: هیچ خبر تازه‌ای دریافت نشد؛ فایل قبلی حفظ شد.
 
-نتیجه: 7 از 7 لیگ موفق شدند.
+نتیجه جدول‌ها: 10 از 10 لیگ موفق شدند.
