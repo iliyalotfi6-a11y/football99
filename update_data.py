@@ -377,6 +377,22 @@ REPORT.append(
     f"\nنتیجه جدول‌ها: {SUCCESS_COUNT} از {len(LEAGUES)} لیگ موفق شدند."
 )
 
+# Refresh complete registered squads for MLS and Saudi Pro League.
+# Strict mode prevents a green Actions run when even one club roster is missing.
+try:
+    from update_rosters import sync_rosters
+    teams_path = Path("data/teams.json")
+    if teams_path.exists():
+        teams_data = json.loads(teams_path.read_text(encoding="utf-8"))
+        ROSTER_OK, ROSTER_REPORT = sync_rosters(teams_data)
+        REPORT.extend(ROSTER_REPORT)
+    else:
+        ROSTER_OK = False
+        REPORT.append("ERROR roster: data/teams.json پیدا نشد.")
+except Exception as roster_error:
+    ROSTER_OK = False
+    REPORT.append(f"ERROR roster: {roster_error}")
+
 Path("data/update-report.txt").write_text(
     "\n".join(REPORT),
     encoding="utf-8",
@@ -386,4 +402,7 @@ print(REPORT[-1], flush=True)
 
 if SUCCESS_COUNT == 0:
     print("هیچ جدولی به‌روزرسانی نشد.", file=sys.stderr)
+    sys.exit(1)
+if not ROSTER_OK:
+    print("فهرست کامل بازیکنان ۴۸ تیم تأیید نشد؛ بانک قبلی حفظ شد.", file=sys.stderr)
     sys.exit(1)
