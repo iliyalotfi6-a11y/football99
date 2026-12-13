@@ -16,7 +16,9 @@ const leagues=[
 ['italian-serie-a','سری آ ایتالیا'],
 ['french-ligue-1','لیگ ۱ فرانسه'],
 ['uefa-champions-league','لیگ قهرمانان اروپا'],
-['afc-champions-league-elite','لیگ نخبگان آسیا']
+['afc-champions-league-elite','لیگ نخبگان آسیا'],
+['united-states-major-league-soccer','لیگ MLS آمریکا'],
+['saudi-professional-league','لیگ حرفه‌ای عربستان']
 ];
 
 let teams=[];
