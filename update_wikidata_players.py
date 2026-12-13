@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 SPARQL = "https://query-next.wikidata.org/sparql"  # Official WDQS v2 (QLever)
-USER_AGENT = "Football99DataEnrichment/3.0 (Football 99 educational project)"
+USER_AGENT = "Football99DataEnrichment/4.0 (Football 99 educational project)"
 HUMAN = "Q5"
 SOCCER_PLAYER = "Q937857"
 CACHE_DIR = Path(".wikidata-cache")
@@ -86,7 +86,10 @@ def request_sparql(query_text, timeout=70, retries=5):
         )
         try:
             with urllib.request.urlopen(req, timeout=timeout) as response:
-                payload = json.loads(response.read().decode("utf-8"))
+                raw_body = response.read(25 * 1024 * 1024 + 1)
+            if len(raw_body) > 25 * 1024 * 1024:
+                raise ValueError("WDQS response exceeded the 25 MiB safety limit; query batch is too large")
+            payload = json.loads(raw_body.decode("utf-8"))
             if not isinstance(payload, dict) or not isinstance(payload.get("results"), dict):
                 raise ValueError("WDQS v2 returned an unexpected JSON structure")
             cache.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
@@ -139,84 +142,83 @@ def _claim(value):
     return {"mainsnak": {"datavalue": {"value": value}}}
 
 
-def batched_entities(qids, batch_size=80):
-    """Fetch entity facts through WDQS v2, not wikidata.org/w/api.php.
+def batched_entities(qids, batch_size=100):
+    """Fetch each Wikidata property in its own bounded query.
 
-    The Wikidata Action API rate-limited the previous implementation with HTTP
-    429. QLever returns all needed player facts and related labels in one
-    bounded SPARQL request per batch.
+    Never join several multi-valued properties in one SPARQL result: that creates
+    a Cartesian product (and previously produced a >1 GB response). Each query
+    now returns only item/value pairs for one property, with small QID batches.
     """
     entities = {}
     qids = sorted(set(q for q in qids if re.fullmatch(r"Q\d+", q)))
+    properties = ("P31", "P106", "P569", "P27", "P2048", "P8006")
     for start in range(0, len(qids), batch_size):
         batch = qids[start:start + batch_size]
         values = " ".join("wd:" + qid for qid in batch)
-        query = (
-            "PREFIX wd: <http://www.wikidata.org/entity/>\n"
-            "PREFIX wdt: <http://www.wikidata.org/prop/direct/>\n"
-            "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n"
-            "SELECT ?item ?instance ?occupation ?dob ?nationality ?nationalityLabel "
-            "?height ?foot ?enLabel ?faLabel WHERE {\n"
-            f" VALUES ?item {{ {values} }}\n"
-            " OPTIONAL { ?item wdt:P31 ?instance. }\n"
-            " OPTIONAL { ?item wdt:P106 ?occupation. }\n"
-            " OPTIONAL { ?item wdt:P569 ?dob. }\n"
-            " OPTIONAL { ?item wdt:P27 ?nationality. }\n"
-            " OPTIONAL { ?nationality rdfs:label ?nationalityLabel. FILTER(LANG(?nationalityLabel)=\"en\") }\n"
-            " OPTIONAL { ?item wdt:P2048 ?height. }\n"
-            " OPTIONAL { ?item wdt:P8006 ?foot. }\n"
-            " OPTIONAL { ?item rdfs:label ?enLabel. FILTER(LANG(?enLabel)=\"en\") }\n"
-            " OPTIONAL { ?item rdfs:label ?faLabel. FILTER(LANG(?faLabel)=\"fa\") }\n"
-            "}"
-        )
-        payload = request_sparql(query, timeout=70, retries=5)
-        for row in payload.get("results", {}).get("bindings", []):
-            uri = _binding_value(row, "item") or ""
-            qid = uri.rsplit("/", 1)[-1]
-            if not re.fullmatch(r"Q\d+", qid):
-                continue
-            entity = entities.setdefault(qid, {"claims": {}, "labels": {}})
-            for variable, prop in (("instance", "P31"), ("occupation", "P106"),
-                                   ("nationality", "P27"), ("foot", "P8006")):
-                raw = _binding_value(row, variable)
-                if raw:
+        for prop in properties:
+            query = (
+                "PREFIX wd: <http://www.wikidata.org/entity/>\n"
+                "PREFIX wdt: <http://www.wikidata.org/prop/direct/>\n"
+                "SELECT ?item ?value WHERE {\n"
+                f" VALUES ?item {{ {values} }}\n"
+                f" ?item wdt:{prop} ?value.\n"
+                "}"
+            )
+            payload = request_sparql(query, timeout=70, retries=5)
+            for row in payload.get("results", {}).get("bindings", []):
+                uri = _binding_value(row, "item") or ""
+                qid = uri.rsplit("/", 1)[-1]
+                raw_obj = row.get("value", {})
+                raw = _binding_value(row, "value")
+                if not re.fullmatch(r"Q\d+", qid) or raw is None:
+                    continue
+                entity = entities.setdefault(qid, {"claims": {}, "labels": {}})
+                if prop in ("P31", "P106", "P27", "P8006"):
                     related_id = raw.rsplit("/", 1)[-1]
                     if re.fullmatch(r"Q\d+", related_id):
                         claims = entity["claims"].setdefault(prop, [])
                         if not any(c["mainsnak"]["datavalue"]["value"].get("id") == related_id for c in claims):
                             claims.append(_claim({"id": related_id}))
-            dob = _binding_value(row, "dob")
-            if dob:
-                dob = dob[:10]
-                if re.fullmatch(r"\d{4}-\d{2}-\d{2}", dob):
-                    entity["claims"].setdefault("P569", [_claim({"time": "+" + dob + "T00:00:00Z"})])
-            height = _binding_value(row, "height")
-            if height:
-                try:
-                    amount = float(height)
-                    unit = "http://www.wikidata.org/entity/Q11573" if amount < 3 else "1"
-                    entity["claims"].setdefault("P2048", [_claim({"amount": str(amount), "unit": unit})])
-                except ValueError:
-                    pass
-            for variable, lang in (("enLabel", "en"), ("faLabel", "fa")):
-                label = _binding_value(row, variable)
-                if label:
-                    entity["labels"].setdefault(lang, {"value": label})
-            nationality_label = _binding_value(row, "nationalityLabel")
-            nationality_raw = _binding_value(row, "nationality") or ""
-            nationality_id = nationality_raw.rsplit("/", 1)[-1]
-            if nationality_label and re.fullmatch(r"Q\d+", nationality_id):
-                # Store labels in a separate lookup used by labels_for_qids.
-                entity.setdefault("_relatedLabels", {})[nationality_id] = nationality_label
-        print(f"WIKIDATA V2 FACTS: {min(start + len(batch), len(qids))}/{len(qids)} entities", flush=True)
-        time.sleep(1.0)
+                elif prop == "P569":
+                    dob_match = re.match(r"^[+-]?(\d{4}-\d{2}-\d{2})", raw)
+                    if dob_match:
+                        dob = dob_match.group(1)
+                        entity["claims"].setdefault("P569", [_claim({"time": "+" + dob + "T00:00:00Z"})])
+                elif prop == "P2048":
+                    try:
+                        amount = float(raw)
+                        unit_uri = raw_obj.get("datatype", "")
+                        # Wikidata direct values normally use the property's
+                        # canonical unit; QLever may return a quantity URI.
+                        unit = raw_obj.get("unit") or ("http://www.wikidata.org/entity/Q11573" if amount < 3 else "1")
+                        entity["claims"].setdefault("P2048", [_claim({"amount": str(amount), "unit": unit})])
+                    except (TypeError, ValueError):
+                        pass
+            time.sleep(0.25)
 
-    # Keep related-country labels available to labels_for_qids without another API.
-    related_labels = {}
-    for entity in entities.values():
-        related_labels.update(entity.pop("_relatedLabels", {}))
-    for qid, label in related_labels.items():
-        entities.setdefault(qid, {"claims": {}, "labels": {}})["labels"].setdefault("en", {"value": label})
+        # Fetch English/Persian labels separately; this remains a small result
+        # and is needed to display nationality names instead of raw Q-identifiers.
+        label_query = (
+            "PREFIX wd: <http://www.wikidata.org/entity/>\n"
+            "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>\n"
+            "SELECT ?item ?label WHERE {\n"
+            f" VALUES ?item {{ {values} }}\n"
+            " ?item rdfs:label ?label.\n"
+            " FILTER(LANG(?label)=\"en\" || LANG(?label)=\"fa\")\n"
+            "}"
+        )
+        label_payload = request_sparql(label_query, timeout=70, retries=5)
+        for row in label_payload.get("results", {}).get("bindings", []):
+            uri = _binding_value(row, "item") or ""
+            qid = uri.rsplit("/", 1)[-1]
+            label_obj = row.get("label", {})
+            label = _binding_value(row, "label")
+            lang = label_obj.get("xml:lang") or label_obj.get("lang")
+            if re.fullmatch(r"Q\d+", qid) and label and lang in ("en", "fa"):
+                entities.setdefault(qid, {"claims": {}, "labels": {}})["labels"].setdefault(lang, {"value": label})
+
+        print(f"WIKIDATA V2 FACTS: {min(start + len(batch), len(qids))}/{len(qids)} entities", flush=True)
+        time.sleep(0.8)
     return entities
 
 
