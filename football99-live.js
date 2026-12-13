@@ -475,24 +475,37 @@ box.scrollIntoView({behavior:'smooth',block:'start'});
 
 /* تبدیل مسابقات */
 
-// شناسهٔ SportScore ممکن است داخل آبجکت match/fixture یا انتهای URL مسابقه باشد.
+// شناسهٔ جزئیات SportScore را از URL یا فیلدهای اختصاصی مسابقه پیدا می‌کند.
+// شناسه‌های عددی عمومی fixture به‌تنهایی به‌عنوان شناسهٔ API استفاده نمی‌شوند.
 function getSportScoreMatchId(fixture){
- const first=(...values)=>values.find(v=>v!==undefined&&v!==null&&String(v).trim()!=='');
- const candidates=[
-  fixture?.id,fixture?.match_id,fixture?.matchId,fixture?.fixture_id,fixture?.fixtureId,fixture?.event_id,fixture?.eventId,
-  fixture?.match?.id,fixture?.fixture?.id,fixture?.event?.id,
-  fixture?.tracker?.id,fixture?.match?.tracker?.id,fixture?.fixture?.tracker?.id,
-  fixture?.ids?.match,fixture?.ids?.match_id,fixture?.ids?.fixture,fixture?.ids?.event,fixture?.ids?.id,
-  fixture?.match?.ids?.match,fixture?.match?.ids?.id,
-  fixture?.data?.id,fixture?.data?.match?.id,fixture?.result?.id,fixture?.result?.match?.id
- ];
- const direct=first(...candidates);
- if(direct!==undefined)return String(direct);
- const urls=[fixture?.url,fixture?.match_url,fixture?.matchUrl,fixture?.link,fixture?.match?.url,fixture?.fixture?.url];
+ if(!fixture||typeof fixture!=='object')return '';
+ const objects=[fixture,fixture.match,fixture.fixture,fixture.event,fixture.data,fixture.result]
+  .filter(value=>value&&typeof value==='object');
+ const urls=[];
+ for(const obj of objects){
+  urls.push(obj.url,obj.match_url,obj.matchUrl,obj.link,obj.match_link,obj.matchLink);
+ }
  for(const value of urls){
   if(typeof value!=='string')continue;
-  const match=value.match(/\/football\/match\/[^/?#]+\/([a-z0-9]+)\/?(?:[?#].*)?$/i)||value.match(/(?:^|\/)([a-z0-9]{8,})\/?(?:[?#].*)?$/i);
+  const match=value.match(/\/football\/match\/[^/?#]+\/([a-z0-9]{8,})\/?(?:[?#].*)?$/i);
   if(match)return match[1];
+ }
+ const explicit=[];
+ for(const obj of objects){
+  explicit.push(
+   obj.sportscore_match_id,obj.sportScoreMatchId,obj.match_id,obj.matchId,
+   obj.widget_match_id,obj.widgetMatchId,obj.tracker?.id,
+   obj.ids?.match,obj.ids?.match_id,obj.match?.ids?.match
+  );
+ }
+ const direct=explicit.find(value=>value!==undefined&&value!==null&&String(value).trim()!=='');
+ if(direct!==undefined)return String(direct).trim();
+ // فقط شناسه‌های متنی شبیه شناسهٔ واقعی SportScore را به‌عنوان fallback می‌پذیریم.
+ for(const obj of objects){
+  const candidates=[obj.id,obj.ids?.id,obj.match?.id,obj.fixture?.id,obj.event?.id];
+  for(const value of candidates){
+   if(typeof value==='string'&&/^(?=.*[a-z])(?=.*\d)[a-z0-9]{10,}$/i.test(value.trim()))return value.trim();
+  }
  }
  return '';
 }
@@ -578,6 +591,7 @@ limit:'100'
 
 const d=await json(u.href);
 const arr=Array.isArray(d)?d:d.fixtures||d.matches||d.data||d.results||[];
+if(arr.length)console.debug('[Football 99] نمونهٔ دادهٔ مسابقه:',arr[0]);
 return arr.map(x=>normalizeFixture(x,slug))
 .filter(x=>x.home!=='ثبت نشده'&&x.away!=='ثبت نشده');
 }
@@ -665,6 +679,29 @@ function matchDetailRoot(payload){
   root=next;
  }
  return root||{};
+}
+
+function getMatchStats(root,payload){
+ const candidates=[
+  root?.stats,root?.statistics,root?.match_stats,root?.matchStats,
+  payload?.stats,payload?.statistics,payload?.match_stats,payload?.matchStats
+ ];
+ for(const value of candidates){
+  if(Array.isArray(value))return value;
+  if(value&&typeof value==='object'){
+   if(Array.isArray(value.items))return value.items;
+   if(Array.isArray(value.stats))return value.stats;
+   if(Array.isArray(value.statistics))return value.statistics;
+  }
+ }
+ return [];
+}
+
+function hasUsableLineups(lineups){
+ if(!lineups||typeof lineups!=='object')return false;
+ return ['home_xi','away_xi','home_subs','away_subs'].some(key=>
+  Array.isArray(lineups[key])&&lineups[key].length>0
+ );
 }
 
 function findMatchEvents(payload){
@@ -872,19 +909,22 @@ async function openMatchDetails(match){
  content.innerHTML=`<h2 class="f99-match-title" id="f99-match-dialog-title">جزئیات مسابقه</h2><div class="f99-match-teams"><div class="f99-match-team">${esc(match.home)}</div><div class="f99-match-score">${esc(match.score)}</div><div class="f99-match-team">${esc(match.away)}</div></div><div class="f99-match-meta">${basicMeta}</div><section class="f99-match-section"><h3>⚽ رویدادهای مسابقه</h3><div class="f99-match-loading">در حال دریافت گل‌ها، تعویض‌ها و کارت‌ها...</div></section><a class="f99-match-credit" href="https://sportscore.com/" rel="dofollow" target="_blank">Powered by SportScore</a>`;
  try{
   let payload=match.raw||null;
-  // اگر ترکیب در دادهٔ فهرست مسابقات نباشد، جزئیات کامل را با شناسهٔ مسابقه می‌گیریم.
+  // فهرست مسابقات معمولاً آمار و ترکیب کامل ندارد؛ حتی آرایهٔ خالی هم دادهٔ کامل محسوب نمی‌شود.
   const localRoot=matchDetailRoot(match.raw);
   const localLineups=localRoot?.lineups||match.raw?.lineups;
-  const localStats=localRoot?.stats||match.raw?.stats;
-  if((!localLineups||!Array.isArray(localStats))&&match.apiId){
+  const localStats=getMatchStats(localRoot,match.raw);
+  const apiId=match.apiId||getSportScoreMatchId(match.raw);
+  if((!hasUsableLineups(localLineups)||!localStats.length)&&apiId){
    const url=new URL('https://sportscore.com/api/widget/match/');
-   url.search=new URLSearchParams({sport:'football',id:match.apiId});
+   url.search=new URLSearchParams({sport:'football',id:apiId});
    try{
-    payload=await json(url.href);
+    const detailPayload=await json(url.href);
+    if(detailPayload&&typeof detailPayload==='object')payload=detailPayload;
    }catch(fetchError){
-    if(!payload)throw fetchError;
-    console.warn('[Football 99] جزئیات کامل دریافت نشد؛ از دادهٔ اولیهٔ مسابقه استفاده می‌شود:',fetchError);
+    console.warn('[Football 99] دریافت جزئیات کامل مسابقه ناموفق بود؛ دادهٔ اولیه بررسی می‌شود:',fetchError);
    }
+  }else if((!hasUsableLineups(localLineups)||!localStats.length)&&!apiId){
+   console.warn('[Football 99] شناسهٔ اختصاصی SportScore برای این مسابقه پیدا نشد:',match.raw);
   }
   if(modal.hidden||requestId!==matchDetailsRequest)return;
   if(!payload){
@@ -893,7 +933,7 @@ async function openMatchDetails(match){
   }
   const root=matchDetailRoot(payload);
   const events=findMatchEvents(payload);
-  const lineups=root.lineups??payload?.lineups??null;
+  const lineups=root.lineups??root.lineup??payload?.lineups??payload?.lineup??null;
   const hs=root.home_score??root.homeScore??root.scores?.home??root.score?.home;
   const as=root.away_score??root.awayScore??root.scores?.away??root.score?.away;
   const score=hs!=null&&as!=null?`${hs} - ${as}`:match.score;
@@ -908,7 +948,8 @@ async function openMatchDetails(match){
    const credit=content.querySelector('.f99-match-credit');
    content.insertBefore(statsSection,credit||null);
   }
-  statsSection.innerHTML=`<h3>📊 آمار مسابقه</h3>${renderMatchStats(root.stats,match)}`;
+  const stats=getMatchStats(root,payload);
+  statsSection.innerHTML=`<h3>📊 آمار مسابقه</h3>${renderMatchStats(stats,match)}`;
   let lineupSection=content.querySelector('.f99-match-lineups');
   if(!lineupSection){
    lineupSection=document.createElement('section');
