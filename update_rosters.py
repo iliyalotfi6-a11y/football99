@@ -186,8 +186,48 @@ def parse_player(raw: dict, group_position: str = "") -> dict | None:
     age = raw.get("age")
     if isinstance(age, (int, float)) and 0 <= age <= 100:
         player["age"] = int(age)
+    # ESPN's soccer roster schema reports height in inches. Store a single
+    # canonical centimetre value so the UI never mistakes inches for cm.
+    height = raw.get("height")
+    if height is None:
+        height = raw.get("displayHeight")
+    height_cm = None
+    if isinstance(height, (int, float)) and 45 <= float(height) <= 90:
+        height_cm = round(float(height) * 2.54)
+    elif isinstance(height, (int, float)) and 130 <= float(height) <= 230:
+        height_cm = round(float(height))
+    elif isinstance(height, str):
+        match = re.search(r"(\d+)\s*['′]\s*(\d+)?", height)
+        if match:
+            inches = int(match.group(1)) * 12 + int(match.group(2) or 0)
+            if 45 <= inches <= 90:
+                height_cm = round(inches * 2.54)
+        else:
+            numeric = re.search(r"\d+(?:\.\d+)?", height)
+            if numeric:
+                amount = float(numeric.group())
+                if 45 <= amount <= 90: height_cm = round(amount * 2.54)
+                elif 130 <= amount <= 230: height_cm = round(amount)
+    if height_cm and 130 <= height_cm <= 230:
+        player["height"] = height_cm
+
+    foot = raw.get("preferredFoot") or raw.get("preferred_foot") or raw.get("foot")
+    if isinstance(foot, dict):
+        foot = foot.get("displayName") or foot.get("name") or foot.get("description")
+    if isinstance(foot, str) and foot.strip():
+        player["preferredFoot"] = foot.strip()
+
+    birthplace = raw.get("birthPlace") or raw.get("birthplace")
+    if isinstance(birthplace, dict):
+        parts = [birthplace.get("city"), birthplace.get("state"), birthplace.get("country")]
+        place = ", ".join(str(x).strip() for x in parts if x)
+        if place: player["placeOfBirth"] = place
+
     if raw.get("id"):
         player["providerId"] = str(raw["id"])
+    if player.get("dateOfBirth"):
+        player["birthDate"] = player["dateOfBirth"]
+    player["profileSource"] = "ESPN public soccer API"
     return player
 
 
