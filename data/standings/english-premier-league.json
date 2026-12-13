@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر انگلیس",
   "competition_slug": "english-premier-league",
   "competition_logo": "https://img.thesports.com/football/competition/ec6a685bcbc7413d9165918787e889fd.png",
-  "updated": "2026-12-13T17:58:20.341427+00:00",
+  "updated": "2026-12-13T21:42:19.623565+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=english-premier-league",
   "teams": [
@@ -135,6 +135,24 @@
     },
     {
       "pos": 8,
+      "team": "Aston Villa",
+      "team_logo": "https://img.thesports.com/football/team/42703a6d65494454a252c12de6606767.png",
+      "team_slug": "aston-villa",
+      "team_url": "/football/team/aston-villa/",
+      "p": 15,
+      "w": 5,
+      "d": 7,
+      "l": 3,
+      "gf": 27,
+      "ga": 23,
+      "gd": 4,
+      "pts": 22,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "DDWDW"
+    },
+    {
+      "pos": 9,
       "team": "Newcastle United",
       "team_logo": "https://img.thesports.com/football/team/7d4b8f9a64624fa5bc64080b6f137780.png",
       "team_slug": "newcastle-united",
@@ -152,7 +170,7 @@
       "form": "DWWLW"
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "Bournemouth AFC",
       "team_logo": "https://img.thesports.com/football/team/932f872b378d4c9280f2f898b8c42905.png",
       "team_slug": "bournemouth-afc",
@@ -170,7 +188,7 @@
       "form": "WWDLL"
     },
     {
-      "pos": 10,
+      "pos": 11,
       "team": "Hull City",
       "team_logo": "https://img.thesports.com/football/team/3ea224dc0d114b898a52b6bf2c525d29.png",
       "team_slug": "hull-city",
@@ -188,7 +206,7 @@
       "form": "LWWDW"
     },
     {
-      "pos": 11,
+      "pos": 12,
       "team": "Tottenham Hotspur",
       "team_logo": "https://img.thesports.com/football/team/25f7ecf7a7274adfad2f458d1cca63d2.png",
       "team_slug": "tottenham-hotspur",
@@ -204,24 +222,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "LWWDD"
-    },
-    {
-      "pos": 12,
-      "team": "Aston Villa",
-      "team_logo": "https://img.thesports.com/football/team/42703a6d65494454a252c12de6606767.png",
-      "team_slug": "aston-villa",
-      "team_url": "/football/team/aston-villa/",
-      "p": 14,
-      "w": 4,
-      "d": 7,
-      "l": 3,
-      "gf": 21,
-      "ga": 23,
-      "gd": -2,
-      "pts": 19,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "DDDWD"
     },
     {
       "pos": 13,
@@ -265,17 +265,17 @@
       "team_logo": "https://img.thesports.com/football/team/53e7ec5b7e144f6b8c52a49599dc37ef.png",
       "team_slug": "coventry-city",
       "team_url": "/football/team/coventry-city/",
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 0,
-      "l": 9,
+      "l": 10,
       "gf": 16,
-      "ga": 27,
-      "gd": -11,
+      "ga": 33,
+      "gd": -17,
       "pts": 15,
       "promo_color": "",
       "promo_name": "",
-      "form": "LWLWL"
+      "form": "WLWLL"
     },
     {
       "pos": 16,
@@ -337,17 +337,17 @@
       "team_logo": "https://img.thesports.com/football/team/85f3bc66effc4225b0efb602bb5e85e3.png",
       "team_slug": "manchester-united",
       "team_url": "/football/team/manchester-united/",
-      "p": 14,
+      "p": 15,
       "w": 2,
       "d": 5,
-      "l": 7,
-      "gf": 18,
-      "ga": 30,
-      "gd": -12,
+      "l": 8,
+      "gf": 19,
+      "ga": 32,
+      "gd": -13,
       "pts": 11,
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
-      "form": "DLLLW"
+      "form": "LLLWL"
     },
     {
       "pos": 20,
@@ -355,17 +355,17 @@
       "team_logo": "https://img.thesports.com/football/team/6c4a14d88b0c4ffc950b06ac67257e97.png",
       "team_slug": "crystal-palace",
       "team_url": "/football/team/crystal-palace/",
-      "p": 14,
-      "w": 2,
+      "p": 15,
+      "w": 3,
       "d": 2,
       "l": 10,
-      "gf": 18,
-      "ga": 35,
-      "gd": -17,
-      "pts": 8,
+      "gf": 20,
+      "ga": 36,
+      "gd": -16,
+      "pts": 11,
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
-      "form": "LLLLD"
+      "form": "LLLDW"
     }
   ]
 }

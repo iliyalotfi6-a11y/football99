@@ -3,7 +3,7 @@
   "competition_fa": "سری آ ایتالیا",
   "competition_slug": "italian-serie-a",
   "competition_logo": "https://img.thesports.com/football/competition/9fb71d5c81624eed8c9a3cfa301fc19a.png",
-  "updated": "2026-12-13T17:58:21.008349+00:00",
+  "updated": "2026-12-13T21:42:19.939646+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=italian-serie-a",
   "teams": [
@@ -77,7 +77,7 @@
       "pts": 33,
       "promo_color": "#fa8072",
       "promo_name": "Champions League league stage",
-      "form": "WWWWW"
+      "form": "WWWWD"
     },
     {
       "pos": 5,
@@ -167,7 +167,7 @@
       "pts": 19,
       "promo_color": "",
       "promo_name": "",
-      "form": "LDWDL"
+      "form": "DWDLD"
     },
     {
       "pos": 10,
@@ -283,17 +283,17 @@
       "team_logo": "https://img.thesports.com/football/team/523aa15f3fef481788e7f52de04a458d.png",
       "team_slug": "fiorentina",
       "team_url": "/football/team/fiorentina/",
-      "p": 14,
+      "p": 15,
       "w": 3,
       "d": 3,
-      "l": 8,
+      "l": 9,
       "gf": 20,
-      "ga": 30,
-      "gd": -10,
+      "ga": 31,
+      "gd": -11,
       "pts": 12,
       "promo_color": "",
       "promo_name": "",
-      "form": "WDLLW"
+      "form": "DLLWL"
     },
     {
       "pos": 17,
@@ -315,6 +315,24 @@
     },
     {
       "pos": 18,
+      "team": "Parma",
+      "team_logo": "https://img.thesports.com/football/team/4bcaf303d62c48df9e94380c0d8981a2.png",
+      "team_slug": "parma",
+      "team_url": "/football/team/parma/",
+      "p": 15,
+      "w": 3,
+      "d": 2,
+      "l": 10,
+      "gf": 11,
+      "ga": 26,
+      "gd": -15,
+      "pts": 11,
+      "promo_color": "#B1A7A7",
+      "promo_name": "Relegation",
+      "form": "LLLLW"
+    },
+    {
+      "pos": 19,
       "team": "Venezia",
       "team_logo": "https://img.thesports.com/football/team/217846278dae47c8955cf5eaa230e6e8.png",
       "team_slug": "venezia",
@@ -332,7 +350,7 @@
       "form": "WLDWD"
     },
     {
-      "pos": 19,
+      "pos": 20,
       "team": "Udinese",
       "team_logo": "https://img.thesports.com/football/team/facf1e6e177848b3ac6a9405f2493c33.png",
       "team_slug": "udinese",
@@ -348,24 +366,6 @@
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
       "form": "LDWLL"
-    },
-    {
-      "pos": 20,
-      "team": "Parma",
-      "team_logo": "https://img.thesports.com/football/team/4bcaf303d62c48df9e94380c0d8981a2.png",
-      "team_slug": "parma",
-      "team_url": "/football/team/parma/",
-      "p": 14,
-      "w": 2,
-      "d": 2,
-      "l": 10,
-      "gf": 10,
-      "ga": 26,
-      "gd": -16,
-      "pts": 8,
-      "promo_color": "#B1A7A7",
-      "promo_name": "Relegation",
-      "form": "WLLLL"
     }
   ]
 }
