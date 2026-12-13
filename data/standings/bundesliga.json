@@ -3,7 +3,7 @@
   "competition_fa": "بوندسلیگا آلمان",
   "competition_slug": "bundesliga",
   "competition_logo": "https://img.thesports.com/football/competition/94e565f0182c459ab1d76bc2c67ba277.png",
-  "updated": "2026-12-13T15:33:39.803968+00:00",
+  "updated": "2026-12-13T17:58:20.717966+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=bundesliga",
   "teams": [
@@ -27,6 +27,24 @@
     },
     {
       "pos": 2,
+      "team": "SC Freiburg",
+      "team_logo": "https://img.thesports.com/football/team/ada3b68a2041492b93106bce7e5ee986.png",
+      "team_slug": "sc-freiburg",
+      "team_url": "/football/team/sc-freiburg/",
+      "p": 13,
+      "w": 8,
+      "d": 3,
+      "l": 2,
+      "gf": 28,
+      "ga": 14,
+      "gd": 14,
+      "pts": 27,
+      "promo_color": "#fa8072",
+      "promo_name": "Champions League league stage",
+      "form": "WWDDW"
+    },
+    {
+      "pos": 3,
       "team": "FC Bayern Munich",
       "team_logo": "https://img.thesports.com/football/team/d7d1832604de46559909b010b33e60ab.png",
       "team_slug": "fc-bayern-munich",
@@ -44,7 +62,7 @@
       "form": "DWDDW"
     },
     {
-      "pos": 3,
+      "pos": 4,
       "team": "Bayer 04 Leverkusen",
       "team_logo": "https://img.thesports.com/football/team/dde60194018144009e079fc9c0af9090.png",
       "team_slug": "bayer-04-leverkusen",
@@ -60,24 +78,6 @@
       "promo_color": "#fa8072",
       "promo_name": "Champions League league stage",
       "form": "LWWWW"
-    },
-    {
-      "pos": 4,
-      "team": "SC Freiburg",
-      "team_logo": "https://img.thesports.com/football/team/ada3b68a2041492b93106bce7e5ee986.png",
-      "team_slug": "sc-freiburg",
-      "team_url": "/football/team/sc-freiburg/",
-      "p": 12,
-      "w": 7,
-      "d": 3,
-      "l": 2,
-      "gf": 24,
-      "ga": 13,
-      "gd": 11,
-      "pts": 24,
-      "promo_color": "#fa8072",
-      "promo_name": "Champions League league stage",
-      "form": "WWWDD"
     },
     {
       "pos": 5,
@@ -211,17 +211,17 @@
       "team_logo": "https://img.thesports.com/football/team/7f12d434d84d4f0f9fc87c1894baa89e.png",
       "team_slug": "1-fsv-mainz-05",
       "team_url": "/football/team/1-fsv-mainz-05/",
-      "p": 12,
+      "p": 13,
       "w": 5,
       "d": 1,
-      "l": 6,
-      "gf": 24,
-      "ga": 24,
-      "gd": 0,
+      "l": 7,
+      "gf": 25,
+      "ga": 28,
+      "gd": -3,
       "pts": 16,
       "promo_color": "",
       "promo_name": "",
-      "form": "LLLWW"
+      "form": "LLWWL"
     },
     {
       "pos": 13,

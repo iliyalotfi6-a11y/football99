@@ -3,7 +3,7 @@
   "competition_fa": "لیگ یک فرانسه",
   "competition_slug": "french-ligue-1",
   "competition_logo": "https://img.thesports.com/football/competition/cf612a87b09f469ebb367da53e07a45f.png",
-  "updated": "2026-12-13T15:33:40.055182+00:00",
+  "updated": "2026-12-13T17:58:21.195483+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=french-ligue-1",
   "teams": [
@@ -103,20 +103,38 @@
       "team_logo": "https://img.thesports.com/football/team/88276c7b79264337a84f3996acb57233.png",
       "team_slug": "losc-lille",
       "team_url": "/football/team/losc-lille/",
-      "p": 13,
+      "p": 14,
       "w": 6,
       "d": 4,
-      "l": 3,
+      "l": 4,
       "gf": 16,
-      "ga": 11,
-      "gd": 5,
+      "ga": 13,
+      "gd": 3,
       "pts": 22,
       "promo_color": "#65D82F",
       "promo_name": "UEFA ECL play-offs",
-      "form": "WWLLD"
+      "form": "WLLDL"
     },
     {
       "pos": 7,
+      "team": "Lorient",
+      "team_logo": "https://img.thesports.com/football/team/49f9b4c22a774fb7a506f50996b6942e.png",
+      "team_slug": "lorient",
+      "team_url": "/football/team/lorient/",
+      "p": 14,
+      "w": 6,
+      "d": 4,
+      "l": 4,
+      "gf": 14,
+      "ga": 11,
+      "gd": 3,
+      "pts": 22,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "WDLWW"
+    },
+    {
+      "pos": 8,
       "team": "Stade Brestois 29",
       "team_logo": "https://img.thesports.com/football/team/e40b3120486c4355aac5561e8f9c0a1e.png",
       "team_slug": "stade-brestois-29",
@@ -134,7 +152,7 @@
       "form": "WWWLL"
     },
     {
-      "pos": 8,
+      "pos": 9,
       "team": "RC Lens",
       "team_logo": "https://img.thesports.com/football/team/3a5b0e69dab94560a31b0d2ff025eab9.png",
       "team_slug": "rc-lens",
@@ -152,7 +170,7 @@
       "form": "LDWLW"
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "OGC Nice",
       "team_logo": "https://img.thesports.com/football/team/a18b42e31dcc4a75b28663a3ea5998f5.png",
       "team_slug": "ogc-nice",
@@ -170,7 +188,7 @@
       "form": "WLWLL"
     },
     {
-      "pos": 10,
+      "pos": 11,
       "team": "Stade Rennais FC",
       "team_logo": "https://img.thesports.com/football/team/d845beab75524154b179cfb4f70da4e5.png",
       "team_slug": "stade-rennais-fc",
@@ -186,24 +204,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "LLDLW"
-    },
-    {
-      "pos": 11,
-      "team": "Lorient",
-      "team_logo": "https://img.thesports.com/football/team/49f9b4c22a774fb7a506f50996b6942e.png",
-      "team_slug": "lorient",
-      "team_url": "/football/team/lorient/",
-      "p": 13,
-      "w": 5,
-      "d": 4,
-      "l": 4,
-      "gf": 12,
-      "ga": 11,
-      "gd": 1,
-      "pts": 19,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "LWDLW"
     },
     {
       "pos": 12,
