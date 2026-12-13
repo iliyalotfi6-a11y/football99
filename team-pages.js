@@ -8,7 +8,12 @@
 
   const DATA_URL = new URL("./data/teams.json", document.baseURI).toString();
   const TEAM_BUTTON_SELECTOR = "[data-team-profile], .f99-team-open, .f99-team-button";
-  const LEAGUE_ORDER = ["iran-pro-league", "english-premier-league", "spanish-la-liga", "bundesliga", "italian-serie-a", "french-ligue-1", "uefa-champions-league"];
+  const LEAGUE_ORDER = [
+    "iran-pro-league", "english-premier-league", "spanish-la-liga",
+    "bundesliga", "italian-serie-a", "french-ligue-1",
+    "uefa-champions-league", "afc-champions-league-elite",
+    "united-states-major-league-soccer", "saudi-professional-league"
+  ];
   const LEAGUE_LABELS = Object.freeze({
     "iran-pro-league": "لیگ برتر ایران",
     "english-premier-league": "لیگ برتر انگلیس",
@@ -16,7 +21,10 @@
     "bundesliga": "بوندس‌لیگا",
     "italian-serie-a": "سری آ ایتالیا",
     "french-ligue-1": "لیگ ۱ فرانسه",
-    "uefa-champions-league": "لیگ قهرمانان اروپا"
+    "uefa-champions-league": "لیگ قهرمانان اروپا",
+    "afc-champions-league-elite": "لیگ نخبگان آسیا",
+    "united-states-major-league-soccer": "لیگ MLS آمریکا",
+    "saudi-professional-league": "لیگ حرفه‌ای عربستان"
   });
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -224,10 +232,11 @@
 
     const players = Array.isArray(team.players) ? team.players : [];
     const playersHtml = players.length
-      ? players.map((player, playerIndex) => {
+      ? players.map(player => {
           const playerName = player.name || player.fullName || player.displayName || "بازیکن";
           const position = player.position || player.positionName || "پست ثبت نشده";
           const number = player.number ?? player.jerseyNumber ?? "";
+          const playerIndex = players.indexOf(player);
           return `<article class="f99-player-row"><button type="button" class="f99-player-open" data-player-index="${playerIndex}">${number !== "" ? `${esc(number)} · ` : ""}${esc(playerName)}</button><div class="f99-team-muted">${esc(position)}</div></article>`;
         }).join("")
       : emptyMessage("فهرست بازیکنان این تیم در پایگاه داده ثبت نشده است.");
@@ -407,54 +416,39 @@
     });
   }
 
-  // Capture clicks before page-level handlers can stop propagation.
-  // Player buttons are checked first so they can never be mistaken for team controls.
   document.addEventListener("click", event => {
-    const closest = event.target && typeof event.target.closest === "function"
-      ? selector => event.target.closest(selector) : () => null;
-
-    const playerButton = closest(".f99-player-open");
-    if (playerButton) {
+    const target = event.target && typeof event.target.closest === "function"
+      ? event.target.closest(TEAM_BUTTON_SELECTOR) : null;
+    if (target) {
       event.preventDefault();
-      event.stopPropagation();
-      const section = $("#f99-team-profile");
-      const content = $("#f99-team-content", section);
-      const rawIndex = playerButton.getAttribute("data-player-index");
-      const index = rawIndex === null ? NaN : Number(rawIndex);
-      const players = Array.isArray(activeTeam?.players) ? activeTeam.players : [];
-      const player = Number.isInteger(index) && index >= 0 ? players[index] : null;
-      if (player && content) {
-        content.innerHTML = renderPlayer(player, activeTeam);
-      } else if (content) {
-        content.innerHTML = '<p class="f99-team-error">اطلاعات این بازیکن در بانک محلی پیدا نشد. لطفاً دوباره وارد پروفایل تیم شو.</p>';
-      }
+      openTeam(target);
       return;
     }
-
-    const playerBack = closest(".f99-player-back");
-    if (playerBack) {
+    const playerButton = event.target && typeof event.target.closest === "function"
+      ? event.target.closest(".f99-player-open") : null;
+    if (playerButton) {
       event.preventDefault();
-      event.stopPropagation();
-      const content = $("#f99-team-content", $("#f99-team-profile"));
+      const section = $("#f99-team-profile");
+      const content = $("#f99-team-content", section);
+      const index = Number(playerButton.dataset.playerIndex);
+      const player = activeTeam?.players?.[index];
+      if (player && activeTeam && content) content.innerHTML = renderPlayer(player, activeTeam);
+      return;
+    }
+    if (event.target?.closest?.(".f99-player-back")) {
+      const section = $("#f99-team-profile");
+      const content = $("#f99-team-content", section);
       if (activeTeam && content) content.innerHTML = renderTeam(activeTeam);
       return;
     }
-
-    const teamButton = closest(TEAM_BUTTON_SELECTOR);
-    if (teamButton) {
-      event.preventDefault();
-      event.stopPropagation();
-      openTeam(teamButton);
-      return;
-    }
-
-    const navButton = closest("#mainNav button[data-page]");
+    const navButton = event.target && typeof event.target.closest === "function"
+      ? event.target.closest("#mainNav button[data-page]") : null;
     if (navButton) {
       const profile = $("#f99-team-profile");
       profile?.classList.remove("active");
       profile?.classList.add("hidden");
     }
-  }, true);
+  });
 
   function init() {
     addStyles();
