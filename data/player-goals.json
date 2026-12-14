@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provider": "API-Football",
-  "generated_at": "2026-12-14T06:12:00.343076+00:00",
+  "generated_at": "2026-12-14T06:27:33.178885+00:00",
   "last_refresh": "2026-12-14",
   "players": [
     {
@@ -14,8 +14,8 @@
       ],
       "nationality": "Argentina",
       "player_id": 154,
-      "status": "updating",
-      "total_goals": 0,
+      "status": "partial",
+      "total_goals": 82,
       "seasons_expected": [
         2004,
         2005,
@@ -41,41 +41,42 @@
         2025,
         2026
       ],
-      "seasons_covered": [],
-      "pending_seasons": [
-        2026,
-        2025,
-        2024,
-        2023,
+      "seasons_covered": [
         2022,
-        2021,
-        2020,
-        2019,
-        2018,
-        2017,
-        2016,
-        2015,
-        2014,
-        2013,
-        2012,
-        2011,
-        2010,
-        2009,
-        2008,
-        2007,
-        2006,
-        2005,
-        2004
+        2023,
+        2024
       ],
+      "pending_seasons": [],
       "unavailable_seasons": [],
-      "season_stats": {},
+      "season_stats": {
+        "2024": {
+          "goals": 26,
+          "competition_rows": 6,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:24:33.384388+00:00"
+        },
+        "2023": {
+          "goals": 10,
+          "competition_rows": 4,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:24:39.562071+00:00"
+        },
+        "2022": {
+          "goals": 46,
+          "competition_rows": 8,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:24:45.767418+00:00"
+        }
+      },
       "teams_checked_at": "2026-12-14T05:23:21.755712+00:00",
       "coverage": {
-        "covered": 0,
+        "covered": 3,
         "listed": 23,
-        "pending": 23,
+        "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -87,72 +88,52 @@
         "رونالدو"
       ],
       "nationality": "Portugal",
-      "status": "needs_manual_identity_check",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
+      "status": "partial",
+      "total_goals": 189,
+      "seasons_expected": [
+        2022,
+        2023,
+        2024
+      ],
+      "seasons_covered": [
+        2022,
+        2023,
+        2024
+      ],
       "pending_seasons": [],
       "unavailable_seasons": [],
-      "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 874,
-          "name": "Cristiano Ronaldo",
-          "nationality": "Portugal"
+      "season_stats": {
+        "2024": {
+          "goals": 60,
+          "competition_rows": 9,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:24:52.218272+00:00"
         },
-        {
-          "id": 41675,
-          "name": "Tiago Ronaldo",
-          "nationality": "Portugal"
+        "2023": {
+          "goals": 74,
+          "competition_rows": 8,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:24:58.162335+00:00"
         },
-        {
-          "id": 41789,
-          "name": "Ronaldo Tavares",
-          "nationality": "Portugal"
-        },
-        {
-          "id": 281138,
-          "name": "Fábio Ronaldo",
-          "nationality": "Portugal"
-        },
-        {
-          "id": 332037,
-          "name": "Ronaldo Upa Mendes",
-          "nationality": "Portugal"
-        },
-        {
-          "id": 348714,
-          "name": "Ronaldo Coelho",
-          "nationality": "Portugal"
-        },
-        {
-          "id": 404129,
-          "name": "Ronaldo Induca",
-          "nationality": "Portugal"
-        },
-        {
-          "id": 436147,
-          "name": "Ronaldo Amaral",
-          "nationality": "Portugal"
-        },
-        {
-          "id": 456710,
-          "name": "Ronaldo Mendes",
-          "nationality": "Portugal"
-        },
-        {
-          "id": 458195,
-          "name": "Ronaldo Mendes",
-          "nationality": "Portugal"
+        "2022": {
+          "goals": 55,
+          "competition_rows": 12,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:25:04.371432+00:00"
         }
-      ],
+      },
       "coverage": {
-        "covered": 0,
-        "listed": 0,
+        "covered": 3,
+        "listed": 3,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
-      }
+        "complete": true,
+        "available_seasons_only": true,
+        "career_complete": false
+      },
+      "player_id": 874,
+      "api_name": "Cristiano Ronaldo",
+      "teams_checked_at": "2026-12-14T06:23:56.158606+00:00"
     },
     {
       "key": "mbappe",
@@ -163,32 +144,52 @@
         "امباپه"
       ],
       "nationality": "France",
-      "status": "needs_manual_identity_check",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
+      "status": "partial",
+      "total_goals": 161,
+      "seasons_expected": [
+        2022,
+        2023,
+        2024
+      ],
+      "seasons_covered": [
+        2022,
+        2023,
+        2024
+      ],
       "pending_seasons": [],
       "unavailable_seasons": [],
-      "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 278,
-          "name": "Kylian Mbappé",
-          "nationality": "France"
+      "season_stats": {
+        "2024": {
+          "goals": 52,
+          "competition_rows": 10,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:25:10.562902+00:00"
         },
-        {
-          "id": 386287,
-          "name": "E. Mbappé",
-          "nationality": "France"
+        "2023": {
+          "goals": 54,
+          "competition_rows": 6,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:25:16.769352+00:00"
+        },
+        "2022": {
+          "goals": 55,
+          "competition_rows": 7,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:25:22.969343+00:00"
         }
-      ],
+      },
       "coverage": {
-        "covered": 0,
-        "listed": 0,
+        "covered": 3,
+        "listed": 3,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
-      }
+        "complete": true,
+        "available_seasons_only": true,
+        "career_complete": false
+      },
+      "player_id": 278,
+      "api_name": "Kylian Mbappé",
+      "teams_checked_at": "2026-12-14T06:24:02.360176+00:00"
     },
     {
       "key": "yamal",
@@ -198,32 +199,52 @@
         "یامال"
       ],
       "nationality": "Spain",
-      "status": "needs_manual_identity_check",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
+      "status": "partial",
+      "total_goals": 31,
+      "seasons_expected": [
+        2022,
+        2023,
+        2024
+      ],
+      "seasons_covered": [
+        2022,
+        2023,
+        2024
+      ],
       "pending_seasons": [],
       "unavailable_seasons": [],
-      "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 386828,
-          "name": "Lamine Yamal",
-          "nationality": "Spain"
+      "season_stats": {
+        "2024": {
+          "goals": 22,
+          "competition_rows": 8,
+          "excluded_youth_rows": 2,
+          "updated_at": "2026-12-14T06:25:29.168929+00:00"
         },
-        {
-          "id": 477663,
-          "name": "Yamal Amar Mohamed",
-          "nationality": "Spain"
+        "2023": {
+          "goals": 9,
+          "competition_rows": 5,
+          "excluded_youth_rows": 2,
+          "updated_at": "2026-12-14T06:25:35.368332+00:00"
+        },
+        "2022": {
+          "goals": 0,
+          "competition_rows": 1,
+          "excluded_youth_rows": 1,
+          "updated_at": "2026-12-14T06:25:41.558633+00:00"
         }
-      ],
+      },
       "coverage": {
-        "covered": 0,
-        "listed": 0,
+        "covered": 3,
+        "listed": 3,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
-      }
+        "complete": true,
+        "available_seasons_only": true,
+        "career_complete": false
+      },
+      "player_id": 386828,
+      "api_name": "Lamine Yamal",
+      "teams_checked_at": "2026-12-14T06:24:08.559659+00:00"
     },
     {
       "key": "raphinha",
@@ -233,46 +254,21 @@
         "Raphael Dias Belloli"
       ],
       "nationality": "Brazil",
-      "status": "needs_manual_identity_check",
+      "status": "not_found",
       "total_goals": 0,
       "seasons_expected": [],
       "seasons_covered": [],
       "pending_seasons": [],
       "unavailable_seasons": [],
       "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 1496,
-          "name": "Raphinha",
-          "nationality": "Brazil"
-        },
-        {
-          "id": 159547,
-          "name": "Raphinha",
-          "nationality": "Brazil"
-        },
-        {
-          "id": 350428,
-          "name": "Raphinha",
-          "nationality": "Brazil"
-        },
-        {
-          "id": 354362,
-          "name": "Raphinha",
-          "nationality": "Brazil"
-        },
-        {
-          "id": 636459,
-          "name": "Raphinha",
-          "nationality": "Brazil"
-        }
-      ],
       "coverage": {
         "covered": 0,
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -283,31 +279,21 @@
         "بلینگام"
       ],
       "nationality": "England",
-      "status": "needs_manual_identity_check",
+      "status": "not_found",
       "total_goals": 0,
       "seasons_expected": [],
       "seasons_covered": [],
       "pending_seasons": [],
       "unavailable_seasons": [],
       "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 129718,
-          "name": "J. Bellingham",
-          "nationality": "England"
-        },
-        {
-          "id": 326757,
-          "name": "J. Bellingham",
-          "nationality": "England"
-        }
-      ],
       "coverage": {
         "covered": 0,
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -319,36 +305,21 @@
         "آسنی"
       ],
       "nationality": "Albania",
-      "status": "needs_manual_identity_check",
+      "status": "not_found",
       "total_goals": 0,
       "seasons_expected": [],
       "seasons_covered": [],
       "pending_seasons": [],
       "unavailable_seasons": [],
       "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 3464,
-          "name": "J. Asani",
-          "nationality": "Albania"
-        },
-        {
-          "id": 260887,
-          "name": "A. Asani",
-          "nationality": "Albania"
-        },
-        {
-          "id": 411371,
-          "name": "E. Asani",
-          "nationality": "Albania"
-        }
-      ],
       "coverage": {
         "covered": 0,
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -359,51 +330,21 @@
         "علیپور"
       ],
       "nationality": "Iran",
-      "status": "needs_manual_identity_check",
+      "status": "not_found",
       "total_goals": 0,
       "seasons_expected": [],
       "seasons_covered": [],
       "pending_seasons": [],
       "unavailable_seasons": [],
       "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 29720,
-          "name": "A. Alipour",
-          "nationality": "Iran"
-        },
-        {
-          "id": 142696,
-          "name": "A. Alipour",
-          "nationality": "Iran"
-        },
-        {
-          "id": 431018,
-          "name": "M. Alipour",
-          "nationality": "Iran"
-        },
-        {
-          "id": 447268,
-          "name": "Mohsen Alipour",
-          "nationality": "Iran"
-        },
-        {
-          "id": 458948,
-          "name": "O. Alipour",
-          "nationality": "Iran"
-        },
-        {
-          "id": 484901,
-          "name": "A. Alipour",
-          "nationality": "Iran"
-        }
-      ],
       "coverage": {
         "covered": 0,
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -414,46 +355,21 @@
         "هالند"
       ],
       "nationality": "Norway",
-      "status": "needs_manual_identity_check",
+      "status": "not_found",
       "total_goals": 0,
       "seasons_expected": [],
       "seasons_covered": [],
       "pending_seasons": [],
       "unavailable_seasons": [],
       "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 1100,
-          "name": "E. Haaland",
-          "nationality": "Norway"
-        },
-        {
-          "id": 315448,
-          "name": "S. Haaland",
-          "nationality": "Norway"
-        },
-        {
-          "id": 319130,
-          "name": "M. Haaland",
-          "nationality": "Norway"
-        },
-        {
-          "id": 405785,
-          "name": "S. Haaland",
-          "nationality": "Norway"
-        },
-        {
-          "id": 500103,
-          "name": "S. Haaland",
-          "nationality": "Norway"
-        }
-      ],
       "coverage": {
         "covered": 0,
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -464,32 +380,52 @@
         "Pedro González López"
       ],
       "nationality": "Spain",
-      "status": "needs_manual_identity_check",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
+      "status": "partial",
+      "total_goals": 20,
+      "seasons_expected": [
+        2022,
+        2023,
+        2024
+      ],
+      "seasons_covered": [
+        2022,
+        2023,
+        2024
+      ],
       "pending_seasons": [],
       "unavailable_seasons": [],
-      "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 133609,
-          "name": "Pedri",
-          "nationality": "Spain"
+      "season_stats": {
+        "2024": {
+          "goals": 10,
+          "competition_rows": 6,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:25:47.769314+00:00"
         },
-        {
-          "id": 144267,
-          "name": "Gonzalo Pedrianes González",
-          "nationality": "Spain"
+        "2023": {
+          "goals": 4,
+          "competition_rows": 5,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:25:53.985311+00:00"
+        },
+        "2022": {
+          "goals": 6,
+          "competition_rows": 7,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:26:00.173833+00:00"
         }
-      ],
+      },
       "coverage": {
-        "covered": 0,
-        "listed": 0,
+        "covered": 3,
+        "listed": 3,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
-      }
+        "complete": true,
+        "available_seasons_only": true,
+        "career_complete": false
+      },
+      "player_id": 133609,
+      "api_name": "Pedri",
+      "teams_checked_at": "2026-12-14T06:24:14.761283+00:00"
     },
     {
       "key": "rodri",
@@ -513,48 +449,13 @@
           "nationality": "Spain"
         },
         {
-          "id": 51,
-          "name": "Cristian Rodríguez",
-          "nationality": "Spain"
-        },
-        {
-          "id": 935,
-          "name": "Rodrigo",
-          "nationality": "Spain"
-        },
-        {
-          "id": 14475,
-          "name": "Julio Rodríguez",
-          "nationality": "Spain"
-        },
-        {
-          "id": 27264,
-          "name": "José Rodríguez",
-          "nationality": "Spain"
-        },
-        {
           "id": 28902,
           "name": "Rodri",
           "nationality": "Spain"
         },
         {
-          "id": 28965,
-          "name": "Sandro Rodríguez",
-          "nationality": "Spain"
-        },
-        {
-          "id": 31152,
-          "name": "Alejandro Rodríguez",
-          "nationality": "Spain"
-        },
-        {
-          "id": 35219,
-          "name": "Fernando Rodríguez",
-          "nationality": "Spain"
-        },
-        {
-          "id": 37019,
-          "name": "José Rodríguez",
+          "id": 46696,
+          "name": "Rodri",
           "nationality": "Spain"
         }
       ],
@@ -563,7 +464,9 @@
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -575,72 +478,52 @@
         "Vinicius Jr"
       ],
       "nationality": "Brazil",
-      "status": "needs_manual_identity_check",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
+      "status": "partial",
+      "total_goals": 72,
+      "seasons_expected": [
+        2022,
+        2023,
+        2024
+      ],
+      "seasons_covered": [
+        2022,
+        2023,
+        2024
+      ],
       "pending_seasons": [],
       "unavailable_seasons": [],
-      "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 104,
-          "name": "Carlos Vinícius",
-          "nationality": "Brazil"
+      "season_stats": {
+        "2024": {
+          "goals": 23,
+          "competition_rows": 7,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:26:06.366768+00:00"
         },
-        {
-          "id": 762,
-          "name": "Vinícius Júnior",
-          "nationality": "Brazil"
+        "2023": {
+          "goals": 24,
+          "competition_rows": 4,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:26:12.572495+00:00"
         },
-        {
-          "id": 9381,
-          "name": "Vinicius García Del'amore",
-          "nationality": "Brazil"
-        },
-        {
-          "id": 9629,
-          "name": "Marcos Vinícius",
-          "nationality": "Brazil"
-        },
-        {
-          "id": 9660,
-          "name": "Vinícius",
-          "nationality": "Brazil"
-        },
-        {
-          "id": 9714,
-          "name": "Vinicius Zanocelo",
-          "nationality": "Brazil"
-        },
-        {
-          "id": 9764,
-          "name": "Vinícius Silvestre",
-          "nationality": "Brazil"
-        },
-        {
-          "id": 9887,
-          "name": "Alessandro Vinícius",
-          "nationality": "Brazil"
-        },
-        {
-          "id": 9949,
-          "name": "Igor Vinicius",
-          "nationality": "Brazil"
-        },
-        {
-          "id": 10107,
-          "name": "Vinicius Popó",
-          "nationality": "Brazil"
+        "2022": {
+          "goals": 25,
+          "competition_rows": 9,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:26:18.773834+00:00"
         }
-      ],
+      },
       "coverage": {
-        "covered": 0,
-        "listed": 0,
+        "covered": 3,
+        "listed": 3,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
-      }
+        "complete": true,
+        "available_seasons_only": true,
+        "career_complete": false
+      },
+      "player_id": 762,
+      "api_name": "Vinícius Júnior",
+      "teams_checked_at": "2026-12-14T06:24:20.965507+00:00"
     },
     {
       "key": "dembele",
@@ -651,71 +534,21 @@
         "دمبله"
       ],
       "nationality": "France",
-      "status": "needs_manual_identity_check",
+      "status": "not_found",
       "total_goals": 0,
       "seasons_expected": [],
       "seasons_covered": [],
       "pending_seasons": [],
       "unavailable_seasons": [],
       "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 153,
-          "name": "O. Dembélé",
-          "nationality": "France"
-        },
-        {
-          "id": 666,
-          "name": "M. Dembélé",
-          "nationality": "France"
-        },
-        {
-          "id": 20932,
-          "name": "M. Dembélé",
-          "nationality": "France"
-        },
-        {
-          "id": 20952,
-          "name": "A. Dembélé",
-          "nationality": "France"
-        },
-        {
-          "id": 21120,
-          "name": "S. Dembélé",
-          "nationality": "France"
-        },
-        {
-          "id": 22635,
-          "name": "I. Dembélé",
-          "nationality": "France"
-        },
-        {
-          "id": 24139,
-          "name": "B. Dembélé",
-          "nationality": "France"
-        },
-        {
-          "id": 37000,
-          "name": "M. Dembélé",
-          "nationality": "France"
-        },
-        {
-          "id": 85080,
-          "name": "Mohamed Dembélé",
-          "nationality": "France"
-        },
-        {
-          "id": 88811,
-          "name": "Bassirou Dembele",
-          "nationality": "France"
-        }
-      ],
       "coverage": {
         "covered": 0,
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -726,8 +559,8 @@
         "اولیسه"
       ],
       "nationality": "France",
-      "status": "updating",
-      "total_goals": 0,
+      "status": "partial",
+      "total_goals": 33,
       "seasons_expected": [
         2018,
         2019,
@@ -739,29 +572,44 @@
         2025,
         2026
       ],
-      "seasons_covered": [],
-      "pending_seasons": [
-        2026,
-        2025,
-        2024,
-        2023,
+      "seasons_covered": [
         2022,
-        2021,
-        2020,
-        2019,
-        2018
+        2023,
+        2024
       ],
+      "pending_seasons": [],
       "unavailable_seasons": [],
-      "season_stats": {},
+      "season_stats": {
+        "2024": {
+          "goals": 21,
+          "competition_rows": 4,
+          "excluded_youth_rows": 1,
+          "updated_at": "2026-12-14T06:26:24.961131+00:00"
+        },
+        "2023": {
+          "goals": 10,
+          "competition_rows": 4,
+          "excluded_youth_rows": 2,
+          "updated_at": "2026-12-14T06:26:31.172937+00:00"
+        },
+        "2022": {
+          "goals": 2,
+          "competition_rows": 4,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:26:37.360085+00:00"
+        }
+      },
       "player_id": 19617,
       "api_name": "M. Olise",
       "teams_checked_at": "2026-12-14T05:23:27.957467+00:00",
       "coverage": {
-        "covered": 0,
+        "covered": 3,
         "listed": 9,
-        "pending": 9,
+        "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -771,71 +619,21 @@
         "Harry Kane"
       ],
       "nationality": "England",
-      "status": "needs_manual_identity_check",
+      "status": "not_found",
       "total_goals": 0,
       "seasons_expected": [],
       "seasons_covered": [],
       "pending_seasons": [],
       "unavailable_seasons": [],
       "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 184,
-          "name": "H. Kane",
-          "nationality": "England"
-        },
-        {
-          "id": 19411,
-          "name": "T. Kane",
-          "nationality": "England"
-        },
-        {
-          "id": 19937,
-          "name": "H. Kane",
-          "nationality": "England"
-        },
-        {
-          "id": 82442,
-          "name": "Kane Richards",
-          "nationality": "England"
-        },
-        {
-          "id": 154181,
-          "name": "J. Kane",
-          "nationality": "England"
-        },
-        {
-          "id": 154430,
-          "name": "T. Kanek",
-          "nationality": "England"
-        },
-        {
-          "id": 155958,
-          "name": "Kane O'Keefe",
-          "nationality": "England"
-        },
-        {
-          "id": 156886,
-          "name": "Kane Farrell",
-          "nationality": "England"
-        },
-        {
-          "id": 171062,
-          "name": "Kane Davies",
-          "nationality": "England"
-        },
-        {
-          "id": 181109,
-          "name": "Kane Hearn",
-          "nationality": "England"
-        }
-      ],
       "coverage": {
         "covered": 0,
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -846,71 +644,21 @@
         "ایساک"
       ],
       "nationality": "Sweden",
-      "status": "needs_manual_identity_check",
+      "status": "not_found",
       "total_goals": 0,
       "seasons_expected": [],
       "seasons_covered": [],
       "pending_seasons": [],
       "unavailable_seasons": [],
       "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 2864,
-          "name": "A. Isak",
-          "nationality": "Sweden"
-        },
-        {
-          "id": 105131,
-          "name": "A. Isaksson",
-          "nationality": "Sweden"
-        },
-        {
-          "id": 160935,
-          "name": "Isak Abrahamsson",
-          "nationality": "Sweden"
-        },
-        {
-          "id": 166908,
-          "name": "Isak Redzic",
-          "nationality": "Sweden"
-        },
-        {
-          "id": 198652,
-          "name": "Naol Iljara Isaksson",
-          "nationality": "Sweden"
-        },
-        {
-          "id": 198956,
-          "name": "P. Zwetsloot-Isaksson",
-          "nationality": "Sweden"
-        },
-        {
-          "id": 239156,
-          "name": "Isak Sedin",
-          "nationality": "Sweden"
-        },
-        {
-          "id": 239504,
-          "name": "Isak Gerth",
-          "nationality": "Sweden"
-        },
-        {
-          "id": 263548,
-          "name": "Isak Sunar-Kreuger",
-          "nationality": "Sweden"
-        },
-        {
-          "id": 282505,
-          "name": "John Filip Isak Lindmark",
-          "nationality": "Sweden"
-        }
-      ],
       "coverage": {
         "covered": 0,
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -922,72 +670,52 @@
         "مارتینز"
       ],
       "nationality": "Argentina",
-      "status": "needs_manual_identity_check",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
+      "status": "partial",
+      "total_goals": 101,
+      "seasons_expected": [
+        2022,
+        2023,
+        2024
+      ],
+      "seasons_covered": [
+        2022,
+        2023,
+        2024
+      ],
       "pending_seasons": [],
       "unavailable_seasons": [],
-      "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 217,
-          "name": "Lautaro Martínez",
-          "nationality": "Argentina"
+      "season_stats": {
+        "2024": {
+          "goals": 30,
+          "competition_rows": 6,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:26:43.569751+00:00"
         },
-        {
-          "id": 2467,
-          "name": "Lisandro Martínez",
-          "nationality": "Argentina"
+        "2023": {
+          "goals": 32,
+          "competition_rows": 5,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:26:49.782120+00:00"
         },
-        {
-          "id": 5231,
-          "name": "D. Martínez",
-          "nationality": "Argentina"
-        },
-        {
-          "id": 5281,
-          "name": "Juan Manuel Martínez",
-          "nationality": "Argentina"
-        },
-        {
-          "id": 5515,
-          "name": "G. Martínez",
-          "nationality": "Argentina"
-        },
-        {
-          "id": 5574,
-          "name": "N. Martínez",
-          "nationality": "Argentina"
-        },
-        {
-          "id": 5598,
-          "name": "Francisco Alfredo Martínez",
-          "nationality": "Argentina"
-        },
-        {
-          "id": 5599,
-          "name": "L. Martínez Montagnoli",
-          "nationality": "Argentina"
-        },
-        {
-          "id": 5738,
-          "name": "J. Martínez",
-          "nationality": "Argentina"
-        },
-        {
-          "id": 5874,
-          "name": "Bruno Martínez Lotto",
-          "nationality": "Argentina"
+        "2022": {
+          "goals": 39,
+          "competition_rows": 9,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:26:55.962277+00:00"
         }
-      ],
+      },
       "coverage": {
-        "covered": 0,
-        "listed": 0,
+        "covered": 3,
+        "listed": 3,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
-      }
+        "complete": true,
+        "available_seasons_only": true,
+        "career_complete": false
+      },
+      "player_id": 217,
+      "api_name": "Lautaro Martínez",
+      "teams_checked_at": "2026-12-14T06:24:27.156319+00:00"
     },
     {
       "key": "odegaard",
@@ -1010,7 +738,9 @@
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -1022,8 +752,8 @@
         "گیوکرش"
       ],
       "nationality": "Sweden",
-      "status": "updating",
-      "total_goals": 0,
+      "status": "partial",
+      "total_goals": 136,
       "seasons_expected": [
         2015,
         2016,
@@ -1038,32 +768,44 @@
         2025,
         2026
       ],
-      "seasons_covered": [],
-      "pending_seasons": [
-        2026,
-        2025,
-        2024,
-        2023,
+      "seasons_covered": [
         2022,
-        2021,
-        2020,
-        2019,
-        2018,
-        2017,
-        2016,
-        2015
+        2023,
+        2024
       ],
+      "pending_seasons": [],
       "unavailable_seasons": [],
-      "season_stats": {},
+      "season_stats": {
+        "2024": {
+          "goals": 68,
+          "competition_rows": 8,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:27:02.168564+00:00"
+        },
+        "2023": {
+          "goals": 45,
+          "competition_rows": 6,
+          "excluded_youth_rows": 1,
+          "updated_at": "2026-12-14T06:27:08.416372+00:00"
+        },
+        "2022": {
+          "goals": 23,
+          "competition_rows": 6,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:27:14.566813+00:00"
+        }
+      },
       "player_id": 18979,
       "api_name": "V. Gyökeres",
       "teams_checked_at": "2026-12-14T05:23:34.159746+00:00",
       "coverage": {
-        "covered": 0,
+        "covered": 3,
         "listed": 12,
-        "pending": 12,
+        "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -1075,8 +817,8 @@
         "ادیمی"
       ],
       "nationality": "Germany",
-      "status": "updating",
-      "total_goals": 0,
+      "status": "partial",
+      "total_goals": 27,
       "seasons_expected": [
         2018,
         2019,
@@ -1088,29 +830,44 @@
         2025,
         2026
       ],
-      "seasons_covered": [],
-      "pending_seasons": [
-        2026,
-        2025,
-        2024,
-        2023,
+      "seasons_covered": [
         2022,
-        2021,
-        2020,
-        2019,
-        2018
+        2023,
+        2024
       ],
+      "pending_seasons": [],
       "unavailable_seasons": [],
-      "season_stats": {},
+      "season_stats": {
+        "2024": {
+          "goals": 12,
+          "competition_rows": 5,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:27:20.768556+00:00"
+        },
+        "2023": {
+          "goals": 6,
+          "competition_rows": 5,
+          "excluded_youth_rows": 1,
+          "updated_at": "2026-12-14T06:27:26.961682+00:00"
+        },
+        "2022": {
+          "goals": 9,
+          "competition_rows": 8,
+          "excluded_youth_rows": 0,
+          "updated_at": "2026-12-14T06:27:33.173886+00:00"
+        }
+      },
       "player_id": 7334,
       "api_name": "K. Adeyemi",
       "teams_checked_at": "2026-12-14T05:23:40.357811+00:00",
       "coverage": {
-        "covered": 0,
+        "covered": 3,
         "listed": 9,
-        "pending": 9,
+        "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -1121,71 +878,21 @@
         "گوردون"
       ],
       "nationality": "England",
-      "status": "needs_manual_identity_check",
+      "status": "not_found",
       "total_goals": 0,
       "seasons_expected": [],
       "seasons_covered": [],
       "pending_seasons": [],
       "unavailable_seasons": [],
       "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 19248,
-          "name": "N. Wood-Gordon",
-          "nationality": "England"
-        },
-        {
-          "id": 20446,
-          "name": "J. Gordon",
-          "nationality": "England"
-        },
-        {
-          "id": 39008,
-          "name": "B. Gordon",
-          "nationality": "England"
-        },
-        {
-          "id": 82060,
-          "name": "K. Gordon",
-          "nationality": "England"
-        },
-        {
-          "id": 82173,
-          "name": "Jaanai Derece Gordon-Hutton",
-          "nationality": "England"
-        },
-        {
-          "id": 82614,
-          "name": "Q. Gordon",
-          "nationality": "England"
-        },
-        {
-          "id": 82733,
-          "name": "R. Gordon",
-          "nationality": "England"
-        },
-        {
-          "id": 118743,
-          "name": "D. Gordon",
-          "nationality": "England"
-        },
-        {
-          "id": 130857,
-          "name": "Ryan Campbell-Gordon",
-          "nationality": "England"
-        },
-        {
-          "id": 138787,
-          "name": "A. Gordon",
-          "nationality": "England"
-        }
-      ],
       "coverage": {
         "covered": 0,
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     },
     {
@@ -1196,72 +903,32 @@
         "دیومانده"
       ],
       "nationality": "Côte d'Ivoire",
-      "status": "needs_manual_identity_check",
+      "status": "not_found",
       "total_goals": 0,
       "seasons_expected": [],
       "seasons_covered": [],
       "pending_seasons": [],
       "unavailable_seasons": [],
       "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 3239,
-          "name": "I. Diomandé",
-          "nationality": "Côte d'Ivoire"
-        },
-        {
-          "id": 4626,
-          "name": "Isla Daoudi Diomande",
-          "nationality": "Côte d'Ivoire"
-        },
-        {
-          "id": 39198,
-          "name": "V. Diomande",
-          "nationality": "Côte d'Ivoire"
-        },
-        {
-          "id": 114065,
-          "name": "S. Diomandé",
-          "nationality": "Côte d'Ivoire"
-        },
-        {
-          "id": 135803,
-          "name": "Ahmed Hervé Diomande",
-          "nationality": "Côte d'Ivoire"
-        },
-        {
-          "id": 140157,
-          "name": "Diomande Mory",
-          "nationality": "Côte d'Ivoire"
-        },
-        {
-          "id": 162466,
-          "name": "S. Diomandé",
-          "nationality": "Côte d'Ivoire"
-        },
-        {
-          "id": 174571,
-          "name": "Gbaouba Alassane Diomandé",
-          "nationality": "Côte d'Ivoire"
-        },
-        {
-          "id": 180664,
-          "name": "T. Diomandé",
-          "nationality": "Côte d'Ivoire"
-        },
-        {
-          "id": 191619,
-          "name": "S. Diomande",
-          "nationality": "Côte d'Ivoire"
-        }
-      ],
       "coverage": {
         "covered": 0,
         "listed": 0,
         "pending": 0,
         "unavailable": 0,
-        "complete": false
+        "complete": false,
+        "available_seasons_only": true,
+        "career_complete": false
       }
     }
-  ]
+  ],
+  "statistics_scope": {
+    "provider": "API-Football",
+    "available_seasons": [
+      2022,
+      2023,
+      2024
+    ],
+    "career_complete": false,
+    "description": "Statistics are limited to seasons available through the configured API plan."
+  }
 }
