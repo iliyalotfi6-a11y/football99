@@ -2,282 +2,375 @@
   "version": 3,
   "season": "2026-2027",
   "season_year": 2026,
-  "updated_at": null,
+  "updated_at": "2026-12-14T14:42:23.575144+00:00",
   "players": [
     {
       "key": "messi",
       "name": "Lionel Messi",
-      "aliases": ["مسی", "لیونل مسی"],
+      "aliases": [
+        "مسی",
+        "لیونل مسی"
+      ],
       "nationality": "Argentina",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "ronaldo",
       "name": "Cristiano Ronaldo",
-      "aliases": ["رونالدو", "کریستیانو رونالدو"],
+      "aliases": [
+        "رونالدو",
+        "کریستیانو رونالدو"
+      ],
       "nationality": "Portugal",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "mbappe",
       "name": "Kylian Mbappe",
-      "aliases": ["امباپه", "کیلیان امباپه"],
+      "aliases": [
+        "امباپه",
+        "کیلیان امباپه"
+      ],
       "nationality": "France",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "yamal",
       "name": "Lamine Yamal",
-      "aliases": ["یامال", "لامین یامال"],
+      "aliases": [
+        "یامال",
+        "لامین یامال"
+      ],
       "nationality": "Spain",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "raphinha",
       "name": "Raphinha",
-      "aliases": ["رافینیا"],
+      "aliases": [
+        "رافینیا"
+      ],
       "nationality": "Brazil",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "bellingham",
       "name": "Jude Bellingham",
-      "aliases": ["بلینگام", "جود بلینگام"],
+      "aliases": [
+        "بلینگام",
+        "جود بلینگام"
+      ],
       "nationality": "England",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "asani",
       "name": "Jasir Asani",
-      "aliases": ["اسانی", "جاسیر آسانی"],
+      "aliases": [
+        "اسانی",
+        "جاسیر آسانی"
+      ],
       "nationality": "Albania",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "alipour",
       "name": "Ali Alipour",
-      "aliases": ["علیپور", "علی علیپور"],
+      "aliases": [
+        "علیپور",
+        "علی علیپور"
+      ],
       "nationality": "Iran",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "haaland",
       "name": "Erling Haaland",
-      "aliases": ["هالند", "ارلینگ هالند"],
+      "aliases": [
+        "هالند",
+        "ارلینگ هالند"
+      ],
       "nationality": "Norway",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "pedri",
       "name": "Pedri",
-      "aliases": ["پدری"],
+      "aliases": [
+        "پدری"
+      ],
       "nationality": "Spain",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "rodri",
       "name": "Rodri",
-      "aliases": ["رودری"],
+      "aliases": [
+        "رودری"
+      ],
       "nationality": "Spain",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "vinicius",
       "name": "Vinicius Junior",
-      "aliases": ["وینیسیوس"],
+      "aliases": [
+        "وینیسیوس"
+      ],
       "nationality": "Brazil",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "dembele",
       "name": "Ousmane Dembele",
-      "aliases": ["عثمان دمبله"],
+      "aliases": [
+        "عثمان دمبله",
+        "دمبله"
+      ],
       "nationality": "France",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "olise",
       "name": "Michael Olise",
-      "aliases": ["مایکل اولیسه"],
+      "aliases": [
+        "مایکل اولیسه",
+        "اولیسه"
+      ],
       "nationality": "France",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "kane",
       "name": "Harry Kane",
-      "aliases": ["هری کین"],
+      "aliases": [
+        "هری کین"
+      ],
       "nationality": "England",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "isak",
       "name": "Alexander Isak",
-      "aliases": ["الکساندر ایساک"],
+      "aliases": [
+        "الکساندر ایساک",
+        "ایساک"
+      ],
       "nationality": "Sweden",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "lautaro",
       "name": "Lautaro Martinez",
-      "aliases": ["لائوتارو", "لائوتارو مارتینز"],
+      "aliases": [
+        "لائوتارو",
+        "لائوتارو مارتینز"
+      ],
       "nationality": "Argentina",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "odegaard",
       "name": "Martin Odegaard",
-      "aliases": ["اودگارد", "مارتین اودگارد"],
+      "aliases": [
+        "اودگارد",
+        "مارتین اودگارد"
+      ],
       "nationality": "Norway",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "gyokeres",
       "name": "Viktor Gyokeres",
-      "aliases": ["گیوکرش", "ویکتور گیوکرش"],
+      "aliases": [
+        "گیوکرش",
+        "ویکتور گیوکرش"
+      ],
       "nationality": "Sweden",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "adeyemi",
       "name": "Karim Adeyemi",
-      "aliases": ["ادیمی", "کریم ادیمی"],
+      "aliases": [
+        "ادیمی",
+        "کریم ادیمی"
+      ],
       "nationality": "Germany",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "gordon",
       "name": "Anthony Gordon",
-      "aliases": ["آنتونی گوردون"],
+      "aliases": [
+        "آنتونی گوردون",
+        "گوردون"
+      ],
       "nationality": "England",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "diomande",
       "name": "Yan Diomande",
-      "aliases": ["یان دیومانده", "دیومانده"],
+      "aliases": [
+        "یان دیومانده",
+        "دیومانده"
+      ],
       "nationality": "Ivory Coast",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "alvarez",
       "name": "Julian Alvarez",
-      "aliases": ["خولیان آلوارز"],
+      "aliases": [
+        "خولیان آلوارز"
+      ],
       "nationality": "Argentina",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "suarez",
       "name": "Luis Suarez",
-      "aliases": ["لوئیس سوارز"],
+      "aliases": [
+        "لوئیس سوارز"
+      ],
       "nationality": "Uruguay",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     },
     {
       "key": "lewandowski",
       "name": "Robert Lewandowski",
-      "aliases": ["روبرت لواندوفسکی", "لواندوفسکی"],
+      "aliases": [
+        "روبرت لواندوفسکی",
+        "لواندوفسکی"
+      ],
       "nationality": "Poland",
       "season": "2026-2027",
       "current_season_goals": null,
       "total_goals": null,
-      "status": "pending",
-      "competitions": []
+      "status": "api_error",
+      "competitions": [],
+      "error": "{'requests': 'You have reached the request limit for the day, Go to https://dashboard.api-football.com to upgrade your plan.'}"
     }
   ]
 }
