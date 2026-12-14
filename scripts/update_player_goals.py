@@ -3,8 +3,8 @@
 
 """
 Football 99
-آمار گل بازیکنان در فصل 2026-2027
-فقط رقابت‌های رسمی بزرگسالان
+Player goals - Season 2026-2027
+Official senior competitions only
 """
 
 import json
@@ -29,7 +29,7 @@ DATA_FILE = Path("data/player-goals.json")
 
 REQUEST_TIMEOUT = 30
 REQUEST_DELAY = 6.3
-MAX_REQUESTS = 70
+MAX_REQUESTS = 50
 
 
 PLAYERS = [
@@ -215,6 +215,10 @@ class ApiError(Exception):
     pass
 
 
+class QuotaError(ApiError):
+    pass
+
+
 class ApiClient:
 
     def __init__(self):
@@ -227,7 +231,7 @@ class ApiClient:
     def get(self, endpoint, params):
 
         if self.count >= MAX_REQUESTS:
-            raise RuntimeError("API request limit reached.")
+            raise ApiError("Maximum request budget reached.")
 
         if self.count:
             time.sleep(REQUEST_DELAY)
@@ -240,12 +244,27 @@ class ApiClient:
             timeout=REQUEST_TIMEOUT
         )
 
+        if response.status_code == 429:
+            raise QuotaError("API rate limit exceeded (HTTP 429).")
+
         response.raise_for_status()
 
         payload = response.json()
 
-        if payload.get("errors"):
-            raise ApiError(str(payload["errors"]))
+        errors = payload.get("errors")
+
+        if errors:
+            error_text = str(errors)
+
+            if any(word in error_text.lower() for word in (
+                "limit",
+                "quota",
+                "request limit",
+                "rate limit"
+            )):
+                raise QuotaError(error_text)
+
+            raise ApiError(error_text)
 
         return payload
 
@@ -271,67 +290,43 @@ def load_existing():
             "players": []
         }
 
-    try:
-        data = json.loads(
-            DATA_FILE.read_text(encoding="utf-8")
-        )
+    data = json.loads(
+        DATA_FILE.read_text(encoding="utf-8")
+    )
 
-        if not isinstance(data, dict):
-            raise ValueError("Invalid JSON structure")
+    if not isinstance(data, dict):
+        raise RuntimeError("Invalid JSON structure.")
 
-        if not isinstance(data.get("players"), list):
-            raise ValueError("Players must be a list")
+    if not isinstance(data.get("players"), list):
+        raise RuntimeError("Invalid players list.")
 
-        return data
-
-    except Exception as exc:
-        raise RuntimeError(
-            f"Cannot read existing data: {exc}"
-        ) from exc
+    return data
 
 
-def find_old_record(player, old_records):
+def find_old_record(player, records):
 
-    possible_names = [
-        player["key"],
-        player["name"],
-        *player["aliases"]
-    ]
-
-    possible_names = {
-        normalize(name)
-        for name in possible_names
-    }
-
-    for record in old_records:
+    for record in records:
 
         if not isinstance(record, dict):
             continue
 
-        record_names = [
-            record.get("key"),
-            record.get("name"),
-            record.get("api_name"),
-            *(record.get("aliases") or [])
-        ]
-
-        for name in record_names:
-
-            if normalize(name) in possible_names:
-                return record
+        if record.get("key") == player["key"]:
+            return record
 
     return {}
 
 
 def get_previous_value(record):
 
-    # فقط آمار همین فصل قابل نگهداری است.
     if record.get("season") != SEASON_LABEL:
+        return None
+
+    if record.get("status") != "ok":
         return None
 
     value = record.get("current_season_goals")
 
-    if isinstance(value, int) and value >= 0:
+    if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
         return value
 
     return None
@@ -340,9 +335,7 @@ def get_previous_value(record):
 def find_exact_player(player, candidates):
 
     expected_name = normalize(player["name"])
-    expected_nationality = normalize(
-        player["nationality"]
-    )
+    expected_nationality = normalize(player["nationality"])
 
     matches = []
 
@@ -350,13 +343,8 @@ def find_exact_player(player, candidates):
 
         info = candidate.get("player") or {}
 
-        candidate_name = normalize(
-            info.get("name")
-        )
-
-        candidate_nationality = normalize(
-            info.get("nationality")
-        )
+        candidate_name = normalize(info.get("name"))
+        candidate_nationality = normalize(info.get("nationality"))
 
         if (
             candidate_name == expected_name
@@ -370,15 +358,35 @@ def find_exact_player(player, candidates):
     return None
 
 
+def get_player_id(player, old_record, client):
+
+    saved_id = old_record.get("api_player_id")
+
+    if isinstance(saved_id, int) and saved_id > 0:
+        return saved_id
+
+    payload = client.get(
+        "players",
+        {"search": player["search"]}
+    )
+
+    candidates = payload.get("response") or []
+
+    match = find_exact_player(player, candidates)
+
+    if not match:
+        return None
+
+    return (match.get("player") or {}).get("id")
+
+
 def is_excluded_competition(stat):
 
     league = stat.get("league") or {}
-    team = stat.get("team") or {}
 
     text = " ".join([
         str(league.get("name") or ""),
-        str(league.get("type") or ""),
-        str(team.get("name") or "")
+        str(league.get("type") or "")
     ]).lower()
 
     excluded_terms = (
@@ -398,10 +406,7 @@ def is_excluded_competition(stat):
         "reserve"
     )
 
-    return any(
-        term in text
-        for term in excluded_terms
-    )
+    return any(term in text for term in excluded_terms)
 
 
 def extract_goals(statistics):
@@ -421,7 +426,11 @@ def extract_goals(statistics):
 
         value = goals.get("total")
 
-        if not isinstance(value, int) or value < 0:
+        if (
+            not isinstance(value, int)
+            or isinstance(value, bool)
+            or value < 0
+        ):
             continue
 
         identity = (
@@ -446,8 +455,14 @@ def extract_goals(statistics):
     return total, competitions
 
 
-def make_record(player, old_record, goals, status, api_id=None,
-                competitions=None, error=None):
+def make_record(
+    player,
+    goals,
+    status,
+    api_id=None,
+    competitions=None,
+    error=None
+):
 
     record = {
         "key": player["key"],
@@ -463,8 +478,6 @@ def make_record(player, old_record, goals, status, api_id=None,
 
     if api_id:
         record["api_player_id"] = api_id
-    elif old_record.get("api_player_id"):
-        record["api_player_id"] = old_record["api_player_id"]
 
     if error:
         record["error"] = str(error)
@@ -472,156 +485,7 @@ def make_record(player, old_record, goals, status, api_id=None,
     return record
 
 
-def main():
-
-    if not API_KEY:
-        print("ERROR: API_FOOTBALL_KEY is missing.")
-        return 2
-
-    DATA_FILE.parent.mkdir(
-        parents=True,
-        exist_ok=True
-    )
-
-    data = load_existing()
-    old_records = data["players"]
-
-    client = ApiClient()
-
-    updated = []
-    failures = []
-
-    for player in PLAYERS:
-
-        old_record = find_old_record(
-            player,
-            old_records
-        )
-
-        previous_goals = get_previous_value(
-            old_record
-        )
-
-        try:
-
-            search_payload = client.get(
-                "players",
-                {"search": player["search"]}
-            )
-
-            candidates = search_payload.get(
-                "response"
-            ) or []
-
-            match = find_exact_player(
-                player,
-                candidates
-            )
-
-            if not match:
-
-                record = make_record(
-                    player,
-                    old_record,
-                    previous_goals,
-                    "needs_manual_identity_check"
-                )
-
-                updated.append(record)
-
-                print(
-                    f"UNMATCHED: {player['name']}"
-                )
-
-                continue
-
-            api_id = (
-                match.get("player") or {}
-            ).get("id")
-
-            if not api_id:
-                raise ApiError(
-                    "Player ID not found"
-                )
-
-            stats_payload = client.get(
-                "players",
-                {
-                    "id": api_id,
-                    "season": CURRENT_SEASON
-                }
-            )
-
-            rows = stats_payload.get(
-                "response"
-            ) or []
-
-            if not rows:
-
-                record = make_record(
-                    player,
-                    old_record,
-                    previous_goals,
-                    "no_current_season_data",
-                    api_id
-                )
-
-                updated.append(record)
-
-                print(
-                    f"NO DATA: {player['name']}"
-                )
-
-                continue
-
-            statistics = (
-                rows[0].get("statistics") or []
-            )
-
-            goals, competitions = extract_goals(
-                statistics
-            )
-
-            record = make_record(
-                player,
-                old_record,
-                goals,
-                "ok",
-                api_id,
-                competitions
-            )
-
-            updated.append(record)
-
-            print(
-                f"OK: {player['name']} - {goals}"
-            )
-
-        except (
-            requests.RequestException,
-            ApiError,
-            RuntimeError,
-            ValueError
-        ) as exc:
-
-            failures.append(
-                f"{player['name']}: {exc}"
-            )
-
-            # در صورت خطا، آمار معتبر قبلی همین فصل حفظ می‌شود.
-            record = make_record(
-                player,
-                old_record,
-                previous_goals,
-                "api_error",
-                error=str(exc)
-            )
-
-            updated.append(record)
-
-            print(
-                f"ERROR: {player['name']}: {exc}"
-            )
+def save_data(data, records):
 
     data["version"] = 3
     data["season"] = SEASON_LABEL
@@ -630,7 +494,12 @@ def main():
         timezone.utc
     ).isoformat()
 
-    data["players"] = updated
+    data["players"] = records
+
+    DATA_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     DATA_FILE.write_text(
         json.dumps(
@@ -641,18 +510,165 @@ def main():
         encoding="utf-8"
     )
 
-    print()
-    print(
-        f"Players processed: {len(updated)}/{len(PLAYERS)}"
-    )
-    print(
-        f"Requests used: {client.count}/{MAX_REQUESTS}"
+
+def main():
+
+    if not API_KEY:
+        print("ERROR: API_FOOTBALL_KEY is missing.")
+        return 2
+
+    try:
+        data = load_existing()
+    except Exception as exc:
+        print(f"ERROR loading data: {exc}")
+        return 2
+
+    old_records = data["players"]
+    old_by_key = {
+        record.get("key"): record
+        for record in old_records
+        if isinstance(record, dict)
+    }
+
+    client = ApiClient()
+
+    updated = {}
+    failures = []
+    quota_exhausted = False
+
+    for player in PLAYERS:
+
+        old_record = old_by_key.get(player["key"], {})
+        previous_goals = get_previous_value(old_record)
+
+        saved_id = old_record.get("api_player_id")
+
+        try:
+
+            api_id = get_player_id(
+                player,
+                old_record,
+                client
+            )
+
+            if not api_id:
+                raise ApiError("Player identity could not be verified.")
+
+            stats_payload = client.get(
+                "players",
+                {
+                    "id": api_id,
+                    "season": CURRENT_SEASON
+                }
+            )
+
+            rows = stats_payload.get("response") or []
+
+            if not rows:
+                record = make_record(
+                    player,
+                    previous_goals,
+                    "no_current_season_data",
+                    api_id
+                )
+            else:
+                statistics = rows[0].get("statistics") or []
+
+                goals, competitions = extract_goals(statistics)
+
+                record = make_record(
+                    player,
+                    goals,
+                    "ok",
+                    api_id,
+                    competitions
+                )
+
+            updated[player["key"]] = record
+
+            print(
+                f"OK: {player['name']} | "
+                f"{record['current_season_goals']}"
+            )
+
+        except QuotaError as exc:
+
+            failures.append(f"{player['name']}: {exc}")
+            quota_exhausted = True
+
+            print(f"QUOTA EXHAUSTED: {exc}")
+
+            # داده قبلی را حفظ می‌کنیم.
+            updated[player["key"]] = old_record or make_record(
+                player,
+                None,
+                "api_error",
+                error=str(exc)
+            )
+
+            break
+
+        except (
+            requests.RequestException,
+            ApiError,
+            ValueError,
+            KeyError
+        ) as exc:
+
+            failures.append(f"{player['name']}: {exc}")
+
+            # فقط آمار معتبر قبلی همین فصل حفظ می‌شود.
+            record = make_record(
+                player,
+                previous_goals,
+                "api_error",
+                saved_id,
+                error=str(exc)
+            )
+
+            updated[player["key"]] = record
+
+            print(f"ERROR: {player['name']}: {exc}")
+
+    # بازیکنانی که به علت تمام شدن سهمیه پردازش نشدند،
+    # با داده قبلی خود حفظ می‌شوند.
+    for player in PLAYERS:
+
+        key = player["key"]
+
+        if key in updated:
+            continue
+
+        old_record = old_by_key.get(key)
+
+        if old_record:
+            updated[key] = old_record
+        else:
+            updated[key] = make_record(
+                player,
+                None,
+                "not_processed"
+            )
+
+    final_records = [
+        updated[player["key"]]
+        for player in PLAYERS
+    ]
+
+    save_data(data, final_records)
+
+    successful = sum(
+        1 for record in final_records
+        if record.get("status") == "ok"
     )
 
-    if failures:
-        print(
-            f"API errors: {len(failures)}"
-        )
+    print()
+    print(f"Players processed: {len(final_records)}")
+    print(f"Successful records: {successful}")
+    print(f"Requests used: {client.count}/{MAX_REQUESTS}")
+    print(f"Errors: {len(failures)}")
+
+    if quota_exhausted or failures:
         return 1
 
     return 0
