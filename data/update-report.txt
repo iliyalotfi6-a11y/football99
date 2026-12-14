@@ -9,7 +9,7 @@ OK: لیگ نخبگان آسیا - 32 تیم
 OK: لیگ MLS آمریکا - 30 تیم
 OK: لیگ حرفه‌ای عربستان - 18 تیم
 NEWS ERROR: ورزش سه - <urlopen error [Errno -2] Name or service not known>
-NEWS ERROR: فوتبالی - نشانی RSS/Atom در صفحه پیدا نشد
+NEWS ERROR: فوتبالی - HTTP Error 503: Service Unavailable
 NEWS ERROR: طرفداری - نشانی RSS/Atom در صفحه پیدا نشد
 NEWS ERROR: فوتبال ۱۱ - نشانی RSS/Atom در صفحه پیدا نشد
 NEWS ERROR: سرپوش - XML or text declaration not at start of entity: line 6, column 0
@@ -119,36 +119,36 @@ WIKIDATA V2 SEARCH: 2940/3062 new names
 WIKIDATA V2 SEARCH: 3000/3062 new names
 WIKIDATA V2 SEARCH: 3060/3062 new names
 WIKIDATA V2 SEARCH: 3062/3062 new names
-WIKIDATA V2 FACTS: 100/2831 entities
-WIKIDATA V2 FACTS: 200/2831 entities
-WIKIDATA V2 FACTS: 300/2831 entities
-WIKIDATA V2 FACTS: 400/2831 entities
-WIKIDATA V2 FACTS: 500/2831 entities
-WIKIDATA V2 FACTS: 600/2831 entities
-WIKIDATA V2 FACTS: 700/2831 entities
-WIKIDATA V2 FACTS: 800/2831 entities
-WIKIDATA V2 FACTS: 900/2831 entities
-WIKIDATA V2 FACTS: 1000/2831 entities
-WIKIDATA V2 FACTS: 1100/2831 entities
-WIKIDATA V2 FACTS: 1200/2831 entities
-WIKIDATA V2 FACTS: 1300/2831 entities
-WIKIDATA V2 FACTS: 1400/2831 entities
-WIKIDATA V2 FACTS: 1500/2831 entities
-WIKIDATA V2 FACTS: 1600/2831 entities
-WIKIDATA V2 FACTS: 1700/2831 entities
-WIKIDATA V2 FACTS: 1800/2831 entities
-WIKIDATA V2 FACTS: 1900/2831 entities
-WIKIDATA V2 FACTS: 2000/2831 entities
-WIKIDATA V2 FACTS: 2100/2831 entities
-WIKIDATA V2 FACTS: 2200/2831 entities
-WIKIDATA V2 FACTS: 2300/2831 entities
-WIKIDATA V2 FACTS: 2400/2831 entities
-WIKIDATA V2 FACTS: 2500/2831 entities
-WIKIDATA V2 FACTS: 2600/2831 entities
-WIKIDATA V2 FACTS: 2700/2831 entities
-WIKIDATA V2 FACTS: 2800/2831 entities
-WIKIDATA V2 FACTS: 2831/2831 entities
+WIKIDATA V2 FACTS: 100/2830 entities
+WIKIDATA V2 FACTS: 200/2830 entities
+WIKIDATA V2 FACTS: 300/2830 entities
+WIKIDATA V2 FACTS: 400/2830 entities
+WIKIDATA V2 FACTS: 500/2830 entities
+WIKIDATA V2 FACTS: 600/2830 entities
+WIKIDATA V2 FACTS: 700/2830 entities
+WIKIDATA V2 FACTS: 800/2830 entities
+WIKIDATA V2 FACTS: 900/2830 entities
+WIKIDATA V2 FACTS: 1000/2830 entities
+WIKIDATA V2 FACTS: 1100/2830 entities
+WIKIDATA V2 FACTS: 1200/2830 entities
+WIKIDATA V2 FACTS: 1300/2830 entities
+WIKIDATA V2 FACTS: 1400/2830 entities
+WIKIDATA V2 FACTS: 1500/2830 entities
+WIKIDATA V2 FACTS: 1600/2830 entities
+WIKIDATA V2 FACTS: 1700/2830 entities
+WIKIDATA V2 FACTS: 1800/2830 entities
+WIKIDATA V2 FACTS: 1900/2830 entities
+WIKIDATA V2 FACTS: 2000/2830 entities
+WIKIDATA V2 FACTS: 2100/2830 entities
+WIKIDATA V2 FACTS: 2200/2830 entities
+WIKIDATA V2 FACTS: 2300/2830 entities
+WIKIDATA V2 FACTS: 2400/2830 entities
+WIKIDATA V2 FACTS: 2500/2830 entities
+WIKIDATA V2 FACTS: 2600/2830 entities
+WIKIDATA V2 FACTS: 2700/2830 entities
+WIKIDATA V2 FACTS: 2800/2830 entities
+WIKIDATA V2 FACTS: 2830/2830 entities
 WIKIDATA V2 FACTS: 100/130 entities
 WIKIDATA V2 FACTS: 130/130 entities
-PLAYER PROFILE FIELD COVERAGE: {"jerseyNumber": {"filled": 1515, "total": 5620, "percent": 27.0}, "nationality": {"filled": 3311, "total": 5620, "percent": 58.9}, "birthDate": {"filled": 3735, "total": 5620, "percent": 66.5}, "age": {"filled": 3731, "total": 5620, "percent": 66.4}, "height": {"filled": 3019, "total": 5620, "percent": 53.7}, "preferredFoot": {"filled": 49, "total": 5620, "percent": 0.9}, "status": {"filled": 0, "total": 5620, "percent": 0.0}}
-{"checkedPlayers": 5620, "matchedPlayers": 3191, "recordsUpdated": 898, "fieldCoverage": {"jerseyNumber": {"filled": 1515, "total": 5620, "percent": 27.0}, "nationality": {"filled": 3311, "total": 5620, "percent": 58.9}, "birthDate": {"filled": 3735, "total": 5620, "percent": 66.5}, "age": {"filled": 3731, "total": 5620, "percent": 66.4}, "height": {"filled": 3019, "total": 5620, "percent": 53.7}, "preferredFoot": {"filled": 49, "total": 5620, "percent": 0.9}, "status": {"filled": 0, "total": 5620, "percent": 0.0}}}
+PLAYER PROFILE FIELD COVERAGE: {"jerseyNumber": {"filled": 1515, "total": 5620, "percent": 27.0}, "nationality": {"filled": 3311, "total": 5620, "percent": 58.9}, "birthDate": {"filled": 3735, "total": 5620, "percent": 66.5}, "age": {"filled": 3731, "total": 5620, "percent": 66.4}, "height": {"filled": 3019, "total": 5620, "percent": 53.7}, "preferredFoot": {"filled": 48, "total": 5620, "percent": 0.9}, "status": {"filled": 0, "total": 5620, "percent": 0.0}}
+{"checkedPlayers": 5620, "matchedPlayers": 3190, "recordsUpdated": 897, "fieldCoverage": {"jerseyNumber": {"filled": 1515, "total": 5620, "percent": 27.0}, "nationality": {"filled": 3311, "total": 5620, "percent": 58.9}, "birthDate": {"filled": 3735, "total": 5620, "percent": 66.5}, "age": {"filled": 3731, "total": 5620, "percent": 66.4}, "height": {"filled": 3019, "total": 5620, "percent": 53.7}, "preferredFoot": {"filled": 48, "total": 5620, "percent": 0.9}, "status": {"filled": 0, "total": 5620, "percent": 0.0}}}
