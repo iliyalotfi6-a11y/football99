@@ -9,14 +9,14 @@
     let observer = null;
 
     const ALIASES = {
-        messi: ["مسی", "لیونل مسی", "lionel messi", "l. messi"],
-        ronaldo: ["رونالدو", "کریستیانو رونالدو", "cristiano ronaldo", "c. ronaldo"],
+        messi: ["مسی", "لیونل مسی", "lionel messi"],
+        ronaldo: ["رونالدو", "کریستیانو رونالدو", "cristiano ronaldo"],
         mbappe: ["امباپه", "کیلیان امباپه", "kylian mbappe"],
         yamal: ["یامال", "لامین یامال", "lamine yamal"],
         raphinha: ["رافینیا", "raphinha"],
         bellingham: ["بلینگام", "جود بلینگام", "jude bellingham"],
         asani: ["اسانی", "جاسیر آسانی", "jasir asani"],
-        alipour: ["علیپور", "علی علیپور", "ali alipoor"],
+        alipour: ["علیپور", "علی علیپور", "ali alipour", "ali alipoor"],
         haaland: ["هالند", "ارلینگ هالند", "erling haaland"],
         pedri: ["پدری", "pedri"],
         rodri: ["رودری", "rodrigo hernandez", "rodri"],
@@ -27,10 +27,13 @@
         isak: ["ایساک", "الکساندر ایساک", "alexander isak"],
         lautaro: ["لائوتارو", "لائوتارو مارتینز", "lautaro martinez"],
         odegaard: ["اودگارد", "مارتین اودگارد", "martin odegaard"],
-        gyokeres: ["گیوکرش", "ویکتور گیوکرش", "victor gyokeres"],
+        gyokeres: ["گیوکرش", "ویکتور گیوکرش", "viktor gyokeres"],
         adeyemi: ["ادیمی", "کریم ادیمی", "karim adeyemi"],
         gordon: ["گوردون", "آنتونی گوردون", "anthony gordon"],
-        diomande: ["دیومانده", "یان دیومانده", "yan diomande"]
+        diomande: ["دیومانده", "یان دیومانده", "yan diomande"],
+        alvarez: ["خولیان آلوارز", "جولیان آلوارز", "julian alvarez"],
+        suarez: ["لوئیس سوارز", "لوییس سوارز", "luis suarez"],
+        lewandowski: ["روبرت لواندوفسکی", "لواندوفسکی", "robert lewandowski"]
     };
 
     function normalize(value) {
@@ -47,7 +50,6 @@
 
     async function loadDatabase() {
         if (database) return database;
-
         if (loadingPromise) return loadingPromise;
 
         loadingPromise = fetch(
@@ -58,15 +60,11 @@
                 if (!response.ok) {
                     throw new Error("HTTP " + response.status);
                 }
-
                 return response.json();
             })
             .then(data => {
-                if (
-                    !data ||
-                    !Array.isArray(data.players)
-                ) {
-                    throw new Error("Invalid player database");
+                if (!data || !Array.isArray(data.players)) {
+                    throw new Error("ساختار فایل اطلاعات بازیکنان نامعتبر است.");
                 }
 
                 database = data;
@@ -74,10 +72,7 @@
             })
             .catch(error => {
                 loadingPromise = null;
-                console.error(
-                    "Football 99 player goals:",
-                    error
-                );
+                console.error("Football 99 player goals:", error);
                 return null;
             });
 
@@ -88,7 +83,6 @@
         if (!database || !value) return null;
 
         const target = normalize(value);
-
         if (!target) return null;
 
         for (const player of database.players) {
@@ -100,10 +94,8 @@
                 ...(ALIASES[player.key] || [])
             ];
 
-            for (const name of names) {
-                if (normalize(name) === target) {
-                    return player;
-                }
+            if (names.some(name => normalize(name) === target)) {
+                return player;
             }
         }
 
@@ -123,7 +115,6 @@
 
         for (const selector of selectors) {
             const element = modal.querySelector(selector);
-
             if (!element) continue;
 
             const value =
@@ -146,7 +137,7 @@
 
         const title = document.createElement("div");
         title.className = "f99-career-goals-title";
-        title.textContent = "آمار گل‌های دوران حرفه‌ای";
+        title.textContent = "گل‌های فصل ۲۰۲۶–۲۰۲۷";
 
         const number = document.createElement("div");
         number.className = "f99-career-goals-number";
@@ -154,30 +145,44 @@
         const description = document.createElement("div");
         description.className = "f99-career-goals-description";
 
-        const total = player.total_goals;
+        const status = player.status || "";
+        const goals = player.current_season_goals;
 
         if (
-            typeof total === "number" &&
-            Number.isFinite(total)
+            typeof goals === "number" &&
+            Number.isFinite(goals) &&
+            goals >= 0
         ) {
-            number.textContent = total.toLocaleString("fa-IR");
-        } else {
-            number.textContent = "—";
-            description.textContent =
-                "آمار این بازیکن هنوز دریافت نشده است.";
-        }
+            number.textContent = goals.toLocaleString("fa-IR");
 
-        if (typeof total === "number") {
-            const coverage = player.coverage || {};
-
-            if (coverage.complete === true) {
+            if (status === "api_error") {
                 description.textContent =
-                    "اطلاعات فصل‌های ثبت‌شده در منبع دریافت شده است.";
+                    "آخرین آمار ثبت‌شده نمایش داده شده؛ دریافت اطلاعات جدید با خطا روبه‌رو شده است.";
+            } else if (status === "ok") {
+                description.textContent =
+                    "مجموع گل‌ها در رقابت‌های رسمی باشگاهی فصل جاری.";
             } else {
                 description.textContent =
-                    "این آمار ممکن است ناقص باشد؛ همه فصل‌ها هنوز بررسی نشده‌اند.";
+                    "وضعیت اطلاعات این بازیکن نیاز به بررسی دارد.";
+            }
+        } else {
+            number.textContent = "—";
+
+            if (status === "no_current_season_data") {
+                description.textContent =
+                    "آمار این بازیکن برای فصل جاری در منبع پیدا نشد.";
+            } else if (status === "needs_manual_identity_check") {
+                description.textContent =
+                    "هویت بازیکن در منبع اطلاعات تأیید نشده است.";
+            } else {
+                description.textContent =
+                    "آمار گل‌های این بازیکن در حال حاضر در دسترس نیست.";
             }
         }
+
+        const season = document.createElement("div");
+        season.className = "f99-career-goals-season";
+        season.textContent = "فصل ۲۰۲۶–۲۰۲۷";
 
         const provider = document.createElement("div");
         provider.className = "f99-career-goals-provider";
@@ -187,6 +192,7 @@
             title,
             number,
             description,
+            season,
             provider
         );
 
@@ -199,7 +205,6 @@
         }
 
         const style = document.createElement("style");
-
         style.id = "f99-career-goals-style";
 
         style.textContent = `
@@ -208,16 +213,13 @@
                 margin: 18px 0;
                 padding: 18px;
                 border-radius: 16px;
-                background: linear-gradient(
-                    135deg,
-                    #092b52,
-                    #0756a0
-                );
+                background: linear-gradient(135deg, #092b52, #0756a0);
                 color: #fff;
                 text-align: center;
                 direction: rtl;
                 border: 1px solid rgba(255,255,255,.15);
                 box-sizing: border-box;
+                width: 100%;
             }
 
             .f99-career-goals-title {
@@ -227,9 +229,9 @@
             }
 
             .f99-career-goals-number {
-                font-size: 34px;
+                font-size: 36px;
                 font-weight: 900;
-                line-height: 1.4;
+                line-height: 1.5;
                 direction: rtl;
             }
 
@@ -237,6 +239,13 @@
                 margin-top: 9px;
                 font-size: 12px;
                 line-height: 1.9;
+                opacity: .9;
+            }
+
+            .f99-career-goals-season {
+                margin-top: 8px;
+                font-size: 12px;
+                font-weight: 800;
                 opacity: .9;
             }
 
@@ -250,21 +259,14 @@
         document.head.appendChild(style);
     }
 
-    function injectCareerGoals(modal) {
-        if (!modal) return;
+    function injectGoals(modal, player) {
+        if (!modal || !player) return;
 
         const oldSection = modal.querySelector(
             "[data-career-goals='true']"
         );
 
-        if (oldSection) {
-            oldSection.remove();
-        }
-
-        const playerName = getPlayerName(modal);
-        const player = findPlayer(playerName);
-
-        if (!player) return;
+        if (oldSection) oldSection.remove();
 
         const section = createGoalsSection(player);
 
@@ -281,27 +283,34 @@
             return;
         }
 
-        const firstSection = panel.querySelector(
-            "section"
-        );
+        const firstSection = panel.querySelector("section");
 
         if (firstSection) {
-            firstSection.insertAdjacentElement(
-                "beforebegin",
-                section
-            );
+            firstSection.insertAdjacentElement("beforebegin", section);
         } else {
             panel.appendChild(section);
         }
     }
 
+    function injectGoalsForName(modal, name) {
+        const player = findPlayer(name);
+
+        if (player) {
+            injectGoals(modal, player);
+        } else {
+            const oldSection = modal.querySelector(
+                "[data-career-goals='true']"
+            );
+
+            if (oldSection) oldSection.remove();
+        }
+    }
+
     async function updateModal() {
         const modal = document.querySelector(MODAL_SELECTOR);
-
         if (!modal) return;
 
         const data = await loadDatabase();
-
         if (!data) return;
 
         if (
@@ -311,15 +320,14 @@
             return;
         }
 
-        injectCareerGoals(modal);
+        injectGoalsForName(modal, getPlayerName(modal));
     }
 
     function startObserver() {
-        if (observer) return;
+        if (observer || !document.body) return;
 
         observer = new MutationObserver(() => {
             const modal = document.querySelector(MODAL_SELECTOR);
-
             if (!modal) return;
 
             if (
@@ -347,68 +355,30 @@
     function setup() {
         addStyles();
 
-        document.addEventListener(
-            "click",
-            event => {
-                const button = event.target.closest(
-                    ".f99-player-profile-open"
-                );
+        document.addEventListener("click", event => {
+            const button = event.target.closest(
+                ".f99-player-profile-open"
+            );
 
-                if (!button) return;
+            if (!button) return;
 
-                const name =
-                    button.getAttribute("data-player-name") ||
-                    button.getAttribute("data-name") ||
-                    button.getAttribute("title") ||
-                    button.textContent.trim();
+            const name =
+                button.getAttribute("data-player-name") ||
+                button.getAttribute("data-name") ||
+                button.getAttribute("title") ||
+                button.textContent.trim();
 
-                loadDatabase().then(() => {
-                    const modal = document.querySelector(MODAL_SELECTOR);
+            loadDatabase().then(() => {
+                const modal = document.querySelector(MODAL_SELECTOR);
 
-                    if (modal) {
-                        injectCareerGoalsForButton(modal, name);
-                    }
-                });
-            },
-            true
-        );
+                if (modal) {
+                    injectGoalsForName(modal, name);
+                }
+            });
+        }, true);
 
         startObserver();
-
         loadDatabase();
-    }
-
-    function injectCareerGoalsForButton(modal, name) {
-        if (!modal || !database) return;
-
-        const player = findPlayer(name);
-
-        if (!player) {
-            injectCareerGoals(modal);
-            return;
-        }
-
-        const oldSection = modal.querySelector(
-            "[data-career-goals='true']"
-        );
-
-        if (oldSection) oldSection.remove();
-
-        const section = createGoalsSection(player);
-
-        const panel = modal.querySelector(
-            ".f99-player-profile-panel"
-        ) || modal;
-
-        const facts = panel.querySelector(
-            ".f99-player-profile-facts"
-        );
-
-        if (facts && facts.parentNode) {
-            facts.insertAdjacentElement("afterend", section);
-        } else {
-            panel.appendChild(section);
-        }
     }
 
     if (document.readyState === "loading") {
@@ -416,5 +386,4 @@
     } else {
         setup();
     }
-
 })();
