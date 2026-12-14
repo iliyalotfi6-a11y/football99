@@ -1,934 +1,283 @@
 {
-  "schema_version": 1,
-  "provider": "API-Football",
-  "generated_at": "2026-12-14T06:27:33.178885+00:00",
-  "last_refresh": "2026-12-14",
+  "version": 3,
+  "season": "2026-2027",
+  "season_year": 2026,
+  "updated_at": null,
   "players": [
     {
       "key": "messi",
-      "name": "لیونل مسی",
-      "aliases": [
-        "Lionel Messi",
-        "L. Messi",
-        "مسی"
-      ],
+      "name": "Lionel Messi",
+      "aliases": ["مسی", "لیونل مسی"],
       "nationality": "Argentina",
-      "player_id": 154,
-      "status": "partial",
-      "total_goals": 82,
-      "seasons_expected": [
-        2004,
-        2005,
-        2006,
-        2007,
-        2008,
-        2009,
-        2010,
-        2011,
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025,
-        2026
-      ],
-      "seasons_covered": [
-        2022,
-        2023,
-        2024
-      ],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {
-        "2024": {
-          "goals": 26,
-          "competition_rows": 6,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:24:33.384388+00:00"
-        },
-        "2023": {
-          "goals": 10,
-          "competition_rows": 4,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:24:39.562071+00:00"
-        },
-        "2022": {
-          "goals": 46,
-          "competition_rows": 8,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:24:45.767418+00:00"
-        }
-      },
-      "teams_checked_at": "2026-12-14T05:23:21.755712+00:00",
-      "coverage": {
-        "covered": 3,
-        "listed": 23,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "ronaldo",
-      "name": "کریستیانو رونالدو",
-      "aliases": [
-        "Cristiano Ronaldo",
-        "C. Ronaldo",
-        "رونالدو"
-      ],
+      "name": "Cristiano Ronaldo",
+      "aliases": ["رونالدو", "کریستیانو رونالدو"],
       "nationality": "Portugal",
-      "status": "partial",
-      "total_goals": 189,
-      "seasons_expected": [
-        2022,
-        2023,
-        2024
-      ],
-      "seasons_covered": [
-        2022,
-        2023,
-        2024
-      ],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {
-        "2024": {
-          "goals": 60,
-          "competition_rows": 9,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:24:52.218272+00:00"
-        },
-        "2023": {
-          "goals": 74,
-          "competition_rows": 8,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:24:58.162335+00:00"
-        },
-        "2022": {
-          "goals": 55,
-          "competition_rows": 12,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:25:04.371432+00:00"
-        }
-      },
-      "coverage": {
-        "covered": 3,
-        "listed": 3,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": true,
-        "available_seasons_only": true,
-        "career_complete": false
-      },
-      "player_id": 874,
-      "api_name": "Cristiano Ronaldo",
-      "teams_checked_at": "2026-12-14T06:23:56.158606+00:00"
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "mbappe",
-      "name": "کیلیان امباپه",
-      "aliases": [
-        "Kylian Mbappe",
-        "Kylian Mbappé",
-        "امباپه"
-      ],
+      "name": "Kylian Mbappe",
+      "aliases": ["امباپه", "کیلیان امباپه"],
       "nationality": "France",
-      "status": "partial",
-      "total_goals": 161,
-      "seasons_expected": [
-        2022,
-        2023,
-        2024
-      ],
-      "seasons_covered": [
-        2022,
-        2023,
-        2024
-      ],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {
-        "2024": {
-          "goals": 52,
-          "competition_rows": 10,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:25:10.562902+00:00"
-        },
-        "2023": {
-          "goals": 54,
-          "competition_rows": 6,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:25:16.769352+00:00"
-        },
-        "2022": {
-          "goals": 55,
-          "competition_rows": 7,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:25:22.969343+00:00"
-        }
-      },
-      "coverage": {
-        "covered": 3,
-        "listed": 3,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": true,
-        "available_seasons_only": true,
-        "career_complete": false
-      },
-      "player_id": 278,
-      "api_name": "Kylian Mbappé",
-      "teams_checked_at": "2026-12-14T06:24:02.360176+00:00"
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "yamal",
-      "name": "لامین یامال",
-      "aliases": [
-        "Lamine Yamal",
-        "یامال"
-      ],
+      "name": "Lamine Yamal",
+      "aliases": ["یامال", "لامین یامال"],
       "nationality": "Spain",
-      "status": "partial",
-      "total_goals": 31,
-      "seasons_expected": [
-        2022,
-        2023,
-        2024
-      ],
-      "seasons_covered": [
-        2022,
-        2023,
-        2024
-      ],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {
-        "2024": {
-          "goals": 22,
-          "competition_rows": 8,
-          "excluded_youth_rows": 2,
-          "updated_at": "2026-12-14T06:25:29.168929+00:00"
-        },
-        "2023": {
-          "goals": 9,
-          "competition_rows": 5,
-          "excluded_youth_rows": 2,
-          "updated_at": "2026-12-14T06:25:35.368332+00:00"
-        },
-        "2022": {
-          "goals": 0,
-          "competition_rows": 1,
-          "excluded_youth_rows": 1,
-          "updated_at": "2026-12-14T06:25:41.558633+00:00"
-        }
-      },
-      "coverage": {
-        "covered": 3,
-        "listed": 3,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": true,
-        "available_seasons_only": true,
-        "career_complete": false
-      },
-      "player_id": 386828,
-      "api_name": "Lamine Yamal",
-      "teams_checked_at": "2026-12-14T06:24:08.559659+00:00"
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "raphinha",
-      "name": "رافینیا",
-      "aliases": [
-        "Raphinha",
-        "Raphael Dias Belloli"
-      ],
+      "name": "Raphinha",
+      "aliases": ["رافینیا"],
       "nationality": "Brazil",
-      "status": "not_found",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "bellingham",
-      "name": "جود بلینگام",
-      "aliases": [
-        "Jude Bellingham",
-        "بلینگام"
-      ],
+      "name": "Jude Bellingham",
+      "aliases": ["بلینگام", "جود بلینگام"],
       "nationality": "England",
-      "status": "not_found",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "asani",
-      "name": "جاسیر آسانی",
-      "aliases": [
-        "Jasir Asani",
-        "اسانی",
-        "آسنی"
-      ],
+      "name": "Jasir Asani",
+      "aliases": ["اسانی", "جاسیر آسانی"],
       "nationality": "Albania",
-      "status": "not_found",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "alipour",
-      "name": "علی علیپور",
-      "aliases": [
-        "Ali Alipour",
-        "علیپور"
-      ],
+      "name": "Ali Alipour",
+      "aliases": ["علیپور", "علی علیپور"],
       "nationality": "Iran",
-      "status": "not_found",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "haaland",
-      "name": "ارلینگ هالند",
-      "aliases": [
-        "Erling Haaland",
-        "هالند"
-      ],
+      "name": "Erling Haaland",
+      "aliases": ["هالند", "ارلینگ هالند"],
       "nationality": "Norway",
-      "status": "not_found",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "pedri",
-      "name": "پدری",
-      "aliases": [
-        "Pedri",
-        "Pedro González López"
-      ],
+      "name": "Pedri",
+      "aliases": ["پدری"],
       "nationality": "Spain",
-      "status": "partial",
-      "total_goals": 20,
-      "seasons_expected": [
-        2022,
-        2023,
-        2024
-      ],
-      "seasons_covered": [
-        2022,
-        2023,
-        2024
-      ],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {
-        "2024": {
-          "goals": 10,
-          "competition_rows": 6,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:25:47.769314+00:00"
-        },
-        "2023": {
-          "goals": 4,
-          "competition_rows": 5,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:25:53.985311+00:00"
-        },
-        "2022": {
-          "goals": 6,
-          "competition_rows": 7,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:26:00.173833+00:00"
-        }
-      },
-      "coverage": {
-        "covered": 3,
-        "listed": 3,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": true,
-        "available_seasons_only": true,
-        "career_complete": false
-      },
-      "player_id": 133609,
-      "api_name": "Pedri",
-      "teams_checked_at": "2026-12-14T06:24:14.761283+00:00"
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "rodri",
-      "name": "رودری",
-      "aliases": [
-        "Rodri",
-        "Rodrigo Hernández Cascante"
-      ],
+      "name": "Rodri",
+      "aliases": ["رودری"],
       "nationality": "Spain",
-      "status": "needs_manual_identity_check",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "identity_candidates": [
-        {
-          "id": 44,
-          "name": "Rodri",
-          "nationality": "Spain"
-        },
-        {
-          "id": 28902,
-          "name": "Rodri",
-          "nationality": "Spain"
-        },
-        {
-          "id": 46696,
-          "name": "Rodri",
-          "nationality": "Spain"
-        }
-      ],
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "vinicius",
-      "name": "وینیسیوس",
-      "aliases": [
-        "Vinicius Junior",
-        "Vinícius Júnior",
-        "Vinicius Jr"
-      ],
+      "name": "Vinicius Junior",
+      "aliases": ["وینیسیوس"],
       "nationality": "Brazil",
-      "status": "partial",
-      "total_goals": 72,
-      "seasons_expected": [
-        2022,
-        2023,
-        2024
-      ],
-      "seasons_covered": [
-        2022,
-        2023,
-        2024
-      ],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {
-        "2024": {
-          "goals": 23,
-          "competition_rows": 7,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:26:06.366768+00:00"
-        },
-        "2023": {
-          "goals": 24,
-          "competition_rows": 4,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:26:12.572495+00:00"
-        },
-        "2022": {
-          "goals": 25,
-          "competition_rows": 9,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:26:18.773834+00:00"
-        }
-      },
-      "coverage": {
-        "covered": 3,
-        "listed": 3,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": true,
-        "available_seasons_only": true,
-        "career_complete": false
-      },
-      "player_id": 762,
-      "api_name": "Vinícius Júnior",
-      "teams_checked_at": "2026-12-14T06:24:20.965507+00:00"
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "dembele",
-      "name": "عثمان دمبله",
-      "aliases": [
-        "Ousmane Dembele",
-        "Ousmane Dembélé",
-        "دمبله"
-      ],
+      "name": "Ousmane Dembele",
+      "aliases": ["عثمان دمبله"],
       "nationality": "France",
-      "status": "not_found",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "olise",
-      "name": "مایکل اولیسه",
-      "aliases": [
-        "Michael Olise",
-        "اولیسه"
-      ],
+      "name": "Michael Olise",
+      "aliases": ["مایکل اولیسه"],
       "nationality": "France",
-      "status": "partial",
-      "total_goals": 33,
-      "seasons_expected": [
-        2018,
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025,
-        2026
-      ],
-      "seasons_covered": [
-        2022,
-        2023,
-        2024
-      ],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {
-        "2024": {
-          "goals": 21,
-          "competition_rows": 4,
-          "excluded_youth_rows": 1,
-          "updated_at": "2026-12-14T06:26:24.961131+00:00"
-        },
-        "2023": {
-          "goals": 10,
-          "competition_rows": 4,
-          "excluded_youth_rows": 2,
-          "updated_at": "2026-12-14T06:26:31.172937+00:00"
-        },
-        "2022": {
-          "goals": 2,
-          "competition_rows": 4,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:26:37.360085+00:00"
-        }
-      },
-      "player_id": 19617,
-      "api_name": "M. Olise",
-      "teams_checked_at": "2026-12-14T05:23:27.957467+00:00",
-      "coverage": {
-        "covered": 3,
-        "listed": 9,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "kane",
-      "name": "هری کین",
-      "aliases": [
-        "Harry Kane"
-      ],
+      "name": "Harry Kane",
+      "aliases": ["هری کین"],
       "nationality": "England",
-      "status": "not_found",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "isak",
-      "name": "الکساندر ایساک",
-      "aliases": [
-        "Alexander Isak",
-        "ایساک"
-      ],
+      "name": "Alexander Isak",
+      "aliases": ["الکساندر ایساک"],
       "nationality": "Sweden",
-      "status": "not_found",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "lautaro",
-      "name": "لائوتارو مارتینز",
-      "aliases": [
-        "Lautaro Martinez",
-        "Lautaro Martínez",
-        "مارتینز"
-      ],
+      "name": "Lautaro Martinez",
+      "aliases": ["لائوتارو", "لائوتارو مارتینز"],
       "nationality": "Argentina",
-      "status": "partial",
-      "total_goals": 101,
-      "seasons_expected": [
-        2022,
-        2023,
-        2024
-      ],
-      "seasons_covered": [
-        2022,
-        2023,
-        2024
-      ],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {
-        "2024": {
-          "goals": 30,
-          "competition_rows": 6,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:26:43.569751+00:00"
-        },
-        "2023": {
-          "goals": 32,
-          "competition_rows": 5,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:26:49.782120+00:00"
-        },
-        "2022": {
-          "goals": 39,
-          "competition_rows": 9,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:26:55.962277+00:00"
-        }
-      },
-      "coverage": {
-        "covered": 3,
-        "listed": 3,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": true,
-        "available_seasons_only": true,
-        "career_complete": false
-      },
-      "player_id": 217,
-      "api_name": "Lautaro Martínez",
-      "teams_checked_at": "2026-12-14T06:24:27.156319+00:00"
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "odegaard",
-      "name": "مارتین اودگارد",
-      "aliases": [
-        "Martin Odegaard",
-        "Martin Ødegaard",
-        "اودگارد"
-      ],
+      "name": "Martin Odegaard",
+      "aliases": ["اودگارد", "مارتین اودگارد"],
       "nationality": "Norway",
-      "status": "not_found",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "gyokeres",
-      "name": "ویکتور گیوکرش",
-      "aliases": [
-        "Viktor Gyokeres",
-        "Viktor Gyökeres",
-        "گیوکرش"
-      ],
+      "name": "Viktor Gyokeres",
+      "aliases": ["گیوکرش", "ویکتور گیوکرش"],
       "nationality": "Sweden",
-      "status": "partial",
-      "total_goals": 136,
-      "seasons_expected": [
-        2015,
-        2016,
-        2017,
-        2018,
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025,
-        2026
-      ],
-      "seasons_covered": [
-        2022,
-        2023,
-        2024
-      ],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {
-        "2024": {
-          "goals": 68,
-          "competition_rows": 8,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:27:02.168564+00:00"
-        },
-        "2023": {
-          "goals": 45,
-          "competition_rows": 6,
-          "excluded_youth_rows": 1,
-          "updated_at": "2026-12-14T06:27:08.416372+00:00"
-        },
-        "2022": {
-          "goals": 23,
-          "competition_rows": 6,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:27:14.566813+00:00"
-        }
-      },
-      "player_id": 18979,
-      "api_name": "V. Gyökeres",
-      "teams_checked_at": "2026-12-14T05:23:34.159746+00:00",
-      "coverage": {
-        "covered": 3,
-        "listed": 12,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "adeyemi",
-      "name": "کریم ادیمی",
-      "aliases": [
-        "Karim Adeyemi",
-        "Karim-David Adeyemi",
-        "ادیمی"
-      ],
+      "name": "Karim Adeyemi",
+      "aliases": ["ادیمی", "کریم ادیمی"],
       "nationality": "Germany",
-      "status": "partial",
-      "total_goals": 27,
-      "seasons_expected": [
-        2018,
-        2019,
-        2020,
-        2021,
-        2022,
-        2023,
-        2024,
-        2025,
-        2026
-      ],
-      "seasons_covered": [
-        2022,
-        2023,
-        2024
-      ],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {
-        "2024": {
-          "goals": 12,
-          "competition_rows": 5,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:27:20.768556+00:00"
-        },
-        "2023": {
-          "goals": 6,
-          "competition_rows": 5,
-          "excluded_youth_rows": 1,
-          "updated_at": "2026-12-14T06:27:26.961682+00:00"
-        },
-        "2022": {
-          "goals": 9,
-          "competition_rows": 8,
-          "excluded_youth_rows": 0,
-          "updated_at": "2026-12-14T06:27:33.173886+00:00"
-        }
-      },
-      "player_id": 7334,
-      "api_name": "K. Adeyemi",
-      "teams_checked_at": "2026-12-14T05:23:40.357811+00:00",
-      "coverage": {
-        "covered": 3,
-        "listed": 9,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "gordon",
-      "name": "آنتونی گوردون",
-      "aliases": [
-        "Anthony Gordon",
-        "گوردون"
-      ],
+      "name": "Anthony Gordon",
+      "aliases": ["آنتونی گوردون"],
       "nationality": "England",
-      "status": "not_found",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     },
     {
       "key": "diomande",
-      "name": "یان دیومانده",
-      "aliases": [
-        "Yan Diomande",
-        "دیومانده"
-      ],
-      "nationality": "Côte d'Ivoire",
-      "status": "not_found",
-      "total_goals": 0,
-      "seasons_expected": [],
-      "seasons_covered": [],
-      "pending_seasons": [],
-      "unavailable_seasons": [],
-      "season_stats": {},
-      "coverage": {
-        "covered": 0,
-        "listed": 0,
-        "pending": 0,
-        "unavailable": 0,
-        "complete": false,
-        "available_seasons_only": true,
-        "career_complete": false
-      }
+      "name": "Yan Diomande",
+      "aliases": ["یان دیومانده", "دیومانده"],
+      "nationality": "Ivory Coast",
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
+    },
+    {
+      "key": "alvarez",
+      "name": "Julian Alvarez",
+      "aliases": ["خولیان آلوارز"],
+      "nationality": "Argentina",
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
+    },
+    {
+      "key": "suarez",
+      "name": "Luis Suarez",
+      "aliases": ["لوئیس سوارز"],
+      "nationality": "Uruguay",
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
+    },
+    {
+      "key": "lewandowski",
+      "name": "Robert Lewandowski",
+      "aliases": ["روبرت لواندوفسکی", "لواندوفسکی"],
+      "nationality": "Poland",
+      "season": "2026-2027",
+      "current_season_goals": null,
+      "total_goals": null,
+      "status": "pending",
+      "competitions": []
     }
-  ],
-  "statistics_scope": {
-    "provider": "API-Football",
-    "available_seasons": [
-      2022,
-      2023,
-      2024
-    ],
-    "career_complete": false,
-    "description": "Statistics are limited to seasons available through the configured API plan."
-  }
+  ]
 }
