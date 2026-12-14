@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر ایران",
   "competition_slug": "iran-pro-league",
   "competition_logo": "https://img.thesports.com/football/competition/613992f25f20f204d13e4b690e25d840.png",
-  "updated": "2026-12-14T13:58:04.416713+00:00",
+  "updated": "2026-12-14T15:58:21.932155+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=iran-pro-league",
   "teams": [
@@ -99,6 +99,24 @@
     },
     {
       "pos": 6,
+      "team": "Gol Gohar FC",
+      "team_logo": "https://img.thesports.com/football/team/69625f17e031ad1fcb33823338b74d95.png",
+      "team_slug": "gol-gohar-fc",
+      "team_url": "/football/team/gol-gohar-fc/",
+      "p": 15,
+      "w": 6,
+      "d": 4,
+      "l": 5,
+      "gf": 16,
+      "ga": 13,
+      "gd": 3,
+      "pts": 22,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "DWDDW"
+    },
+    {
+      "pos": 7,
       "team": "Fajr Sepasi",
       "team_logo": "https://img.thesports.com/football/team/9950199641f524d940d22e52c30c19a4.png",
       "team_slug": "fajr-sepasi",
@@ -116,7 +134,7 @@
       "form": "WDDDD"
     },
     {
-      "pos": 7,
+      "pos": 8,
       "team": "Aluminium Arak FC",
       "team_logo": "https://img.thesports.com/football/team/551b5ae29251af9a23b2af26e27d92c5.png",
       "team_slug": "aluminium-arak-fc",
@@ -132,24 +150,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "LWDDD"
-    },
-    {
-      "pos": 8,
-      "team": "Gol Gohar FC",
-      "team_logo": "https://img.thesports.com/football/team/69625f17e031ad1fcb33823338b74d95.png",
-      "team_slug": "gol-gohar-fc",
-      "team_url": "/football/team/gol-gohar-fc/",
-      "p": 14,
-      "w": 5,
-      "d": 4,
-      "l": 5,
-      "gf": 14,
-      "ga": 12,
-      "gd": 2,
-      "pts": 19,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "LDWDD"
     },
     {
       "pos": 9,
@@ -265,17 +265,17 @@
       "team_logo": "https://img.thesports.com/football/team/5ade8dae6db0ddae50d8c946a083cd24.png",
       "team_slug": "sanat-naft",
       "team_url": "/football/team/sanat-naft/",
-      "p": 14,
+      "p": 15,
       "w": 3,
       "d": 5,
-      "l": 6,
-      "gf": 8,
-      "ga": 17,
-      "gd": -9,
+      "l": 7,
+      "gf": 9,
+      "ga": 19,
+      "gd": -10,
       "pts": 14,
       "promo_color": "",
       "promo_name": "",
-      "form": "LWWLD"
+      "form": "WWLDL"
     },
     {
       "pos": 16,
