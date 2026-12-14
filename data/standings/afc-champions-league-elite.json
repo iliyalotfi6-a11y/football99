@@ -3,7 +3,7 @@
   "competition_fa": "لیگ نخبگان آسیا",
   "competition_slug": "afc-champions-league-elite",
   "competition_logo": "https://img.thesports.com/football/competition/bbe73e02dfd0737b98d16465ae014d9e.png",
-  "updated": "2026-12-14T10:02:16.143432+00:00",
+  "updated": "2026-12-14T11:59:04.095003+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=afc-champions-league-elite",
   "teams": [
