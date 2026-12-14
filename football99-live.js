@@ -758,9 +758,13 @@ function ensureMatchDetailsUI(){
   @media(max-width:480px){.f99-lineups-grid{grid-template-columns:1fr}}
   .f99-match-credit{display:block;margin-top:16px;text-align:center;color:#8fa9c4;font-size:9px}
   .f99-match-credit a{color:#9bcaff;text-decoration:underline}
-  /* ترتیب نتیجه: تیم میزبان، گل‌ها، تیم مهمان؛ مستقل از RTL صفحه */
-  .score-card .teams{direction:ltr!important;flex-direction:row!important}
+  /* در چیدمان RTL: تیم میزبان و گل خودش در سمت راست، تیم مهمان و گل خودش در سمت چپ */
+  .score-card .teams{direction:rtl!important;flex-direction:row!important}
   .score-card .teams .team{direction:rtl!important;unicode-bidi:plaintext}
+  .score-card .teams .score{direction:rtl!important;display:flex!important;align-items:center;justify-content:center;gap:8px;white-space:nowrap;unicode-bidi:isolate}
+  .score-card .teams .score .score-home-goals{order:0}
+  .score-card .teams .score .score-separator{order:1}
+  .score-card .teams .score .score-away-goals{order:2}
   .f99-match-card{cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
   .f99-match-card:hover,.f99-match-card:focus-visible{transform:translateY(-2px);border-color:rgba(105,173,255,.55);box-shadow:0 10px 24px rgba(0,0,0,.2);outline:none}
   .f99-match-card:focus-visible{outline:2px solid #75b5ff;outline-offset:3px}
@@ -1422,6 +1426,14 @@ function setupMatchDetails(){
  });
 }
 
+/* نمایش نتیجه با اتصال بصری گل هر تیم به نام همان تیم در چیدمان راست‌به‌چپ */
+function renderFixtureScore(score){
+ const value=String(score??'— : —');
+ const parts=value.split(/\s*-\s*/);
+ if(parts.length!==2||parts.some(part=>!part||part==='—'))return esc(value);
+ return `<span class="score-home-goals">${esc(parts[0])}</span><span class="score-separator">-</span><span class="score-away-goals">${esc(parts[1])}</span>`;
+}
+
 /* نمایش نتایج مسابقات */
 
 function renderScores(){
@@ -1463,7 +1475,7 @@ ${m.live?'● زنده':esc(faDate(m.date)+' '+faTime(m.date))}
 
 <div class="teams">
 <div class="team home-team">${esc(m.home)}</div>
-<div class="score ${m.score.includes('—')?'pending':''}">${esc(m.score)}</div>
+<div class="score ${m.score.includes('—')?'pending':''}" aria-label="${esc(m.score)}">${renderFixtureScore(m.score)}</div>
 <div class="team away-team">${esc(m.away)}</div>
 </div>
 
