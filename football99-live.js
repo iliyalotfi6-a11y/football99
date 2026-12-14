@@ -758,6 +758,9 @@ function ensureMatchDetailsUI(){
   @media(max-width:480px){.f99-lineups-grid{grid-template-columns:1fr}}
   .f99-match-credit{display:block;margin-top:16px;text-align:center;color:#8fa9c4;font-size:9px}
   .f99-match-credit a{color:#9bcaff;text-decoration:underline}
+  /* ترتیب نتیجه: تیم میزبان، گل‌ها، تیم مهمان؛ مستقل از RTL صفحه */
+  .score-card .teams{direction:ltr!important;flex-direction:row!important}
+  .score-card .teams .team{direction:rtl!important;unicode-bidi:plaintext}
   .f99-match-card{cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
   .f99-match-card:hover,.f99-match-card:focus-visible{transform:translateY(-2px);border-color:rgba(105,173,255,.55);box-shadow:0 10px 24px rgba(0,0,0,.2);outline:none}
   .f99-match-card:focus-visible{outline:2px solid #75b5ff;outline-offset:3px}
