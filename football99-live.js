@@ -718,8 +718,10 @@ function ensureMatchDetailsUI(){
   .f99-match-close{position:sticky;float:left;top:0;z-index:2;width:36px;height:36px;margin:-8px -8px 0 0;border:1px solid #ffffff25;border-radius:11px;background:#ffffff12;color:white;font-size:25px;line-height:1;cursor:pointer}
   .f99-match-title{text-align:center;margin:3px 42px 12px;color:#f5f8ff;font-size:16px;font-weight:900}
   .f99-match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;text-align:center;padding:20px 0;border-bottom:1px solid #ffffff20;direction:ltr}.f99-match-team{direction:rtl}
+  .score{direction:ltr!important;unicode-bidi:isolate;white-space:nowrap;text-align:center}
+  .f99-h2h-scoreline b,.f99-ranking-score{direction:ltr;unicode-bidi:isolate}
   .f99-match-team{font-size:14px;font-weight:900;overflow-wrap:anywhere;line-height:1.9}
-  .f99-match-score{font-size:23px;font-weight:1000;color:#8fc4ff;direction:ltr;white-space:nowrap}
+  .f99-match-score{font-size:23px;font-weight:1000;color:#8fc4ff;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
   .f99-match-meta{text-align:center;color:#b5c8dd;font-size:11px;line-height:2.2;margin:12px 0 18px}
   .f99-match-section{margin-top:20px}
   .f99-match-section h3{font-size:14px;margin:0 0 12px;color:#9bcaff}
@@ -1327,7 +1329,7 @@ function renderHeadToHead(data,match){
  }
  const rows=valid.map(game=>{
   const date=game.date?faDate(game.date):'تاریخ نامشخص';
-  return `<div class="f99-h2h-row"><div class="f99-h2h-meta"><span>${esc(date)}</span><span>${esc(game.competition)}</span></div><div class="f99-h2h-scoreline"><span>${esc(game.home)}</span><b dir="ltr">${game.hs} - ${game.as}</b><span>${esc(game.away)}</span></div></div>`;
+  return `<div class="f99-h2h-row"><div class="f99-h2h-meta"><span>${esc(date)}</span><span>${esc(game.competition)}</span></div><div class="f99-h2h-scoreline"><span>${esc(game.home)}</span><b dir="ltr" style="unicode-bidi:isolate">${game.hs} - ${game.as}</b><span>${esc(game.away)}</span></div></div>`;
  }).join('');
  return `<div class="f99-h2h-summary"><div><b>${homeWins}</b><span>برد ${esc(match.home)}</span></div><div><b>${draws}</b><span>مساوی</span></div><div><b>${awayWins}</b><span>برد ${esc(match.away)}</span></div></div><div class="f99-h2h-list">${rows}</div><small class="f99-team-muted">آمار برد و مساوی بر اساس دیدارهای نمایش‌داده‌شده محاسبه شده است.</small>`;
 }
