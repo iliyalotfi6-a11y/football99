@@ -718,10 +718,8 @@ function ensureMatchDetailsUI(){
   .f99-match-close{position:sticky;float:left;top:0;z-index:2;width:36px;height:36px;margin:-8px -8px 0 0;border:1px solid #ffffff25;border-radius:11px;background:#ffffff12;color:white;font-size:25px;line-height:1;cursor:pointer}
   .f99-match-title{text-align:center;margin:3px 42px 12px;color:#f5f8ff;font-size:16px;font-weight:900}
   .f99-match-teams{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;text-align:center;padding:20px 0;border-bottom:1px solid #ffffff20;direction:ltr}.f99-match-team{direction:rtl}
-  .score{direction:ltr!important;unicode-bidi:isolate;white-space:nowrap;text-align:center}
-  .f99-h2h-scoreline b,.f99-ranking-score{direction:ltr;unicode-bidi:isolate}
   .f99-match-team{font-size:14px;font-weight:900;overflow-wrap:anywhere;line-height:1.9}
-  .f99-match-score{font-size:23px;font-weight:1000;color:#8fc4ff;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+  .f99-match-score{font-size:23px;font-weight:1000;color:#8fc4ff;direction:ltr;white-space:nowrap}
   .f99-match-meta{text-align:center;color:#b5c8dd;font-size:11px;line-height:2.2;margin:12px 0 18px}
   .f99-match-section{margin-top:20px}
   .f99-match-section h3{font-size:14px;margin:0 0 12px;color:#9bcaff}
@@ -1274,86 +1272,6 @@ function closeMatchDetails(){
  document.body.style.overflow=modal.dataset.previousOverflow||'';
 }
 
-// تاریخچهٔ رودررو فقط با شناسهٔ متنی واقعی تیم‌ها در SportScore درخواست می‌شود.
-function getSportScoreTeamSlug(source, side){
- if(!source||typeof source!=='object')return '';
- const roots=[source,source.match,source.fixture,source.event,source.data,source.result,source.teams]
-  .filter(v=>v&&typeof v==='object');
- const keys=side==='home'
-  ?['home_team','homeTeam','home','localteam','local_team']
-  :['away_team','awayTeam','away','visitorteam','visitor_team'];
- for(const root of roots){
-  const candidates=[];
-  for(const key of keys){
-   const team=root[key];
-   if(team&&typeof team==='object')candidates.push(team);
-  }
-  if(root.teams&&typeof root.teams==='object'){
-   const team=root.teams[side]||root.teams[side==='home'?'local':'visitor'];
-   if(team&&typeof team==='object')candidates.push(team);
-  }
-  for(const team of candidates){
-   const value=team.slug??team.team_slug??team.teamSlug??team.url_slug??team.urlSlug;
-   if(typeof value==='string'&&/^[a-z0-9][a-z0-9-]{1,99}$/i.test(value.trim()))return value.trim();
-  }
- }
- return '';
-}
-function getHeadToHeadRoot(data){
- if(!data||typeof data!=='object')return {};
- return data.data&&typeof data.data==='object'&&!Array.isArray(data.data)?data.data:data;
-}
-function renderHeadToHead(data,match){
- const root=getHeadToHeadRoot(data);
- const meetings=root.meetings||root.matches||root.fixtures||root.results||root.items||[];
- const list=Array.isArray(meetings)?meetings:[];
- const valid=list.map(item=>{
-  const x=item?.match||item?.fixture||item;
-  const home=x.home_team||x.homeTeam||x.home||x.localteam||{};
-  const away=x.away_team||x.awayTeam||x.away||x.visitorteam||{};
-  const teamName=v=>typeof v==='string'?v:(v?.name||v?.display_name||v?.short_name||'');
-  const hs=x.home_score??x.homeScore??x.scores?.home??x.score?.home;
-  const as=x.away_score??x.awayScore??x.scores?.away??x.score?.away;
-  const date=x.date??x.start_date??x.match_date??x.datetime??x.start_time;
-  const competition=x.competition?.name||x.competition_name||x.league?.name||x.competition||x.league||'نامشخص';
-  if(hs==null||as==null||!Number.isFinite(Number(hs))||!Number.isFinite(Number(as)))return null;
-  return {home:teamName(home)||match.home,away:teamName(away)||match.away,hs:Number(hs),as:Number(as),date,competition};
- }).filter(Boolean).slice(0,5);
- if(!valid.length)return '<div class="f99-match-empty">سابقهٔ رودرروی ثبت‌شده‌ای برای این دو تیم در دسترس نیست.</div>';
- let homeWins=0,awayWins=0,draws=0;
- for(const game of valid){
-  const homeIsFirst=game.home===match.home;
-  const firstScore=homeIsFirst?game.hs:game.as;
-  const secondScore=homeIsFirst?game.as:game.hs;
-  if(firstScore>secondScore)homeWins++;else if(firstScore<secondScore)awayWins++;else draws++;
- }
- const rows=valid.map(game=>{
-  const date=game.date?faDate(game.date):'تاریخ نامشخص';
-  return `<div class="f99-h2h-row"><div class="f99-h2h-meta"><span>${esc(date)}</span><span>${esc(game.competition)}</span></div><div class="f99-h2h-scoreline"><span>${esc(game.home)}</span><b dir="ltr" style="unicode-bidi:isolate">${game.hs} - ${game.as}</b><span>${esc(game.away)}</span></div></div>`;
- }).join('');
- return `<div class="f99-h2h-summary"><div><b>${homeWins}</b><span>برد ${esc(match.home)}</span></div><div><b>${draws}</b><span>مساوی</span></div><div><b>${awayWins}</b><span>برد ${esc(match.away)}</span></div></div><div class="f99-h2h-list">${rows}</div><small class="f99-team-muted">آمار برد و مساوی بر اساس دیدارهای نمایش‌داده‌شده محاسبه شده است.</small>`;
-}
-async function loadHeadToHead(match,payload,section,requestId){
- const root=matchDetailRoot(payload||match.raw);
- const team1=getSportScoreTeamSlug(root,'home')||getSportScoreTeamSlug(payload,'home')||getSportScoreTeamSlug(match.raw,'home');
- const team2=getSportScoreTeamSlug(root,'away')||getSportScoreTeamSlug(payload,'away')||getSportScoreTeamSlug(match.raw,'away');
- if(!team1||!team2||team1===team2){
-  section.innerHTML='<h3>🤝 تاریخچهٔ رودررو</h3><div class="f99-match-empty">شناسهٔ معتبر دو تیم برای دریافت تاریخچه از SportScore در اطلاعات این مسابقه موجود نیست.</div>';
-  return;
- }
- try{
-  const url=new URL('https://sportscore.com/api/v1/h2h/');
-  url.search=new URLSearchParams({sport:'football',team1,team2,limit:'5'});
-  const data=await json(url.href);
-  if(section.isConnected&&requestId===matchDetailsRequest){
-   section.innerHTML=`<h3>🤝 تاریخچهٔ رودررو</h3>${renderHeadToHead(data,match)}`;
-  }
- }catch(error){
-  console.warn('[Football 99] دریافت تاریخچهٔ رودررو ناموفق بود:',error);
-  if(section.isConnected&&requestId===matchDetailsRequest) section.innerHTML='<h3>🤝 تاریخچهٔ رودررو</h3><div class="f99-match-empty f99-match-error">دریافت تاریخچهٔ رودررو از SportScore در حال حاضر ممکن نیست.</div>';
- }
-}
-
 async function openMatchDetails(match){
  if(!match)return;
  const requestId=++matchDetailsRequest;
@@ -1409,12 +1327,6 @@ async function openMatchDetails(match){
    const credit=content.querySelector('.f99-match-credit');
    content.insertBefore(statsSection,credit||null);
   }
-  const h2hSection=document.createElement('section');
-  h2hSection.className='f99-match-section f99-match-h2h';
-  h2hSection.innerHTML='<h3>🤝 تاریخچهٔ رودررو</h3><div class="f99-match-loading">در حال دریافت پنج دیدار آخر...</div>';
-  const timelineSection=content.querySelector('.f99-match-section');
-  if(timelineSection)timelineSection.insertAdjacentElement('afterend',h2hSection);
-  loadHeadToHead(match,payload,h2hSection,requestId);
   const stats=getMatchStats(root,payload);
   statsSection.innerHTML=`<h3>📊 آمار مسابقه</h3>${renderMatchStats(stats,match)}`;
   let lineupSection=content.querySelector('.f99-match-lineups');
@@ -1496,10 +1408,10 @@ ${m.live?'● زنده':esc(faDate(m.date)+' '+faTime(m.date))}
 </span>
 </div>
 
-<div class="teams">
-<div class="team home-team">${esc(m.home)}</div>
-<div class="score ${m.score.includes('—')?'pending':''}">${esc(m.score)}</div>
-<div class="team away-team">${esc(m.away)}</div>
+<div class="teams" dir="ltr" style="display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);direction:ltr;align-items:center">
+<div class="team home-team" dir="rtl" style="direction:rtl;unicode-bidi:isolate">${esc(m.home)}</div>
+<div class="score ${m.score.includes('—')?'pending':''}" dir="ltr" style="direction:ltr;unicode-bidi:isolate;white-space:nowrap">${esc(m.score)}</div>
+<div class="team away-team" dir="rtl" style="direction:rtl;unicode-bidi:isolate">${esc(m.away)}</div>
 </div>
 
 <div class="score-foot">${esc(m.status)}</div>
@@ -2464,4 +2376,3 @@ init();
 }
 
 })();
-;(()=>{if(document.getElementById('f99-h2h-style'))return;const st=document.createElement('style');st.id='f99-h2h-style';st.textContent='\n/* Head-to-head */\n.f99-h2h-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}\n.f99-h2h-summary>div{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 5px;border:1px solid #31516f;border-radius:10px;background:#102b45;text-align:center}\n.f99-h2h-summary b{font-size:22px;color:#fff}.f99-h2h-summary span{font-size:12px;color:#c8d7e5}\n.f99-h2h-row{padding:10px 0;border-bottom:1px solid rgba(145,177,205,.2)}\n.f99-h2h-meta{display:flex;justify-content:space-between;gap:8px;color:#9fb6ca;font-size:11px;margin-bottom:8px}\n.f99-h2h-scoreline{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px;font-size:12px}\n.f99-h2h-scoreline span:last-child{text-align:left}.f99-h2h-scoreline span:first-child{text-align:right}.f99-h2h-scoreline b{white-space:nowrap;padding:5px 9px;border-radius:7px;background:#173653;color:#fff}\n';document.head.appendChild(st);})();
