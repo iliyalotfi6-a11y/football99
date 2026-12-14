@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر انگلیس",
   "competition_slug": "english-premier-league",
   "competition_logo": "https://img.thesports.com/football/competition/ec6a685bcbc7413d9165918787e889fd.png",
-  "updated": "2026-12-14T20:57:01.232513+00:00",
+  "updated": "2026-12-14T22:12:05.756101+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=english-premier-league",
   "teams": [
@@ -99,6 +99,24 @@
     },
     {
       "pos": 6,
+      "team": "Hull City",
+      "team_logo": "https://img.thesports.com/football/team/3ea224dc0d114b898a52b6bf2c525d29.png",
+      "team_slug": "hull-city",
+      "team_url": "/football/team/hull-city/",
+      "p": 15,
+      "w": 6,
+      "d": 6,
+      "l": 3,
+      "gf": 21,
+      "ga": 14,
+      "gd": 7,
+      "pts": 24,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "WWDWW"
+    },
+    {
+      "pos": 7,
       "team": "Leeds United",
       "team_logo": "https://img.thesports.com/football/team/4aa578d66de64e7cb0d61073529bcb07.png",
       "team_slug": "leeds-united",
@@ -116,7 +134,7 @@
       "form": "WWLWD"
     },
     {
-      "pos": 7,
+      "pos": 8,
       "team": "Chelsea",
       "team_logo": "https://img.thesports.com/football/team/e498984443da45129524c96731153e82.png",
       "team_slug": "chelsea",
@@ -134,7 +152,7 @@
       "form": "LLWWD"
     },
     {
-      "pos": 8,
+      "pos": 9,
       "team": "Aston Villa",
       "team_logo": "https://img.thesports.com/football/team/42703a6d65494454a252c12de6606767.png",
       "team_slug": "aston-villa",
@@ -152,7 +170,7 @@
       "form": "DDWDW"
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "Newcastle United",
       "team_logo": "https://img.thesports.com/football/team/7d4b8f9a64624fa5bc64080b6f137780.png",
       "team_slug": "newcastle-united",
@@ -170,7 +188,7 @@
       "form": "DWWLW"
     },
     {
-      "pos": 10,
+      "pos": 11,
       "team": "Bournemouth AFC",
       "team_logo": "https://img.thesports.com/football/team/932f872b378d4c9280f2f898b8c42905.png",
       "team_slug": "bournemouth-afc",
@@ -188,40 +206,22 @@
       "form": "WWDLL"
     },
     {
-      "pos": 11,
-      "team": "Hull City",
-      "team_logo": "https://img.thesports.com/football/team/3ea224dc0d114b898a52b6bf2c525d29.png",
-      "team_slug": "hull-city",
-      "team_url": "/football/team/hull-city/",
-      "p": 14,
-      "w": 5,
-      "d": 6,
-      "l": 3,
-      "gf": 19,
-      "ga": 14,
-      "gd": 5,
-      "pts": 21,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "LWWDW"
-    },
-    {
       "pos": 12,
       "team": "Tottenham Hotspur",
       "team_logo": "https://img.thesports.com/football/team/25f7ecf7a7274adfad2f458d1cca63d2.png",
       "team_slug": "tottenham-hotspur",
       "team_url": "/football/team/tottenham-hotspur/",
-      "p": 14,
+      "p": 15,
       "w": 5,
       "d": 5,
-      "l": 4,
+      "l": 5,
       "gf": 16,
-      "ga": 13,
-      "gd": 3,
+      "ga": 15,
+      "gd": 1,
       "pts": 20,
       "promo_color": "",
       "promo_name": "",
-      "form": "LWWDD"
+      "form": "WWDDL"
     },
     {
       "pos": 13,
