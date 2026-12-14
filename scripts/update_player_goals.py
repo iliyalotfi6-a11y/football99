@@ -11,6 +11,11 @@ import unicodedata
 from pathlib import Path
 from datetime import datetime, timezone, date
 
+
+# ==========================================
+# CONFIGURATION
+# ==========================================
+
 API_KEY = os.getenv("API_FOOTBALL_KEY")
 
 BASE_URL = "https://v3.football.api-sports.io"
@@ -18,36 +23,124 @@ DATA_FILE = Path("data/player-goals.json")
 
 MAX_REQUESTS = 70
 DELAY = 6.2
+REQUEST_TIMEOUT = 35
 
-if not API_KEY:
-    print("ERROR: API_FOOTBALL_KEY is missing.")
-    sys.exit(1)
-
+# Free-plan season access reported by API-Football.
+ALLOWED_SEASONS = {2022, 2023, 2024}
 
 PLAYERS = {
-    "messi": ("Messi", "Argentina"),
-    "ronaldo": ("Ronaldo", "Portugal"),
-    "mbappe": ("Mbappe", "France"),
-    "yamal": ("Yamal", "Spain"),
-    "raphinha": ("Raphinha", "Brazil"),
-    "bellingham": ("Bellingham", "England"),
-    "asani": ("Asani", "Albania"),
-    "alipour": ("Alipour", "Iran"),
-    "haaland": ("Haaland", "Norway"),
-    "pedri": ("Pedri", "Spain"),
-    "rodri": ("Rodri", "Spain"),
-    "vinicius": ("Vinicius", "Brazil"),
-    "dembele": ("Dembele", "France"),
-    "olise": ("Olise", "France"),
-    "kane": ("Kane", "England"),
-    "isak": ("Isak", "Sweden"),
-    "lautaro": ("Martinez", "Argentina"),
-    "odegaard": ("Odegaard", "Norway"),
-    "gyokeres": ("Gyokeres", "Sweden"),
-    "adeyemi": ("Adeyemi", "Germany"),
-    "gordon": ("Gordon", "England"),
-    "diomande": ("Diomande", "Côte d'Ivoire")
+    "messi": {
+        "search": "Lionel Messi",
+        "nationality": "Argentina",
+        "aliases": ["Lionel Messi", "L Messi"]
+    },
+    "ronaldo": {
+        "search": "Cristiano Ronaldo",
+        "nationality": "Portugal",
+        "aliases": ["Cristiano Ronaldo", "C Ronaldo"]
+    },
+    "mbappe": {
+        "search": "Kylian Mbappe",
+        "nationality": "France",
+        "aliases": ["Kylian Mbappe", "Kylian Mbappe"]
+    },
+    "yamal": {
+        "search": "Lamine Yamal",
+        "nationality": "Spain",
+        "aliases": ["Lamine Yamal"]
+    },
+    "raphinha": {
+        "search": "Raphael Dias Belloli",
+        "nationality": "Brazil",
+        "aliases": ["Raphinha", "Raphael Dias Belloli"]
+    },
+    "bellingham": {
+        "search": "Jude Bellingham",
+        "nationality": "England",
+        "aliases": ["Jude Bellingham"]
+    },
+    "asani": {
+        "search": "Jasir Asani",
+        "nationality": "Albania",
+        "aliases": ["Jasir Asani"]
+    },
+    "alipour": {
+        "search": "Ali Alipour",
+        "nationality": "Iran",
+        "aliases": ["Ali Alipour"]
+    },
+    "haaland": {
+        "search": "Erling Haaland",
+        "nationality": "Norway",
+        "aliases": ["Erling Haaland"]
+    },
+    "pedri": {
+        "search": "Pedri",
+        "nationality": "Spain",
+        "aliases": ["Pedri", "Pedro Gonzalez Lopez"]
+    },
+    "rodri": {
+        "search": "Rodri",
+        "nationality": "Spain",
+        "aliases": ["Rodri", "Rodrigo Hernandez Cascante"]
+    },
+    "vinicius": {
+        "search": "Vinicius Junior",
+        "nationality": "Brazil",
+        "aliases": ["Vinicius Junior", "Vinicius Jr"]
+    },
+    "dembele": {
+        "search": "Ousmane Dembele",
+        "nationality": "France",
+        "aliases": ["Ousmane Dembele"]
+    },
+    "olise": {
+        "search": "Michael Olise",
+        "nationality": "France",
+        "aliases": ["Michael Olise"]
+    },
+    "kane": {
+        "search": "Harry Kane",
+        "nationality": "England",
+        "aliases": ["Harry Kane"]
+    },
+    "isak": {
+        "search": "Alexander Isak",
+        "nationality": "Sweden",
+        "aliases": ["Alexander Isak"]
+    },
+    "lautaro": {
+        "search": "Lautaro Martinez",
+        "nationality": "Argentina",
+        "aliases": ["Lautaro Martinez"]
+    },
+    "odegaard": {
+        "search": "Martin Odegaard",
+        "nationality": "Norway",
+        "aliases": ["Martin Odegaard"]
+    },
+    "gyokeres": {
+        "search": "Viktor Gyokeres",
+        "nationality": "Sweden",
+        "aliases": ["Viktor Gyokeres"]
+    },
+    "adeyemi": {
+        "search": "Karim Adeyemi",
+        "nationality": "Germany",
+        "aliases": ["Karim Adeyemi"]
+    },
+    "gordon": {
+        "search": "Anthony Gordon",
+        "nationality": "England",
+        "aliases": ["Anthony Gordon"]
+    },
+    "diomande": {
+        "search": "Yan Diomande",
+        "nationality": "Côte d'Ivoire",
+        "aliases": ["Yan Diomande"]
+    }
 }
+
 
 YOUTH_PATTERN = re.compile(
     r"\b(u\s?\d{2}|under\s?\d{2}|youth|academy|"
@@ -55,15 +148,26 @@ YOUTH_PATTERN = re.compile(
     re.IGNORECASE
 )
 
+
 request_count = 0
 last_request_time = 0
 quota_reached = False
 
 
+# ==========================================
+# HELPERS
+# ==========================================
+
+def now_utc():
+    return datetime.now(timezone.utc).isoformat()
+
+
 def normalize(value):
     value = str(value or "").lower()
+
     value = value.replace("ø", "o")
     value = value.replace("ł", "l")
+    value = value.replace("đ", "d")
 
     value = unicodedata.normalize("NFKD", value)
 
@@ -79,29 +183,59 @@ def is_youth(value):
     return bool(YOUTH_PATTERN.search(str(value or "")))
 
 
+def unique_ints(values):
+    result = set()
+
+    for value in values or []:
+        try:
+            result.add(int(value))
+        except (TypeError, ValueError):
+            continue
+
+    return sorted(result)
+
+
 def load_database():
+
     if not DATA_FILE.exists():
-        raise RuntimeError("player-goals.json was not found.")
+        raise RuntimeError(
+            "data/player-goals.json was not found."
+        )
 
-    with DATA_FILE.open(encoding="utf-8") as file:
-        data = json.load(file)
+    with DATA_FILE.open(
+        encoding="utf-8"
+    ) as file:
 
-    if data.get("schema_version") != 1:
-        raise RuntimeError("Invalid database schema.")
+        database = json.load(file)
 
-    if not isinstance(data.get("players"), list):
-        raise RuntimeError("Invalid players database.")
+    if database.get("schema_version") != 1:
+        raise RuntimeError(
+            "Unsupported database schema."
+        )
 
-    return data
+    if not isinstance(database.get("players"), list):
+        raise RuntimeError(
+            "Invalid players database."
+        )
+
+    return database
 
 
-def save_database(data):
-    DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
+def save_database(database):
+
+    DATA_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     temporary = DATA_FILE.with_suffix(".tmp")
 
     temporary.write_text(
-        json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(
+            database,
+            ensure_ascii=False,
+            indent=2
+        ) + "\n",
         encoding="utf-8"
     )
 
@@ -109,53 +243,46 @@ def save_database(data):
 
 
 def prepare_records(database):
+
     records = {}
 
     for player in database["players"]:
 
         key = player.get("key")
 
-        if not key:
-            names = [
-                player.get("name", ""),
-                *(player.get("aliases") or [])
-            ]
+        if key not in PLAYERS:
+            continue
 
-            for candidate_key in PLAYERS:
-                if any(
-                    normalize(candidate) == normalize(alias)
-                    for candidate in names
-                    for alias in [candidate_key]
-                ):
-                    key = candidate_key
-                    break
+        if key in records:
+            raise RuntimeError(
+                "Duplicate player key: " + key
+            )
 
-        if not key:
-            for candidate_key, (search, _) in PLAYERS.items():
-                aliases = player.get("aliases") or []
+        player.setdefault("season_stats", {})
+        player.setdefault("seasons_expected", [])
+        player.setdefault("seasons_covered", [])
+        player.setdefault("pending_seasons", [])
+        player.setdefault("unavailable_seasons", [])
 
-                if any(
-                    normalize(alias) == normalize(search)
-                    for alias in aliases
-                ):
-                    key = candidate_key
-                    break
-
-        if key in PLAYERS:
-            player["key"] = key
-            records[key] = player
+        records[key] = player
 
     missing = set(PLAYERS) - set(records)
 
     if missing:
         raise RuntimeError(
-            "Missing player records: " + ", ".join(sorted(missing))
+            "Missing player records: "
+            + ", ".join(sorted(missing))
         )
 
     return records
 
 
+# ==========================================
+# API
+# ==========================================
+
 def api_get(endpoint, params):
+
     global request_count
     global last_request_time
     global quota_reached
@@ -163,7 +290,11 @@ def api_get(endpoint, params):
     if request_count >= MAX_REQUESTS:
         return None, "LOCAL_REQUEST_LIMIT"
 
+    if quota_reached:
+        return None, "QUOTA_REACHED"
+
     if request_count:
+
         elapsed = time.monotonic() - last_request_time
         wait = DELAY - elapsed
 
@@ -184,9 +315,10 @@ def api_get(endpoint, params):
     last_request_time = time.monotonic()
 
     try:
+
         with urllib.request.urlopen(
             request,
-            timeout=35
+            timeout=REQUEST_TIMEOUT
         ) as response:
 
             result = json.loads(
@@ -213,20 +345,31 @@ def api_get(endpoint, params):
 
     except Exception as error:
 
-        print("REQUEST ERROR:", type(error).__name__)
+        print(
+            "REQUEST ERROR:",
+            type(error).__name__
+        )
 
         return None, "REQUEST_FAILED"
 
-    if result.get("errors"):
+    errors = result.get("errors")
+
+    if errors:
 
         message = json.dumps(
-            result["errors"],
+            errors,
             ensure_ascii=False
         )
 
-        print("API ERROR:", message[:250])
+        print("API ERROR:", message[:300])
 
-        if "limit" in message.lower():
+        lowered = message.lower()
+
+        if (
+            "limit" in lowered
+            or "too many" in lowered
+            or "quota" in lowered
+        ):
             quota_reached = True
 
         return None, "API_ERROR"
@@ -234,72 +377,125 @@ def api_get(endpoint, params):
     return result, None
 
 
-def get_player_object(item):
+# ==========================================
+# PLAYER IDENTIFICATION
+# ==========================================
+
+def get_person(item):
+
     if isinstance(item.get("player"), dict):
         return item["player"]
 
     return item
 
 
+def person_names(person):
+
+    names = set()
+
+    for field in ("name", "firstname", "lastname"):
+
+        value = person.get(field)
+
+        if value:
+            names.add(normalize(value))
+
+    first = str(person.get("firstname") or "")
+    last = str(person.get("lastname") or "")
+
+    full = normalize(first + " " + last)
+
+    if full:
+        names.add(full)
+
+    return names
+
+
 def identify_player(player, key):
-    search, nationality = PLAYERS[key]
+
+    config = PLAYERS[key]
 
     result, error = api_get(
         "/players/profiles",
-        {"search": search}
+        {"search": config["search"]}
     )
 
     if error:
-        print("IDENTIFICATION FAILED:", key)
+
+        print(
+            "IDENTIFICATION FAILED:",
+            key,
+            error
+        )
+
         return False
 
-    candidates = {}
+    expected_nationality = normalize(
+        config["nationality"]
+    )
 
-    expected_nationality = normalize(nationality)
-    expected_search = normalize(search)
+    accepted_names = {
+        normalize(name)
+        for name in config["aliases"]
+    }
+
+    accepted_names.add(
+        normalize(config["search"])
+    )
+
+    matches = {}
 
     for item in result.get("response", []):
 
-        person = get_player_object(item)
+        person = get_person(item)
 
         player_id = person.get("id")
-
-        name = str(person.get("name") or "")
-        first = str(person.get("firstname") or "")
-        last = str(person.get("lastname") or "")
-
-        full_name = normalize(
-            name + " " + first + " " + last
-        )
-
-        actual_nationality = normalize(
-            person.get("nationality")
-        )
 
         if not player_id:
             continue
 
-        if actual_nationality != expected_nationality:
+        nationality = normalize(
+            person.get("nationality")
+        )
+
+        if nationality != expected_nationality:
             continue
 
-        if expected_search not in full_name:
+        names = person_names(person)
+
+        if not names.intersection(accepted_names):
             continue
 
-        candidates[int(player_id)] = {
-            "id": int(player_id),
-            "name": name or (first + " " + last).strip(),
+        try:
+            player_id = int(player_id)
+        except (TypeError, ValueError):
+            continue
+
+        matches[player_id] = {
+            "id": player_id,
+            "name": (
+                person.get("name")
+                or (
+                    str(person.get("firstname") or "")
+                    + " "
+                    + str(person.get("lastname") or "")
+                ).strip()
+            ),
             "nationality": person.get("nationality")
         }
 
-    if len(candidates) == 1:
+    if len(matches) == 1:
 
-        selected = next(iter(candidates.values()))
+        selected = next(iter(matches.values()))
 
         player["player_id"] = selected["id"]
         player["api_name"] = selected["name"]
         player["status"] = "identified"
 
-        player.pop("identity_candidates", None)
+        player.pop(
+            "identity_candidates",
+            None
+        )
 
         print(
             "IDENTIFIED:",
@@ -310,33 +506,55 @@ def identify_player(player, key):
 
         return True
 
-    if len(candidates) > 1:
+    if len(matches) > 1:
 
         player["status"] = "needs_manual_identity_check"
 
         player["identity_candidates"] = list(
-            candidates.values()
+            matches.values()
         )[:10]
 
-        print("AMBIGUOUS PLAYER:", key)
+        print(
+            "AMBIGUOUS PLAYER:",
+            key
+        )
 
         return False
 
     player["status"] = "not_found"
 
-    print("PLAYER NOT FOUND:", key)
+    player.pop(
+        "identity_candidates",
+        None
+    )
+
+    print(
+        "PLAYER NOT FOUND:",
+        key
+    )
 
     return False
 
 
+# ==========================================
+# SEASON DISCOVERY
+# ==========================================
+
 def get_player_seasons(player):
+
     result, error = api_get(
         "/players/teams",
         {"player": player["player_id"]}
     )
 
     if error:
-        print("TEAM HISTORY FAILED:", player["key"])
+
+        print(
+            "TEAM HISTORY FAILED:",
+            player["key"],
+            error
+        )
+
         return False
 
     seasons = set()
@@ -345,20 +563,28 @@ def get_player_seasons(player):
 
         team = item.get("team") or {}
 
-        team_name = team.get("name", "")
-
-        if is_youth(team_name):
+        if is_youth(team.get("name", "")):
             continue
 
         for season in item.get("seasons", []):
 
             try:
-                seasons.add(int(season))
+                season = int(season)
             except (TypeError, ValueError):
                 continue
 
+            if season in ALLOWED_SEASONS:
+                seasons.add(season)
+
+    # Preserve previously discovered seasons
     previous = set(
-        int(x) for x in player.get("seasons_expected", [])
+        unique_ints(
+            player.get("seasons_expected", [])
+        )
+    )
+
+    previous = previous.intersection(
+        ALLOWED_SEASONS
     )
 
     seasons |= previous
@@ -366,32 +592,30 @@ def get_player_seasons(player):
     player["seasons_expected"] = sorted(seasons)
 
     covered = set(
-        int(x) for x in player.get("seasons_covered", [])
+        unique_ints(
+            player.get("seasons_covered", [])
+        )
     )
 
     unavailable = set(
-        int(x) for x in player.get("unavailable_seasons", [])
+        unique_ints(
+            player.get("unavailable_seasons", [])
+        )
     )
 
-    pending = set(
-        int(x) for x in player.get("pending_seasons", [])
-    )
-
-    pending |= seasons - covered - unavailable
+    pending = seasons - covered - unavailable
 
     player["pending_seasons"] = sorted(
         pending,
         reverse=True
     )
 
-    player["teams_checked_at"] = datetime.now(
-        timezone.utc
-    ).isoformat()
+    player["teams_checked_at"] = now_utc()
 
     print(
         "SEASONS:",
         player["key"],
-        len(seasons),
+        sorted(seasons),
         "| Pending:",
         len(pending)
     )
@@ -399,7 +623,20 @@ def get_player_seasons(player):
     return True
 
 
+# ==========================================
+# SEASON STATISTICS
+# ==========================================
+
 def fetch_season(player, season):
+
+    if season not in ALLOWED_SEASONS:
+        print(
+            "SKIPPED UNAVAILABLE PLAN SEASON:",
+            season
+        )
+
+        return False
+
     result, error = api_get(
         "/players",
         {
@@ -423,13 +660,21 @@ def fetch_season(player, season):
 
     if not response:
 
-        player.setdefault(
-            "unavailable_seasons", []
-        ).append(season)
+        unavailable = set(
+            unique_ints(
+                player.get("unavailable_seasons", [])
+            )
+        )
+
+        unavailable.add(season)
+
+        player["unavailable_seasons"] = sorted(
+            unavailable
+        )
 
         player["pending_seasons"] = [
             x for x in player["pending_seasons"]
-            if x != season
+            if int(x) != season
         ]
 
         print(
@@ -443,6 +688,7 @@ def fetch_season(player, season):
     total_goals = 0
     accepted_rows = 0
     excluded_rows = 0
+
     seen = set()
 
     for item in response:
@@ -455,21 +701,30 @@ def fetch_season(player, season):
             team_name = team.get("name", "")
             league_name = league.get("name", "")
 
-            if is_youth(team_name) or is_youth(league_name):
+            if (
+                is_youth(team_name)
+                or is_youth(league_name)
+            ):
                 excluded_rows += 1
                 continue
 
             league_id = league.get("id")
             team_id = team.get("id")
 
-            identity = (league_id, team_id, season)
+            identity = (
+                league_id,
+                team_id,
+                season
+            )
 
             if identity in seen:
                 continue
 
             seen.add(identity)
 
-            goals = (statistic.get("goals") or {}).get("total")
+            goals = (
+                statistic.get("goals") or {}
+            ).get("total")
 
             if goals is None:
                 continue
@@ -480,25 +735,34 @@ def fetch_season(player, season):
             except (TypeError, ValueError):
                 continue
 
-    player.setdefault("season_stats", {})[str(season)] = {
+    player.setdefault(
+        "season_stats",
+        {}
+    )[str(season)] = {
         "goals": total_goals,
         "competition_rows": accepted_rows,
         "excluded_youth_rows": excluded_rows,
-        "updated_at": datetime.now(timezone.utc).isoformat()
+        "updated_at": now_utc()
     }
 
-    player["seasons_covered"] = sorted(
-        set(player.get("seasons_covered", []) + [season])
+    covered = set(
+        unique_ints(
+            player.get("seasons_covered", [])
+        )
     )
 
+    covered.add(season)
+
+    player["seasons_covered"] = sorted(covered)
+
     player["pending_seasons"] = [
-        x for x in player["pending_seasons"]
-        if x != season
+        x for x in player.get("pending_seasons", [])
+        if int(x) != season
     ]
 
     player["unavailable_seasons"] = [
         x for x in player.get("unavailable_seasons", [])
-        if x != season
+        if int(x) != season
     ]
 
     print(
@@ -514,36 +778,140 @@ def fetch_season(player, season):
     return True
 
 
+# ==========================================
+# COVERAGE AND TOTALS
+# ==========================================
+
+def update_player_totals(player):
+
+    stats = player.get("season_stats", {})
+
+    total = 0
+
+    for season, item in stats.items():
+
+        try:
+            season_number = int(season)
+        except (TypeError, ValueError):
+            continue
+
+        if season_number not in ALLOWED_SEASONS:
+            continue
+
+        try:
+            total += int(item.get("goals", 0))
+        except (TypeError, ValueError):
+            continue
+
+    player["total_goals"] = total
+
+    expected = set(
+        unique_ints(
+            player.get("seasons_expected", [])
+        )
+    )
+
+    covered = set(
+        unique_ints(
+            player.get("seasons_covered", [])
+        )
+    )
+
+    unavailable = set(
+        unique_ints(
+            player.get("unavailable_seasons", [])
+        )
+    )
+
+    pending = set(
+        unique_ints(
+            player.get("pending_seasons", [])
+        )
+    )
+
+    player["coverage"] = {
+        "covered": len(covered),
+        "listed": len(expected),
+        "pending": len(pending),
+        "unavailable": len(unavailable),
+        "complete": (
+            bool(expected)
+            and expected.issubset(covered | unavailable)
+        ),
+        "available_seasons_only": True,
+        "career_complete": False
+    }
+
+    if not player.get("player_id"):
+
+        if player.get("status") != "not_found":
+            player["status"] = (
+                "needs_manual_identity_check"
+            )
+
+        return
+
+    if pending:
+        player["status"] = "updating"
+
+    elif covered or unavailable:
+        player["status"] = "partial"
+
+    else:
+        player["status"] = "waiting_for_season_data"
+
+
+# ==========================================
+# MAIN
+# ==========================================
+
 def main():
+
     database = load_database()
     records = prepare_records(database)
 
-    # مرحله اول: شناسایی بازیکنان
+    print("\nSTARTING PLAYER GOALS UPDATE")
+    print("PLAYERS:", len(records))
+    print("ALLOWED SEASONS:", sorted(ALLOWED_SEASONS))
+
+    # --------------------------------------
+    # STEP 1: IDENTIFICATION
+    # --------------------------------------
+
     for key in PLAYERS:
 
-        if request_count >= MAX_REQUESTS or quota_reached:
+        if (
+            request_count >= MAX_REQUESTS
+            or quota_reached
+        ):
             break
 
         player = records[key]
 
-        if key == "messi" and player.get("player_id") == 154:
-            player["status"] = "identified"
-            continue
-
         if player.get("player_id"):
-            continue
 
-        if player.get("status") == "needs_manual_identity_check":
+            print(
+                "EXISTING PLAYER ID:",
+                key,
+                player["player_id"]
+            )
+
             continue
 
         identify_player(player, key)
 
-    save_database(database)
+        save_database(database)
 
-    # مرحله دوم: دریافت فصل‌های هر بازیکن
+    # --------------------------------------
+    # STEP 2: TEAM HISTORY
+    # --------------------------------------
+
     for key in PLAYERS:
 
-        if request_count >= MAX_REQUESTS or quota_reached:
+        if (
+            request_count >= MAX_REQUESTS
+            or quota_reached
+        ):
             break
 
         player = records[key]
@@ -556,16 +924,26 @@ def main():
 
         get_player_seasons(player)
 
-    save_database(database)
+        save_database(database)
 
-    # مرحله سوم: بررسی هفتگی آخرین فصل
+    # --------------------------------------
+    # STEP 3: REFRESH TEAM HISTORY
+    # --------------------------------------
+
     last_refresh = database.get("last_refresh")
 
-    refresh_due = True
+    refresh_due = False
 
-    if last_refresh:
+    if not last_refresh:
+        refresh_due = True
+
+    else:
+
         try:
-            previous = date.fromisoformat(last_refresh[:10])
+
+            previous = date.fromisoformat(
+                last_refresh[:10]
+            )
 
             refresh_due = (
                 date.today() - previous
@@ -580,7 +958,10 @@ def main():
 
         for key in PLAYERS:
 
-            if request_count >= MAX_REQUESTS or quota_reached:
+            if (
+                request_count >= MAX_REQUESTS
+                or quota_reached
+            ):
                 refresh_complete = False
                 break
 
@@ -593,120 +974,155 @@ def main():
                 refresh_complete = False
                 break
 
-            seasons = player.get("seasons_expected", [])
-
-            if seasons:
-                latest = max(seasons)
-
-                player["pending_seasons"] = sorted(
-                    set(player.get("pending_seasons", []) + [latest]),
-                    reverse=True
-                )
+            save_database(database)
 
         if refresh_complete:
-            database["last_refresh"] = date.today().isoformat()
 
-    save_database(database)
+            database["last_refresh"] = (
+                date.today().isoformat()
+            )
 
-    # مرحله چهارم: دریافت آمار فصل‌ها
+    # --------------------------------------
+    # STEP 4: FETCH PENDING SEASONS
+    # --------------------------------------
+
     for key in PLAYERS:
 
         player = records[key]
 
+        pending = sorted(
+            unique_ints(
+                player.get("pending_seasons", [])
+            ),
+            reverse=True
+        )
+
+        player["pending_seasons"] = pending
+
         while (
-            player.get("pending_seasons")
+            pending
             and request_count < MAX_REQUESTS
             and not quota_reached
         ):
 
-            season = int(player["pending_seasons"][0])
+            season = pending[0]
 
-            success = fetch_season(player, season)
+            if season not in ALLOWED_SEASONS:
+
+                pending.pop(0)
+
+                player["pending_seasons"] = pending
+
+                save_database(database)
+
+                continue
+
+            success = fetch_season(
+                player,
+                season
+            )
 
             save_database(database)
 
             if not success:
                 break
 
-    # مرحله پنجم: محاسبه مجموع گل‌ها
-    for player in database["players"]:
-
-        stats = player.get("season_stats", {})
-
-        player["total_goals"] = sum(
-            int(item.get("goals", 0))
-            for item in stats.values()
-        )
-
-        expected = set(player.get("seasons_expected", []))
-        covered = set(player.get("seasons_covered", []))
-
-        unavailable = set(
-            player.get("unavailable_seasons", [])
-        )
-
-        player["coverage"] = {
-            "covered": len(covered),
-            "listed": len(expected),
-            "pending": len(player.get("pending_seasons", [])),
-            "unavailable": len(unavailable),
-            "complete": bool(expected) and expected.issubset(covered)
-        }
-
-        if not player.get("player_id"):
-            continue
-
-        if player.get("pending_seasons"):
-            player["status"] = "updating"
-
-        elif stats:
-            player["status"] = (
-                "covered"
-                if player["coverage"]["complete"]
-                else "partial"
+            pending = sorted(
+                unique_ints(
+                    player.get("pending_seasons", [])
+                ),
+                reverse=True
             )
 
-        else:
-            player["status"] = "waiting_for_season_data"
+    # --------------------------------------
+    # STEP 5: CALCULATE TOTALS
+    # --------------------------------------
 
-    database["generated_at"] = datetime.now(
-        timezone.utc
-    ).isoformat()
+    for player in database["players"]:
+
+        if player.get("key") not in PLAYERS:
+            continue
+
+        update_player_totals(player)
+
+    database["generated_at"] = now_utc()
+
+    database["statistics_scope"] = {
+        "provider": "API-Football",
+        "available_seasons": sorted(ALLOWED_SEASONS),
+        "career_complete": False,
+        "description": (
+            "Statistics are limited to seasons "
+            "available through the configured API plan."
+        )
+    }
 
     save_database(database)
 
-    # گزارش نهایی
+    # --------------------------------------
+    # FINAL REPORT
+    # --------------------------------------
+
     print("\n================================")
     print("FOOTBALL 99 PLAYER GOALS REPORT")
     print("================================")
 
     print("API REQUESTS:", request_count)
+    print("REQUEST LIMIT:", MAX_REQUESTS)
+    print("QUOTA REACHED:", quota_reached)
 
     identified = sum(
-        1 for p in database["players"]
-        if p.get("player_id")
+        1 for player in database["players"]
+        if player.get("player_id")
     )
 
-    print("IDENTIFIED PLAYERS:", identified, "/ 22")
+    print(
+        "IDENTIFIED PLAYERS:",
+        identified,
+        "/ 22"
+    )
+
+    print(
+        "STATISTICS SCOPE:",
+        sorted(ALLOWED_SEASONS)
+    )
 
     for player in database["players"]:
+
+        if player.get("key") not in PLAYERS:
+            continue
 
         coverage = player.get("coverage", {})
 
         print(
             player.get("name", "Unknown"),
-            "| Goals:", player.get("total_goals"),
-            "| Status:", player.get("status"),
+            "| Goals:",
+            player.get("total_goals"),
+            "| Status:",
+            player.get("status"),
             "| Seasons:",
             coverage.get("covered", 0),
             "/",
             coverage.get("listed", 0)
         )
 
+    print("CAREER TOTAL VERIFIED: NO")
     print("API KEY WAS NOT PRINTED.")
 
 
+# ==========================================
+# ENTRY POINT
+# ==========================================
+
 if __name__ == "__main__":
+
+    if not API_KEY:
+
+        print(
+            "ERROR: API_FOOTBALL_KEY is missing."
+        )
+
+        sys.exit(1)
 
     try:
         main()
