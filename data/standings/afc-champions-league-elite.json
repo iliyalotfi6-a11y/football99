@@ -3,7 +3,7 @@
   "competition_fa": "لیگ نخبگان آسیا",
   "competition_slug": "afc-champions-league-elite",
   "competition_logo": "https://img.thesports.com/football/competition/bbe73e02dfd0737b98d16465ae014d9e.png",
-  "updated": "2026-12-15T07:58:47.776940+00:00",
+  "updated": "2026-12-15T10:04:40.987837+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=afc-champions-league-elite",
   "teams": [
@@ -28,7 +28,7 @@
     {
       "pos": 2,
       "team": "Al-Ain FC",
-      "team_logo": "https://img.thesports.com/football/team/0a275ee78225885853d8bb904e037247.png",
+      "team_logo": "https://img.thesports.com/football/team/8fc6d1f4c53e4205860341ed9214c6fc.png",
       "team_slug": "al-ain-fc",
       "team_url": "/football/team/al-ain-fc/",
       "p": 6,
