@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T03:00:29.975817+00:00",
+  "updated": "2026-12-16T03:57:50.046427+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 39,
+  "total": 16,
   "news": [
     {
       "title": "انگیزههای خاص سرمربی استقلال مقابل قاتل پرسپولیس",
@@ -100,6 +100,42 @@
       "published": "2026-12-15T16:49:48+00:00"
     },
     {
+      "title": "هشدار مدیرعامل کلادفلر درباره دو سال پرتلاطم امنیت اینترنت در عصر هوش مصنوعی",
+      "description": "متیو پرینس، مدیرعامل کلادفلر، پیشبینی کرده است گسترش تواناییهای هوش مصنوعی در شناسایی رخنههای امنیتی، اینترنت را پیش از امنتر شدن با دورهای پرخطر مواجه میکند.",
+      "image": "https://media.sarpoosh.com/images/0509/sp-006e1bf66556942a4690cf54-m001.png",
+      "link": "https://www.sarpoosh.com/digital-news/ictnews/ictnews1405091141.html",
+      "source": "سرپوش",
+      "source_domain": "sarpoosh.com",
+      "published": "2026-12-15T13:23:24+00:00"
+    },
+    {
+      "title": "ادعای پاتریس اورا درباره قهرمانی تاریخی منچسترسیتی؛ کوئینز پارک رنجرز بازی را رها کرد؟",
+      "description": "پاتریس اورا، بازیکن پیشین منچستریونایتد، مدعی شده کوئینز پارک رنجرز در آخرین بازی فصل ۲۰۱۱–۲۰۱۲ پس از اطمینان از بقا در لیگ برتر، برای پیروزی تلاش نکرده است.",
+      "image": "https://media.sarpoosh.com/images/0509/sp-4e8b15b680c696cb6ef035aa-m001.png",
+      "link": "https://www.sarpoosh.com/football/football-world/football-world1405091136.html",
+      "source": "سرپوش",
+      "source_domain": "sarpoosh.com",
+      "published": "2026-12-15T13:22:44+00:00"
+    },
+    {
+      "title": "بازار نقلوانتقالات زمستانی؛ استقلال به دنبال سردار آزمون، تکذیب جذب غندیپور و گمانهزنی درباره ترابی",
+      "description": "استقلال مذاکرات مقدماتی برای جذب سردار آزمون را در دستور کار قرار داده است؛ همزمان مدیر پرسپولیس جذب رضا غندیپور را تکذیب کرده و آینده مهدی ترابی در تراکتور نیز با ابهام روبهروست.",
+      "image": "https://media.sarpoosh.com/images/0509/sp-c5fb2dbde130f6d85b324afa-m001.png",
+      "link": "https://www.sarpoosh.com/football/football-transfers/iran/football-transfers1405091135.html",
+      "source": "سرپوش",
+      "source_domain": "sarpoosh.com",
+      "published": "2026-12-15T13:22:07+00:00"
+    },
+    {
+      "title": "احتمال محرومیت ۴ تا ۶ ماهه بیفوما؛ جدایی دنیل گرا و مارکو باکیچ از پرسپولیس",
+      "description": "ورزش سه از احتمال محرومیت چهار تا شش ماهه بیفوما در صورت حلنشدن اختلاف حقوقی خبر داده است؛ فرارو نیز وضعیت تمرین اختصاصی اورونوف و جدایی دو بازیکن خارجی را گزارش کرد.",
+      "image": "https://media.sarpoosh.com/images/0509/sp-bcb06452552f50d916ce50a5-m001.png",
+      "link": "https://www.sarpoosh.com/football/iran-pro-league/iran-pro-league1405091134.html",
+      "source": "سرپوش",
+      "source_domain": "sarpoosh.com",
+      "published": "2026-12-15T10:29:04+00:00"
+    },
+    {
       "title": "ویدیوهای فوتبال | فوتبالی",
       "description": "ویدیوهای فوتبال؛ گلها، خلاصه بازیها و لحظات جذاب ورزشی را در فوتبالی تماشا کنید.",
       "image": "https://assets.oddrun.ir/desktop/assets/shared-application/images/favicons/android-chrome-192x192.png",
@@ -109,255 +145,12 @@
       "published": ""
     },
     {
-      "title": "لایو ۳۶۰ با عادل فردوسیپور | هزاران چَشم، هزاران خَشم!",
-      "description": "برنامه ۲۳ آذر ۱۴۰۵؛ هوشنگ نصیرزاده و رسول باختر دو کارشناس حقوقی، پرونده فجر-تراکتور و تبعات شکایت پرسپولیس از AFC را بررسی کردند. حسین عمادی مدیر فجرسپاسی و رضا جاودانی از اعضای کمیته انضباطی هم روی خط برنامه آمدند. یادگار رستمی، میهمان لایو ۳۶۰ بود.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026121525/%D9%84%D8%A7%DB%8C%D9%88-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1-%D9%87%D8%B2%D8%A7%D8%B1%D8%A7%D9%86-%DA%86%D8%B4%D9%85-%D9%87%D8%B2%D8%A7%D8%B1%D8%A7%D9%86-%D8%AE%D8%B4%D9%85",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "قبل از بهانههای باورنکردنی؛ «یکی به قلعهنویی بگوید چه خبر است!»",
-      "description": "تیم ملی قرار است برای انجام دیداری تدارکاتی به مصاف عمان برود.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261215114/%D9%82%D8%A8%D9%84-%D8%A7%D8%B2-%D8%A8%D9%87%D8%A7%D9%86%D9%87%D9%87%D8%A7%DB%8C-%D8%A8%D8%A7%D9%88%D8%B1%D9%86%DA%A9%D8%B1%D8%AF%D9%86%DB%8C-%DB%8C%DA%A9%DB%8C-%D8%A8%D9%87-%D9%82%D9%84%D8%B9%D9%87%D9%86%D9%88%DB%8C%DB%8C-%D8%A8%DA%AF%D9%88%DB%8C%D8%AF-%DA%86%D9%87-%D8%AE%D8%A8%D8%B1-%D8%A7%D8%B3%D8%AA",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "زورشان به آرش میراسماعیلی رسید به مهدی تاج نه؛ برابر و برابرتر!",
-      "description": "با وجود ابلاغ نامه وزارت ورزش، مهدی تاج و همکارانش همچنان در فدراسیون فوتبال حضور دارند.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026121589/%D8%B2%D9%88%D8%B1%D8%B4%D8%A7%D9%86-%D8%A8%D9%87-%D8%A2%D8%B1%D8%B4-%D9%85%DB%8C%D8%B1%D8%A7%D8%B3%D9%85%D8%A7%D8%B9%DB%8C%D9%84%DB%8C-%D8%B1%D8%B3%DB%8C%D8%AF-%D8%A8%D9%87-%D9%85%D9%87%D8%AF%DB%8C-%D8%AA%D8%A7%D8%AC-%D9%86%D9%87-%D8%A8%D8%B1%D8%A7%D8%A8%D8%B1-%D9%88-%D8%A8%D8%B1%D8%A7%D8%A8%D8%B1%D8%AA%D8%B1",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "شوک بزرگ فیفا به پرسپولیس؛ تیوی بیفوما محروم شد",
-      "description": "داستان ایجنت تیوی بیفوما بالاخره گریبان باشگاه پرسپولیس را هم گرفت.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261215123/%D8%B4%D9%88%DA%A9-%D8%A8%D8%B2%D8%B1%DA%AF-%D9%81%DB%8C%D9%81%D8%A7-%D8%A8%D9%87-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D8%AA%DB%8C%D9%88%DB%8C-%D8%A8%DB%8C%D9%81%D9%88%D9%85%D8%A7-%D9%85%D8%AD%D8%B1%D9%88%D9%85-%D8%B4%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "هزینهای که پرسپولیس روی دست سپاهان گذاشت؛ دو بازیکن کلیدی محروم شدهاند!",
-      "description": "دو بازیکن اصلی سپاهان با دریافت چهارمین کارت زرد، دیدار مقابل آلومینیوم را از دست دادهاند.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261215115/%D9%87%D8%B2%DB%8C%D9%86%D9%87%D8%A7%DB%8C-%DA%A9%D9%87-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D8%B1%D9%88%DB%8C-%D8%AF%D8%B3%D8%AA-%D8%B3%D9%BE%D8%A7%D9%87%D8%A7%D9%86-%DA%AF%D8%B0%D8%A7%D8%B4%D8%AA-%D8%AF%D9%88-%D8%A8%D8%A7%D8%B2%DB%8C%DA%A9%D9%86-%DA%A9%D9%84%DB%8C%D8%AF%DB%8C-%D9%85%D8%AD%D8%B1%D9%88%D9%85-%D8%B4%D8%AF%D9%87%D8%A7%D9%86%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "قفل دوباره بر درهای مدرنترین ورزشگاه ایران؛ به نام چمن، علیه زنان!",
-      "description": "بعد از یک هفته پُرتنش و برپایی تجمعهای حداقلی و انگشتشمار، درهای ورزشگاه امام رضا (ع) مشهد به روی اهالی فوتبال بسته و بهانهای عجیب برای این مسئله تراشیده شد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026121545/%D9%82%D9%81%D9%84-%D8%AF%D9%88%D8%A8%D8%A7%D8%B1%D9%87-%D8%A8%D8%B1-%D8%AF%D8%B1%D9%87%D8%A7%DB%8C-%D9%85%D8%AF%D8%B1%D9%86%D8%AA%D8%B1%DB%8C%D9%86-%D9%88%D8%B1%D8%B2%D8%B4%DA%AF%D8%A7%D9%87-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D8%A8%D9%87-%D9%86%D8%A7%D9%85-%DA%86%D9%85%D9%86-%D8%B9%D9%84%DB%8C%D9%87-%D8%B2%D9%86%D8%A7%D9%86",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "تیم رویایی دور دوازدهم فوتبال فانتزی؛ امتیازآورترین تیم فصل",
-      "description": "در این دور، رکورد بیشترین امتیاز برای تیم رویایی فانتزی در این فصل به ثبت رسید.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026121580/%D8%AA%DB%8C%D9%85-%D8%B1%D9%88%DB%8C%D8%A7%DB%8C%DB%8C-%D8%AF%D9%88%D8%B1-%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85-%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84-%D9%81%D8%A7%D9%86%D8%AA%D8%B2%DB%8C-%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2%D8%A2%D9%88%D8%B1%D8%AA%D8%B1%DB%8C%D9%86-%D8%AA%DB%8C%D9%85-%D9%81%D8%B5%D9%84",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "سریال رفتوبرگشتهای زنوزی ادامه دارد؛ ماندن با درخواست خاص!",
-      "description": "کمیسیون ورزش استان آذربایجان شرقی در حالی تشکیل جلسه داد که فرجام این جلسه، تداوم مالکیت محمدرضا زنوزی بر باشگاه تراکتور تبریز بود.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026121574/%D8%B3%D8%B1%DB%8C%D8%A7%D9%84-%D8%B1%D9%81%D8%AA%D9%88%D8%A8%D8%B1%DA%AF%D8%B4%D8%AA%D9%87%D8%A7%DB%8C-%D8%B2%D9%86%D9%88%D8%B2%DB%8C-%D8%A7%D8%AF%D8%A7%D9%85%D9%87-%D8%AF%D8%A7%D8%B1%D8%AF-%D9%85%D8%A7%D9%86%D8%AF%D9%86-%D8%A8%D8%A7-%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA-%D8%AE%D8%A7%D8%B5",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "موعود قاضی تراکتور-نساجی شد| سوت جدال سرخابیها در دست دکتر و عرب‎براقی",
-      "description": "لیست داوران هفته شانزدهم برای بازیها مشخص شد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261215110/%D9%85%D9%88%D8%B9%D9%88%D8%AF-%D9%82%D8%A7%D8%B6%DB%8C-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%D9%86%D8%B3%D8%A7%D8%AC%DB%8C-%D8%B4%D8%AF-%D8%B3%D9%88%D8%AA-%D8%AC%D8%AF%D8%A7%D9%84-%D8%B3%D8%B1%D8%AE%D8%A7%D8%A8%DB%8C%D9%87%D8%A7-%D8%AF%D8%B1-%D8%AF%D8%B3%D8%AA-%D8%AF%DA%A9%D8%AA%D8%B1-%D9%88-%D8%B9%D8%B1%D8%A8%D8%A8%D8%B1%D8%A7%D9%82%DB%8C",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "جزئیات اخراج دو بازیکن ملوان؛ برزای و افسرده کار دست خودشان دادند!",
-      "description": "باشگاه ملوان با انتشار متنی خبر داد که بهنام برزای و امیررضا افسرده به دلیل رفتار خارج از چارچوب حرفهای، با تصمیم افشین قطبی، از تمرینات کنار گذاشته شدهاند.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026121590/%D8%AC%D8%B2%D8%A6%DB%8C%D8%A7%D8%AA-%D8%A7%D8%AE%D8%B1%D8%A7%D8%AC-%D8%AF%D9%88-%D8%A8%D8%A7%D8%B2%DB%8C%DA%A9%D9%86-%D9%85%D9%84%D9%88%D8%A7%D9%86-%D8%A8%D8%B1%D8%B2%D8%A7%DB%8C-%D9%88-%D8%A7%D9%81%D8%B3%D8%B1%D8%AF%D9%87-%DA%A9%D8%A7%D8%B1-%D8%AF%D8%B3%D8%AA-%D8%AE%D9%88%D8%AF%D8%B4%D8%A7%D9%86-%D8%AF%D8%A7%D8%AF%D9%86%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "واکنش تراکتوریها به رأی جنجالی؛ از جیبِ ما برای مدعیان امتیاز خریدند!",
-      "description": "باشگاه تراکتور با انتشار بیانیهای علیه حکم صادره از سوی کمیته انضباطی پیرامون حواشی دیدار با فجرسپاسی شیراز موضع گرفت.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026121578/%D9%88%D8%A7%DA%A9%D9%86%D8%B4-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1%DB%8C%D9%87%D8%A7-%D8%A8%D9%87-%D8%B1%D8%A3%DB%8C-%D8%AC%D9%86%D8%AC%D8%A7%D9%84%DB%8C-%D8%A7%D8%B2-%D8%AC%DB%8C%D8%A8-%D9%85%D8%A7-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%AF%D8%B9%DB%8C%D8%A7%D9%86-%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2-%D8%AE%D8%B1%DB%8C%D8%AF%D9%86%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "تنور جام حذفی هر روز داغتر میشود؛ 23 بهمن، موعد ورود لیگ برتریها",
-      "description": "دور سوم جام حذفی در فصل جدید هم قرعهکشی شد و تقویم رقابتها برای حضور تیمهای لیگ برتری هم تنظیم گردید.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026121547/%D8%AA%D9%86%D9%88%D8%B1-%D8%AC%D8%A7%D9%85-%D8%AD%D8%B0%D9%81%DB%8C-%D9%87%D8%B1-%D8%B1%D9%88%D8%B2-%D8%AF%D8%A7%D8%BA%D8%AA%D8%B1-%D9%85%DB%8C%D8%B4%D9%88%D8%AF-23-%D8%A8%D9%87%D9%85%D9%86-%D9%85%D9%88%D8%B9%D8%AF-%D9%88%D8%B1%D9%88%D8%AF-%D9%84%DB%8C%DA%AF-%D8%A8%D8%B1%D8%AA%D8%B1%DB%8C%D9%87%D8%A7",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "«اسی»؛ آبیتر از یک الماس",
-      "description": "پدیده 20 ساله استقلال نگاهها را به سوی خود خیره کرده و توانسته عملکردی درخشان از خود به منصه ظهور بگذارد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026121544/%D8%A7%D8%B3%DB%8C-%D8%A2%D8%A8%DB%8C%D8%AA%D8%B1-%D8%A7%D8%B2-%DB%8C%DA%A9-%D8%A7%D9%84%D9%85%D8%A7%D8%B3",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "الگری باید هم از آموریم خشمگین باشد؛ من آنم که رستم بود پهلوان!",
-      "description": "شروع کار آموریم در میلان، نسبت به عملکرد الگری در مقطع مشابه فصل گذشته تفاوتهایی دارد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261215128/%D8%A7%D9%84%DA%AF%D8%B1%DB%8C-%D8%A8%D8%A7%DB%8C%D8%AF-%D9%87%D9%85-%D8%A7%D8%B2-%D8%A2%D9%85%D9%88%D8%B1%DB%8C%D9%85-%D8%AE%D8%B4%D9%85%DA%AF%DB%8C%D9%86-%D8%A8%D8%A7%D8%B4%D8%AF-%D9%85%D9%86-%D8%A2%D9%86%D9%85-%DA%A9%D9%87-%D8%B1%D8%B3%D8%AA%D9%85-%D8%A8%D9%88%D8%AF-%D9%BE%D9%87%D9%84%D9%88%D8%A7%D9%86",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "رکوردشکنی میهمان ولزی؛ میدلزبورو به لیگ برتر میرسد؟",
-      "description": "کاردیف سیتی در بازیهای خانگی این فصل لیگ قهرمانی انگلیس بهطور میانگین 4.4 گل به ثمر میرساند.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261215106/%D8%B1%DA%A9%D9%88%D8%B1%D8%AF%D8%B4%DA%A9%D9%86%DB%8C-%D9%85%DB%8C%D9%87%D9%85%D8%A7%D9%86-%D9%88%D9%84%D8%B2%DB%8C-%D8%AF%D8%B1-%DA%86%D9%85%D9%BE%DB%8C%D9%88%D9%86%D8%B4%DB%8C%D9%BE-%D9%85%DB%8C%D8%AF%D9%84%D8%B2%D8%A8%D9%88%D8%B1%D9%88-%D8%A8%D9%87-%D9%84%DB%8C%DA%AF-%D8%A8%D8%B1%D8%AA%D8%B1-%D9%85%DB%8C%D8%B1%D8%B3%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "فاصله یوونتوس با صدر جدول به 15 رسید؛ از این بدتر هم میشود؟",
-      "description": "برای اولین بار در تاریخ سری آ، فاصله یوونتوس با صدر جدول در این مقطع فصل به 15 امتیاز رسید.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261215107/%D9%81%D8%A7%D8%B5%D9%84%D9%87-%DB%8C%D9%88%D9%88%D9%86%D8%AA%D9%88%D8%B3-%D8%A8%D8%A7-%D8%B5%D8%AF%D8%B1-%D8%AC%D8%AF%D9%88%D9%84-%D8%A8%D9%87-15-%D8%B1%D8%B3%DB%8C%D8%AF-%D8%A7%D8%B2-%D8%A7%DB%8C%D9%86-%D8%A8%D8%AF%D8%AA%D8%B1-%D9%87%D9%85-%D9%85%DB%8C%D8%B4%D9%88%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "توپ برای تاتنهام، پیروزی برای حریفان؛ از مکبرنی هال بترسید!",
-      "description": "فاصله هال سیتی با رتبه چهارم جدول ردهبندی تنها 2 امتیاز است.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261215108/%D8%AA%D9%88%D9%BE-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D8%A7%D8%AA%D9%86%D9%87%D8%A7%D9%85-%D9%BE%DB%8C%D8%B1%D9%88%D8%B2%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AD%D8%B1%DB%8C%D9%81%D8%A7%D9%86-%D8%A7%D8%B2-%D9%85%DA%A9%D8%A8%D8%B1%D9%86%DB%8C-%D8%AF%D8%B1-%D9%87%D8%A7%D9%84-%D8%A8%D8%A7%DB%8C%D8%AF-%D8%AA%D8%B1%D8%B3%DB%8C%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "ایرائولا: رسیدن به نیمهنهایی اهمیت بسیاری دارد؛ ترجیح میدهم همیشه در خانه بازی کنیم",
-      "description": "لیورپول در جام اتحادیه انگلیس با بورنموث بازی خواهد کرد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261215119/-N2IrM",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
       "title": "حریم خصوصی | خبرگزاری اسپورت پرشین",
       "description": "سیاست حریم خصوصی خبرگزاری اسپورت پرشین؛ چه دادههایی از طریق فرم تماس، خبرنامه و کوکیها جمعآوری میشود، چقدر نگهداری میشود و چگونه میتوانید به دادههای خود",
       "image": "https://sportpersian.com/img/og-default.png",
       "link": "https://sportpersian.com/privacy",
       "source": "اسپورت پرشین",
       "source_domain": "sportpersian.com",
-      "published": ""
-    },
-    {
-      "title": "لایو ۳۶۰ با عادل فردوسیپور | رویای زیبای بازگشت!",
-      "description": "برنامه ۱۶ آذر ۱۴۰۵؛ حسین پورحمیدی و رضا شکاری، دو ستاره پیکان، میهمان این هفته بودند. بازیهای لیگ، با ادموند بزیک بررسی شد و پرونده فاجعه اخلاقی در استقلال خوزستان و حاشیههای آن، زیر ذرهبین قرار گرفت.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261207172/%D9%84%D8%A7%DB%8C%D9%88-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1-ZdXnV",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "لایو ۳۶۰ با عادل فردوسیپور | مصائب ثروتمندی!",
-      "description": "برنامه ۹ آذر ۱۴۰۵؛ تاجرنیا میهمان این هفته بود و درباره ابهامات دوران حضورش در استقلال صحبت کرد. وحید رضایی سرمربی سابق شمسآذر، دلایل بنبست در این باشگاه را توضیح داد و نوید عاشوری، روایت جالبی از داور سوریهای داشت.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026120111/%D9%84%D8%A7%DB%8C%D9%88-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1-UhUyz",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "لایو ۳۶۰ با عادل فردوسیپور | بازیکنان خوب، مردان بهتر!",
-      "description": "برنامه ۲ آذر ۱۴۰۵؛ محمد عمری و مجید عیدی، میهمانان لایو ۳۶۰ بودند. عبدالله ویسی به عنوان کارشناس، بازیهای این هفته لیگ برتر و لیگ نخبگان را بررسی کرد. وحید طالبلو تحلیلی از واکنشهای متفاوت اجتماعی به انتخاب بیرانوند داشت.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026112410/%D9%84%D8%A7%DB%8C%D9%88-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1-icANA",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "لایو ۳۶۰ با عادل فردوسیپور | خالی شدن از آبرو و شرم!",
-      "description": "برنامه ۲۵ آبان ۱۴۰۵؛ پرونده فساد داوری در فوتبال ایران، ابعاد عجیبی پیدا کرده است. بحران امیرحسین محمودی، پدیده جوان پرسپولیس، هنوز به پایان نرسیده. علیرضا کوشکی پس از مصدومیت نگرانکننده، روی خط لایو ۳۶۰ آمد و حمید استیلی کارشناس برنامه بود.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261116196/%D9%84%D8%A7%DB%8C%D9%88-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1-",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "خلاصه بازی بارسلونا ۲-۱ منچسترسیتی | با گزارش عادل فردوسیپور",
-      "description": "هفته ششم دور گروهی لیگ قهرمانان اروپا فصل ۲۰۲۶/۲۷",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261208139/%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A8%D8%A7%D8%B1%D8%B3%D9%84%D9%88%D9%86%D8%A7-%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1%D8%B3%DB%8C%D8%AA%DB%8C-%D8%A8%D8%A7-%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "خلاصه بازی آرسنال ۲-۲ منچسترسیتی | با گزارش عادل فردوسیپور",
-      "description": "هفته دوازدهم لیگ برتر انگلیس فصل ۲۰۲۶/۲۷",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261129142/%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A2%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1%D8%B3%DB%8C%D8%AA%DB%8C-%D8%A8%D8%A7-%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "خلاصه بازی لیورپول ۴-۰ منچستر یونایتد | با گزارش عادل فردوسیپور",
-      "description": "هفته یازدهم لیگ برتر انگلیس فصل ۲۰۲۶/۲۷",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261122128/%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%84%DB%8C%D9%88%D8%B1%D9%BE%D9%88%D9%84-%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1-%DB%8C%D9%88%D9%86%D8%A7%DB%8C%D8%AA%D8%AF-%D8%A8%D8%A7-%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "خلاصه بازی اتلتیکو مادرید ۱-۲ بارسلونا | با گزارش عادل فردوسیپور",
-      "description": "هفته دوازدهم لالیگا اسپانیا فصل ۲۰۲۶/۲۷",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261108168/%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A7%D8%AA%D9%84%D8%AA%DB%8C%DA%A9%D9%88-%D9%85%D8%A7%D8%AF%D8%B1%DB%8C%D8%AF-%D8%A8%D8%A7%D8%B1%D8%B3%D9%84%D9%88%D9%86%D8%A7-%D8%A8%D8%A7-%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "خلاصه بازی منچستر یونایتد ۳-۲ رم | با گزارش عادل فردوسیپور",
-      "description": "هفته چهارم دور گروهی لیگ قهرمانان اروپا فصل ۲۰۲۶/۲۷",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261103177/%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1-%DB%8C%D9%88%D9%86%D8%A7%DB%8C%D8%AA%D8%AF-%D8%B1%D9%85-%D8%A8%D8%A7-%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
       "published": ""
     }
   ]
