@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر ایران",
   "competition_slug": "iran-pro-league",
   "competition_logo": "https://img.thesports.com/football/competition/613992f25f20f204d13e4b690e25d840.png",
-  "updated": "2026-12-17T14:53:45.680770+00:00",
+  "updated": "2026-12-17T15:43:58.574374+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=iran-pro-league",
   "teams": [
@@ -283,17 +283,17 @@
       "team_logo": "https://img.thesports.com/football/team/12d300c48b873b0e6b84cbb933605f36.png",
       "team_slug": "shams-azar-qazvin",
       "team_url": "/football/team/shams-azar-qazvin/",
-      "p": 15,
+      "p": 16,
       "w": 2,
-      "d": 4,
+      "d": 5,
       "l": 9,
-      "gf": 9,
-      "ga": 20,
+      "gf": 10,
+      "ga": 21,
       "gd": -11,
-      "pts": 10,
+      "pts": 11,
       "promo_color": "",
       "promo_name": "",
-      "form": "LLLWL"
+      "form": "LLWLD"
     },
     {
       "pos": 17,
@@ -319,17 +319,17 @@
       "team_logo": "https://img.thesports.com/football/team/48de225f5504af12dcfbedbe7829dbf7.png",
       "team_slug": "mes-shahr-babak-fc",
       "team_url": "/football/team/mes-shahr-babak-fc/",
-      "p": 14,
+      "p": 15,
       "w": 0,
-      "d": 7,
+      "d": 8,
       "l": 7,
-      "gf": 10,
-      "ga": 26,
+      "gf": 11,
+      "ga": 27,
       "gd": -16,
-      "pts": 7,
+      "pts": 8,
       "promo_color": "",
       "promo_name": "",
-      "form": "LLLDD"
+      "form": "LLDDD"
     }
   ]
 }
