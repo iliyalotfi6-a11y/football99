@@ -3,12 +3,30 @@
   "competition_fa": "لیگ حرفه‌ای عربستان",
   "competition_slug": "saudi-professional-league",
   "competition_logo": "https://img.thesports.com/football/competition/9115e93d22380b87e231573b0a796f27.png",
-  "updated": "2026-12-17T17:40:25.425999+00:00",
+  "updated": "2026-12-17T18:49:15.563444+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=saudi-professional-league",
   "teams": [
     {
       "pos": 1,
+      "team": "Al Hilal",
+      "team_logo": "https://img.thesports.com/football/team/07a555616afab7be32e00150eacf4197.png",
+      "team_slug": "al-hilal",
+      "team_url": "/football/team/al-hilal/",
+      "p": 15,
+      "w": 13,
+      "d": 1,
+      "l": 1,
+      "gf": 41,
+      "ga": 12,
+      "gd": 29,
+      "pts": 40,
+      "promo_color": "#FF0000",
+      "promo_name": "AFC Champions League Elite League Stage",
+      "form": "WWWDW"
+    },
+    {
+      "pos": 2,
       "team": "Al Nassr",
       "team_logo": "https://img.thesports.com/football/team/0d9975f7e846a1ecb099f4cd62d1b8f7.png",
       "team_slug": "al-nassr",
@@ -24,24 +42,6 @@
       "promo_color": "#FF0000",
       "promo_name": "AFC Champions League Elite League Stage",
       "form": "LWWWW"
-    },
-    {
-      "pos": 2,
-      "team": "Al Hilal",
-      "team_logo": "https://img.thesports.com/football/team/07a555616afab7be32e00150eacf4197.png",
-      "team_slug": "al-hilal",
-      "team_url": "/football/team/al-hilal/",
-      "p": 14,
-      "w": 12,
-      "d": 1,
-      "l": 1,
-      "gf": 40,
-      "ga": 12,
-      "gd": 28,
-      "pts": 37,
-      "promo_color": "#FF0000",
-      "promo_name": "AFC Champions League Elite League Stage",
-      "form": "WWWWD"
     },
     {
       "pos": 3,
@@ -319,17 +319,17 @@
       "team_logo": "https://img.thesports.com/football/team/a98a96581615b55fc4ea927d73036ae4.png",
       "team_slug": "abha",
       "team_url": "/football/team/abha/",
-      "p": 15,
+      "p": 16,
       "w": 0,
       "d": 5,
-      "l": 10,
+      "l": 11,
       "gf": 9,
-      "ga": 23,
-      "gd": -14,
+      "ga": 24,
+      "gd": -15,
       "pts": 5,
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
-      "form": "DLLDD"
+      "form": "LLDDL"
     }
   ]
 }
