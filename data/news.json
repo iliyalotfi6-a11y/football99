@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17T03:03:12.549138+00:00",
+  "updated": "2026-12-17T03:56:03.682417+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 41,
+  "total": 42,
   "news": [
     {
       "title": "کار عجیب تراکتور؛ از کسر امتیاز ترسید؟",
@@ -89,6 +89,15 @@
       "source": "فوتبالی",
       "source_domain": "footballi.net",
       "published": "2026-12-16T19:27:51+00:00"
+    },
+    {
+      "title": "خبر امیدوارکننده برای استقلال؛ احتمال بازگشت زودهنگام عارف آقاسی",
+      "description": "روند بهبودی مصدومیت عارف آقاسی امیدوارکننده بوده و ممکن است این مدافع استقلال زودتر از زمان پیشبینیشده به میادین بازگردد.",
+      "image": "https://media.sarpoosh.com/images/0509/sp-62b8cfb946b2d6152309f5b4-m001.png",
+      "link": "https://www.sarpoosh.com/football/iran-pro-league/iran-pro-league1405091167.html",
+      "source": "سرپوش",
+      "source_domain": "sarpoosh.com",
+      "published": "2026-12-15T18:09:05+00:00"
     },
     {
       "title": "ابلاغ رسمی محرومیت تیوی بیفوما به پرسپولیس از سوی فیفا (+عکس)",
