@@ -3,7 +3,7 @@
   "competition_fa": "لیگ MLS آمریکا",
   "competition_slug": "united-states-major-league-soccer",
   "competition_logo": "https://img.thesports.com/football/competition/d2fe5be131ad888084f50d6af533570c.png",
-  "updated": "2026-12-18T04:52:03.972299+00:00",
+  "updated": "2026-12-18T05:46:52.210147+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=united-states-major-league-soccer",
   "teams": [
