@@ -5,196 +5,79 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#06172f">
-<title>ورود مدیریت | Football 99</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
+<title>ورود مدیریت | Football 99</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
 *{box-sizing:border-box}
-
 body{
-margin:0;
-min-height:100vh;
-display:grid;
-place-items:center;
-padding:20px;
-background:
-radial-gradient(circle at 15% 15%,#3680ff33,transparent 30%),
-linear-gradient(135deg,#041329,#0b2b55 58%,#06172f);
-font-family:Vazirmatn,Tahoma,sans-serif;
-color:#10233e;
+margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;
+background:radial-gradient(circle at 15% 15%,#3680ff33,transparent 30%),linear-gradient(135deg,#041329,#0b2b55 58%,#06172f);
+font-family:Vazirmatn,Tahoma,sans-serif;color:#10233e
 }
-
 .card{
-width:min(440px,100%);
-background:#fff;
-border:1px solid #dce6f3;
-border-radius:25px;
-padding:32px;
-box-shadow:0 28px 80px #0005;
+width:min(440px,100%);background:#fff;border:1px solid #dce6f3;
+border-radius:25px;padding:32px;box-shadow:0 28px 80px #0005
 }
-
-.brand{
-display:flex;
-align-items:center;
-gap:13px;
-margin-bottom:27px;
-}
-
+.brand{display:flex;align-items:center;gap:13px;margin-bottom:27px}
 .mark{
-width:49px;
-height:49px;
-border-radius:15px;
-display:grid;
-place-items:center;
-color:#fff;
-font-size:23px;
-font-weight:900;
-background:linear-gradient(145deg,#63b5ff,#1769ff 55%,#073b9b);
+width:49px;height:49px;border-radius:15px;display:grid;place-items:center;
+color:#fff;font-size:23px;font-weight:900;
+background:linear-gradient(145deg,#63b5ff,#1769ff 55%,#073b9b)
 }
-
-.brand strong{
-display:block;
-font-size:22px;
-font-weight:900;
-}
-
-.brand small{
-display:block;
-color:#8091a8;
-font-size:9px;
-letter-spacing:2px;
-direction:ltr;
-}
-
-h1{
-font-size:21px;
-margin:0 0 7px;
-font-weight:900;
-}
-
-.sub{
-font-size:12px;
-line-height:2;
-color:#7a8ba2;
-margin:0 0 24px;
-}
-
-label{
-display:block;
-font-size:11px;
-font-weight:700;
-margin:15px 0 7px;
-}
-
+.brand strong{display:block;font-size:22px;font-weight:900}
+.brand small{display:block;color:#8091a8;font-size:9px;letter-spacing:2px;direction:ltr}
+h1{font-size:21px;margin:0 0 7px;font-weight:900}
+.sub{font-size:12px;line-height:2;color:#7a8ba2;margin:0 0 24px}
+label{display:block;font-size:11px;font-weight:700;margin:15px 0 7px}
 input{
-width:100%;
-border:1px solid #dce6f2;
-border-radius:12px;
-padding:13px 14px;
-font:inherit;
-font-size:13px;
-outline:none;
+width:100%;border:1px solid #dce6f2;border-radius:12px;
+padding:13px 14px;font:inherit;font-size:13px;outline:none
 }
-
-input:focus{
-border-color:#4c91ff;
-box-shadow:0 0 0 3px #e8f1ff;
-}
-
+input:focus{border-color:#4c91ff;box-shadow:0 0 0 3px #e8f1ff}
 button{
-width:100%;
-border:0;
-border-radius:12px;
-padding:13px;
-margin-top:21px;
+width:100%;border:0;border-radius:12px;padding:13px;margin-top:21px;
 background:linear-gradient(100deg,#1769ff,#0b4fc7);
-color:white;
-font:inherit;
-font-size:13px;
-font-weight:800;
-cursor:pointer;
+color:white;font:inherit;font-size:13px;font-weight:800;cursor:pointer
 }
-
-button:disabled{
-opacity:.6;
-cursor:wait;
-}
-
+button:disabled{opacity:.6;cursor:wait}
 #message{
-display:none;
-margin-top:15px;
-padding:11px 13px;
-border-radius:10px;
-font-size:11px;
-line-height:1.9;
+display:none;margin-top:15px;padding:11px 13px;
+border-radius:10px;font-size:11px;line-height:1.9
 }
-
-#message.error{
-display:block;
-background:#fff0f1;
-color:#b42336;
-}
-
-#message.info{
-display:block;
-background:#edf5ff;
-color:#1858a8;
-}
-
+#message.error{display:block;background:#fff0f1;color:#b42336}
+#message.info{display:block;background:#edf5ff;color:#1858a8}
 #panel{display:none}
-
-.logout{
-background:#edf3fb;
-color:#173b68;
-}
-
-.footer{
-text-align:center;
-color:#8da4c4;
-font-size:10px;
-margin-top:19px;
-}
-</style></head><body><main class="card"><div class="brand">
+.logout{background:#edf3fb;color:#173b68}
+.footer{text-align:center;color:#8da4c4;font-size:10px;margin-top:19px}
+</style></head><body>
+<main class="card"><div class="brand">
 <div class="mark">99</div>
 <div>
 <strong>فوتبال ۹۹</strong>
 <small>ADMINISTRATION</small>
 </div>
-</div><section id="login"><h1>ورود به پنل مدیریت</h1><p class="sub">
-این بخش فقط برای مدیر تأییدشدهٔ Football 99 است.
-</p><form id="loginForm"><label for="email">ایمیل</label>
-<input
-id="email"
-type="email"
-autocomplete="username"
-required
+</div><section id="login">
+<h1>ورود به پنل مدیریت</h1>
+<p class="sub">این بخش فقط برای مدیر تأییدشدهٔ Football 99 است.</p><form id="loginForm">
+<label for="email">ایمیل</label>
+<input id="email" type="email" autocomplete="username" required><label for="password">رمز عبور</label>
+<input id="password" type="password" autocomplete="current-password" required>
 
-«»
+<button id="submit" type="submit">ورود امن</button>
 
-<label for="password">رمز عبور</label>
-<input
-id="password"
-type="password"
-autocomplete="current-password"
-required
-
-«»
-
-<button id="submit" type="submit">
-ورود امن
-</button></form>
-</section><section id="panel"><h1>ورود مدیر تأیید شد</h1><p class="sub">
+</form>
+</section><section id="panel">
+<h1>ورود مدیر تأیید شد</h1>
+<p class="sub">
 احراز هویت و بررسی دسترسی مدیر موفق بود.
 ابزارهای مدیریت محتوا در مرحله بعد به این صفحه متصل می‌شوند.
-</p><button class="logout" id="logout" type="button">
-خروج از حساب
-</button></section><div id="message" role="status" aria-live="polite"></div><div class="footer">
-Football 99 · The game. The story.
-</div></main><script>
+</p>
+<button class="logout" id="logout" type="button">خروج از حساب</button>
+</section><div id="message" role="status" aria-live="polite"></div><div class="footer">Football 99 · The game. The story.</div>
+</main><script>
 'use strict';
 
-const SUPABASE_URL =
-'https://wwfjyatbyozwcupkklir.supabase.co';
-
-const SUPABASE_KEY =
-'sb_publishable_wlt99ysOK2ljRjprhve2wA_gjy92g4c';
+const SUPABASE_URL = 'https://wwfjyatbyozwcupkklir.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_wlt99ysOK2ljRjprhve2wA_gjy92g4c';
 
 const login = document.getElementById('login');
 const panel = document.getElementById('panel');
@@ -205,223 +88,179 @@ const form = document.getElementById('loginForm');
 let db = null;
 
 function note(message,type='info'){
-msg.textContent = message;
-msg.className = type;
+    msg.textContent = message;
+    msg.className = type;
 }
 
 function loadScript(src){
+    return new Promise((resolve,reject)=>{
+        const script = document.createElement('script');
+        let finished = false;
 
-return new Promise((resolve,reject)=>{
+        const timer = setTimeout(()=>{
+            if(finished) return;
+            finished = true;
+            script.remove();
+            reject(new Error('زمان بارگذاری کتابخانه تمام شد.'));
+        },10000);
 
-const script = document.createElement('script');
+        script.src = src;
+        script.async = true;
 
-script.src = src;
-script.async = true;
+        script.onload = ()=>{
+            if(finished) return;
+            finished = true;
+            clearTimeout(timer);
+            resolve();
+        };
 
-script.onload = () => resolve();
+        script.onerror = ()=>{
+            if(finished) return;
+            finished = true;
+            clearTimeout(timer);
+            script.remove();
+            reject(new Error('بارگذاری این منبع ناموفق بود.'));
+        };
 
-script.onerror = () => reject(
-new Error('بارگذاری کتابخانه ناموفق بود.')
-);
-
-document.head.appendChild(script);
-
-});
-
+        document.head.appendChild(script);
+    });
 }
 
 async function loadSupabase(){
 
-if(window.supabase?.createClient){
-return;
-}
+    if(window.supabase?.createClient) return;
 
-const cdns = [
+    const cdns = [
+        'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+        'https://unpkg.com/@supabase/supabase-js@2'
+    ];
 
-'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+    for(const src of cdns){
+        try{
+            await loadScript(src);
 
-'https://unpkg.com/@supabase/supabase-js@2'
+            if(window.supabase?.createClient){
+                return;
+            }
+        }catch(error){
+            console.warn('Supabase CDN error:',src,error);
+        }
+    }
 
-];
-
-for(const src of cdns){
-
-try{
-
-await loadScript(src);
-
-if(window.supabase?.createClient){
-return;
-}
-
-}catch(error){}
-
-}
-
-throw new Error(
-'کتابخانه ورود بارگذاری نشد. اتصال اینترنت را بررسی کن و صفحه را دوباره بارگذاری کن.'
-);
-
+    throw new Error(
+        'کتابخانه ورود بارگذاری نشد. اتصال اینترنت یا دسترسی به CDN را بررسی کن و دوباره تلاش کن.'
+    );
 }
 
 async function checkAdmin(){
 
-const {data,error} = await db.auth.getSession();
+    const {data,error} = await db.auth.getSession();
 
-if(error){
-throw new Error(
-'بررسی نشست ورود ناموفق بود: '+error.message
-);
-}
+    if(error){
+        throw new Error('بررسی نشست ورود ناموفق بود: '+error.message);
+    }
 
-if(!data.session){
+    if(!data.session){
+        login.style.display = 'block';
+        panel.style.display = 'none';
+        return;
+    }
 
-login.style.display = 'block';
-panel.style.display = 'none';
+    const result = await db.rpc('is_admin');
 
-return;
+    if(result.error){
+        await db.auth.signOut();
+        throw new Error('بررسی دسترسی مدیر ناموفق بود: '+result.error.message);
+    }
 
-}
+    if(result.data !== true){
+        await db.auth.signOut();
+        throw new Error('این حساب دسترسی مدیریت ندارد.');
+    }
 
-const result = await db.rpc('is_admin');
-
-if(result.error){
-
-await db.auth.signOut();
-
-throw new Error(
-'بررسی دسترسی مدیر ناموفق بود: '+result.error.message
-);
-
-}
-
-if(result.data !== true){
-
-await db.auth.signOut();
-
-throw new Error(
-'این حساب دسترسی مدیریت ندارد.'
-);
-
-}
-
-login.style.display = 'none';
-panel.style.display = 'block';
-
-msg.style.display = 'none';
-
+    login.style.display = 'none';
+    panel.style.display = 'block';
+    msg.style.display = 'none';
 }
 
 async function start(){
 
-note('در حال آماده‌سازی صفحه ورود...','info');
+    note('در حال آماده‌سازی صفحه ورود...','info');
 
-await loadSupabase();
+    await loadSupabase();
 
-db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
+    db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_KEY
+    );
 
-await checkAdmin();
-
+    await checkAdmin();
 }
 
 form.addEventListener('submit',async(event)=>{
 
-event.preventDefault();
+    event.preventDefault();
 
-if(!db){
+    if(!db){
+        note('سامانه ورود هنوز آماده نیست. صفحه را دوباره بارگذاری کن.','error');
+        return;
+    }
 
-note(
-'سامانه ورود هنوز آماده نیست. صفحه را دوباره بارگذاری کن.',
-'error'
-);
+    btn.disabled = true;
+    btn.textContent = 'در حال بررسی...';
 
-return;
+    try{
 
-}
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
 
-msg.className = '';
+        const {error} = await db.auth.signInWithPassword({
+            email,
+            password
+        });
 
-btn.disabled = true;
-btn.textContent = 'در حال بررسی...';
+        if(error){
+            throw new Error('ورود ناموفق بود: '+error.message);
+        }
 
-try{
+        await checkAdmin();
 
-const email =
-document.getElementById('email').value.trim();
+    }catch(error){
 
-const password =
-document.getElementById('password').value;
+        note(error.message || 'ورود انجام نشد.','error');
 
-const {error} = await db.auth.signInWithPassword({
-email,
-password
+    }finally{
+
+        btn.disabled = false;
+        btn.textContent = 'ورود امن';
+
+    }
 });
 
-if(error){
+document.getElementById('logout').addEventListener('click',async()=>{
 
-throw new Error(
-'ورود ناموفق بود: '+error.message
-);
+    try{
 
-}
+        const {error} = await db.auth.signOut();
 
-await checkAdmin();
+        if(error) throw error;
 
-}catch(error){
+        panel.style.display = 'none';
+        login.style.display = 'block';
 
-note(
-error.message || 'ورود انجام نشد.',
-'error'
-);
+        document.getElementById('password').value = '';
 
-}finally{
+        note('از حساب خارج شدی.','info');
 
-btn.disabled = false;
-btn.textContent = 'ورود امن';
+    }catch(error){
 
-}
+        note('خروج ناموفق بود: '+(error.message || 'خطای نامشخص'),'error');
 
-});
-
-document.getElementById('logout').addEventListener(
-'click',
-async()=>{
-
-try{
-
-const {error} = await db.auth.signOut();
-
-if(error) throw error;
-
-panel.style.display = 'none';
-login.style.display = 'block';
-
-document.getElementById('password').value = '';
-
-note('از حساب خارج شدی.','info');
-
-}catch(error){
-
-note(
-'خروج ناموفق بود: '+(error.message || 'خطای نامشخص'),
-'error'
-);
-
-}
-
+    }
 });
 
 start().catch(error=>{
-
-note(
-error.message || 'راه‌اندازی صفحه ورود ناموفق بود.',
-'error'
-);
-
+    note(error.message || 'راه‌اندازی صفحه ورود ناموفق بود.','error');
 });
-
 </script></body>
 </html>
