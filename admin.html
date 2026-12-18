@@ -1,41 +1,427 @@
 <!doctype html>
+
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06172f"><title>ورود مدیریت | Football 99</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 15%,#3680ff33,transparent 30%),linear-gradient(135deg,#041329,#0b2b55 58%,#06172f);font-family:Vazirmatn,Tahoma,sans-serif;color:#10233e}.card{width:min(440px,100%);background:#fff;border:1px solid #dce6f3;border-radius:25px;padding:32px;box-shadow:0 28px 80px #0005}.brand{display:flex;align-items:center;gap:13px;margin-bottom:27px}.mark{width:49px;height:49px;border-radius:15px;display:grid;place-items:center;color:#fff;font-size:23px;font-weight:900;background:linear-gradient(145deg,#63b5ff,#1769ff 55%,#073b9b)}.brand strong{display:block;font-size:22px;font-weight:900}.brand small{display:block;color:#8091a8;font-size:9px;letter-spacing:2px;direction:ltr}h1{font-size:21px;margin:0 0 7px;font-weight:900}.sub{font-size:12px;line-height:2;color:#7a8ba2;margin:0 0 24px}label{display:block;font-size:11px;font-weight:700;margin:15px 0 7px}input{width:100%;border:1px solid #dce6f2;border-radius:12px;padding:13px 14px;font:inherit;font-size:13px;outline:none}input:focus{border-color:#4c91ff;box-shadow:0 0 0 3px #e8f1ff}button{width:100%;border:0;border-radius:12px;padding:13px;margin-top:21px;background:linear-gradient(100deg,#1769ff,#0b4fc7);color:white;font:inherit;font-size:13px;font-weight:800;cursor:pointer}button:disabled{opacity:.6}#message{display:none;margin-top:15px;padding:11px 13px;border-radius:10px;font-size:11px;line-height:1.9}#message.error{display:block;background:#fff0f1;color:#b42336}#message.info{display:block;background:#edf5ff;color:#1858a8}#panel{display:none}.logout{background:#edf3fb;color:#173b68}.footer{text-align:center;color:#8da4c4;font-size:10px;margin-top:19px}
-</style></head>
-<body><main class="card">
-<div class="brand"><div class="mark">99</div><div><strong>فوتبال ۹۹</strong><small>ADMINISTRATION</small></div></div>
-<section id="login"><h1>ورود به پنل مدیریت</h1><p class="sub">این بخش فقط برای مدیر تأییدشدهٔ Football 99 است.</p>
-<form id="loginForm"><label for="email">ایمیل</label><input id="email" type="email" autocomplete="username" required>
-<label for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required>
-<button id="submit" type="submit">ورود امن</button></form></section>
-<section id="panel"><h1>ورود مدیر تأیید شد</h1><p class="sub">احراز هویت و بررسی دسترسی مدیر موفق بود. ابزارهای مدیریت محتوا در مرحلهٔ بعد به این صفحه متصل می‌شوند.</p><button class="logout" id="logout" type="button">خروج از حساب</button></section>
-<div id="message" role="status" aria-live="polite"></div><div class="footer">Football 99 · The game. The story.</div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const URL='https://wwfjyatbyozwcupkklir.supabase.co';
-const KEY='sb_publishable_wlt99ysOK2ljRjprhve2wA_gjy92g4c';
-const db=window.supabase.createClient(URL,KEY);
-const login=document.getElementById('login'),panel=document.getElementById('panel'),msg=document.getElementById('message'),btn=document.getElementById('submit');
-function note(t,c='info'){msg.textContent=t;msg.className=c}
-async function checkAdmin(){
- const {data:{session},error:se}=await db.auth.getSession();if(se)throw se;
- if(!session){login.style.display='block';panel.style.display='none';return}
- const {data,error}=await db.rpc('is_admin');
- if(error){await db.auth.signOut();throw new Error('بررسی دسترسی مدیر ناموفق بود.')}
- if(data!==true){await db.auth.signOut();throw new Error('این حساب دسترسی مدیریت ندارد.')}
- login.style.display='none';panel.style.display='block';msg.className='';
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06172f">
+<title>ورود مدیریت | Football 99</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100vh;
+display:grid;
+place-items:center;
+padding:20px;
+background:
+radial-gradient(circle at 15% 15%,#3680ff33,transparent 30%),
+linear-gradient(135deg,#041329,#0b2b55 58%,#06172f);
+font-family:Vazirmatn,Tahoma,sans-serif;
+color:#10233e;
 }
-document.getElementById('loginForm').addEventListener('submit',async e=>{
- e.preventDefault();msg.className='';btn.disabled=true;btn.textContent='در حال بررسی...';
- try{const {error}=await db.auth.signInWithPassword({email:document.getElementById('email').value.trim(),password:document.getElementById('password').value});if(error)throw new Error('ایمیل یا رمز عبور صحیح نیست.');await checkAdmin()}
- catch(err){note(err.message||'ورود انجام نشد.','error')}
- finally{btn.disabled=false;btn.textContent='ورود امن'}
+
+.card{
+width:min(440px,100%);
+background:#fff;
+border:1px solid #dce6f3;
+border-radius:25px;
+padding:32px;
+box-shadow:0 28px 80px #0005;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:13px;
+margin-bottom:27px;
+}
+
+.mark{
+width:49px;
+height:49px;
+border-radius:15px;
+display:grid;
+place-items:center;
+color:#fff;
+font-size:23px;
+font-weight:900;
+background:linear-gradient(145deg,#63b5ff,#1769ff 55%,#073b9b);
+}
+
+.brand strong{
+display:block;
+font-size:22px;
+font-weight:900;
+}
+
+.brand small{
+display:block;
+color:#8091a8;
+font-size:9px;
+letter-spacing:2px;
+direction:ltr;
+}
+
+h1{
+font-size:21px;
+margin:0 0 7px;
+font-weight:900;
+}
+
+.sub{
+font-size:12px;
+line-height:2;
+color:#7a8ba2;
+margin:0 0 24px;
+}
+
+label{
+display:block;
+font-size:11px;
+font-weight:700;
+margin:15px 0 7px;
+}
+
+input{
+width:100%;
+border:1px solid #dce6f2;
+border-radius:12px;
+padding:13px 14px;
+font:inherit;
+font-size:13px;
+outline:none;
+}
+
+input:focus{
+border-color:#4c91ff;
+box-shadow:0 0 0 3px #e8f1ff;
+}
+
+button{
+width:100%;
+border:0;
+border-radius:12px;
+padding:13px;
+margin-top:21px;
+background:linear-gradient(100deg,#1769ff,#0b4fc7);
+color:white;
+font:inherit;
+font-size:13px;
+font-weight:800;
+cursor:pointer;
+}
+
+button:disabled{
+opacity:.6;
+cursor:wait;
+}
+
+#message{
+display:none;
+margin-top:15px;
+padding:11px 13px;
+border-radius:10px;
+font-size:11px;
+line-height:1.9;
+}
+
+#message.error{
+display:block;
+background:#fff0f1;
+color:#b42336;
+}
+
+#message.info{
+display:block;
+background:#edf5ff;
+color:#1858a8;
+}
+
+#panel{display:none}
+
+.logout{
+background:#edf3fb;
+color:#173b68;
+}
+
+.footer{
+text-align:center;
+color:#8da4c4;
+font-size:10px;
+margin-top:19px;
+}
+</style></head><body><main class="card"><div class="brand">
+<div class="mark">99</div>
+<div>
+<strong>فوتبال ۹۹</strong>
+<small>ADMINISTRATION</small>
+</div>
+</div><section id="login"><h1>ورود به پنل مدیریت</h1><p class="sub">
+این بخش فقط برای مدیر تأییدشدهٔ Football 99 است.
+</p><form id="loginForm"><label for="email">ایمیل</label>
+<input
+id="email"
+type="email"
+autocomplete="username"
+required
+
+«»
+
+<label for="password">رمز عبور</label>
+<input
+id="password"
+type="password"
+autocomplete="current-password"
+required
+
+«»
+
+<button id="submit" type="submit">
+ورود امن
+</button></form>
+</section><section id="panel"><h1>ورود مدیر تأیید شد</h1><p class="sub">
+احراز هویت و بررسی دسترسی مدیر موفق بود.
+ابزارهای مدیریت محتوا در مرحله بعد به این صفحه متصل می‌شوند.
+</p><button class="logout" id="logout" type="button">
+خروج از حساب
+</button></section><div id="message" role="status" aria-live="polite"></div><div class="footer">
+Football 99 · The game. The story.
+</div></main><script>
+'use strict';
+
+const SUPABASE_URL =
+'https://wwfjyatbyozwcupkklir.supabase.co';
+
+const SUPABASE_KEY =
+'sb_publishable_wlt99ysOK2ljRjprhve2wA_gjy92g4c';
+
+const login = document.getElementById('login');
+const panel = document.getElementById('panel');
+const msg = document.getElementById('message');
+const btn = document.getElementById('submit');
+const form = document.getElementById('loginForm');
+
+let db = null;
+
+function note(message,type='info'){
+msg.textContent = message;
+msg.className = type;
+}
+
+function loadScript(src){
+
+return new Promise((resolve,reject)=>{
+
+const script = document.createElement('script');
+
+script.src = src;
+script.async = true;
+
+script.onload = () => resolve();
+
+script.onerror = () => reject(
+new Error('بارگذاری کتابخانه ناموفق بود.')
+);
+
+document.head.appendChild(script);
+
 });
-document.getElementById('logout').addEventListener('click',async()=>{await db.auth.signOut();login.style.display='block';panel.style.display='none';note('از حساب خارج شدی.','info')});
-checkAdmin().catch(e=>note(e.message||'خطا در بررسی حساب.','error'));
-</script></body></html>
+
+}
+
+async function loadSupabase(){
+
+if(window.supabase?.createClient){
+return;
+}
+
+const cdns = [
+
+'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2',
+
+'https://unpkg.com/@supabase/supabase-js@2'
+
+];
+
+for(const src of cdns){
+
+try{
+
+await loadScript(src);
+
+if(window.supabase?.createClient){
+return;
+}
+
+}catch(error){}
+
+}
+
+throw new Error(
+'کتابخانه ورود بارگذاری نشد. اتصال اینترنت را بررسی کن و صفحه را دوباره بارگذاری کن.'
+);
+
+}
+
+async function checkAdmin(){
+
+const {data,error} = await db.auth.getSession();
+
+if(error){
+throw new Error(
+'بررسی نشست ورود ناموفق بود: '+error.message
+);
+}
+
+if(!data.session){
+
+login.style.display = 'block';
+panel.style.display = 'none';
+
+return;
+
+}
+
+const result = await db.rpc('is_admin');
+
+if(result.error){
+
+await db.auth.signOut();
+
+throw new Error(
+'بررسی دسترسی مدیر ناموفق بود: '+result.error.message
+);
+
+}
+
+if(result.data !== true){
+
+await db.auth.signOut();
+
+throw new Error(
+'این حساب دسترسی مدیریت ندارد.'
+);
+
+}
+
+login.style.display = 'none';
+panel.style.display = 'block';
+
+msg.style.display = 'none';
+
+}
+
+async function start(){
+
+note('در حال آماده‌سازی صفحه ورود...','info');
+
+await loadSupabase();
+
+db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+await checkAdmin();
+
+}
+
+form.addEventListener('submit',async(event)=>{
+
+event.preventDefault();
+
+if(!db){
+
+note(
+'سامانه ورود هنوز آماده نیست. صفحه را دوباره بارگذاری کن.',
+'error'
+);
+
+return;
+
+}
+
+msg.className = '';
+
+btn.disabled = true;
+btn.textContent = 'در حال بررسی...';
+
+try{
+
+const email =
+document.getElementById('email').value.trim();
+
+const password =
+document.getElementById('password').value;
+
+const {error} = await db.auth.signInWithPassword({
+email,
+password
+});
+
+if(error){
+
+throw new Error(
+'ورود ناموفق بود: '+error.message
+);
+
+}
+
+await checkAdmin();
+
+}catch(error){
+
+note(
+error.message || 'ورود انجام نشد.',
+'error'
+);
+
+}finally{
+
+btn.disabled = false;
+btn.textContent = 'ورود امن';
+
+}
+
+});
+
+document.getElementById('logout').addEventListener(
+'click',
+async()=>{
+
+try{
+
+const {error} = await db.auth.signOut();
+
+if(error) throw error;
+
+panel.style.display = 'none';
+login.style.display = 'block';
+
+document.getElementById('password').value = '';
+
+note('از حساب خارج شدی.','info');
+
+}catch(error){
+
+note(
+'خروج ناموفق بود: '+(error.message || 'خطای نامشخص'),
+'error'
+);
+
+}
+
+});
+
+start().catch(error=>{
+
+note(
+error.message || 'راه‌اندازی صفحه ورود ناموفق بود.',
+'error'
+);
+
+});
+
+</script></body>
+</html>
