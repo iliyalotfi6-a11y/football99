@@ -2356,13 +2356,34 @@ setupFavorites();
 setupMatchDetails();
 ensurePlayerLeadersUI();
 ensureF99RankingPagesUI();
-document.addEventListener('click',e=>{if(e.target.closest('#f99-compare-submit'))renderTeamComparison();});
 
+document.addEventListener('click',e=>{
+  if(e.target.closest('#f99-compare-submit')){
+    renderTeamComparison();
+  }
+});
+
+// دریافت اطلاعات تیم‌ها
 try{
-teams=allTeams(await json('./data/teams.json'));
-populateCompareSelects();
+
+  let teamData=null;
+
+  try{
+    const cloud=await window.F99DataLayer.loadSection('teams');
+    teamData=cloud?.data||null;
+  }catch(error){
+    console.warn('Supabase teams unavailable:',error);
+  }
+
+  if(!teamData){
+    teamData=await json('./data/teams.json');
+  }
+
+  teams=allTeams(teamData);
+  populateCompareSelects();
+
 }catch(e){
-console.error('teams database',e);
+  console.error('teams database',e);
 }
 
 ensureFavoritesUI();
@@ -2370,60 +2391,83 @@ renderFavoriteTeams();
 ensureTeamCompareUI();
 setupGoalAlerts();
 
+// دریافت اخبار
 try{
 
-const p=await json('./data/news.json');
+  let newsData=null;
 
-news=Array.isArray(p)?p:p.news||p.items||[];
+  try{
+    const cloud=await window.F99DataLayer.loadSection('news');
+    newsData=cloud?.data||null;
+  }catch(error){
+    console.warn('Supabase news unavailable:',error);
+  }
 
-news=news.filter(n=>{
+  if(!newsData){
+    newsData=await json('./data/news.json');
+  }
 
-const source=String(n?.source||'').trim();
+  news=Array.isArray(newsData)
+    ?newsData
+    :newsData.news||newsData.items||[];
 
-return n&&
-(n.title_fa||n.title)&&
-(!source||[
-'فوتبالی',
-'فوتبال ۱۱',
-'سرپوش'
-].some(x=>source===x||source.startsWith(x+' ')));
+  news=news.filter(n=>{
 
-});
+    const source=String(n?.source||'').trim();
 
-renderNews();
+    return n&&
+    (n.title_fa||n.title)&&
+    (!source||[
+      'فوتبالی',
+      'فوتبال ۱۱',
+      'سرپوش'
+    ].some(x=>source===x||source.startsWith(x+' ')));
+
+  });
+
+  renderNews();
 
 }catch(e){
 
-renderNews();
-console.info('No local news file yet',e);
+  renderNews();
+  console.info('News unavailable',e);
 
 }
 
+// دریافت مسابقات؛ بدون تغییر در سیستم قبلی
 try{
-await loadMatches();
+  await loadMatches();
 }catch(e){
-console.warn('fixtures',e);
-renderScores();
-renderEvents();
+  console.warn('fixtures',e);
+  renderScores();
+  renderEvents();
 }
 
 renderStandings('iran-pro-league');
 
 setInterval(()=>{
-loadMatches().catch(()=>{});
+  loadMatches().catch(()=>{});
 },15*60*1000);
 
-// پایش رویدادهای واقعی مسابقات زنده؛ رویدادهای قدیمی هنگام بارگذاری نخست اعلان نمی‌شوند.
-setTimeout(()=>checkLiveGoalEvents().catch(()=>{}),2500);
-setInterval(()=>refreshTodayFixturesForGoalAlerts().then(()=>checkLiveGoalEvents()).catch(()=>{}),90*1000);
-setInterval(()=>checkLiveGoalEvents().catch(()=>{}),30*1000);
+// پایش رویدادهای واقعی مسابقات
+ setTimeout(()=>checkLiveGoalEvents().catch(()=>{}),2500);
+
+setInterval(()=>{
+  refreshTodayFixturesForGoalAlerts()
+    .then(()=>checkLiveGoalEvents())
+    .catch(()=>{});
+},90*1000);
+
+setInterval(()=>{
+  checkLiveGoalEvents().catch(()=>{});
+},30*1000);
 
 }
 
 if(document.readyState==='loading'){
-document.addEventListener('DOMContentLoaded',init);
+  document.addEventListener('DOMContentLoaded',init);
 }else{
-init();
+  init();
 }
 
 })();
