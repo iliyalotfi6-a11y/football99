@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر انگلیس",
   "competition_slug": "english-premier-league",
   "competition_logo": "https://img.thesports.com/football/competition/ec6a685bcbc7413d9165918787e889fd.png",
-  "updated": "2026-12-19T13:43:42.530028+00:00",
+  "updated": "2026-12-19T14:38:07.896070+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=english-premier-league",
   "teams": [
@@ -85,20 +85,38 @@
       "team_logo": "https://img.thesports.com/football/team/f8798c222324463e80a40f1179a0e2b0.png",
       "team_slug": "brentford",
       "team_url": "/football/team/brentford/",
-      "p": 15,
+      "p": 16,
       "w": 6,
       "d": 7,
-      "l": 2,
-      "gf": 28,
-      "ga": 13,
-      "gd": 15,
+      "l": 3,
+      "gf": 29,
+      "ga": 17,
+      "gd": 12,
       "pts": 25,
       "promo_color": "#41c3ff",
       "promo_name": "Europa League league stage",
-      "form": "WWDDW"
+      "form": "WDDWL"
     },
     {
       "pos": 6,
+      "team": "Newcastle United",
+      "team_logo": "https://img.thesports.com/football/team/7d4b8f9a64624fa5bc64080b6f137780.png",
+      "team_slug": "newcastle-united",
+      "team_url": "/football/team/newcastle-united/",
+      "p": 16,
+      "w": 7,
+      "d": 4,
+      "l": 5,
+      "gf": 25,
+      "ga": 21,
+      "gd": 4,
+      "pts": 25,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "WWLWW"
+    },
+    {
+      "pos": 7,
       "team": "Hull City",
       "team_logo": "https://img.thesports.com/football/team/3ea224dc0d114b898a52b6bf2c525d29.png",
       "team_slug": "hull-city",
@@ -116,7 +134,7 @@
       "form": "WWDWW"
     },
     {
-      "pos": 7,
+      "pos": 8,
       "team": "Leeds United",
       "team_logo": "https://img.thesports.com/football/team/4aa578d66de64e7cb0d61073529bcb07.png",
       "team_slug": "leeds-united",
@@ -134,7 +152,7 @@
       "form": "WWLWD"
     },
     {
-      "pos": 8,
+      "pos": 9,
       "team": "Chelsea",
       "team_logo": "https://img.thesports.com/football/team/e498984443da45129524c96731153e82.png",
       "team_slug": "chelsea",
@@ -152,7 +170,7 @@
       "form": "LLWWD"
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "Aston Villa",
       "team_logo": "https://img.thesports.com/football/team/42703a6d65494454a252c12de6606767.png",
       "team_slug": "aston-villa",
@@ -168,24 +186,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "DDWDW"
-    },
-    {
-      "pos": 10,
-      "team": "Newcastle United",
-      "team_logo": "https://img.thesports.com/football/team/7d4b8f9a64624fa5bc64080b6f137780.png",
-      "team_slug": "newcastle-united",
-      "team_url": "/football/team/newcastle-united/",
-      "p": 15,
-      "w": 6,
-      "d": 4,
-      "l": 5,
-      "gf": 21,
-      "ga": 20,
-      "gd": 1,
-      "pts": 22,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "DWWLW"
     },
     {
       "pos": 11,
