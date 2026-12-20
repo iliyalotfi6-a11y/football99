@@ -262,6 +262,39 @@ async function json(url){
  if(!r.ok)throw Error('HTTP '+r.status+' '+url);
  return r.json();
 }
+
+// Merge profile edits saved from the admin panel without rewriting data/teams.json.
+function f99PlayerProfileNorm(value){
+ return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');
+}
+function f99PlayerProfileKey(leagueId,teamId,playerName){
+ return `${String(leagueId)}::${String(teamId)}::${f99PlayerProfileNorm(playerName)}`;
+}
+async function f99ApplyPlayerProfileOverrides(){
+ try{
+  if(!F99_OVERRIDE_CLIENT||!Array.isArray(teams))return;
+  const {data,error}=await F99_OVERRIDE_CLIENT.from('player_profile_overrides').select('player_key,overrides');
+  if(error)throw error;
+  const map=new Map((data||[]).filter(row=>row&&row.player_key&&row.overrides&&typeof row.overrides==='object'&&!Array.isArray(row.overrides)).map(row=>[row.player_key,row.overrides]));
+  if(!map.size){console.info('[Football 99] No player profile overrides found.');return;}
+  let matched=0;
+  teams=teams.map(team=>{
+   const leagueId=team.league||'';
+   const teamId=String(team.id||team.name||team.nameFa||'');
+   if(!Array.isArray(team.players))return team;
+   const players=team.players.map(player=>{
+    const name=player.name||player.fullName||player.displayName||player.nameFa||'';
+    const override=map.get(f99PlayerProfileKey(leagueId,teamId,name));
+    if(!override)return player;
+    matched++;
+    return {...player,...override};
+   });
+   return {...team,players};
+  });
+  console.info(`[Football 99] Player profile overrides loaded: ${matched} matched from ${map.size} saved record(s).`);
+  if(!matched)console.warn('[Football 99] Saved player profile overrides did not match current team/player keys.');
+ }catch(e){console.warn('[Football 99] Player profile overrides unavailable; source profiles remain active.',e);}
+}
 function f99ApplyManualPlayers(){
  const raw=F99_MANUAL_CONTENT.players;
  if(!raw||typeof raw!=='object'||!Array.isArray(teams))return;
@@ -2426,6 +2459,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#f99-compare-submit')
 try{
 teams=allTeams(await json('./data/teams.json'));
 f99ApplyManualPlayers();
+await f99ApplyPlayerProfileOverrides();
 populateCompareSelects();
 }catch(e){
 console.error('teams database',e);
