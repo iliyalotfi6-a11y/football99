@@ -3,7 +3,7 @@
   "competition_fa": "بوندسلیگا آلمان",
   "competition_slug": "bundesliga",
   "competition_logo": "https://img.thesports.com/football/competition/94e565f0182c459ab1d76bc2c67ba277.png",
-  "updated": "2026-12-20T17:53:45.231022+00:00",
+  "updated": "2026-12-20T18:50:08.736341+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=bundesliga",
   "teams": [
@@ -153,6 +153,24 @@
     },
     {
       "pos": 9,
+      "team": "TSG Hoffenheim",
+      "team_logo": "https://img.thesports.com/football/team/b8e6ee09d2414834b547c3a955dab99b.png",
+      "team_slug": "tsg-hoffenheim",
+      "team_url": "/football/team/tsg-hoffenheim/",
+      "p": 14,
+      "w": 6,
+      "d": 1,
+      "l": 7,
+      "gf": 25,
+      "ga": 25,
+      "gd": 0,
+      "pts": 19,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "LLDWW"
+    },
+    {
+      "pos": 10,
       "team": "SV Werder Bremen",
       "team_logo": "https://img.thesports.com/football/team/54a9f7be8dcf4bbdb76187f4f8e6400d.png",
       "team_slug": "sv-werder-bremen",
@@ -170,7 +188,7 @@
       "form": "WDLLL"
     },
     {
-      "pos": 10,
+      "pos": 11,
       "team": "FC Köln",
       "team_logo": "https://img.thesports.com/football/team/8820980d12a844e7a76ceac3b6e67730.png",
       "team_slug": "fc-koln",
@@ -188,7 +206,7 @@
       "form": "DWLWD"
     },
     {
-      "pos": 11,
+      "pos": 12,
       "team": "1. FSV Mainz 05",
       "team_logo": "https://img.thesports.com/football/team/7f12d434d84d4f0f9fc87c1894baa89e.png",
       "team_slug": "1-fsv-mainz-05",
@@ -206,7 +224,7 @@
       "form": "LWWLD"
     },
     {
-      "pos": 12,
+      "pos": 13,
       "team": "VfB Stuttgart",
       "team_logo": "https://img.thesports.com/football/team/58d10af2e12e4ed18ee9de02c0c4235e.png",
       "team_slug": "vfb-stuttgart",
@@ -224,7 +242,7 @@
       "form": "DDLWL"
     },
     {
-      "pos": 13,
+      "pos": 14,
       "team": "Hamburger SV",
       "team_logo": "https://img.thesports.com/football/team/f37d116acc7e493fbe5145834a7d1b07.png",
       "team_slug": "hamburger-sv",
@@ -240,24 +258,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "LDWLD"
-    },
-    {
-      "pos": 14,
-      "team": "TSG Hoffenheim",
-      "team_logo": "https://img.thesports.com/football/team/b8e6ee09d2414834b547c3a955dab99b.png",
-      "team_slug": "tsg-hoffenheim",
-      "team_url": "/football/team/tsg-hoffenheim/",
-      "p": 13,
-      "w": 5,
-      "d": 1,
-      "l": 7,
-      "gf": 20,
-      "ga": 24,
-      "gd": -4,
-      "pts": 16,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "WLLDW"
     },
     {
       "pos": 15,
@@ -301,13 +301,13 @@
       "team_logo": "https://img.thesports.com/football/team/ac79385829eb4a23a0485412131d13b2.png",
       "team_slug": "1-fc-union-berlin",
       "team_url": "/football/team/1-fc-union-berlin/",
-      "p": 13,
+      "p": 14,
       "w": 1,
       "d": 4,
-      "l": 8,
-      "gf": 11,
-      "ga": 32,
-      "gd": -21,
+      "l": 9,
+      "gf": 12,
+      "ga": 37,
+      "gd": -25,
       "pts": 7,
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",

@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر انگلیس",
   "competition_slug": "english-premier-league",
   "competition_logo": "https://img.thesports.com/football/competition/ec6a685bcbc7413d9165918787e889fd.png",
-  "updated": "2026-12-20T17:53:44.972838+00:00",
+  "updated": "2026-12-20T18:50:08.378015+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=english-premier-league",
   "teams": [
@@ -13,17 +13,17 @@
       "team_logo": "https://img.thesports.com/football/team/10ea668ae8bd495eba6759f5cbf51898.png",
       "team_slug": "arsenal",
       "team_url": "/football/team/arsenal/",
-      "p": 15,
-      "w": 10,
+      "p": 16,
+      "w": 11,
       "d": 4,
       "l": 1,
-      "gf": 25,
-      "ga": 12,
-      "gd": 13,
-      "pts": 34,
+      "gf": 28,
+      "ga": 14,
+      "gd": 14,
+      "pts": 37,
       "promo_color": "#fa8072",
       "promo_name": "Champions League league stage",
-      "form": "DDDDW"
+      "form": "DDDWW"
     },
     {
       "pos": 2,
@@ -355,17 +355,17 @@
       "team_logo": "https://img.thesports.com/football/team/85f3bc66effc4225b0efb602bb5e85e3.png",
       "team_slug": "manchester-united",
       "team_url": "/football/team/manchester-united/",
-      "p": 15,
+      "p": 16,
       "w": 2,
       "d": 5,
-      "l": 8,
-      "gf": 19,
-      "ga": 32,
-      "gd": -13,
+      "l": 9,
+      "gf": 21,
+      "ga": 35,
+      "gd": -14,
       "pts": 11,
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
-      "form": "LLLWL"
+      "form": "LLWLL"
     }
   ]
 }
