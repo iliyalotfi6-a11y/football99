@@ -3,7 +3,7 @@
   "competition_fa": "بوندسلیگا آلمان",
   "competition_slug": "bundesliga",
   "competition_logo": "https://img.thesports.com/football/competition/94e565f0182c459ab1d76bc2c67ba277.png",
-  "updated": "2026-12-20T19:42:36.637170+00:00",
+  "updated": "2026-12-20T20:58:16.192395+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=bundesliga",
   "teams": [
@@ -283,17 +283,17 @@
       "team_logo": "https://img.thesports.com/football/team/40d4eac73b494b9dab5bd9540b1a034c.png",
       "team_slug": "schalke-04",
       "team_url": "/football/team/schalke-04/",
-      "p": 13,
-      "w": 2,
+      "p": 14,
+      "w": 3,
       "d": 4,
       "l": 7,
-      "gf": 9,
-      "ga": 21,
-      "gd": -12,
-      "pts": 10,
+      "gf": 11,
+      "ga": 22,
+      "gd": -11,
+      "pts": 13,
       "promo_color": "#E65151",
       "promo_name": "Relegation Playoffs",
-      "form": "LDLLW"
+      "form": "DLLWW"
     },
     {
       "pos": 17,
@@ -319,17 +319,17 @@
       "team_logo": "https://img.thesports.com/football/team/999c033d7cd14dc38d05a0957f3230b4.png",
       "team_slug": "borussia-monchengladbach",
       "team_url": "/football/team/borussia-monchengladbach/",
-      "p": 13,
+      "p": 14,
       "w": 1,
       "d": 3,
-      "l": 9,
-      "gf": 18,
-      "ga": 34,
-      "gd": -16,
+      "l": 10,
+      "gf": 19,
+      "ga": 36,
+      "gd": -17,
       "pts": 6,
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
-      "form": "LLDLD"
+      "form": "LDLDL"
     }
   ]
 }
