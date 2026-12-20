@@ -1414,7 +1414,9 @@ async function openMatchDetails(match){
   const root=matchDetailRoot(payload);
   const savedEvents=f99ManualMatchValue('events',match);
   const events=Array.isArray(savedEvents)?savedEvents:findMatchEvents(payload);
-  const lineups=root.lineups??root.lineup??payload?.lineups??payload?.lineup??null;
+  const savedMatchStats=f99ManualMatchValue('stats',match);
+  const savedLineups=f99ManualMatchValue('lineups',match)??(savedMatchStats&&typeof savedMatchStats==='object'&&!Array.isArray(savedMatchStats)?savedMatchStats.lineups:undefined);
+  const lineups=savedLineups??root.lineups??root.lineup??payload?.lineups??payload?.lineup??null;
   const hs=root.home_score??root.homeScore??root.scores?.home??root.score?.home;
   const as=root.away_score??root.awayScore??root.scores?.away??root.score?.away;
   const score=hs!=null&&as!=null?`${hs} - ${as}`:match.score;
@@ -1429,7 +1431,7 @@ async function openMatchDetails(match){
    const credit=content.querySelector('.f99-match-credit');
    content.insertBefore(statsSection,credit||null);
   }
-  const savedStats=f99ManualMatchValue('stats',match);
+  const savedStats=Array.isArray(savedMatchStats)?savedMatchStats:(Array.isArray(savedMatchStats?.stats)?savedMatchStats.stats:undefined);
   const stats=savedStats!==undefined?savedStats:getMatchStats(root,payload);
   statsSection.innerHTML=`<h3>📊 آمار مسابقه</h3>${renderMatchStats(stats,match)}`;
   let lineupSection=content.querySelector('.f99-match-lineups');
