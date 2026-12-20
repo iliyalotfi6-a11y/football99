@@ -220,15 +220,67 @@ const d=validDate(v);
 return d?d.toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):'';
 };
 
-async function json(url){
-const r=await fetch(
-url+(url.includes('?')?'&':'?')+'t='+Date.now(),
-{cache:'no-store'}
-);
-if(!r.ok)throw Error('HTTP '+r.status+' '+url);
-return r.json();
+const F99_SUPABASE_URL='https://wwfjyatbyozwcupkklir.supabase.co';
+const F99_SUPABASE_KEY='sb_publishable_wlt99ysOK2ljRjprhve2wA_gjy92g4c';
+let F99_MANUAL_CONTENT={};
+let F99_OVERRIDE_CLIENT=null;
+async function f99LoadSupabaseLibrary(){
+ if(window.supabase?.createClient)return;
+ for(const src of ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2','https://unpkg.com/@supabase/supabase-js@2']){
+  try{await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.appendChild(s)});if(window.supabase?.createClient)return;}catch(e){console.warn('[Football 99] Supabase CDN unavailable:',e)}
+ }
+ throw new Error('Supabase library unavailable');
 }
-
+async function f99LoadManualContent(){
+ try{
+  await f99LoadSupabaseLibrary();
+  F99_OVERRIDE_CLIENT=window.supabase.createClient(F99_SUPABASE_URL,F99_SUPABASE_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+  const {data,error}=await F99_OVERRIDE_CLIENT.from('site_content').select('id,content,mode').eq('mode','manual');
+  if(error)throw error;
+  F99_MANUAL_CONTENT=Object.fromEntries((data||[]).filter(x=>x&&x.mode==='manual').map(x=>[x.id,x.content]));
+  console.info('[Football 99] Manual overrides loaded:',Object.keys(F99_MANUAL_CONTENT));
+ }catch(e){F99_MANUAL_CONTENT={};console.info('[Football 99] Manual overrides unavailable; automatic data remains active.',e)}
+}
+function f99LeagueOverride(slug){
+ const value=F99_MANUAL_CONTENT.leagues;
+ if(!value||typeof value!=='object')return undefined;
+ if(Object.prototype.hasOwnProperty.call(value,slug))return value[slug];
+ if(value.leagues&&Object.prototype.hasOwnProperty.call(value.leagues,slug))return value.leagues[slug];
+ return undefined;
+}
+async function json(url){
+ const clean=String(url).split('?')[0];
+ if(clean.endsWith('/data/teams.json')||clean==='./data/teams.json'){
+  if(F99_MANUAL_CONTENT.teams!==undefined)return F99_MANUAL_CONTENT.teams;
+ }
+ if(clean.endsWith('/data/news.json')||clean==='./data/news.json'){
+  if(F99_MANUAL_CONTENT.news!==undefined)return F99_MANUAL_CONTENT.news;
+ }
+ const standingMatch=clean.match(/(?:^|\/)data\/standings\/([^/]+)\.json$/);
+ if(standingMatch){const value=f99LeagueOverride(standingMatch[1]);if(value!==undefined)return value;}
+ const r=await fetch(url+(url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
+ if(!r.ok)throw Error('HTTP '+r.status+' '+url);
+ return r.json();
+}
+function f99ApplyManualPlayers(){
+ const raw=F99_MANUAL_CONTENT.players;
+ if(!raw||typeof raw!=='object'||!Array.isArray(teams))return;
+ const byTeam=raw.teams&&typeof raw.teams==='object'?raw.teams:raw;
+ teams=teams.map(team=>{
+  const keys=[String(team.id??''),String(team.name??''),String(team.nameFa??''),String(team.persianName??'')].filter(Boolean);
+  const roster=keys.map(key=>byTeam[key]).find(Array.isArray);
+  return roster?{...team,players:roster}:team;
+ });
+}
+function f99ManualMatchValue(section,match){
+ const root=F99_MANUAL_CONTENT[section];
+ if(!root||typeof root!=='object')return undefined;
+ const map=root.matches&&typeof root.matches==='object'?root.matches:root;
+ for(const key of [String(match?.id??''),String(match?.apiId??''),String(match?.matchId??'')]){
+  if(key&&Object.prototype.hasOwnProperty.call(map,key))return map[key];
+ }
+ return undefined;
+}
 function allTeams(db){
 const out=[];
 for(const [slug,l] of Object.entries(db.leagues||{})){
@@ -1362,7 +1414,8 @@ async function openMatchDetails(match){
    return;
   }
   const root=matchDetailRoot(payload);
-  const events=findMatchEvents(payload);
+  const savedEvents=f99ManualMatchValue('events',match);
+  const events=Array.isArray(savedEvents)?savedEvents:findMatchEvents(payload);
   const lineups=root.lineups??root.lineup??payload?.lineups??payload?.lineup??null;
   const hs=root.home_score??root.homeScore??root.scores?.home??root.score?.home;
   const as=root.away_score??root.awayScore??root.scores?.away??root.score?.away;
@@ -1378,7 +1431,8 @@ async function openMatchDetails(match){
    const credit=content.querySelector('.f99-match-credit');
    content.insertBefore(statsSection,credit||null);
   }
-  const stats=getMatchStats(root,payload);
+  const savedStats=f99ManualMatchValue('stats',match);
+  const stats=savedStats!==undefined?savedStats:getMatchStats(root,payload);
   statsSection.innerHTML=`<h3>📊 آمار مسابقه</h3>${renderMatchStats(stats,match)}`;
   let lineupSection=content.querySelector('.f99-match-lineups');
   if(!lineupSection){
@@ -1524,6 +1578,16 @@ box.innerHTML=upcoming.length
 }
 
 async function loadMatches(){
+
+if(Array.isArray(F99_MANUAL_CONTENT.matches)){
+ matches=F99_MANUAL_CONTENT.matches.slice();
+ renderScores();
+ renderEvents();
+ if(activeTeam&&!$('#f99-team-profile')?.hidden)openTeam(activeTeam);
+ const note=$('.scores-wrap>div:last-child');
+ if(note)note.textContent=`${matches.length} مسابقه از پنل مدیریت بارگذاری شد.`;
+ return;
+ }
 
 const today=new Date();
 const dates=[];
@@ -2349,6 +2413,7 @@ function renderF99RankingRows(){
 
 async function init(){
 
+await f99LoadManualContent();
 setupSearch();
 setupLeagueCards();
 setupFilters();
@@ -2356,34 +2421,14 @@ setupFavorites();
 setupMatchDetails();
 ensurePlayerLeadersUI();
 ensureF99RankingPagesUI();
+document.addEventListener('click',e=>{if(e.target.closest('#f99-compare-submit'))renderTeamComparison();});
 
-document.addEventListener('click',e=>{
-  if(e.target.closest('#f99-compare-submit')){
-    renderTeamComparison();
-  }
-});
-
-// دریافت اطلاعات تیم‌ها
 try{
-
-  let teamData=null;
-
-  try{
-    const cloud=await window.F99DataLayer.loadSection('teams');
-    teamData=cloud?.data||null;
-  }catch(error){
-    console.warn('Supabase teams unavailable:',error);
-  }
-
-  if(!teamData){
-    teamData=await json('./data/teams.json');
-  }
-
-  teams=allTeams(teamData);
-  populateCompareSelects();
-
+teams=allTeams(await json('./data/teams.json'));
+f99ApplyManualPlayers();
+populateCompareSelects();
 }catch(e){
-  console.error('teams database',e);
+console.error('teams database',e);
 }
 
 ensureFavoritesUI();
@@ -2391,83 +2436,60 @@ renderFavoriteTeams();
 ensureTeamCompareUI();
 setupGoalAlerts();
 
-// دریافت اخبار
 try{
 
-  let newsData=null;
+const p=await json('./data/news.json');
 
-  try{
-    const cloud=await window.F99DataLayer.loadSection('news');
-    newsData=cloud?.data||null;
-  }catch(error){
-    console.warn('Supabase news unavailable:',error);
-  }
+news=Array.isArray(p)?p:p.news||p.items||[];
 
-  if(!newsData){
-    newsData=await json('./data/news.json');
-  }
+news=news.filter(n=>{
 
-  news=Array.isArray(newsData)
-    ?newsData
-    :newsData.news||newsData.items||[];
+const source=String(n?.source||'').trim();
 
-  news=news.filter(n=>{
+return n&&
+(n.title_fa||n.title)&&
+(!source||[
+'فوتبالی',
+'فوتبال ۱۱',
+'سرپوش'
+].some(x=>source===x||source.startsWith(x+' ')));
 
-    const source=String(n?.source||'').trim();
+});
 
-    return n&&
-    (n.title_fa||n.title)&&
-    (!source||[
-      'فوتبالی',
-      'فوتبال ۱۱',
-      'سرپوش'
-    ].some(x=>source===x||source.startsWith(x+' ')));
-
-  });
-
-  renderNews();
+renderNews();
 
 }catch(e){
 
-  renderNews();
-  console.info('News unavailable',e);
+renderNews();
+console.info('No local news file yet',e);
 
 }
 
-// دریافت مسابقات؛ بدون تغییر در سیستم قبلی
 try{
-  await loadMatches();
+await loadMatches();
 }catch(e){
-  console.warn('fixtures',e);
-  renderScores();
-  renderEvents();
+console.warn('fixtures',e);
+renderScores();
+renderEvents();
 }
 
 renderStandings('iran-pro-league');
 
 setInterval(()=>{
-  loadMatches().catch(()=>{});
+loadMatches().catch(()=>{});
 },15*60*1000);
 
-// پایش رویدادهای واقعی مسابقات
- setTimeout(()=>checkLiveGoalEvents().catch(()=>{}),2500);
-
-setInterval(()=>{
-  refreshTodayFixturesForGoalAlerts()
-    .then(()=>checkLiveGoalEvents())
-    .catch(()=>{});
-},90*1000);
-
-setInterval(()=>{
-  checkLiveGoalEvents().catch(()=>{});
-},30*1000);
+// پایش رویدادهای واقعی مسابقات زنده؛ رویدادهای قدیمی هنگام بارگذاری نخست اعلان نمی‌شوند.
+setTimeout(()=>checkLiveGoalEvents().catch(()=>{}),2500);
+setInterval(()=>refreshTodayFixturesForGoalAlerts().then(()=>checkLiveGoalEvents()).catch(()=>{}),90*1000);
+setInterval(()=>checkLiveGoalEvents().catch(()=>{}),30*1000);
 
 }
 
 if(document.readyState==='loading'){
-  document.addEventListener('DOMContentLoaded',init);
+document.addEventListener('DOMContentLoaded',init);
 }else{
-  init();
+init();
 }
 
 })();
