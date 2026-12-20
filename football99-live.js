@@ -700,7 +700,7 @@ if(rawTime && typeof rawTime==='object'){
 const apiId=getSportScoreMatchId(x)||getSportScoreMatchId(source)||'';
 
 return{
-id:apiId?String(apiId):`${date}-${name(home)}-${name(away)}`,
+id:apiId?String(apiId):(source.id!==undefined&&source.id!==null&&String(source.id).trim()?String(source.id):`${date}-${name(home)}-${name(away)}`),
 apiId:apiId?String(apiId):'',
 raw:x,
 home:name(home)||'ثبت نشده',
