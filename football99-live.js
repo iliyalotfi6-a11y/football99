@@ -276,7 +276,7 @@ function f99ManualMatchValue(section,match){
  const root=F99_MANUAL_CONTENT[section];
  if(!root||typeof root!=='object')return undefined;
  const map=root.matches&&typeof root.matches==='object'?root.matches:root;
- for(const key of [String(match?.id??''),String(match?.apiId??''),String(match?.matchId??'')]){
+ for(const key of [String(match?.id??''),String(match?.apiId??''),String(match?.matchId??''),String(match?.raw?.id??''),String(match?.raw?.matchId??''),String(match?.raw?.match_id??'')]){
   if(key&&Object.prototype.hasOwnProperty.call(map,key))return map[key];
  }
  return undefined;
@@ -1390,7 +1390,9 @@ async function openMatchDetails(match){
  const basicMeta=`${esc(match.league)}<br>${esc(faDate(match.date))}${faTime(match.date)?` · ${esc(faTime(match.date))}`:''}<br>وضعیت: ${esc(match.status)}`;
  content.innerHTML=`<h2 class="f99-match-title" id="f99-match-dialog-title">جزئیات مسابقه</h2><div class="f99-match-teams"><div class="f99-match-team">${esc(match.home)}</div><div class="f99-match-score">${esc(match.score)}</div><div class="f99-match-team">${esc(match.away)}</div></div><div class="f99-match-meta">${basicMeta}</div><section class="f99-match-section"><h3>⚽ رویدادهای مسابقه</h3><div class="f99-match-loading">در حال دریافت گل‌ها، تعویض‌ها و کارت‌ها...</div></section><a class="f99-match-credit" href="https://sportscore.com/" rel="dofollow" target="_blank">Powered by SportScore</a>`;
  try{
-  let payload=match.raw||null;
+  // مسابقات دستی ممکن است دادهٔ خام یا شناسهٔ SportScore نداشته باشند؛
+  // رویدادها و آمار ذخیره‌شده باید مستقل از پاسخ API قابل نمایش باشند.
+  let payload=match.raw||{};
   // فهرست مسابقات معمولاً آمار و ترکیب کامل ندارد؛ حتی آرایهٔ خالی هم دادهٔ کامل محسوب نمی‌شود.
   const localRoot=matchDetailRoot(match.raw);
   const localLineups=localRoot?.lineups||match.raw?.lineups;
@@ -1409,10 +1411,6 @@ async function openMatchDetails(match){
    console.warn('[Football 99] شناسهٔ اختصاصی SportScore برای این مسابقه پیدا نشد:',match.raw);
   }
   if(modal.hidden||requestId!==matchDetailsRequest)return;
-  if(!payload){
-   content.querySelector('.f99-match-loading').outerHTML='<div class="f99-match-empty">برای این مسابقه شناسهٔ معتبر یا اطلاعات جزئیات در دسترس نیست.</div>';
-   return;
-  }
   const root=matchDetailRoot(payload);
   const savedEvents=f99ManualMatchValue('events',match);
   const events=Array.isArray(savedEvents)?savedEvents:findMatchEvents(payload);
