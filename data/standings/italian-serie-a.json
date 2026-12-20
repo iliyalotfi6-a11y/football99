@@ -3,7 +3,7 @@
   "competition_fa": "سری آ ایتالیا",
   "competition_slug": "italian-serie-a",
   "competition_logo": "https://img.thesports.com/football/competition/9fb71d5c81624eed8c9a3cfa301fc19a.png",
-  "updated": "2026-12-20T18:50:08.912562+00:00",
+  "updated": "2026-12-20T19:42:36.824010+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=italian-serie-a",
   "teams": [
@@ -225,24 +225,6 @@
     },
     {
       "pos": 13,
-      "team": "Genoa",
-      "team_logo": "https://img.thesports.com/football/team/0bb9d6f52ebc48018824c0e63bd5479d.png",
-      "team_slug": "genoa",
-      "team_url": "/football/team/genoa/",
-      "p": 15,
-      "w": 5,
-      "d": 2,
-      "l": 8,
-      "gf": 15,
-      "ga": 25,
-      "gd": -10,
-      "pts": 17,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "LWLDL"
-    },
-    {
-      "pos": 14,
       "team": "Cagliari",
       "team_logo": "https://img.thesports.com/football/team/bbe4920c1e3346f693b3c02f8cb38fa1.png",
       "team_slug": "cagliari",
@@ -258,6 +240,24 @@
       "promo_color": "",
       "promo_name": "",
       "form": "LLLDL"
+    },
+    {
+      "pos": 14,
+      "team": "Genoa",
+      "team_logo": "https://img.thesports.com/football/team/0bb9d6f52ebc48018824c0e63bd5479d.png",
+      "team_slug": "genoa",
+      "team_url": "/football/team/genoa/",
+      "p": 16,
+      "w": 5,
+      "d": 2,
+      "l": 9,
+      "gf": 15,
+      "ga": 27,
+      "gd": -12,
+      "pts": 17,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "WLDLL"
     },
     {
       "pos": 15,
@@ -315,6 +315,24 @@
     },
     {
       "pos": 18,
+      "team": "Udinese",
+      "team_logo": "https://img.thesports.com/football/team/facf1e6e177848b3ac6a9405f2493c33.png",
+      "team_slug": "udinese",
+      "team_url": "/football/team/udinese/",
+      "p": 16,
+      "w": 3,
+      "d": 3,
+      "l": 10,
+      "gf": 18,
+      "ga": 33,
+      "gd": -15,
+      "pts": 12,
+      "promo_color": "#B1A7A7",
+      "promo_name": "Relegation",
+      "form": "DWLLW"
+    },
+    {
+      "pos": 19,
       "team": "Venezia",
       "team_logo": "https://img.thesports.com/football/team/217846278dae47c8955cf5eaa230e6e8.png",
       "team_slug": "venezia",
@@ -332,7 +350,7 @@
       "form": "LDWDL"
     },
     {
-      "pos": 19,
+      "pos": 20,
       "team": "Parma",
       "team_logo": "https://img.thesports.com/football/team/4bcaf303d62c48df9e94380c0d8981a2.png",
       "team_slug": "parma",
@@ -348,24 +366,6 @@
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
       "form": "LLLWL"
-    },
-    {
-      "pos": 20,
-      "team": "Udinese",
-      "team_logo": "https://img.thesports.com/football/team/facf1e6e177848b3ac6a9405f2493c33.png",
-      "team_slug": "udinese",
-      "team_url": "/football/team/udinese/",
-      "p": 15,
-      "w": 2,
-      "d": 3,
-      "l": 10,
-      "gf": 16,
-      "ga": 33,
-      "gd": -17,
-      "pts": 9,
-      "promo_color": "#B1A7A7",
-      "promo_name": "Relegation",
-      "form": "LDWLL"
     }
   ]
 }
