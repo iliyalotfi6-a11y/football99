@@ -1,11 +1,35 @@
 <!doctype html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071321"><title>پنل مدیریت | فوتبال ۹۹</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
-:root{--bg:#071321;--panel:#101f32;--line:#263c56;--text:#edf5ff;--muted:#9bb0c9;--blue:#2878ff;--green:#38c995;--red:#ff6677}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#123d70 0,transparent 34%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}button,input,textarea{font:inherit}.wrap{width:min(1200px,94%);margin:32px auto}.card{background:#101f32ed;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 60px #0003}.login{max-width:440px;margin:9vh auto}.brand{display:flex;align-items:center;gap:12px;margin-bottom:25px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(140deg,#55c9ff,#1766ff);font-weight:900;font-size:21px}.brand strong{font-size:21px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;direction:ltr}h1{font-size:23px;margin:0 0 7px}h2{font-size:17px;margin:0 0 12px}.muted,.hint{color:var(--muted);font-size:12px;line-height:2}.field{display:block;margin:14px 0 6px;font-size:12px;color:#c9d8ea}input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#091727;color:var(--text);outline:none}textarea{min-height:380px;direction:ltr;text-align:left;font:12px/1.7 ui-monospace,Consolas,monospace;resize:vertical}.btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(100deg,#2878ff,#1453c4);color:white;font-weight:800;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.secondary{background:#203852}.danger{background:#71303b}.green{background:#146b55}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.msg{display:none;margin-top:13px;padding:11px;border-radius:10px;font-size:12px;line-height:1.9}.msg.info{display:block;background:#142f50;color:#c8e2ff}.msg.error{display:block;background:#4b202a;color:#ffd9df}.msg.ok{display:block;background:#123d35;color:#c6ffeb}#dashboard{display:none}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px}.side{align-self:start;display:grid;gap:8px}.navbtn{border:1px solid var(--line);background:#0b1a2b;color:#d9e8f8;padding:12px;border-radius:11px;text-align:right;cursor:pointer}.navbtn.active{background:#163d70;border-color:#367fe4}.workspace{min-width:0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}.stat{background:#0b1a2b;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:18px}.stat span{font-size:10px;color:var(--muted)}@media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}.wrap{margin:16px auto}.card{padding:16px}}
+:root{--bg:#071321;--panel:#101f32;--line:#263c56;--text:#edf5ff;--muted:#9bb0c9;--blue:#2878ff;--green:#38c995;--red:#ff6677}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0,#123d70 0,transparent 34%),var(--bg);color:var(--text);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}button,input,textarea{font:inherit}.wrap{width:min(1200px,94%);margin:32px auto}.card{background:#101f32ed;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 60px #0003}.login{max-width:440px;margin:9vh auto}.brand{display:flex;align-items:center;gap:12px;margin-bottom:25px}.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(140deg,#55c9ff,#1766ff);font-weight:900;font-size:21px}.brand strong{font-size:21px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px;direction:ltr}h1{font-size:23px;margin:0 0 7px}h2{font-size:17px;margin:0 0 12px}.muted,.hint{color:var(--muted);font-size:12px;line-height:2}.field{display:block;margin:14px 0 6px;font-size:12px;color:#c9d8ea}input,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#091727;color:var(--text);outline:none}textarea{min-height:380px;direction:ltr;text-align:left;font:12px/1.7 ui-monospace,Consolas,monospace;resize:vertical}.btn{border:0;border-radius:11px;padding:11px 16px;background:linear-gradient(100deg,#2878ff,#1453c4);color:white;font-weight:800;cursor:pointer}.btn:disabled{opacity:.55;cursor:wait}.secondary{background:#203852}.danger{background:#71303b}.green{background:#146b55}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.msg{display:none;margin-top:13px;padding:11px;border-radius:10px;font-size:12px;line-height:1.9}.msg.info{display:block;background:#142f50;color:#c8e2ff}.msg.error{display:block;background:#4b202a;color:#ffd9df}.msg.ok{display:block;background:#123d35;color:#c6ffeb}#dashboard{display:none}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}.layout{display:grid;grid-template-columns:230px 1fr;gap:18px}.side{align-self:start;display:grid;gap:8px}.navbtn{border:1px solid var(--line);background:#0b1a2b;color:#d9e8f8;padding:12px;border-radius:11px;text-align:right;cursor:pointer}.navbtn.active{background:#163d70;border-color:#367fe4}.workspace{min-width:0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:15px}.stat{background:#0b1a2b;border:1px solid var(--line);border-radius:12px;padding:12px}.stat b{display:block;font-size:18px}.stat span{font-size:10px;color:var(--muted)}
+.player-editor{display:none;margin:18px 0;padding:16px;border:1px solid #31547b;border-radius:15px;background:linear-gradient(145deg,#102b47,#0b1b2c)}
+.player-editor h3{margin:0 0 7px;font-size:16px}.player-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.player-editor-grid .wide{grid-column:1/-1}.player-results{display:grid;gap:7px;max-height:230px;overflow:auto;margin-top:9px}.player-result{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 11px;border:1px solid #294866;border-radius:9px;background:#0a1a2a;color:#eaf4ff;text-align:right;cursor:pointer}.player-result small{color:#9bb0c9}.player-result.active{border-color:#55a5ff;background:#173b62}.player-editor-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.player-editor .hint{margin:4px 0}.player-editor input{min-width:0}@media(max-width:600px){.player-editor-grid{grid-template-columns:1fr}.player-editor-grid .wide{grid-column:auto}}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}.wrap{margin:16px auto}.card{padding:16px}}
 </style></head><body><main class="wrap">
 <section id="loginBox" class="card login"><div class="brand"><div class="logo">99</div><div><strong>فوتبال ۹۹</strong><small>ADMINISTRATION</small></div></div><h1>ورود به پنل مدیریت</h1><p class="muted">فقط حساب مدیر تأییدشده دسترسی دارد.</p><form id="loginForm"><label class="field" for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required><label class="field" for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required><div class="actions"><button class="btn" id="loginBtn">ورود امن</button></div></form><div id="loginMsg" class="msg" role="status"></div></section>
 <section id="dashboard"><header class="top"><div class="brand"><div class="logo">99</div><div><strong>پنل مدیریت فوتبال ۹۹</strong><small>FOOTBALL 99 CONTROL CENTER</small></div></div><button id="logoutBtn" class="btn secondary">خروج</button></header><div class="stats"><div class="stat"><b>مدیر تأییدشده</b><span>وضعیت دسترسی</span></div><div class="stat"><b>۷ بخش</b><span>محتوای قابل مدیریت</span></div><div class="stat"><b id="lastSave">—</b><span>آخرین ذخیره</span></div></div>
 <div class="layout"><nav class="card side" aria-label="بخش‌های مدیریت"><button class="navbtn active" data-key="news">اخبار</button><button class="navbtn" data-key="matches">مسابقات</button><button class="navbtn" data-key="leagues">جدول لیگ‌ها</button><button class="navbtn" data-key="teams">باشگاه‌ها و بازیکنان</button><button class="navbtn" data-key="players">بازیکنان مستقل</button><button class="navbtn" data-key="events">رویدادها</button><button class="navbtn" data-key="stats">آمار</button></nav>
-<section class="card workspace"><div class="toolbar"><div><h2 id="sectionTitle">مدیریت اخبار</h2><div class="hint" id="modeStatus">در حال دریافت وضعیت...</div></div><button id="reloadBtn" class="btn secondary">بارگذاری دوباره</button></div><p class="hint">اطلاعات خودکار سایت دست‌نخورده باقی می‌ماند. ویرایش دستی جداگانه ذخیره می‌شود و به‌روزرسانی خودکار آن را پاک نمی‌کند. برای بخش لیگ‌ها، محتوا باید یک شیء JSON با کلید شناسه لیگ‌ها باشد.</p><label class="field" for="jsonFile">بارگذاری JSON از دستگاه</label><input id="jsonFile" type="file" accept=".json,application/json"><label class="field" for="jsonEditor">محتوا</label><textarea id="jsonEditor" spellcheck="false" placeholder="JSON این بخش..."></textarea><div class="actions"><button id="manualBtn" class="btn green">ذخیره و فعال‌کردن ویرایش دستی</button><button id="autoBtn" class="btn secondary">بازگشت به اطلاعات خودکار</button><button id="formatBtn" class="btn secondary">مرتب‌سازی JSON</button></div><div id="appMsg" class="msg" role="status" aria-live="polite"></div></section></div></section></main>
+<section class="card workspace"><div class="toolbar"><div><h2 id="sectionTitle">مدیریت اخبار</h2><div class="hint" id="modeStatus">در حال دریافت وضعیت...</div></div><button id="reloadBtn" class="btn secondary">بارگذاری دوباره</button></div><p class="hint">اطلاعات خودکار سایت دست‌نخورده باقی می‌ماند. ویرایش دستی جداگانه ذخیره می‌شود و به‌روزرسانی خودکار آن را پاک نمی‌کند. برای بخش لیگ‌ها، محتوا باید یک شیء JSON با کلید شناسه لیگ‌ها باشد.</p>
+<div id="playerEditor" class="player-editor">
+ <h3>✏️ ویرایش سریع پروفایل بازیکن</h3>
+ <p class="hint">نام بازیکن را جست‌وجو کن، پروفایلش را انتخاب کن و فقط فیلدهایی را که می‌خواهی تغییر بده. این تغییرات جدا از فایل بزرگ تیم‌ها ذخیره می‌شوند.</p>
+ <label class="field" for="playerSearch">جست‌وجوی بازیکن</label><input id="playerSearch" type="search" placeholder="مثلاً Jasir Asani یا یاسر آسانی" autocomplete="off">
+ <div id="playerResults" class="player-results" aria-live="polite"></div>
+ <div id="playerFields" hidden>
+  <p class="hint" id="selectedPlayerLabel"></p>
+  <div class="player-editor-grid">
+   <div><label class="field" for="pfNationality">ملیت</label><input id="pfNationality" placeholder="مثلاً Albania"></div>
+   <div><label class="field" for="pfPosition">پست تخصصی</label><input id="pfPosition" placeholder="مثلاً وینگر راست"></div>
+   <div><label class="field" for="pfNumber">شماره پیراهن</label><input id="pfNumber" inputmode="numeric" placeholder="مثلاً ۹"></div>
+   <div><label class="field" for="pfBirthDate">تاریخ تولد</label><input id="pfBirthDate" placeholder="YYYY-MM-DD"></div>
+   <div><label class="field" for="pfHeight">قد</label><input id="pfHeight" placeholder="مثلاً ۱۸۴"></div>
+   <div><label class="field" for="pfFoot">پای تخصصی</label><input id="pfFoot" placeholder="راست / چپ"></div>
+   <div class="wide"><label class="field" for="pfStatus">وضعیت</label><input id="pfStatus" placeholder="اختیاری"></div>
+  </div>
+  <div class="player-editor-actions"><button id="savePlayerProfile" class="btn green" type="button">ذخیره پروفایل بازیکن</button><button id="clearPlayerSelection" class="btn secondary" type="button">لغو انتخاب</button></div>
+ </div>
+ <div id="playerEditorMsg" class="msg" role="status" aria-live="polite"></div>
+</div>
+<label class="field" for="jsonFile">بارگذاری JSON از دستگاه</label><input id="jsonFile" type="file" accept=".json,application/json"><label class="field" for="jsonEditor">محتوا</label><textarea id="jsonEditor" spellcheck="false" placeholder="JSON این بخش..."></textarea><div class="actions"><button id="manualBtn" class="btn green">ذخیره و فعال‌کردن ویرایش دستی</button><button id="autoBtn" class="btn secondary">بازگشت به اطلاعات خودکار</button><button id="formatBtn" class="btn secondary">مرتب‌سازی JSON</button></div><div id="appMsg" class="msg" role="status" aria-live="polite"></div></section></div></section></main>
 <script>
 'use strict';
 const SUPABASE_URL='https://wwfjyatbyozwcupkklir.supabase.co';
@@ -19,15 +43,135 @@ function loadLibrary(){return new Promise((resolve,reject)=>{if(window.supabase?
 function showLogin(){ $('loginBox').style.display='block';$('dashboard').style.display='none'; }
 function showDashboard(){ $('loginBox').style.display='none';$('dashboard').style.display='block';selectSection(currentKey);loadSection(); }
 async function verifyAdmin(){const {data,error}=await db.auth.getSession();if(error)throw error;if(!data.session){isAdmin=false;showLogin();return false;}const {data:allowed,error:rpcError}=await db.rpc('f99_is_admin');if(rpcError)throw rpcError;if(allowed!==true){await db.auth.signOut();throw Error('این حساب در فهرست مدیران مجاز نیست.');}isAdmin=true;showDashboard();return true;}
-function selectSection(key){if(!SECTIONS[key])return;currentKey=key;$('sectionTitle').textContent=SECTIONS[key];document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.key===key));$('jsonFile').value='';hide($('appMsg'));}
+function selectSection(key){if(!SECTIONS[key])return;currentKey=key;$('sectionTitle').textContent=SECTIONS[key];document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.key===key));$('jsonFile').value='';hide($('appMsg'));$('playerEditor').style.display=key==='teams'?'block':'none';if(key==='teams')loadPlayerDirectory();}
 async function loadSection(){if(!isAdmin)return;const reload=$('reloadBtn');reload.disabled=true;hide($('appMsg'));try{const {data,error}=await db.from('site_content').select('content,mode,updated_at').eq('id',currentKey).maybeSingle();if(error)throw error;currentContent=data?.content??null;$('jsonEditor').value=currentContent===null?'':JSON.stringify(currentContent,null,2);$('modeStatus').textContent=data?.mode==='manual'?'وضعیت: ویرایش دستی فعال است.':'وضعیت: نمایش اطلاعات خودکار فعال است.';message($('appMsg'),data?'اطلاعات ذخیره‌شده بارگذاری شد.':'برای این بخش هنوز ویرایش دستی ذخیره نشده است.','ok');}catch(e){message($('appMsg'),'دریافت ناموفق: '+e.message,'error');}finally{reload.disabled=false;}}
-async function saveManual(){if(!isAdmin)return;let parsed;try{parsed=JSON.parse($('jsonEditor').value);}catch(e){message($('appMsg'),'JSON معتبر نیست: '+e.message,'error');return;}const btn=$('manualBtn');btn.disabled=true;try{const {error}=await db.from('site_content').upsert({id:currentKey,content:parsed,mode:'manual',updated_by:(await db.auth.getUser()).data.user.id},{onConflict:'id'});if(error)throw error;currentContent=parsed;$('lastSave').textContent=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});$('modeStatus').textContent='وضعیت: ویرایش دستی فعال است.';message($('appMsg'),'ویرایش دستی ذخیره و فعال شد. داده خودکار اصلی حذف یا بازنویسی نشد.','ok');}catch(e){message($('appMsg'),'ذخیره ناموفق: '+e.message,'error');}finally{btn.disabled=false;}}
+function validationError(text){throw new Error(text);}
+function isPlainObject(value){return value!==null&&typeof value==='object'&&!Array.isArray(value);}
+function validateSectionData(key,data){
+ const fail=msg=>validationError(msg);
+ const objectMap=(value,label)=>{if(!isPlainObject(value))fail(`${label} باید یک شیء JSON باشد.`);};
+ const nonEmptyString=(value,label)=>{if(typeof value!=='string'||!value.trim())fail(`${label} باید متن غیرخالی باشد.`);};
+ switch(key){
+  case 'news':{
+   const list=Array.isArray(data)?data:(isPlainObject(data)?(data.news??data.items):null);
+   if(!Array.isArray(list))fail('اخبار باید آرایه باشد یا داخل news/items قرار بگیرد.');
+   list.forEach((item,i)=>{if(!isPlainObject(item))fail(`خبر شماره ${i+1} باید یک شیء باشد.`);if(!(item.title_fa||item.title))fail(`عنوان خبر شماره ${i+1} خالی است.`);});
+   break;
+  }
+  case 'matches':{
+   if(!Array.isArray(data))fail('مسابقات باید یک آرایه JSON باشد.');
+   const ids=new Set();
+   data.forEach((m,i)=>{if(!isPlainObject(m))fail(`مسابقه شماره ${i+1} باید یک شیء باشد.`);if(!(m.home||m.homeTeam||m.home_team)||!(m.away||m.awayTeam||m.away_team))fail(`نام تیم میزبان یا مهمان در مسابقه شماره ${i+1} مشخص نیست.`);const id=m.id??m.apiId??m.matchId;if(id!==undefined&&id!==null&&String(id).trim()){const k=String(id);if(ids.has(k))fail(`شناسه تکراری مسابقه: ${k}`);ids.add(k);}});
+   break;
+  }
+  case 'leagues':{
+   objectMap(data,'جدول لیگ‌ها');const map=isPlainObject(data.leagues)?data.leagues:data;const entries=Object.entries(map);if(!entries.length)fail('حداقل یک شناسه لیگ و جدول آن لازم است.');
+   entries.forEach(([slug,payload])=>{if(!slug.trim())fail('شناسه لیگ خالی است.');const valid=Array.isArray(payload)|| (isPlainObject(payload)&&(Array.isArray(payload.teams)||Array.isArray(payload.rows)||Array.isArray(payload.standings)||Array.isArray(payload.regions)));if(!valid)fail(`ساختار جدول لیگ «${slug}» معتبر نیست؛ باید آرایه تیم‌ها یا teams/rows/standings/regions داشته باشد.`);});
+   break;
+  }
+  case 'teams':{
+   objectMap(data,'اطلاعات باشگاه‌ها');if(!isPlainObject(data.leagues))fail('ساختار باشگاه‌ها باید شامل شیء leagues باشد.');const leagues=Object.entries(data.leagues);if(!leagues.length)fail('هیچ لیگی در بخش باشگاه‌ها ثبت نشده است.');
+   leagues.forEach(([slug,league])=>{if(!isPlainObject(league)||!Array.isArray(league.teams))fail(`لیگ «${slug}» باید آرایه teams داشته باشد.`);league.teams.forEach((team,i)=>{if(!isPlainObject(team))fail(`باشگاه شماره ${i+1} در لیگ «${slug}» معتبر نیست.`);if(!(team.id||team.name||team.nameFa||team.persianName))fail(`باشگاه شماره ${i+1} در لیگ «${slug}» شناسه یا نام ندارد.`);});});
+   break;
+  }
+  case 'players':{
+   objectMap(data,'بازیکنان مستقل');const map=isPlainObject(data.teams)?data.teams:data;const entries=Object.entries(map);if(!entries.length)fail('حداقل یک تیم و فهرست بازیکنان آن لازم است.');
+   entries.forEach(([team,roster])=>{if(!Array.isArray(roster))fail(`فهرست بازیکنان «${team}» باید آرایه باشد.`);roster.forEach((player,i)=>{if(!isPlainObject(player))fail(`بازیکن شماره ${i+1} در تیم «${team}» باید یک شیء باشد.`);if(!(player.name||player.nameFa||player.persianName||player.id))fail(`بازیکن شماره ${i+1} در تیم «${team}» نام یا شناسه ندارد.`);});});
+   break;
+  }
+  case 'events':{
+   objectMap(data,'رویدادها');const map=isPlainObject(data.matches)?data.matches:data;const entries=Object.entries(map);if(!entries.length)fail('رویدادها باید با شناسه مسابقه نگاشت شوند.');entries.forEach(([id,events])=>{if(!id.trim())fail('شناسه مسابقه در رویدادها خالی است.');if(!Array.isArray(events))fail(`رویدادهای مسابقه «${id}» باید آرایه باشند.`);events.forEach((event,i)=>{if(!isPlainObject(event))fail(`رویداد شماره ${i+1} در مسابقه «${id}» معتبر نیست.`);});});
+   break;
+  }
+  case 'stats':{
+   objectMap(data,'آمار');const map=isPlainObject(data.matches)?data.matches:data;const entries=Object.entries(map);if(!entries.length)fail('آمار باید با شناسه مسابقه نگاشت شود.');entries.forEach(([id,value])=>{if(!id.trim())fail('شناسه مسابقه در آمار خالی است.');const valid=Array.isArray(value)||(isPlainObject(value)&&(Array.isArray(value.stats)||isPlainObject(value.lineups)));if(!valid)fail(`ساختار آمار مسابقه «${id}» باید آرایه آمار یا شیء دارای stats/lineups باشد.`);if(isPlainObject(value)&&value.stats!==undefined&&!Array.isArray(value.stats))fail(`فیلد stats مسابقه «${id}» باید آرایه باشد.`);});
+   break;
+  }
+  default:fail('بخش انتخاب‌شده شناخته‌شده نیست.');
+ }
+ return true;
+}
+const PLAYER_PROFILE_FIELDS=[
+ ['nationality','pfNationality'],['position','pfPosition'],['number','pfNumber'],
+ ['birthDate','pfBirthDate'],['height','pfHeight'],['preferredFoot','pfFoot'],['status','pfStatus']
+];
+let playerDirectory=[],selectedPlayer=null,playerDirectoryLoaded=false;
+function playerNorm(value){return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');}
+function playerProfileKey(leagueId,teamId,playerName){return `${String(leagueId)}::${String(teamId)}::${playerNorm(playerName)}`;}
+function playerEditorMessage(text,type='info'){message($('playerEditorMsg'),text,type);}
+async function loadPlayerDirectory(force=false){
+ if(playerDirectoryLoaded&&!force)return;
+ const box=$('playerResults');box.textContent='در حال دریافت فهرست بازیکنان...';
+ try{
+  let source=null;
+  const {data:manual,error:manualError}=await db.from('site_content').select('content,mode').eq('id','teams').maybeSingle();
+  if(manualError)throw manualError;
+  if(manual?.mode==='manual'&&manual.content?.leagues)source=manual.content;
+  if(!source){const response=await fetch('./data/teams.json?t='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('دریافت data/teams.json ناموفق بود: HTTP '+response.status);source=await response.json();}
+  if(!source||!source.leagues||typeof source.leagues!=='object')throw Error('ساختار فایل تیم‌ها معتبر نیست.');
+  playerDirectory=[];
+  for(const [leagueId,league] of Object.entries(source.leagues)){
+   for(const team of (Array.isArray(league?.teams)?league.teams:[])){
+    for(const player of (Array.isArray(team?.players)?team.players:[])){
+     const name=player.name||player.fullName||player.displayName||player.nameFa||'';
+     if(!name)continue;
+     const aliases=[name,player.nameFa,player.fullName,player.displayName,...(Array.isArray(player.aliases)?player.aliases:[])].filter(Boolean);if(playerNorm(name)==='jasir asani')aliases.push('یاسر آسانی','جاسیر آسانی','Yaser Asani');playerDirectory.push({key:playerProfileKey(leagueId,team.id||team.name||team.nameFa,name),leagueId,leagueName:league.name||leagueId,teamId:String(team.id||team.name||team.nameFa||''),teamName:team.nameFa||team.name||team.id||'تیم نامشخص',name,aliases,player});
+    }
+   }
+  }
+  playerDirectoryLoaded=true;
+  renderPlayerSearchResults('');
+ }catch(e){box.textContent='خطا در دریافت بازیکنان: '+e.message;playerEditorMessage('دریافت فهرست بازیکنان ناموفق بود: '+e.message,'error');}
+}
+function renderPlayerSearchResults(query){
+ const box=$('playerResults');box.replaceChildren();
+ const q=playerNorm(query);
+ const found=playerDirectory.filter(x=>!q||playerNorm([x.name,x.teamName,x.leagueName,...(x.aliases||[])].join(' ')).includes(q)).slice(0,40);
+ if(!found.length){box.textContent=q?'بازیکنی با این عبارت پیدا نشد.':'برای شروع، نام بازیکن را جست‌وجو کن.';return;}
+ for(const item of found){
+  const button=document.createElement('button');button.type='button';button.className='player-result'+(selectedPlayer?.key===item.key?' active':'');
+  const main=document.createElement('span');main.textContent=item.name;
+  const sub=document.createElement('small');sub.textContent=item.teamName+' · '+item.leagueName;
+  button.append(main,sub);button.addEventListener('click',()=>selectPlayerForEdit(item));box.append(button);
+ }
+}
+function selectPlayerForEdit(item){
+ selectedPlayer=item;$('playerFields').hidden=false;
+ $('selectedPlayerLabel').textContent=`${item.name} — ${item.teamName} (${item.leagueName})`;
+ const p=item.player||{};
+ const values={pfNationality:p.nationality??p.citizenship??p.country??p.nationalTeam??'',pfPosition:p.position??p.positionName??p.positionFa??'',pfNumber:p.number??p.jerseyNumber??p.jersey??'',pfBirthDate:p.birthDate??p.dateOfBirth??p.dob??'',pfHeight:p.height??p.displayHeight??'',pfFoot:p.preferredFoot??p.preferred_foot??p.foot??'',pfStatus:p.status??p.rosterStatus??''};
+ for(const [id,value] of Object.entries(values))$(id).value=value??'';
+ renderPlayerSearchResults($('playerSearch').value);hide($('playerEditorMsg'));
+}
+async function savePlayerProfile(){
+ if(!isAdmin||!selectedPlayer)return;
+ const overrides={};
+ for(const [field,id] of PLAYER_PROFILE_FIELDS){const value=$(id).value.trim();if(value!=='')overrides[field]=field==='number'||field==='height'?(/^-?\d+(\.\d+)?$/.test(value)?Number(value):value):value;}
+ if(!Object.keys(overrides).length){playerEditorMessage('حداقل یک فیلد را تکمیل کن.','error');return;}
+ const btn=$('savePlayerProfile');btn.disabled=true;
+ try{
+  const {data:userData,error:userError}=await db.auth.getUser();if(userError)throw userError;
+  const row={player_key:selectedPlayer.key,player_name:selectedPlayer.name,league_id:selectedPlayer.leagueId,team_id:selectedPlayer.teamId,overrides,updated_by:userData.user.id,updated_at:new Date().toISOString()};
+  const {error}=await db.from('player_profile_overrides').upsert(row,{onConflict:'player_key'});if(error)throw error;
+  selectedPlayer.player={...selectedPlayer.player,...overrides};
+  playerEditorMessage('پروفایل ذخیره شد. سایت با بارگذاری دوباره، اطلاعات جدید را نمایش می‌دهد.','ok');
+  renderPlayerSearchResults($('playerSearch').value);
+ }catch(e){playerEditorMessage('ذخیره انجام نشد: '+e.message+(String(e.message).includes('player_profile_overrides')?' — ابتدا فایل SQL مهاجرت پروفایل بازیکنان را در Supabase اجرا کن.':''),'error');}
+ finally{btn.disabled=false;}
+}
+function initPlayerEditor(){
+ $('playerSearch').addEventListener('input',()=>renderPlayerSearchResults($('playerSearch').value));
+ $('savePlayerProfile').addEventListener('click',savePlayerProfile);
+ $('clearPlayerSelection').addEventListener('click',()=>{selectedPlayer=null;$('playerFields').hidden=true;renderPlayerSearchResults($('playerSearch').value);hide($('playerEditorMsg'));});
+}
+
+async function saveManual(){if(!isAdmin)return;let parsed;try{parsed=JSON.parse($('jsonEditor').value);validateSectionData(currentKey,parsed);}catch(e){message($('appMsg'),'ذخیره انجام نشد: '+e.message,'error');return;}const btn=$('manualBtn');btn.disabled=true;try{const {error}=await db.from('site_content').upsert({id:currentKey,content:parsed,mode:'manual',updated_by:(await db.auth.getUser()).data.user.id},{onConflict:'id'});if(error)throw error;currentContent=parsed;$('lastSave').textContent=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});$('modeStatus').textContent='وضعیت: ویرایش دستی فعال است.';message($('appMsg'),'ویرایش دستی ذخیره و فعال شد. داده خودکار اصلی حذف یا بازنویسی نشد.','ok');}catch(e){message($('appMsg'),'ذخیره ناموفق: '+e.message,'error');}finally{btn.disabled=false;}}
 async function useAutomatic(){if(!isAdmin)return;if(!confirm('نمایش این بخش به اطلاعات خودکار برگردد؟ نسخه دستی ذخیره‌شده حذف نمی‌شود.'))return;const btn=$('autoBtn');btn.disabled=true;try{const {data:old,error:readError}=await db.from('site_content').select('content').eq('id',currentKey).maybeSingle();if(readError)throw readError;if(old){const {error}=await db.from('site_content').update({mode:'automatic',updated_by:(await db.auth.getUser()).data.user.id}).eq('id',currentKey);if(error)throw error;} $('modeStatus').textContent='وضعیت: نمایش اطلاعات خودکار فعال است؛ نسخه دستی نگهداری شده است.';message($('appMsg'),'به حالت خودکار برگشت. نسخه دستی حذف نشده و هر زمان می‌توانی دوباره فعالش کنی.','ok');}catch(e){message($('appMsg'),'تغییر حالت ناموفق: '+e.message,'error');}finally{btn.disabled=false;}}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{selectSection(b.dataset.key);loadSection();}));
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn');btn.disabled=true;hide($('loginMsg'));try{const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await verifyAdmin();$('password').value='';}catch(err){message($('loginMsg'),'ورود ناموفق: '+err.message,'error');}finally{btn.disabled=false;}});
 $('logoutBtn').addEventListener('click',async()=>{try{const {error}=await db.auth.signOut();if(error)throw error;isAdmin=false;showLogin();message($('loginMsg'),'از حساب خارج شدی.','ok');}catch(e){message($('appMsg'),e.message,'error');}});
-$('reloadBtn').addEventListener('click',loadSection);$('manualBtn').addEventListener('click',saveManual);$('autoBtn').addEventListener('click',useAutomatic);
+$('reloadBtn').addEventListener('click',loadSection);$('manualBtn').addEventListener('click',saveManual);$('autoBtn').addEventListener('click',useAutomatic);initPlayerEditor();
 $('formatBtn').addEventListener('click',()=>{try{$('jsonEditor').value=JSON.stringify(JSON.parse($('jsonEditor').value),null,2);message($('appMsg'),'JSON مرتب شد؛ برای ثبت، ذخیره دستی را بزن.','ok');}catch(e){message($('appMsg'),'JSON معتبر نیست: '+e.message,'error');}});
-$('jsonFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{$('jsonEditor').value=JSON.stringify(JSON.parse(await f.text()),null,2);message($('appMsg'),'فایل خوانده شد؛ هنوز ذخیره نشده است.','ok');}catch(err){message($('appMsg'),'فایل JSON معتبر نیست: '+err.message,'error');}});
+$('jsonFile').addEventListener('change',async e=>{const f=e.target.files?.[0];if(!f)return;try{const parsed=JSON.parse(await f.text());validateSectionData(currentKey,parsed);$('jsonEditor').value=JSON.stringify(parsed,null,2);message($('appMsg'),'فایل JSON معتبر است و با ساختار این بخش تطابق دارد؛ هنوز ذخیره نشده است.','ok');}catch(err){message($('appMsg'),'فایل JSON معتبر نیست: '+err.message,'error');}});
 (async()=>{try{message($('loginMsg'),'در حال آماده‌سازی ورود امن...','info');await loadLibrary();db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});await verifyAdmin();}catch(e){message($('loginMsg'),'راه‌اندازی ناموفق: '+e.message,'error');}})();
 </script></body></html>
