@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T02:57:17.445048+00:00",
+  "updated": "2026-12-20T03:56:50.830525+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 43,
+  "total": 42,
   "news": [
     {
       "title": "برونو فرناندز به بایرن مونیخ خواهد پیوست؟",
@@ -244,10 +244,10 @@
       "published": ""
     },
     {
-      "title": "جنگ فجر و تراکتور تمام نمیشود؛ بیانیه تراکتور در واکنش به حمله رجب‎زاده",
-      "description": "فجر و تراکتور هنوز از بازی شیراز خارج نشدهاند؛ فقط زمین مسابقه عوض شده و حالا جدال به مصاحبه و بیانیه کشیده شده است.",
+      "title": "فلیک: تیم فوقالعادهای دارم؛ کار کردن با این بازیکنان لذتبخش است",
+      "description": "بارسلونا اختلاف خودش را با رقبا حفظ کرد.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026121994/%D8%AC%D9%86%DA%AF-%D9%81%D8%AC%D8%B1-%D9%88-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%D8%AA%D9%85%D8%A7%D9%85-%D9%86%D9%85%DB%8C%D8%B4%D9%88%D8%AF-%D8%A8%DB%8C%D8%A7%D9%86%DB%8C%D9%87-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%D8%AF%D8%B1-%D9%88%D8%A7%DA%A9%D9%86%D8%B4-%D8%A8%D9%87-%D8%AD%D9%85%D9%84%D9%87-%D8%B1%D8%AC%D8%A8%D8%B2%D8%A7%D8%AF%D9%87",
+      "link": "https://football360.ir/post/2026122040/%D9%81%D9%84%DB%8C%DA%A9-%D8%A7%DB%8C%D9%86-%D8%AA%DB%8C%D9%85-%D9%81%D9%88%D9%82%D8%A7%D9%84%D8%B9%D8%A7%D8%AF%D9%87-%D8%A7%D8%B3%D8%AA-%DA%A9%D8%A7%D8%B1-%DA%A9%D8%B1%D8%AF%D9%86-%D8%A8%D8%A7-%D8%A7%DB%8C%D9%86-%D8%A8%D8%A7%D8%B2%DB%8C%DA%A9%D9%86%D8%A7%D9%86-%D9%84%D8%B0%D8%AA%D8%A8%D8%AE%D8%B4-%D8%A7%D8%B3%D8%AA",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -298,10 +298,10 @@
       "published": ""
     },
     {
-      "title": "لاتسیو رکورد 77 ساله یوونتوس را هم شکست؛ یاقوت کبود",
-      "description": "لاتسیو به عنوان دومین تیم تاریخ سری آ در 16 هفته ابتدایی یک فصل، همزمان 42 امتیاز و 40 گل زده دارد.",
+      "title": "لایو ۳۶۰ با عادل فردوسیپور | رویای زیبای بازگشت!",
+      "description": "برنامه ۱۶ آذر ۱۴۰۵؛ حسین پورحمیدی و رضا شکاری، دو ستاره پیکان، میهمان این هفته بودند. بازیهای لیگ، با ادموند بزیک بررسی شد و پرونده فاجعه اخلاقی در استقلال خوزستان و حاشیههای آن، زیر ذرهبین قرار گرفت.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261219130/%D9%84%D8%A7%D8%AA%D8%B3%DB%8C%D9%88-%D8%B1%DA%A9%D9%88%D8%B1%D8%AF-77-%D8%B3%D8%A7%D9%84%D9%87-%DB%8C%D9%88%D9%88%D9%86%D8%AA%D9%88%D8%B3-%D8%B1%D8%A7-%D9%87%D9%85-%D8%B4%DA%A9%D8%B3%D8%AA-%DB%8C%D8%A7%D9%82%D9%88%D8%AA-%DA%A9%D8%A8%D9%88%D8%AF",
+      "link": "https://football360.ir/post/20261207172/%D9%84%D8%A7%DB%8C%D9%88-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1-ZdXnV",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -313,15 +313,6 @@
       "link": "https://sportpersian.com/privacy",
       "source": "اسپورت پرشین",
       "source_domain": "sportpersian.com",
-      "published": ""
-    },
-    {
-      "title": "لایو ۳۶۰ با عادل فردوسیپور | رویای زیبای بازگشت!",
-      "description": "برنامه ۱۶ آذر ۱۴۰۵؛ حسین پورحمیدی و رضا شکاری، دو ستاره پیکان، میهمان این هفته بودند. بازیهای لیگ، با ادموند بزیک بررسی شد و پرونده فاجعه اخلاقی در استقلال خوزستان و حاشیههای آن، زیر ذرهبین قرار گرفت.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261207172/%D9%84%D8%A7%DB%8C%D9%88-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1-ZdXnV",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
       "published": ""
     },
     {
