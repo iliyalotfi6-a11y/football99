@@ -60,6 +60,23 @@
     return output;
   }
 
+  function normalizeTeamDirectory(data) {
+    const output = [];
+    for (const [leagueId, league] of Object.entries(data?.leagues || {})) {
+      if (!LEAGUES.some(item => item[0] === leagueId)) continue;
+      for (const team of (Array.isArray(league.teams) ? league.teams : [])) {
+        const name = String(team?.nameFa || team?.name || '').trim();
+        if (!name) continue;
+        output.push({
+          leagueId,
+          teamId: String(team.id || `${leagueId}-${slug(name)}`),
+          teamName: name
+        });
+      }
+    }
+    return output;
+  }
+
   function injectStyles() {
     if (document.getElementById('f99-tow-admin-style')) return;
     const style = document.createElement('style');
@@ -171,6 +188,9 @@
     FORMATIONS.forEach(value => formationSelect.add(new Option(value, value)));
 
     let allPlayers = [];
+    // Club directory is independent from player rows, so clubs with incomplete
+    // rosters still appear in the club filter.
+    let allTeams = [];
     let selected = new Map();
     let editingId = null;
     let records = [];
@@ -188,7 +208,12 @@
       const previous = teamFilter.value;
       teamFilter.innerHTML = '<option value="">همه باشگاه‌ها</option>';
       const teams = new Map();
-      currentLeaguePlayers().forEach(p => teams.set(p.teamId, p.teamName));
+      allTeams.filter(team => team.leagueId === leagueSelect.value)
+        .forEach(team => teams.set(team.teamId, team.teamName));
+      // Include any roster team not present in the directory as a safe fallback.
+      currentLeaguePlayers().forEach(player => {
+        if (!teams.has(player.teamId)) teams.set(player.teamId, player.teamName);
+      });
       [...teams.entries()].sort((a,b) => a[1].localeCompare(b[1], 'fa')).forEach(([id,name]) => {
         teamFilter.add(new Option(name, id));
       });
@@ -420,6 +445,7 @@
       if (!response.ok) throw new Error(`دریافت فهرست بازیکنان ناموفق بود (${response.status}).`);
       const teamsData = await response.json();
       allPlayers = normalizeTeams(teamsData);
+      allTeams = normalizeTeamDirectory(teamsData);
       // Supplement LaLiga only; all other competitions remain sourced from teams.json.
       try {
         const supplementResponse = await fetch(laLigaSupplementUrl, { cache: 'no-store' });
@@ -427,6 +453,17 @@
           const supplement = await supplementResponse.json();
           if (Array.isArray(supplement.teams) && supplement.teams.length === 20) {
             allPlayers = mergeLaLigaSupplement(allPlayers, teamsData, supplement);
+            const laLigaTeams = supplement.teams
+              .map(team => ({
+                leagueId: 'spanish-la-liga',
+                teamId: `laliga-${slug(team.name)}`,
+                teamName: String(team.name || '').trim()
+              }))
+              .filter(team => team.teamName);
+            if (laLigaTeams.length !== 20) {
+              throw new Error(`فهرست باشگاه‌های لالیگا باید ۲۰ مورد باشد؛ ${laLigaTeams.length} مورد معتبر است.`);
+            }
+            allTeams = allTeams.filter(team => team.leagueId !== 'spanish-la-liga').concat(laLigaTeams);
           }
         } else {
           throw new Error('فایل تکمیلی لالیگا باید شامل ۲۰ باشگاه باشد.');
