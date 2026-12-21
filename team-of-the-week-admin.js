@@ -81,7 +81,47 @@
     document.head.appendChild(style);
   }
 
-  async function init({ db, root, teamsUrl = './data/teams.json' } = {}) {
+  const normalizeTeamName = value => slug(value).replace(/-fc$|^fc-|-club$|^club-/g, '');
+
+  async function loadLaLigaSupplement() {
+    const response = await fetch('./data/la-liga-players.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`دریافت اطلاعات تکمیلی لالیگا ناموفق بود (${response.status}).`);
+    const payload = await response.json();
+    if (!payload || !Array.isArray(payload.teams) || payload.teams.length !== 20) {
+      throw new Error('فایل تکمیلی لالیگا معتبر نیست یا هر ۲۰ باشگاه را ندارد.');
+    }
+    return payload;
+  }
+
+  function mergeLaLigaSupplement(players, teamsData, supplement) {
+    const league = teamsData?.leagues?.['spanish-la-liga'];
+    const existingTeams = Array.isArray(league?.teams) ? league.teams : [];
+    const used = new Set(players.map(p => `${normalizeTeamName(p.teamName)}::${slug(p.name)}`));
+    for (const sourceTeam of supplement.teams) {
+      const sourceKey = normalizeTeamName(sourceTeam.name);
+      const target = existingTeams.find(team => {
+        const candidate = normalizeTeamName(team.nameFa || team.name || '');
+        return candidate === sourceKey || candidate.includes(sourceKey) || sourceKey.includes(candidate);
+      });
+      const teamId = target?.id || `laliga-${sourceKey}`;
+      const teamName = target?.nameFa || target?.name || sourceTeam.name;
+      for (const player of (sourceTeam.players || [])) {
+        if (!player?.name) continue;
+        const dedupeKey = `${normalizeTeamName(teamName)}::${slug(player.name)}`;
+        if (used.has(dedupeKey)) continue;
+        used.add(dedupeKey);
+        players.push({
+          key: playerKey('spanish-la-liga', teamId, player.name),
+          leagueId: 'spanish-la-liga',
+          leagueName: 'لالیگا', teamId, teamName,
+          name: player.name, position: player.position || 'نامشخص', image: player.image || ''
+        });
+      }
+    }
+    return players;
+  }
+
+  async function init({ db, root, teamsUrl = './data/teams.json', laLigaSupplementUrl = './data/la-liga-players.json' } = {}) {
     if (!db || typeof db.from !== 'function') throw new Error('اتصال Supabase معتبر نیست.');
     if (!root) throw new Error('محل نمایش پنل تیم منتخب هفته مشخص نشده است.');
 
@@ -373,7 +413,20 @@
     try {
       const response = await fetch(teamsUrl, { cache: 'no-store' });
       if (!response.ok) throw new Error(`دریافت فهرست بازیکنان ناموفق بود (${response.status}).`);
-      allPlayers = normalizeTeams(await response.json());
+      const teamsData = await response.json();
+      allPlayers = normalizeTeams(teamsData);
+      // Supplement LaLiga only; all other competitions remain sourced from teams.json.
+      try {
+        const supplementResponse = await fetch(laLigaSupplementUrl, { cache: 'no-store' });
+        if (supplementResponse.ok) {
+          const supplement = await supplementResponse.json();
+          if (Array.isArray(supplement.teams) && supplement.teams.length === 20) {
+            allPlayers = mergeLaLigaSupplement(allPlayers, teamsData, supplement);
+          }
+        }
+      } catch (supplementError) {
+        console.warn('Football 99: LaLiga supplemental roster was not loaded.', supplementError);
+      }
       if (!allPlayers.length) throw new Error('بازیکنی برای ۱۰ رقابت تعریف‌شده پیدا نشد.');
       refreshTeams();
       renderPlayers();
