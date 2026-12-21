@@ -81,44 +81,49 @@
     document.head.appendChild(style);
   }
 
-  const normalizeTeamName = value => slug(value).replace(/-fc$|^fc-|-club$|^club-/g, '');
-
-  async function loadLaLigaSupplement() {
-    const response = await fetch('./data/la-liga-players.json', { cache: 'no-store' });
-    if (!response.ok) throw new Error(`دریافت اطلاعات تکمیلی لالیگا ناموفق بود (${response.status}).`);
-    const payload = await response.json();
-    if (!payload || !Array.isArray(payload.teams) || payload.teams.length !== 20) {
-      throw new Error('فایل تکمیلی لالیگا معتبر نیست یا هر ۲۰ باشگاه را ندارد.');
-    }
-    return payload;
-  }
-
   function mergeLaLigaSupplement(players, teamsData, supplement) {
-    const league = teamsData?.leagues?.['spanish-la-liga'];
-    const existingTeams = Array.isArray(league?.teams) ? league.teams : [];
-    const used = new Set(players.map(p => `${normalizeTeamName(p.teamName)}::${slug(p.name)}`));
+    // The supplemental file is the authoritative roster for LaLiga.
+    // Do not try to match English source names against Persian nameFa values:
+    // that fuzzy match caused clubs to be silently grouped/missed.
+    const nonLaLigaPlayers = players.filter(p => p.leagueId !== 'spanish-la-liga');
+    const supplementalPlayers = [];
+    const seenTeams = new Set();
+    const seenPlayers = new Set();
+
     for (const sourceTeam of supplement.teams) {
-      const sourceKey = normalizeTeamName(sourceTeam.name);
-      const target = existingTeams.find(team => {
-        const candidate = normalizeTeamName(team.nameFa || team.name || '');
-        return candidate === sourceKey || candidate.includes(sourceKey) || sourceKey.includes(candidate);
-      });
-      const teamId = target?.id || `laliga-${sourceKey}`;
-      const teamName = target?.nameFa || target?.name || sourceTeam.name;
-      for (const player of (sourceTeam.players || [])) {
-        if (!player?.name) continue;
-        const dedupeKey = `${normalizeTeamName(teamName)}::${slug(player.name)}`;
-        if (used.has(dedupeKey)) continue;
-        used.add(dedupeKey);
-        players.push({
-          key: playerKey('spanish-la-liga', teamId, player.name),
+      const sourceName = String(sourceTeam?.name || '').trim();
+      if (!sourceName || !Array.isArray(sourceTeam.players)) continue;
+      const teamSlug = slug(sourceName);
+      if (!teamSlug || seenTeams.has(teamSlug)) continue;
+      seenTeams.add(teamSlug);
+      const teamId = `laliga-${teamSlug}`;
+
+      for (const player of sourceTeam.players) {
+        const playerName = String(player?.name || '').trim();
+        if (!playerName) continue;
+        const uniquePlayer = `${teamSlug}::${slug(playerName)}`;
+        if (seenPlayers.has(uniquePlayer)) continue;
+        seenPlayers.add(uniquePlayer);
+        supplementalPlayers.push({
+          key: playerKey('spanish-la-liga', teamId, playerName),
           leagueId: 'spanish-la-liga',
-          leagueName: 'لالیگا', teamId, teamName,
-          name: player.name, position: player.position || 'نامشخص', image: player.image || ''
+          leagueName: 'لالیگا',
+          teamId,
+          teamName: sourceName,
+          name: playerName,
+          position: player.position || 'نامشخص',
+          image: player.image || player.photo || ''
         });
       }
     }
-    return players;
+
+    if (seenTeams.size !== 20) {
+      throw new Error(`فهرست تکمیلی باید دقیقاً ۲۰ باشگاه داشته باشد؛ ${seenTeams.size} باشگاه شناسایی شد.`);
+    }
+    if (!supplementalPlayers.length) {
+      throw new Error('هیچ بازیکنی از فایل تکمیلی لالیگا خوانده نشد.');
+    }
+    return nonLaLigaPlayers.concat(supplementalPlayers);
   }
 
   async function init({ db, root, teamsUrl = './data/teams.json', laLigaSupplementUrl = './data/la-liga-players.json' } = {}) {
@@ -423,9 +428,11 @@
           if (Array.isArray(supplement.teams) && supplement.teams.length === 20) {
             allPlayers = mergeLaLigaSupplement(allPlayers, teamsData, supplement);
           }
+        } else {
+          throw new Error('فایل تکمیلی لالیگا باید شامل ۲۰ باشگاه باشد.');
         }
       } catch (supplementError) {
-        console.warn('Football 99: LaLiga supplemental roster was not loaded.', supplementError);
+        throw new Error(`بارگذاری فهرست تکمیلی لالیگا ناموفق بود: ${supplementError.message}`);
       }
       if (!allPlayers.length) throw new Error('بازیکنی برای ۱۰ رقابت تعریف‌شده پیدا نشد.');
       refreshTeams();
