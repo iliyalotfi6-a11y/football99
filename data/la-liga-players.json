@@ -1,0 +1,2160 @@
+{
+  "competition": "spanish-la-liga",
+  "season": "2026-27",
+  "source": "https://www.sportball.es/equipos-y-plantillas-primera-division/",
+  "generated_from": "SportBall LaLiga 2026/27 squad tables",
+  "teams": [
+    {
+      "name": "Athletic Club de Bilbao",
+      "players": [
+        {
+          "name": "Unai Simón",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Álex Padilla",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Jesús Areso",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Hugo Rincón",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Dani Vivian",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Aitor Paredes",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Yeray Álvarez",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Aymeric Laporte",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Unai Egiluz",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Yuri Berchiche",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Iñigo Ruiz de Galarreta",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Beñat Prados",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Mikel Jauregizar",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Alejandro Rego",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Beñat Gerenabarrena",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Iñaki Williams",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Robert Navarro",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Oihan Sancet",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Peio Canales",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Nico Williams",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Nico Serrano",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Álvaro Djaló",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Álex Berenguer",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Gorka Guruzeta",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Maroan Sannadi",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Club Atlético de Madrid",
+      "players": [
+        {
+          "name": "Jan Oblak",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Juan Musso",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Salvi Esquivel",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Marcos Llorente",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Marc Pubill",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Robin Le Normand",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Dávid Hancko",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Cristian Romero",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Dani Martinez",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Alejandro Grimaldo",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Morten Hjulmand",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Koke",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Johnny Cardoso",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Obed Vargas",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Pablo Barrios",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Rodrigo Mendoza",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Giuliano Simeone",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Kang-In Lee",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Álex Baena",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Ademola Lookman",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Arnau Ortiz",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Alexander Sørloth",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Julián Álvarez",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Jonathan David",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Club Atlético Osasuna",
+      "players": [
+        {
+          "name": "Sergio Herrera",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Aitor Fernández",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Valentín Rosier",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Iñigo Arguibide",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Alejandro Catena",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Jorge Herrando",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Enzo Boyomo",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Rockson Yeboah",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Abel Bretones",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Diego Rico",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Lucas Torró",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Iker Muñoz",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Jon Moncayola",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Asier Osambela",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Kike Barja",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Rubén García",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Jonathan Dubasin",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Romain Del Castillo",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Moi Gómez",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Aimar Oroz",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Raúl Moro",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Ante Budimir",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Raúl García",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Deportivo Alavés",
+      "players": [
+        {
+          "name": "Antonio Sivera",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Adrián Rodríguez",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Nahuel Tenaglia",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Hugo Novoa",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Jonny Otto",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Facundo Garcés",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Ville Koski",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Nicolás Valentini",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Youssef Enríquez",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Antonio Blanco",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Tomás Mendes",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Carlos Protesoni",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Ander Guevara",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Selu Diallo",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Mikel Rodriguez",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Pablo Ibáñez",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Carles Aleñá",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Ángel Pérez",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Miguel Rodríguez",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Denis Suárez",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Abde Rebbach",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Toni Martínez",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Mariano Díaz",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Lucas Boyé",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Aitor Mañas",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Elche Club de Fútbol",
+      "players": [
+        {
+          "name": "Matías Dituro",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Alejandro Iturbe",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Buba Sangaré",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Rubén Sánchez",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Pedro Bigas",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Matia Barzic",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Bambo Diaby",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Víctor Chust",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Kevin Lomónaco",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Roy Revivo",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Marc Aguado",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Federico Redondo",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Martim Neto",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Gonzalo Villar",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Javi Morcillo",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Grady Diangana",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Josan",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Facundo Buonanotte",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Thomas Lemar",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Ali Houary",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Adam Boayar",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Yago Santiago",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Germán Valera",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Lucas Cepeda",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Tete Morente",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Abiel Osorio",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Fer Niño",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Ezequiel Ponce",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Fútbol Club Barcelona",
+      "players": [
+        {
+          "name": "Wojciech Szczęsny",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Joan García",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Dominik Livakovic",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Jules Koundé",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Xavi Espart",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Andreas Christensen",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Pau Cubarsí",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Eric García",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Gerard Martín",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Álex Balde",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Joao Cancelo",
+          "position": "مدافع کناری"
+        },
+        {
+          "name": "Marc Bernal",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Rodri",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Frenkie de Jong",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Gavi",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Pedri",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Brian Fariñas",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Fermín López",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Dani Olmo",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Karim Adeyemi",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Lamine Yamal",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Roony Bardghji",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Raphinha",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Anthony Gordon",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Jesse Bisiwu",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Gabriel Jesus",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Hamza Abdelkarim",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Getafe Club de Fútbol",
+      "players": [
+        {
+          "name": "David Soria",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Jiri Letacek",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Kiko Femenía",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Andrés García",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Dani Carvajal",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Sebastián Boselli",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Djené",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Abdel Abqar",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Jean Ives Valou",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Zaid Romero",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Saba Sazonov",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Davinchi",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Johan Mojica",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Mario Martín",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Orel Mangala",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Nemanja Gudelj",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Ramón Terrats",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Francho Serrano",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Juanmi",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Christantus Uche",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Borja Mayoral",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Martín Satriano",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Enes Ünal",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Iván Azón",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Levante Unión Deportiva",
+      "players": [
+        {
+          "name": "Pablo Campos",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Álex Primo",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Mathew Ryan",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Jeremy Toljan",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Nacho Pérez",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Adrián de la Fuente",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Jorge Cabello",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Aïssa Mandi",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Ifeanyi Ndukwe",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Axel Tape",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Manu Sánchez",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Marc Santos",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Oriol Rey",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Jon Ander Olasagasti",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Dani Requena",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Enzo Bardeli",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Hugo Sotelo",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Víctor García",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Roger Brugué",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Paco Cortés",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Thiago Fernández",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Iván Romero",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Karl Etta Eyong",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Yanis Musuayi",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Petar Ratkov",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Málaga Club de Fútbol",
+      "players": [
+        {
+          "name": "Alfonso Herrero",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Carlos López",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Rafita Garrido",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Carlos Puga",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Diego Murillo",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Einar Galilea",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Ángel Recio",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Moussa Diarra",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Fernando Calero",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Álex Pastor",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Juan Berrocal",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "José Salinas",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Adam Aznou",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Jens Cajuste",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Izan Merino",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Carlos Dotor",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Pablo Martínez",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Ramón Enríquez",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "David Larrubia",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Haitam Abaida",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Dani Lorenzo",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Aarón Ochoa",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Rafa Rodríguez",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Julen Lobete",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Juan Cruz",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Joaquín Muñoz",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Adrián Niño",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Chupe",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Eneko Jauregi",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Rayo Vallecano de Madrid",
+      "players": [
+        {
+          "name": "Dani Cárdenas",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Augusto Batalla",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Emil Audero",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Andrei Rațiu",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Iván Balliu",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Jozhua Vertrouwd",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Florian Lejeune",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Pelayo Fernández",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Luiz Felipe",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Marash Kumbulla",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Mujaid Sadick",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Adrià Pedrosa",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Óscar Valentín",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Unai López",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Pathé Ciss",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Pedro Díaz",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Gnangoro Bouare",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Jorge de Frutos",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Fran Pérez",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Randy Nteka",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Rayane Belaid",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Isi Palazón",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Álvaro García",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Giorgi Tsitaishvili",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Alemão",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Sergio Camello",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Raúl de Tomás",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "RCD Espanyol",
+      "players": [
+        {
+          "name": "Marko Dmitrovic",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Ángel Fortuño",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Omar El Hilali",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Andoni Gorosabel",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Leandro Cabrera",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Clemens Riedel",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Unai Núñez",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Vanja Drkusic",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Roger Hinojo",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Quilindschy Hartman",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Urko González de Zárate",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Gabriel Moscardó",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Pol Lozano",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Edu Expósito",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Rafel Bauzà",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Jofre Carreras",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Tyrhys Dolan",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Alejandro Santiago",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Javi Hernández",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Álex Calatrava",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Javi Puado",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Pere Milla",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Bryan Zaragoza",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Kike García",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Marcos Fernández",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Roberto Fernández",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Real Betis Balompié",
+      "players": [
+        {
+          "name": "Álvaro Valles",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Diego Conde",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Héctor Bellerín",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Ángel Ortiz",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Marc Bartra",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Diego Llorente",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Natan",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Valentín Gómez",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Junior Firpo",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Fran García",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Marc Roca",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Facundo Bernal",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Nelson Deossa",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Pablo Fornals",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Álvaro Fidalgo",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Dani Ceballos",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Antony",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Aitor Ruibal",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Isco",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Giovani Lo Celso",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Iker Losada",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Abde Ezzalzouli",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Rodrigo Riquelme",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Cucho Hernández",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Troy Parrott",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Real Club Celta de Vigo",
+      "players": [
+        {
+          "name": "Iván Villar",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Ionuț Radu",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Altay Bayındır",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Sergio Carreira",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Javi Rueda",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Álvaro Núñez",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Carl Starfelt",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Javi Rodríguez",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Yoel Lago",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Marcos Alonso",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Abdoulaye Faye",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Sebastián Cáceres",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Javi Galán",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Stefan Bajcetic",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Miguel Román",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Ilaix Moriba",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Aleix Febas",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Jones El-Abdellaoui",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Hugo González",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Hugo Cuenca",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Iago Aspas",
+          "position": "مهاجم / هافبک هجومی"
+        },
+        {
+          "name": "Williot Swedberg",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Hugo Álvarez",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Couhaib Driouech",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Pablo Durán",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Ferran Jutglà",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Borja Iglesias",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Real Club Deportivo de A Coruña",
+      "players": [
+        {
+          "name": "Germán Parreño",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Álvaro Ferllo",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Leo Román",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Ximo Navarro",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Adrià Altimira",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Miguel Loureiro",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Dani Barcia",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Lucas Noubi",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Arnau Comas",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Bright Ede",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "José María Giménez",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Giacomo Quagliata",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Angeliño",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Marc Casadó",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Lorenzo Amatucci",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Riki Rodríguez",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Diego Villares",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Noé Carrillo",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "David Mella",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Luismi Cruz",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Adama Traoré",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Jonathan Asp Jensen",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Mario Soriano",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Yeremay Hernández",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Zakaria Eddahchouri",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Bil Nsongo",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Pierre-Emerick Aubameyang",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Real Madrid Club de Fútbol",
+      "players": [
+        {
+          "name": "Thibaut Courtois",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Andriy Lunin",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Trent Alexander-Arnold",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Denzel Dumfries",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Éder Militão",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Antonio Rüdiger",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Raúl Asencio",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Dean Huijsen",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Ibrahima Konaté",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Álvaro Carreras",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Ferland Mendy",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Marc Cucurella",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Aurélien Tchouaméni",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Eduardo Camavinga",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Fede Valverde",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Thiago Pitarch",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Rodrygo",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Brahim Díaz",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Bernardo Silva",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Jude Bellingham",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Arda Güler",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Vinícius Júnior",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Yan Diomande",
+          "position": "Extremo derecho / izquierdo"
+        },
+        {
+          "name": "Kylian Mbappé",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Endrick",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Carlos Espí",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Real Racing Club de Santander",
+      "players": [
+        {
+          "name": "Simon Eriksson",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Julen Agirrezabala",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Álvaro Mantilla",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Manu Hernando",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Facundo González",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Pedro Felipe",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Pablo Ramón",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Jeanuël Belocian",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Jorge Salinas",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Aarón Martín",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Maguette Gueye",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Matteo Prati",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Íñigo Sainz-Maza",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Iván Martín",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Andrés Martín",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Iker Luque",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Pablo García",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Sergio Canales",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "André Almeida",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Iñigo Vicente",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Giorgi Guliashvili",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Juan Carlos Arana",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Asier Villalibre",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Yassir Zabiri",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Real Sociedad de Fútbol",
+      "players": [
+        {
+          "name": "Álex Remiro",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Unai Marrero",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Álvaro Odriozola",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Jon Aramburu",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Héctor Fort",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Igor Zubeldia",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Jon Pacheco",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Jon Martín",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Mamadou Sarr",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Aihen Muñoz",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Sergio Gómez",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Jon Gorrotxategi",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Beñat Turrientes",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Luka Sucic",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Yangel Herrera",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Carlos Soler",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Takefusa Kubo",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Job Ochieng",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Pablo Marín",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Arsen Zakharyan",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Ander Barrenetxea",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Gonçalo Guedes",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Mikel Oyarzabal",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Orri Óskarsson",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Sevilla Fútbol Club",
+      "players": [
+        {
+          "name": "Odysseas Vlachodimos",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Fran González",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "José Ángel Carmona",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Juan Iglesias",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Kike Salas",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Marcão",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Fábio Cardoso",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Arouna Sangante",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Andrés Castrín",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Gabriel Suazo",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Julio Díaz",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Lucien Agoumé",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Youssouf Fofana",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Manu Bueno",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Jon Guridi",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Giorgi Kochorashvili",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Nico Guillén",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Miguel Sierra",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Peque Fernández",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Chidera Ejuke",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Rubén Vargas",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Alfon González",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Félix Correia",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Isaac Romero",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Robbie Ure",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Lucas Stassin",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Valencia Club de Fútbol",
+      "players": [
+        {
+          "name": "Stole Dimitrievski",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Cristian Rivero",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Kayne van Oevelen",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Dimitri Foulquier",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Pablo Maffeo",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Arnau Martínez",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Mouctar Diakhaby",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "César Tárrega",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "José Copete",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Justin de Haas",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Iker Córdoba",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "José Gayà",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Jesús Vázquez",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Pepelu",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Guido Rodríguez",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Aliou Dieng",
+          "position": "هافبک دفاعی"
+        },
+        {
+          "name": "Javi Guerra",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Filip Ugrinic",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Luis Rioja",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Diego López",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Harvey Elliott",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Dani Raba",
+          "position": "هافبک هجومی"
+        },
+        {
+          "name": "Arnaut Danjuma",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Sergi Canós",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Ryunosuke Sato",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Hugo Duro",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Umar Sadiq",
+          "position": "مهاجم"
+        }
+      ]
+    },
+    {
+      "name": "Villarreal Club de Fútbol",
+      "players": [
+        {
+          "name": "Luiz Júnior",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Péter Gulácsi",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Rubén Gómez",
+          "position": "دروازه‌بان"
+        },
+        {
+          "name": "Alex Freeman",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Santiago Mouriño",
+          "position": "مدافع راست"
+        },
+        {
+          "name": "Juan Foyth",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Logan Costa",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Pau Navarro",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Renato Veiga",
+          "position": "مدافع میانی"
+        },
+        {
+          "name": "Sergi Cardona",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Carlos Romero",
+          "position": "مدافع چپ"
+        },
+        {
+          "name": "Pape Gueye",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Santi Comesaña",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Carlos Macià",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Nathan Saliba",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Alassane Diatta",
+          "position": "هافبک میانی"
+        },
+        {
+          "name": "Tajon Buchanan",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Nicolas Pépé",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Ilias Akhomach",
+          "position": "وینگر راست"
+        },
+        {
+          "name": "Alberto Moleiro",
+          "position": "وینگر چپ"
+        },
+        {
+          "name": "Gerard Moreno",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Ayoze Pérez",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Tani Oluwaseyi",
+          "position": "مهاجم"
+        },
+        {
+          "name": "Georges Mikautadze",
+          "position": "مهاجم"
+        }
+      ]
+    }
+  ]
+}
