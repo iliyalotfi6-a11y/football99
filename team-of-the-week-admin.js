@@ -161,7 +161,12 @@
 
     function renderPlayers() {
       const q = searchInput.value.trim().toLocaleLowerCase();
-      const candidates = currentLeaguePlayers().filter(p =>
+      const base = currentLeaguePlayers();
+      // Keep archived snapshot players visible while editing, even if the live roster changed.
+      for (const p of selected.values()) {
+        if (!base.some(item => item.key === p.key)) base.push(p);
+      }
+      const candidates = base.filter(p =>
         (!teamFilter.value || p.teamId === teamFilter.value) &&
         (!q || `${p.name} ${p.teamName} ${p.position}`.toLocaleLowerCase().includes(q))
       );
@@ -231,6 +236,7 @@
     function snapshotPlayer(p) {
       return {
         key: p.key,
+        league_id: p.leagueId || '',
         name: p.name,
         team_id: p.teamId,
         team_name: p.teamName,
@@ -298,7 +304,7 @@
       for (const p of (Array.isArray(record.players) ? record.players : [])) {
         if (!p.key || !p.name) continue;
         selected.set(p.key, {
-          key: p.key, name: p.name, teamId: p.team_id || '',
+          key: p.key, leagueId: p.league_id || record.competition_id, name: p.name, teamId: p.team_id || '',
           teamName: p.team_name || '', position: p.position || 'نامشخص',
           image: p.image || '', rating: Number(p.rating)
         });
@@ -322,7 +328,10 @@
         return say('امتیاز همه بازیکنان باید بین ۰ تا ۱۰ باشد.', true);
       }
 
+      const { data: authData, error: authError } = await db.auth.getUser();
+      if (authError) return say(`بررسی حساب مدیر ناموفق بود: ${authError.message}`, true);
       const payload = {
+        updated_by: authData?.user?.id || null,
         competition_id: leagueSelect.value,
         week_number: week,
         formation: formationSelect.value,
