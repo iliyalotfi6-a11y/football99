@@ -60,17 +60,28 @@
   }
 
   function init() {
-    const root = document.getElementById('f99-team-of-week');
-    if (!root || root.dataset.ready === '1') return;
+    let root = document.getElementById('f99-team-of-week');
+    if (!root) {
+      const matches = document.getElementById('matches');
+      if (!matches) { console.warn('[Football 99] بخش مسابقات پیدا نشد؛ تیم منتخب هفته ساخته نشد.'); return; }
+      root = document.createElement('section');
+      root.id = 'f99-team-of-week';
+      root.className = 'section';
+      const wrap = document.createElement('div'); wrap.className = 'wrap';
+      root.appendChild(wrap);
+      matches.insertAdjacentElement('afterend', root);
+    }
+    if (root.dataset.ready === '1') return;
     root.dataset.ready = '1'; styles();
-    root.innerHTML = `<div class="tow-head"><div><h2>تیم منتخب هفته</h2><p class="tow-sub">ترکیب‌های ثبت‌شده در آرشیو فوتبال ۹۹</p></div><div class="tow-controls"><select id="f99-tow-league" aria-label="انتخاب رقابت"></select><select id="f99-tow-week" aria-label="انتخاب هفته" disabled><option value="">انتخاب هفته</option></select></div></div><div id="f99-tow-status" role="status" aria-live="polite">در حال اتصال به آرشیو...</div><div id="f99-tow-content"></div>`;
-    const league = $('#f99-team-of-week','#f99-tow-league');
-    const week = $('#f99-team-of-week','#f99-tow-week');
-    const status = $('#f99-team-of-week','#f99-tow-status');
-    const content = $('#f99-team-of-week','#f99-tow-content');
+    const container = root.querySelector('.wrap') || root;
+    container.innerHTML = `<div class="tow-head"><div><h2>تیم منتخب هفته</h2><p class="tow-sub">ترکیب‌های ثبت‌شده در آرشیو فوتبال ۹۹</p></div><div class="tow-controls"><select id="f99-tow-league" aria-label="انتخاب رقابت"></select><select id="f99-tow-week" aria-label="انتخاب هفته" disabled><option value="">انتخاب هفته</option></select></div></div><div id="f99-tow-status" role="status" aria-live="polite">در حال اتصال به آرشیو...</div><div id="f99-tow-content"></div>`;
+    const league = container.querySelector('#f99-tow-league');
+    const week = container.querySelector('#f99-tow-week');
+    const status = container.querySelector('#f99-tow-status');
+    const content = container.querySelector('#f99-tow-content');
     LEAGUES.forEach(([id,name]) => league.add(new Option(name,id)));
-    const url = document.querySelector('meta[name="f99-supabase-url"]')?.content?.trim();
-    const key = document.querySelector('meta[name="f99-supabase-key"]')?.content?.trim();
+    const url = document.querySelector('meta[name="f99-supabase-url"]')?.content?.trim() || 'https://wwfjyatbyozwcupkklir.supabase.co';
+    const key = document.querySelector('meta[name="f99-supabase-key"]')?.content?.trim() || 'sb_publishable_wlt99ysOK2ljRjprhve2wA_gjy92g4c';
     if (!url || !key || !/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)) {
       status.textContent = 'تنظیمات اتصال عمومی Supabase هنوز در صفحه اصلی ثبت نشده است.';
       content.innerHTML = '<div class="tow-empty">آرشیو تیم منتخب پس از تکمیل تنظیمات اتصال نمایش داده می‌شود.</div>';
