@@ -168,7 +168,53 @@ function initPlayerEditor(){
 async function saveManual(){if(!isAdmin)return;let parsed;try{parsed=JSON.parse($('jsonEditor').value);validateSectionData(currentKey,parsed);}catch(e){message($('appMsg'),'ذخیره انجام نشد: '+e.message,'error');return;}const btn=$('manualBtn');btn.disabled=true;try{const {error}=await db.from('site_content').upsert({id:currentKey,content:parsed,mode:'manual',updated_by:(await db.auth.getUser()).data.user.id},{onConflict:'id'});if(error)throw error;currentContent=parsed;$('lastSave').textContent=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});$('modeStatus').textContent='وضعیت: ویرایش دستی فعال است.';message($('appMsg'),'ویرایش دستی ذخیره و فعال شد. داده خودکار اصلی حذف یا بازنویسی نشد.','ok');}catch(e){message($('appMsg'),'ذخیره ناموفق: '+e.message,'error');}finally{btn.disabled=false;}}
 async function useAutomatic(){if(!isAdmin)return;if(!confirm('نمایش این بخش به اطلاعات خودکار برگردد؟ نسخه دستی ذخیره‌شده حذف نمی‌شود.'))return;const btn=$('autoBtn');btn.disabled=true;try{const {data:old,error:readError}=await db.from('site_content').select('content').eq('id',currentKey).maybeSingle();if(readError)throw readError;if(old){const {error}=await db.from('site_content').update({mode:'automatic',updated_by:(await db.auth.getUser()).data.user.id}).eq('id',currentKey);if(error)throw error;} $('modeStatus').textContent='وضعیت: نمایش اطلاعات خودکار فعال است؛ نسخه دستی نگهداری شده است.';message($('appMsg'),'به حالت خودکار برگشت. نسخه دستی حذف نشده و هر زمان می‌توانی دوباره فعالش کنی.','ok');}catch(e){message($('appMsg'),'تغییر حالت ناموفق: '+e.message,'error');}finally{btn.disabled=false;}}
 let teamOfWeekMountPromise=null;
-async function mountTeamOfWeek(){if(!isAdmin||window.F99TeamOfWeekAdmin)return;if(teamOfWeekMountPromise)return teamOfWeekMountPromise;teamOfWeekMountPromise=(async()=>{try{await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='./team-of-the-week-admin.js';script.onload=resolve;script.onerror=()=>reject(new Error('بارگذاری team-of-the-week-admin.js ناموفق بود.'));document.head.appendChild(script);});if(!window.F99TeamOfWeekAdmin?.init)throw new Error('ماژول تیم منتخب هفته راه‌اندازی نشده است.');await window.F99TeamOfWeekAdmin.init({db,root:$('teamOfWeekPanel'),teamsUrl:'./data/teams.json'});}catch(e){$('teamOfWeekPanel').innerHTML='<div class="msg error"></div>';$('teamOfWeekPanel').firstElementChild.textContent='راه‌اندازی تیم منتخب هفته ناموفق بود: '+e.message;teamOfWeekMountPromise=null;throw e;}})();return teamOfWeekMountPromise;}
+async function loadTeamOfWeekScript(){
+ if(window.F99TeamOfWeekAdmin?.init)return;
+ const candidates=[
+  new URL('./team-of-the-week-admin.js?v=20261221-fix2',document.baseURI).href,
+  new URL('/football99/team-of-the-week-admin.js?v=20261221-fix2',location.origin).href,
+  'https://raw.githubusercontent.com/iliyalotfi6-a11y/football99/main/team-of-the-week-admin.js?v=20261221-fix2'
+ ];
+ const failures=[];
+ for(const src of [...new Set(candidates)]){
+  try{
+   await new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src=src;
+    script.async=true;
+    script.onload=()=>resolve();
+    script.onerror=()=>{script.remove();reject(new Error('بارگذاری از این مسیر ناموفق بود: '+src));};
+    document.head.appendChild(script);
+   });
+   if(window.F99TeamOfWeekAdmin?.init)return;
+   failures.push('فایل دریافت شد اما F99TeamOfWeekAdmin.init تعریف نشد: '+src);
+  }catch(error){failures.push(error.message);}
+ }
+ throw new Error('هیچ‌یک از مسیرهای بارگذاری ماژول موفق نبودند. '+failures.join(' | '));
+}
+async function mountTeamOfWeek(){
+ if(!isAdmin)return;
+ if(teamOfWeekMountPromise)return teamOfWeekMountPromise;
+ teamOfWeekMountPromise=(async()=>{
+  const panel=$('teamOfWeekPanel');
+  panel.hidden=false;
+  try{
+   if(!window.F99TeamOfWeekAdmin?.init)await loadTeamOfWeekScript();
+   await window.F99TeamOfWeekAdmin.init({
+    db,
+    root:panel,
+    teamsUrl:'./data/teams.json',
+    laLigaSupplementUrl:'./data/la-liga-players.json'
+   });
+  }catch(error){
+   panel.innerHTML='<div class="msg error"></div>';
+   panel.firstElementChild.textContent='راه‌اندازی تیم منتخب هفته ناموفق بود: '+error.message;
+   teamOfWeekMountPromise=null;
+   throw error;
+  }
+ })();
+ return teamOfWeekMountPromise;
+}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>{selectSection(b.dataset.key);if(b.dataset.key!=='teamOfWeek')loadSection();}));
 $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const btn=$('loginBtn');btn.disabled=true;hide($('loginMsg'));try{const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await verifyAdmin();$('password').value='';}catch(err){message($('loginMsg'),'ورود ناموفق: '+err.message,'error');}finally{btn.disabled=false;}});
 $('logoutBtn').addEventListener('click',async()=>{try{const {error}=await db.auth.signOut();if(error)throw error;isAdmin=false;showLogin();message($('loginMsg'),'از حساب خارج شدی.','ok');}catch(e){message($('appMsg'),e.message,'error');}});
