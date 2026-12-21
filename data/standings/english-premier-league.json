@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر انگلیس",
   "competition_slug": "english-premier-league",
   "competition_logo": "https://img.thesports.com/football/competition/ec6a685bcbc7413d9165918787e889fd.png",
-  "updated": "2026-12-21T21:45:10.338033+00:00",
+  "updated": "2026-12-21T22:44:37.084863+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=english-premier-league",
   "teams": [
@@ -117,6 +117,24 @@
     },
     {
       "pos": 7,
+      "team": "Aston Villa",
+      "team_logo": "https://img.thesports.com/football/team/42703a6d65494454a252c12de6606767.png",
+      "team_slug": "aston-villa",
+      "team_url": "/football/team/aston-villa/",
+      "p": 16,
+      "w": 6,
+      "d": 7,
+      "l": 3,
+      "gf": 29,
+      "ga": 23,
+      "gd": 6,
+      "pts": 25,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "DWDWW"
+    },
+    {
+      "pos": 8,
       "team": "Newcastle United",
       "team_logo": "https://img.thesports.com/football/team/7d4b8f9a64624fa5bc64080b6f137780.png",
       "team_slug": "newcastle-united",
@@ -134,7 +152,7 @@
       "form": "WWLWW"
     },
     {
-      "pos": 8,
+      "pos": 9,
       "team": "Hull City",
       "team_logo": "https://img.thesports.com/football/team/3ea224dc0d114b898a52b6bf2c525d29.png",
       "team_slug": "hull-city",
@@ -152,25 +170,25 @@
       "form": "WDWWL"
     },
     {
-      "pos": 9,
+      "pos": 10,
       "team": "Chelsea",
       "team_logo": "https://img.thesports.com/football/team/e498984443da45129524c96731153e82.png",
       "team_slug": "chelsea",
       "team_url": "/football/team/chelsea/",
-      "p": 15,
+      "p": 16,
       "w": 7,
       "d": 2,
-      "l": 6,
+      "l": 7,
       "gf": 30,
-      "ga": 27,
-      "gd": 3,
+      "ga": 29,
+      "gd": 1,
       "pts": 23,
       "promo_color": "",
       "promo_name": "",
-      "form": "LLWWD"
+      "form": "LWWDL"
     },
     {
-      "pos": 10,
+      "pos": 11,
       "team": "Bournemouth AFC",
       "team_logo": "https://img.thesports.com/football/team/932f872b378d4c9280f2f898b8c42905.png",
       "team_slug": "bournemouth-afc",
@@ -186,24 +204,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "WDLLD"
-    },
-    {
-      "pos": 11,
-      "team": "Aston Villa",
-      "team_logo": "https://img.thesports.com/football/team/42703a6d65494454a252c12de6606767.png",
-      "team_slug": "aston-villa",
-      "team_url": "/football/team/aston-villa/",
-      "p": 15,
-      "w": 5,
-      "d": 7,
-      "l": 3,
-      "gf": 27,
-      "ga": 23,
-      "gd": 4,
-      "pts": 22,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "DDWDW"
     },
     {
       "pos": 12,
