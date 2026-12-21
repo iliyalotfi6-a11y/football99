@@ -254,7 +254,30 @@ async function json(url){
   if(F99_MANUAL_CONTENT.teams!==undefined)return F99_MANUAL_CONTENT.teams;
  }
  if(clean.endsWith('/data/news.json')||clean==='./data/news.json'){
-  if(F99_MANUAL_CONTENT.news!==undefined)return F99_MANUAL_CONTENT.news;
+  // خبرهای دستی پنل را با خبرهای خودکار ادغام می‌کنیم؛ هیچ‌کدام جای دیگری را نمی‌گیرد.
+  let automatic=[];
+  try{
+   const response=await fetch(url+(url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
+   if(!response.ok)throw Error('HTTP '+response.status+' '+url);
+   const payload=await response.json();
+   automatic=Array.isArray(payload)?payload:(payload.news||payload.items||[]);
+  }catch(error){
+   console.warn('[Football 99] Automatic news unavailable; showing manual news if available.',error);
+  }
+  const manualValue=F99_MANUAL_CONTENT.news;
+  const manual=Array.isArray(manualValue)?manualValue:(manualValue&&Array.isArray(manualValue.news)?manualValue.news:(manualValue&&Array.isArray(manualValue.items)?manualValue.items:[]));
+  const normalizedManual=manual.filter(item=>item&&typeof item==='object'&&!Array.isArray(item)).map(item=>({
+   ...item,
+   title_fa:item.title_fa||item.title||'',
+   summary_fa:item.summary_fa||item.description_fa||item.summary||item.description||'',
+   url:item.url||item.link||'',
+   source:item.source||'Football 99',
+   date:item.date||item.published||new Date().toISOString().slice(0,10),
+   __f99Manual:true
+  }));
+  const automaticItems=Array.isArray(automatic)?automatic:[];
+  const manualKeys=new Set(normalizedManual.map(item=>String(item.title_fa).trim().toLocaleLowerCase()).filter(Boolean));
+  return [...normalizedManual,...automaticItems.filter(item=>!manualKeys.has(String(item?.title_fa||item?.title||'').trim().toLocaleLowerCase()))];
  }
  const standingMatch=clean.match(/(?:^|\/)data\/standings\/([^/]+)\.json$/);
  if(standingMatch){const value=f99LeagueOverride(standingMatch[1]);if(value!==undefined)return value;}
@@ -354,7 +377,7 @@ function renderNews(){
 const list=$('#newsItems');
 
 const valid=news.filter(n=>
-(n.title_fa||n.title)&&safeLink(n.url||n.link)!=='#'
+(n.title_fa||n.title)&&(n.__f99Manual||safeLink(n.url||n.link)!=='#')
 );
 
 if(!list)return;
@@ -389,18 +412,16 @@ meta.innerHTML=`
 <span>${esc(n.date||n.pubDate||'')}</span>`;
 }
 
-list.innerHTML=valid.slice(1,6).map((x,i)=>`
-<a class="news-row"
-href="${esc(safeLink(x.url||x.link))}"
-target="_blank"
-rel="noopener">
-<div class="news-index">${String(i+2).padStart(2,'0')}</div>
+list.innerHTML=valid.slice(1,6).map((x,i)=>{
+const content=`<div class="news-index">${String(i+2).padStart(2,'0')}</div>
 <div>
 <h4>${esc(x.title_fa||x.title)}</h4>
 <small>${esc(x.source||'اخبار فوتبال')} · ${esc(x.date||x.pubDate||'')}</small>
-</div>
-</a>
-`).join('');
+</div>`;
+return x.__f99Manual
+ ?`<div class="news-row f99-manual-news">${content}</div>`
+ :`<a class="news-row" href="${esc(safeLink(x.url||x.link))}" target="_blank" rel="noopener">${content}</a>`;
+}).join('');
 
 renderTicker();
 }
@@ -2482,7 +2503,7 @@ const source=String(n?.source||'').trim();
 
 return n&&
 (n.title_fa||n.title)&&
-(!source||[
+(n.__f99Manual||!source||[
 'فوتبالی',
 'فوتبال ۱۱',
 'سرپوش'
