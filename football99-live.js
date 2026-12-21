@@ -373,59 +373,114 @@ el.innerHTML=news.length
 :'<span>خبر معتبر فوتبال برای نمایش ثبت نشده است</span>';
 }
 
+
+const F99_LATEST_NEWS_CSS = `/* FOOTBALL 99 — universal latest-news feature card */
+.content-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:stretch}
+.news-feature{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);min-height:390px;border:1px solid rgba(86,164,255,.55);border-radius:25px;overflow:hidden;background:linear-gradient(125deg,#07172b,#102d4c 58%,#071a31);box-shadow:0 0 0 1px rgba(48,133,255,.12),0 18px 48px rgba(0,0,0,.28),0 0 28px rgba(22,119,255,.13)}
+.news-feature:before{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 42%,rgba(72,151,255,.12) 42.2%,transparent 43%),radial-gradient(ellipse at 82% 10%,rgba(32,122,255,.2),transparent 42%);z-index:1}
+.news-visual{min-height:390px;position:relative;overflow:hidden;background-position:center;background-size:cover;background-image:radial-gradient(circle at 50% 45%,rgba(46,128,235,.65),transparent 38%),linear-gradient(135deg,#07172b,#0d3d78 65%,#1769d8)}
+.news-visual:before{background:linear-gradient(90deg,rgba(5,18,35,.05),rgba(5,18,35,.42)),repeating-linear-gradient(135deg,transparent 0 48px,rgba(255,255,255,.045) 49px 50px)}
+.news-visual:after{inset:14px;border:1px solid rgba(160,205,255,.32);box-shadow:inset 0 0 35px rgba(8,28,54,.16)}
+.news-visual .big-number{font-size:clamp(120px,17vw,220px);left:20px;top:10px;color:rgba(255,255,255,.18);text-shadow:0 8px 35px rgba(0,0,0,.22)}
+.news-visual .footballer{font-size:clamp(100px,13vw,165px);filter:drop-shadow(0 18px 18px rgba(0,0,0,.45))}
+.news-visual .visual-caption{z-index:2;right:28px;bottom:28px;color:#d9ecff;font-weight:800;letter-spacing:1.5px;text-shadow:0 2px 8px #06172b}
+.news-copy{position:relative;z-index:2;align-items:flex-start;justify-content:center;padding:35px 36px;min-width:0}
+.news-copy .tag{font-size:11px;padding:8px 13px;border-radius:999px;background:linear-gradient(135deg,#1769df,#0d3b80);color:#fff;border:1px solid rgba(125,190,255,.35);box-shadow:0 6px 18px rgba(13,91,201,.24)}
+.news-copy h3{font-size:clamp(23px,2.4vw,36px);line-height:1.75;margin:18px 0 12px;color:#fff;letter-spacing:-.5px}
+.news-copy p{font-size:clamp(12px,1.1vw,15px);line-height:2.2;color:#c7d7e9;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.news-meta{margin-top:20px;padding-top:14px;color:#a9c2df;font-size:11px;gap:12px;flex-wrap:wrap}
+.news-read-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:22px;padding:12px 21px;border-radius:999px;background:linear-gradient(135deg,#1677ff,#0b4ba5);border:1px solid rgba(127,190,255,.6);color:#fff!important;font-size:13px;font-weight:900;text-decoration:none;box-shadow:0 8px 22px rgba(14,101,224,.3);transition:transform .2s,box-shadow .2s}
+.news-read-link:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(14,101,224,.42)}
+.news-read-link[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.news-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0;border:0;background:transparent;border-radius:0}
+.news-row.news-card{position:relative;display:grid;grid-template-columns:116px minmax(0,1fr) 32px;align-items:center;gap:14px;min-height:112px;padding:0 13px 0 0;border:1px solid rgba(104,160,222,.25);border-radius:19px;background:linear-gradient(135deg,rgba(25,47,70,.96),rgba(12,29,49,.98));text-decoration:none;color:#f4f8ff;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.news-row.news-card:hover{transform:translateY(-3px);border-color:rgba(73,157,255,.7);box-shadow:0 12px 28px rgba(0,0,0,.22),0 0 18px rgba(25,119,255,.12)}
+.news-thumb{display:block;width:116px;height:110px;overflow:hidden;background:#102e50}
+.news-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.news-card:hover .news-thumb img{transform:scale(1.06)}
+.news-thumb-fallback{display:grid;place-items:center;position:relative;background:radial-gradient(circle at 50% 40%,#2367b5,#071a31 72%)}
+.news-thumb-fallback b{font-size:48px;color:rgba(255,255,255,.16);direction:ltr}
+.news-thumb-fallback i{position:absolute;font-style:normal;font-size:28px;filter:drop-shadow(0 5px 8px #06172b)}
+.news-row-copy{display:block;min-width:0;padding:10px 0}
+.news-row-copy strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.9;font-weight:900;color:#f5f8ff}
+.news-row-copy small{display:block;margin-top:8px;color:#9eb4ce;font-size:10px;line-height:1.8}
+.news-row-arrow{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#1677ff,#0c438f);color:#fff;font-size:25px;line-height:1}
+.news-index{display:none}
+@media(max-width:850px){.news-feature{grid-template-columns:1fr 1fr;min-height:350px}.news-visual{min-height:350px}.news-copy{padding:25px}.news-list{grid-template-columns:1fr 1fr}.news-row.news-card{grid-template-columns:92px minmax(0,1fr) 28px;min-height:96px}.news-thumb{width:92px;height:94px}.news-row-copy strong{font-size:12px}}
+@media(max-width:620px){.content-grid{gap:13px}.news-feature{grid-template-columns:1fr;min-height:0}.news-visual{min-height:205px;order:0}.news-copy{padding:22px 20px;order:1}.news-copy h3{font-size:23px;margin:14px 0 8px}.news-copy p{-webkit-line-clamp:4;font-size:12px}.news-meta{margin-top:14px}.news-read-link{margin-top:17px}.news-list{grid-template-columns:1fr;gap:9px}.news-row.news-card{grid-template-columns:94px minmax(0,1fr) 28px;min-height:94px;padding-right:0}.news-thumb{width:94px;height:92px}.news-row-copy strong{font-size:12px}.news-row-copy small{font-size:9px}}`;
+function f99EnsureLatestNewsStyles(){
+ if(document.getElementById('f99-latest-news-card-styles'))return;
+ const style=document.createElement('style');
+ style.id='f99-latest-news-card-styles';
+ style.textContent=F99_LATEST_NEWS_CSS;
+ document.head.appendChild(style);
+}
+
 function renderNews(){
+f99EnsureLatestNewsStyles();
 const list=$('#newsItems');
-
-const valid=news.filter(n=>
-(n.title_fa||n.title)&&(n.__f99Manual||safeLink(n.url||n.link)!=='#')
-);
-
+const valid=news.filter(n=>(n.title_fa||n.title)&&(n.__f99Manual||safeLink(n.url||n.link)!=='#'));
 if(!list)return;
-
+const feature=document.querySelector('.news-feature');
+const visual=feature?.querySelector('.news-visual');
+const copy=feature?.querySelector('.news-copy');
 if(!valid.length){
-list.innerHTML=`
-<div class="news-row">
-<div class="news-index">—</div>
-<div>
-<h4>خبر معتبری برای نمایش ثبت نشده است</h4>
-<small>دادهٔ محلی اخبار</small>
-</div>
-</div>`;
-return;
+ if(copy){
+  const h=copy.querySelector('h3'),p=copy.querySelector('p'),meta=copy.querySelector('.news-meta');
+  if(h)h.textContent='خبر معتبری برای نمایش ثبت نشده است';
+  if(p)p.textContent='پس از دریافت خبرهای معتبر، تازه‌ترین خبر در این بخش نمایش داده می‌شود.';
+  if(meta)meta.textContent='Football 99 · اخبار فوتبال';
+ }
+ if(list)list.innerHTML='';
+ renderTicker();
+ return;
 }
-
 const n=valid[0];
-const h=$('.news-copy h3');
-const p=$('.news-copy p');
-const meta=$('.news-meta');
-
-if(h)h.textContent=n.title_fa||n.title;
-
-if(p)p.textContent=
-n.summary_fa||n.description_fa||n.summary||n.description||
-'خلاصه‌ای برای این خبر ثبت نشده است.';
-
-if(meta){
-meta.innerHTML=`
-<span>${esc(n.source||'اخبار فوتبال')}</span>
-<span>•</span>
-<span>${esc(n.date||n.pubDate||'')}</span>`;
+const title=n.title_fa||n.title||'';
+const summary=n.summary_fa||n.description_fa||n.summary||n.description||'خلاصه‌ای برای این خبر ثبت نشده است.';
+const date=n.date||n.published||n.pubDate||'';
+const source=n.source||'اخبار فوتبال';
+const imageUrl=safeLink(n.image||n.image_url||n.thumbnail||n.imageUrl||'');
+if(visual){
+ visual.classList.toggle('has-news-image',imageUrl!=='#');
+ visual.style.backgroundImage=imageUrl!=='#'?`linear-gradient(90deg,rgba(4,17,34,.08),rgba(4,17,34,.45)),url("${imageUrl.replace(/["\\]/g,'')}")`:'';
+ const number=visual.querySelector('.big-number');
+ const caption=visual.querySelector('.visual-caption');
+ const ball=visual.querySelector('.footballer');
+ if(number)number.textContent='99';
+ if(caption)caption.textContent='FOOTBALL 99  /  THE LATEST STORY';
+ if(ball)ball.style.display=imageUrl!=='#'?'none':'';
 }
-
-list.innerHTML=valid.slice(1,6).map((x,i)=>{
-const content=`<div class="news-index">${String(i+2).padStart(2,'0')}</div>
-<div>
-<h4>${esc(x.title_fa||x.title)}</h4>
-<small>${esc(x.source||'اخبار فوتبال')} · ${esc(x.date||x.pubDate||'')}</small>
-</div>`;
-return x.__f99Manual
- ?`<div class="news-row f99-manual-news">${content}</div>`
- :`<a class="news-row" href="${esc(safeLink(x.url||x.link))}" target="_blank" rel="noopener">${content}</a>`;
+if(copy){
+ const tag=copy.querySelector('.tag');
+ const h=copy.querySelector('h3');
+ const p=copy.querySelector('p');
+ const meta=copy.querySelector('.news-meta');
+ if(tag)tag.textContent=n.__f99Manual?'یادداشت تحلیلی':'آخرین خبر';
+ if(h)h.textContent=title;
+ if(p)p.textContent=summary;
+ if(meta)meta.innerHTML=`<span>${esc(source)}</span><span>•</span><span>${esc(date)}</span>`;
+ let action=copy.querySelector('.news-read-link');
+ if(!action){action=document.createElement('a');action.className='news-read-link';action.textContent='مطالعه خبر ←';copy.appendChild(action);}
+ const target=safeLink(n.url||n.link);
+ if(target!=='#'){
+  action.href=target;action.target='_blank';action.rel='noopener noreferrer';action.removeAttribute('aria-disabled');
+ }else{
+  action.removeAttribute('href');action.removeAttribute('target');action.setAttribute('aria-disabled','true');
+ }
+}
+list.innerHTML=valid.slice(1,7).map((x,i)=>{
+ const thumb=safeLink(x.image||x.image_url||x.thumbnail||x.imageUrl||'');
+ const thumbMarkup=thumb!=='#'?`<span class="news-thumb"><img src="${esc(thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>`:'<span class="news-thumb news-thumb-fallback"><b>99</b><i>⚽</i></span>';
+ const itemTitle=esc(x.title_fa||x.title||'');
+ const itemSource=esc(x.source||'اخبار فوتبال');
+ const itemDate=esc(x.date||x.published||x.pubDate||'');
+ const href=safeLink(x.url||x.link);
+ const inner=`${thumbMarkup}<span class="news-row-copy"><strong>${itemTitle}</strong><small>${itemSource} · ${itemDate}</small></span><span class="news-row-arrow">‹</span>`;
+ return href!=='#'?`<a class="news-row news-card" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${inner}</a>`:`<div class="news-row news-card f99-manual-news">${inner}</div>`;
 }).join('');
-
 renderTicker();
 }
-
 /* جست‌وجوی تیم */
 
 function findTeam(name,slug){
