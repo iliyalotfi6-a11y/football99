@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T20:56:18Z",
+  "updatedAt": "2026-12-22T21:48:48Z",
   "sourcePolicy": "local_only",
   "description": "بانک محلی پروفایل باشگاه‌ها برای فصل ۲۰۲۶/۲۷؛ اطلاعات ناموجود حدس زده نشده و مربیان/مدیران ذخیره نمی‌شوند.",
   "leagues": {
@@ -39288,18 +39288,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q108663244"
             },
             {
-              "name": "Luke Brennan",
-              "position": "Forward",
-              "number": "20",
-              "nationality": "England",
-              "dateOfBirth": "2001-10-19",
-              "age": 25,
-              "height": 180,
-              "providerId": "308892",
-              "birthDate": "2001-10-19",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Fafà Picault",
               "position": "Forward",
               "number": "22",
@@ -39477,6 +39465,18 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q115109863"
             },
             {
+              "name": "Luke Brennan",
+              "position": "Midfielder",
+              "number": "20",
+              "nationality": "USA",
+              "dateOfBirth": "2005-02-24",
+              "age": 21,
+              "height": 180,
+              "providerId": "308892",
+              "birthDate": "2005-02-24",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Will Reilly",
               "position": "Midfielder",
               "number": "28",
@@ -39567,7 +39567,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "آتلانتا یونایتد باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18418/roster?limit=500"
         },
         {
@@ -39941,7 +39941,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "آستین اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/20906/roster?limit=500"
         },
         {
@@ -40399,7 +40399,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "شارلوت اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/21300/roster?limit=500"
         },
         {
@@ -40798,7 +40798,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "شیکاگو فایر باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/182/roster?limit=500"
         },
         {
@@ -40974,6 +40974,18 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q57409030",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q57409030"
+            },
+            {
+              "name": "Alex Harris",
+              "position": "Forward",
+              "number": "16",
+              "nationality": "USA",
+              "dateOfBirth": "2005-02-16",
+              "age": 21,
+              "height": 180,
+              "providerId": "179245",
+              "birthDate": "2005-02-16",
+              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Mamadou Billo Diop",
@@ -41168,18 +41180,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q124843673"
             },
             {
-              "name": "Alex Harris",
-              "position": "Midfielder",
-              "number": "16",
-              "nationality": "Scotland",
-              "dateOfBirth": "1994-08-31",
-              "age": 32,
-              "height": 178,
-              "providerId": "179245",
-              "birthDate": "1994-08-31",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Ted Ku-Dipietro",
               "position": "Midfielder",
               "number": "21",
@@ -41250,7 +41250,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "کلرادو رپیدز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/184/roster?limit=500"
         },
         {
@@ -41385,20 +41385,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q98380985"
             },
             {
-              "name": "Santiago Rodríguez",
-              "position": "Forward",
-              "number": "8",
-              "nationality": "Argentina",
-              "dateOfBirth": "1997-08-23",
-              "age": 29,
-              "height": 170,
-              "providerId": "83178",
-              "birthDate": "1997-08-23",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q61855443",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q61855443"
-            },
-            {
               "name": "Wessam Abou Ali",
               "position": "Forward",
               "number": "9",
@@ -41445,11 +41431,11 @@
               "position": "Forward",
               "number": "33",
               "nationality": "Chile",
-              "dateOfBirth": "1996-02-24",
-              "age": 30,
+              "dateOfBirth": "2002-02-18",
+              "age": 24,
               "height": 178,
               "providerId": "297128",
-              "birthDate": "1996-02-24",
+              "birthDate": "2002-02-18",
               "profileSource": "ESPN public soccer API"
             },
             {
@@ -41576,6 +41562,20 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q66093677",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q66093677"
+            },
+            {
+              "name": "Santiago Rodríguez",
+              "position": "Midfielder",
+              "number": "8",
+              "nationality": "Uruguay",
+              "dateOfBirth": "2000-01-08",
+              "age": 26,
+              "height": 173,
+              "providerId": "83178",
+              "birthDate": "2000-01-08",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q61855443",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q61855443"
             },
             {
               "name": "Brais Méndez",
@@ -41712,7 +41712,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "کلمبوس کرو باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/183/roster?limit=500"
         },
         {
@@ -42100,7 +42100,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "دی‌سی یونایتد باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/193/roster?limit=500"
         },
         {
@@ -42208,12 +42208,12 @@
               "name": "Kyle Smith",
               "position": "Defender",
               "number": "24",
-              "nationality": "England",
-              "dateOfBirth": "2004-06-07",
-              "age": 22,
+              "nationality": "USA",
+              "dateOfBirth": "1992-01-09",
+              "age": 34,
               "height": 180,
               "providerId": "236641",
-              "birthDate": "2004-06-07",
+              "birthDate": "1992-01-09",
               "profileSource": "ESPN public soccer API"
             },
             {
@@ -42532,7 +42532,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اف‌سی سینسیناتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18267/roster?limit=500"
         },
         {
@@ -43006,7 +43006,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اف‌سی دالاس باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/185/roster?limit=500"
         },
         {
@@ -43401,7 +43401,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "هیوستون دینامو باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/6077/roster?limit=500"
         },
         {
@@ -43492,18 +43492,6 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q97574464",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q97574464"
-            },
-            {
-              "name": "Santiago Morales",
-              "position": "Defender",
-              "number": "20",
-              "nationality": "Argentina",
-              "dateOfBirth": "2001-08-27",
-              "age": 25,
-              "height": 188,
-              "providerId": "199032",
-              "birthDate": "2001-08-27",
-              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Tyler Hall",
@@ -43778,6 +43766,18 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q106645526"
             },
             {
+              "name": "Santiago Morales",
+              "position": "Midfielder",
+              "number": "20",
+              "nationality": "USA",
+              "dateOfBirth": "2007-02-09",
+              "age": 19,
+              "height": 170,
+              "providerId": "199032",
+              "birthDate": "2007-02-09",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "David Ayala",
               "position": "Midfielder",
               "number": "22",
@@ -43854,7 +43854,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اینتر میامی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/20232/roster?limit=500"
         },
         {
@@ -44313,7 +44313,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "لس‌آنجلس اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18966/roster?limit=500"
         },
         {
@@ -44604,12 +44604,12 @@
               "name": "Lucas Sanabria",
               "position": "Midfielder",
               "number": "8",
-              "nationality": "Paraguay",
-              "dateOfBirth": "1999-09-13",
-              "age": 27,
-              "height": 175,
+              "nationality": "Uruguay",
+              "dateOfBirth": "2003-12-26",
+              "age": 22,
+              "height": 178,
               "providerId": "230580",
-              "birthDate": "1999-09-13",
+              "birthDate": "2003-12-26",
               "profileSource": "ESPN public soccer API"
             },
             {
@@ -44765,7 +44765,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "لس‌آنجلس گلکسی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/187/roster?limit=500"
         },
         {
@@ -45181,7 +45181,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "مینسوتا یونایتد باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/17362/roster?limit=500"
         },
         {
@@ -45548,7 +45548,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سی‌اف مونترآل باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9720/roster?limit=500"
         },
         {
@@ -45973,7 +45973,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نشویل اس‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18986/roster?limit=500"
         },
         {
@@ -45995,6 +45995,18 @@
           "honors": [],
           "honorsNote": "اطلاعات افتخارات هنوز با منبع معتبر تکمیل نشده است.",
           "players": [
+            {
+              "name": "Mamadou Fofana",
+              "position": "Defender",
+              "number": "2",
+              "nationality": "Mali",
+              "dateOfBirth": "1998-01-21",
+              "age": 28,
+              "height": 188,
+              "providerId": "164551",
+              "birthDate": "1998-01-21",
+              "profileSource": "ESPN public soccer API"
+            },
             {
               "name": "Tanner Beason",
               "position": "Defender",
@@ -46326,18 +46338,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q130531883"
             },
             {
-              "name": "Mamadou Fofana",
-              "position": "Midfielder",
-              "number": "2",
-              "nationality": "France",
-              "dateOfBirth": "2000-09-17",
-              "age": 26,
-              "height": 178,
-              "providerId": "164551",
-              "birthDate": "2000-09-17",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Matt Polster",
               "position": "Midfielder",
               "number": "8",
@@ -46500,7 +46500,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نیوانگلند رولوشن باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/189/roster?limit=500"
         },
         {
@@ -46608,12 +46608,12 @@
               "name": "Max Murray",
               "position": "Defender",
               "number": "23",
-              "nationality": "England",
-              "dateOfBirth": "2007-01-11",
-              "age": 19,
+              "nationality": "USA",
+              "dateOfBirth": "2002-04-08",
+              "age": 24,
               "height": 196,
               "providerId": "328865",
-              "birthDate": "2007-01-11",
+              "birthDate": "2002-04-08",
               "profileSource": "ESPN public soccer API"
             },
             {
@@ -46987,7 +46987,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نیویورک سیتی اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/17606/roster?limit=500"
         },
         {
@@ -47092,19 +47092,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q132175329"
             },
             {
-              "name": "Cameron Harper",
-              "position": "Defender",
-              "number": "17",
-              "nationality": "Scotland",
-              "dateOfBirth": "2001-11-10",
-              "age": 25,
-              "height": 183,
-              "placeOfBirth": "Sacramento, USA",
-              "providerId": "270302",
-              "birthDate": "2001-11-10",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Juan González",
               "position": "Defender",
               "number": "20",
@@ -47179,6 +47166,19 @@
               "height": 190,
               "providerId": "102254",
               "birthDate": "1989-03-23",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
+              "name": "Cameron Harper",
+              "position": "Forward",
+              "number": "17",
+              "nationality": "USA",
+              "dateOfBirth": "2001-11-19",
+              "age": 25,
+              "height": 175,
+              "placeOfBirth": "Sacramento, USA",
+              "providerId": "270302",
+              "birthDate": "2001-11-19",
               "profileSource": "ESPN public soccer API"
             },
             {
@@ -47335,7 +47335,7 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q118141078"
             },
             {
-              "name": "Sékou Koné",
+              "name": "Sekou Kone",
               "position": "Midfielder",
               "number": "60",
               "nationality": "Mali",
@@ -47378,7 +47378,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نیویورک رد بولز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/190/roster?limit=500"
         },
         {
@@ -47797,11 +47797,11 @@
               "position": "Midfielder",
               "number": "80",
               "nationality": "Argentina",
-              "dateOfBirth": "2003-05-14",
-              "age": 23,
+              "dateOfBirth": "2006-04-04",
+              "age": 20,
               "height": 180,
               "providerId": "399674",
-              "birthDate": "2003-05-14",
+              "birthDate": "2006-04-04",
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q139469441",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q139469441"
@@ -47817,7 +47817,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اورلاندو سیتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/12011/roster?limit=500"
         },
         {
@@ -48252,7 +48252,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "فیلادلفیا یونیون باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/10739/roster?limit=500"
         },
         {
@@ -48476,18 +48476,6 @@
               "profileSource": "ESPN public soccer API"
             },
             {
-              "name": "José Caicedo",
-              "position": "Forward",
-              "number": "30",
-              "nationality": "Ecuador",
-              "dateOfBirth": "1999-02-22",
-              "age": 27,
-              "height": 180,
-              "providerId": "199782",
-              "birthDate": "1999-02-22",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Noah Santos",
               "position": "Forward",
               "number": "37",
@@ -48625,6 +48613,18 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q104835054"
             },
             {
+              "name": "José Caicedo",
+              "position": "Midfielder",
+              "number": "30",
+              "nationality": "Colombia",
+              "dateOfBirth": "2002-05-23",
+              "age": 24,
+              "height": 183,
+              "providerId": "199782",
+              "birthDate": "2002-05-23",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Eric Izoita",
               "position": "Midfielder",
               "number": "73",
@@ -48662,7 +48662,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "پورتلند تیمبرز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9723/roster?limit=500"
         },
         {
@@ -49199,7 +49199,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "رئال سالت لیک باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/4771/roster?limit=500"
         },
         {
@@ -49623,7 +49623,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سن‌دیگو اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/22529/roster?limit=500"
         },
         {
@@ -50101,7 +50101,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سن‌خوزه ارث‌کوئیکز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/191/roster?limit=500"
         },
         {
@@ -50548,7 +50548,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سیاتل ساوندرز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9726/roster?limit=500"
         },
         {
@@ -50745,6 +50745,18 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q133544738"
             },
             {
+              "name": "Jayden Reid",
+              "position": "Defender",
+              "number": "99",
+              "nationality": "USA",
+              "dateOfBirth": "2001-08-29",
+              "age": 25,
+              "height": 180,
+              "providerId": "303894",
+              "birthDate": "2001-08-29",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Capita",
               "position": "Forward",
               "number": "7",
@@ -50813,6 +50825,18 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q134030297"
             },
             {
+              "name": "Ruben Ramos",
+              "position": "Forward",
+              "number": "24",
+              "nationality": "USA",
+              "dateOfBirth": "2007-01-22",
+              "age": 19,
+              "height": 175,
+              "providerId": "321370",
+              "birthDate": "2007-01-22",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Seymour Reid",
               "position": "Forward",
               "number": "29",
@@ -50878,18 +50902,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q30080523"
             },
             {
-              "name": "Jayden Reid",
-              "position": "Goalkeeper",
-              "number": "99",
-              "nationality": "Scotland",
-              "dateOfBirth": "2008-02-19",
-              "age": 18,
-              "height": 180,
-              "providerId": "303894",
-              "birthDate": "2008-02-19",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Lasse Berg Johnsen",
               "position": "Midfielder",
               "number": "4",
@@ -50930,20 +50942,6 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q138511267",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q138511267"
-            },
-            {
-              "name": "Rúben Ismael",
-              "position": "Midfielder",
-              "number": "24",
-              "nationality": "Portugal",
-              "dateOfBirth": "1999-03-25",
-              "age": 27,
-              "height": 183,
-              "providerId": "321370",
-              "birthDate": "1999-03-25",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q105890027",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q105890027"
             },
             {
               "name": "Owen Wolff",
@@ -51008,7 +51006,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اسپورتینگ کانزاس‌سیتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/186/roster?limit=500"
         },
         {
@@ -51111,6 +51109,18 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q113416429"
             },
             {
+              "name": "Fallou Fall",
+              "position": "Defender",
+              "number": "27",
+              "nationality": "Senegal",
+              "dateOfBirth": "2004-04-15",
+              "age": 22,
+              "height": 193,
+              "providerId": "355253",
+              "birthDate": "2004-04-15",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Timo Baumgartl",
               "position": "Defender",
               "number": "32",
@@ -51179,18 +51189,6 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q41776825",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q41776825"
-            },
-            {
-              "name": "Fallou Fall",
-              "position": "Forward",
-              "number": "27",
-              "nationality": "Senegal",
-              "dateOfBirth": "2004-04-15",
-              "age": 22,
-              "height": 193,
-              "providerId": "355253",
-              "birthDate": "2004-04-15",
-              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Palmer Ault",
@@ -51477,7 +51475,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سن‌لوئیس سیتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/21812/roster?limit=500"
         },
         {
@@ -51732,18 +51730,6 @@
               "profileSource": "ESPN public soccer API"
             },
             {
-              "name": "Raheem Edwards",
-              "position": "Forward",
-              "number": "44",
-              "nationality": "Jamaica",
-              "dateOfBirth": "2002-08-14",
-              "age": 24,
-              "height": 173,
-              "providerId": "237164",
-              "birthDate": "2002-08-14",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Jahmarie Nolan",
               "position": "Forward",
               "number": "64",
@@ -51910,6 +51896,18 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q10554558"
             },
             {
+              "name": "Raheem Edwards",
+              "position": "Midfielder",
+              "number": "44",
+              "nationality": "Jamaica",
+              "dateOfBirth": "2002-08-14",
+              "age": 24,
+              "height": 173,
+              "providerId": "237164",
+              "birthDate": "2002-08-14",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Antone Bossenberry",
               "position": "Midfielder",
               "number": "56",
@@ -51976,7 +51974,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "تورنتو اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/7318/roster?limit=500"
         },
         {
@@ -52437,7 +52435,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "ونکوور وایتکپس باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9727/roster?limit=500"
         }
       ],
@@ -52448,7 +52446,7 @@
       ],
       "profileDataNote": "مشخصات شهر، ورزشگاه و سال تأسیس بر اساس فهرست‌های عمومی فصل ۲۰۲۶ / ۲۰۲۶–۲۷ تکمیل شده‌اند؛ ترکیب بازیکنان و افتخارات فقط پس از تأیید منبع مستقل افزوده می‌شوند.",
       "rosterProvider": "ESPN public soccer API",
-      "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+      "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
       "rosterTeamsVerified": 30
     },
     "saudi-professional-league": {
@@ -52849,7 +52847,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "ابها باشگاهی از Abha و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21833/roster?limit=500"
         },
         {
@@ -53330,7 +53328,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الاهلی باشگاهی از Jeddah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/8346/roster?limit=500"
         },
         {
@@ -53815,7 +53813,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الاتفاق باشگاهی از Dammam و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/8363/roster?limit=500"
         },
         {
@@ -54251,7 +54249,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الفيصلی باشگاهی از Harmah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21446/roster?limit=500"
         },
         {
@@ -54699,7 +54697,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الفتح باشگاهی از Al Ahsa و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/13033/roster?limit=500"
         },
         {
@@ -55147,7 +55145,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الفیحا باشگاهی از Al Majma’ah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21827/roster?limit=500"
         },
         {
@@ -55588,7 +55586,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الحزم باشگاهی از Ar Rass و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21964/roster?limit=500"
         },
         {
@@ -56105,7 +56103,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الهلال باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/929/roster?limit=500"
         },
         {
@@ -56578,7 +56576,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الاتحاد باشگاهی از Jeddah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/2276/roster?limit=500"
         },
         {
@@ -57079,7 +57077,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الخلیج باشگاهی از Saihat و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21829/roster?limit=500"
         },
         {
@@ -57480,7 +57478,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الخلود باشگاهی از Ar Rass و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/22028/roster?limit=500"
         },
         {
@@ -57958,7 +57956,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "النصر باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/817/roster?limit=500"
         },
         {
@@ -58445,7 +58443,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "القادسیه باشگاهی از Khobar و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/22022/roster?limit=500"
         },
         {
@@ -58903,7 +58901,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الریاض باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21965/roster?limit=500"
         },
         {
@@ -59388,7 +59386,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الشباب باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/793/roster?limit=500"
         },
         {
@@ -59864,7 +59862,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "التعاون باشگاهی از Buraidah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/18459/roster?limit=500"
         },
         {
@@ -60299,7 +60297,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الدرعیه باشگاهی از Diriyah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/131746/roster?limit=500"
         },
         {
@@ -60721,7 +60719,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-22 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "نئوم اس‌سی باشگاهی از Tabuk و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+          "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/130899/roster?limit=500"
         }
       ],
@@ -60732,7 +60730,7 @@
       ],
       "profileDataNote": "مشخصات شهر، ورزشگاه و سال تأسیس بر اساس فهرست‌های عمومی فصل ۲۰۲۶ / ۲۰۲۶–۲۷ تکمیل شده‌اند؛ ترکیب بازیکنان و افتخارات فقط پس از تأیید منبع مستقل افزوده می‌شوند.",
       "rosterProvider": "ESPN public soccer API",
-      "rosterUpdatedAt": "2026-12-22T20:49:10.631242+00:00",
+      "rosterUpdatedAt": "2026-12-22T21:41:44.222461+00:00",
       "rosterTeamsVerified": 18
     }
   },
@@ -60790,7 +60788,7 @@
     },
     "mlsSaudiRosterSync": {
       "provider": "ESPN public soccer API",
-      "updatedAt": "2026-12-22T20:49:10.631242+00:00",
+      "updatedAt": "2026-12-22T21:41:44.222461+00:00",
       "teamsVerified": 48,
       "playersImported": 1511,
       "coachesExcluded": true
@@ -60835,10 +60833,10 @@
     "wikidataEnrichment": {
       "source": "Wikidata Query Service v2 (QLever)",
       "checkedPlayers": 5610,
-      "matchedPlayers": 3189,
-      "recordsUpdated": 897,
+      "matchedPlayers": 3188,
+      "recordsUpdated": 896,
       "method": "WDQS v2 raw SPARQL POST batches; existing QIDs reused; exact English labels; ambiguous/missing facts left blank",
-      "runAt": "2026-12-22T20:56:18Z"
+      "runAt": "2026-12-22T21:48:48Z"
     }
   },
   "integrationAudit": {
