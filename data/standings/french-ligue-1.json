@@ -3,7 +3,7 @@
   "competition_fa": "لیگ یک فرانسه",
   "competition_slug": "french-ligue-1",
   "competition_logo": "https://img.thesports.com/football/competition/cf612a87b09f469ebb367da53e07a45f.png",
-  "updated": "2026-12-22T11:19:42.405414+00:00",
+  "updated": "2026-12-22T12:20:00.541690+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=french-ligue-1",
   "teams": [
