@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T05:07:06.568546+00:00",
+  "updated": "2026-12-22T06:06:12.348321+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 44,
+  "total": 40,
   "news": [
     {
       "title": "چلسی ۰-۲ استون ویلا؛ پیروزی شاگردان امری در استمفوردبریج",
@@ -91,15 +91,6 @@
       "published": "2026-12-21T19:47:04+00:00"
     },
     {
-      "title": "میلان برای جذب آماد دیالو وارد رقابت شد",
-      "description": "پایگاه خبری فوتبالی- باشگاه میلان شرایط جذب آماد دیالو، وینگر منچستریونایتد را زیر نظر گرفته و ممکن است در پنجره نقلوانتقالات زمستانی برای به خدمت گرفتن این بازیکن اقدام کند.به گزارش فوتبالی، به گزارش موندودپورتیوو، دیالو در ماههای اخیر جایگاه ثابتی در ترکیب منچستریونایتد نداشته و همین مساله احتمال جدایی او از اولدترافورد را افزایش داده است. این نشریه اسپانیایی پیشتر از علاقه اتلتیکومادرید به این بازیکن خبر داده بود و حالا گزارشهای دیگری از ورود میلان به رقابت برای جذب او حکایت دارند.بر اساس...,",
-      "image": "https://cdn.oddrun.ir/news/800/images/eOyjqJBveAxZeI1IIUNG5RBgEONSLZqFq7E8J5vl.jpg",
-      "link": "https://footballi.net/news/r/1083980/%D9%85%DB%8C%D9%84%D8%A7%D9%86-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AC%D8%B0%D8%A8-%D8%A2%D9%85%D8%A7%D8%AF-%D8%AF%DB%8C%D8%A7%D9%84%D9%88-%D9%88%D8%A7%D8%B1%D8%AF-%D8%B1%D9%82%D8%A7%D8%A8%D8%AA-%D8%B4%D8%AF",
-      "source": "فوتبالی",
-      "source_domain": "footballi.net",
-      "published": "2026-12-21T19:44:20+00:00"
-    },
-    {
       "title": "حسیننژاد از استقلال ۷۲ ساعت مهلت گرفت",
       "description": "پایگاه خبری فوتبالی- هافبک ایرانی دینامو ماخاچقلعه برای تصمیمگیری درباره پیشنهاد استقلال، از مدیران این باشگاه ۷۲ ساعت فرصت خواسته است.به گزارش فوتبالی، استقلال که فعالیت خود را برای تقویت ترکیب در نیمفصل دوم لیگ برتر آغاز کرده، جذب محمدجواد حسیننژاد را در دستور کار قرار داده است. این هافبک ۲۳ ساله در حال حاضر برای دینامو ماخاچقلعه روسیه بازی میکند.یک سایت خبری مدعی شده است که در جریان مذاکرات میان طرفین، حسیننژاد از مسئولان استقلال درخواست مهلت ۷۲ ساعته کرده است. این بازیکن قصد دارد پیشن...,است",
       "image": "https://cdn.oddrun.ir/news/800/images/VfoQEny2MiLvRy0EBygGk5p54lowcFVAfLYZeSeq.jpg",
@@ -116,15 +107,6 @@
       "source": "فوتبالی",
       "source_domain": "footballi.net",
       "published": "2026-12-21T14:04:26+00:00"
-    },
-    {
-      "title": "تاج از آخرین وضعیت آزادی، پرونده پرسپولیس و درخواست استقلال گفت",
-      "description": "رئیس فدراسیون فوتبال درباره بازسازی ورزشگاه آزادی و احتمال برگزاری دربی، پیگیری پرونده پرسپولیس در AFC و آمادهسازی تیم ملی توضیح داد.",
-      "image": "https://media.sarpoosh.com/images/0509/sp-cef4eeaaf76ea46dd087d06c-m001.jpg",
-      "link": "https://www.sarpoosh.com/sports-news/sport-managment/sport-managment1405091301.html",
-      "source": "سرپوش",
-      "source_domain": "sarpoosh.com",
-      "published": "2026-12-21T12:53:45+00:00"
     },
     {
       "title": "سوال AFC از فدراسیون فوتبال؛ چرا به پرسپولیس مجوز داده شد؟",
@@ -151,6 +133,15 @@
       "link": "https://footballi.net/news/video",
       "source": "فوتبالی",
       "source_domain": "footballi.net",
+      "published": ""
+    },
+    {
+      "title": "کیفیت بالا تحتالشعاع مسئولیتپذیری پایین؛ «صالح» بزرگترین دشمن «حردانی»",
+      "description": "بازیکن ملیپوش استقلال برای سومین بار در این فصل به علت محرومیت قادر به همراهی تیمش نیست.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261221117/%DA%A9%DB%8C%D9%81%DB%8C%D8%AA-%D8%A8%D8%A7%D9%84%D8%A7-%D8%AA%D8%AD%D8%AA%D8%A7%D9%84%D8%B4%D8%B9%D8%A7%D8%B9-%D9%85%D8%B3%D8%A6%D9%88%D9%84%DB%8C%D8%AA%D9%BE%D8%B0%DB%8C%D8%B1%DB%8C-%D9%BE%D8%A7%DB%8C%DB%8C%D9%86-%D8%B5%D8%A7%D9%84%D8%AD-%D8%A8%D8%B2%D8%B1%DA%AF%D8%AA%D8%B1%DB%8C%D9%86-%D8%AF%D8%B4%D9%85%D9%86-%D8%AD%D8%B1%D8%AF%D8%A7%D9%86%DB%8C",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
       "published": ""
     },
     {
@@ -194,15 +185,6 @@
       "description": "کمیته انضباطی فدراسیون فوتبال دوباره دست به اقدامی تبعیضآمیز زده است.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/20261221119/%D9%88%D9%82%D8%AA%DB%8C-%D8%A8%DB%8C%D9%86-%D8%AC%DB%8C%D9%85%DB%8C%D8%AC%D8%A7%D9%85%D9%BE%D9%87%D8%A7-%D9%87%D9%85-%D8%AA%D8%A8%D8%B9%DB%8C%D8%B6-%D9%85%DB%8C%DA%AF%D8%B0%D8%A7%D8%B1%D9%86%D8%AF-%D8%A8%DB%8C%DA%86%D8%A7%D8%B1%D9%87-%D8%B2%D9%86%D9%87%D8%A7",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "جیمیجامپ خبرساز کار دستِ استقلالیها داد؛ جریمه نقدی و محرومیت!",
-      "description": "کمیته انضباطی فدراسیون فوتبال به حضور یک تماشاگر در زمین مسابقه در دیدار استقلال برابر فجرسپاسی شیراز واکنش نشان داد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261221114/%D8%AC%DB%8C%D9%85%DB%8C%D8%AC%D8%A7%D9%85%D9%BE-%D8%AE%D8%A8%D8%B1%D8%B3%D8%A7%D8%B2-%DA%A9%D8%A7%D8%B1-%D8%AF%D8%B3%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84%DB%8C%D9%87%D8%A7-%D8%AF%D8%A7%D8%AF-%D8%AC%D8%B1%DB%8C%D9%85%D9%87-%D9%86%D9%82%D8%AF%DB%8C-%D9%88-%D9%85%D8%AD%D8%B1%D9%88%D9%85%DB%8C%D8%AA",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -253,10 +235,19 @@
       "published": ""
     },
     {
-      "title": "چپِ پرسپولیس با یار اکوادوری پُر میشود؛ وضعیت قرمز علیه یاغی سرخها",
-      "description": "مدیران باشگاه پرسپولیس برای تقویت سمت چپ خط دفاعی تیمشان با سگوندو آرلن رودریگز به توافقات اولیه رسیدهاند و قرارداد او در آستانه نهاییشدن است.",
+      "title": "گتوسو: اینتر مثل تور صید ماهی تُن میماند؛ شرکت در سوپرجام نتیجه زحمات ساری است",
+      "description": "جنارو گتوسو انگیزه فوقالعاده تیمش را عامل موفقیت نامید.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122170/%DA%86%D9%BE-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D8%A8%D8%A7-%DB%8C%D8%A7%D8%B1-%D8%A7%DA%A9%D9%88%D8%A7%D8%AF%D9%88%D8%B1%DB%8C-%D9%BE%D8%B1-%D9%85%DB%8C%D8%B4%D9%88%D8%AF-%D9%88%D8%B6%D8%B9%DB%8C%D8%AA-%D9%82%D8%B1%D9%85%D8%B2-%D8%B9%D9%84%DB%8C%D9%87-%DB%8C%D8%A7%D8%BA%DB%8C-%D8%B3%D8%B1%D8%AE%D9%87%D8%A7",
+      "link": "https://football360.ir/post/2026122213/%DA%AF%D8%AA%D9%88%D8%B3%D9%88-%D8%A8%D8%A7%DB%8C%D8%AF-%D8%A8%D8%A7-%D8%B4%D8%AC%D8%A7%D8%B9%D8%AA-%D8%A8%D8%A7%D8%B2%DB%8C-%DA%A9%D9%86%DB%8C%D9%85-%D8%AD%D8%A7%D8%B6%D8%B1%D9%85-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AF%D9%88%D8%A8%D8%A7%D8%B1%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%DA%A9%D8%B1%D8%AF%D9%86-%D9%BE%D9%88%D9%84-%D8%A8%D8%AF%D9%87%D9%85",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "آلونسو: گلهای مردود، جریان بازی را عوض میکردند؛ VAR صحنه را تغییر داد",
+      "description": "چلسی در مصاف با استون ویلا شکست خورد.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/2026122211/%D8%A2%D9%84%D9%88%D9%86%D8%B3%D9%88-%DA%AF%D9%84%D9%87%D8%A7%DB%8C-%D9%85%D8%B1%D8%AF%D9%88%D8%AF-%D9%85%DB%8C%D8%AA%D9%88%D8%A7%D9%86%D8%B3%D8%AA%D9%86%D8%AF-%D8%AC%D8%B1%DB%8C%D8%A7%D9%86-%D8%A8%D8%A7%D8%B2%DB%8C-%D8%B1%D8%A7-%D8%B9%D9%88%D8%B6-%DA%A9%D9%86%D9%86%D8%AF-%D8%A8%D8%A7%DB%8C%D8%AF-%D8%B2%D9%88%D8%AF%D8%AA%D8%B1-%D8%A8%D9%87-%DA%AF%D9%84-%D9%85%DB%8C%D8%B1%D8%B3%DB%8C%D8%AF%DB%8C%D9%85",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -280,48 +271,12 @@
       "published": ""
     },
     {
-      "title": "هاورتز: اشتباهات بازیکنان نگرانکننده است؛ با صلابت دفاعی قهرمان شدیم",
-      "description": "آرسنال در ۷ مسابقه اخیر در تمام رقابتها ۱۴ گل خورده.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261221125/%D9%87%D8%A7%D9%88%D8%B1%D8%AA%D8%B2-%D8%A7%D8%B4%D8%AA%D8%A8%D8%A7%D9%87%D8%A7%D8%AA-%D8%A8%D8%A7%D8%B2%DB%8C%DA%A9%D9%86%D8%A7%D9%86-%D9%86%DA%AF%D8%B1%D8%A7%D9%86%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%B4%D8%AF%D9%87-%D8%A8%D8%A7-%D8%B5%D9%84%D8%A7%D8%A8%D8%AA-%D8%AF%D9%81%D8%A7%D8%B9%DB%8C-%D9%82%D9%87%D8%B1%D9%85%D8%A7%D9%86-%D8%B4%D8%AF%DB%8C%D9%85",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "کرکژ: منتقدان را در شبکههای اجتماعی مسدود میکنم؛ لیورپول پیشرفت زیادی داشته",
-      "description": "مدافع مجارستانی طی این فصل ۱۴ بار در ترکیب اصلی لیورپول به میدان رفته.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261221124/%DA%A9%D8%B1%DA%A9%D8%B2-%D9%85%D9%86%D8%AA%D9%82%D8%AF%D8%A7%D9%86-%D8%B1%D8%A7-%D8%AF%D8%B1-%D8%B4%D8%A8%DA%A9%D9%87%D9%87%D8%A7%DB%8C-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%DB%8C-%D9%85%D8%B3%D8%AF%D9%88%D8%AF-%D9%85%DB%8C%DA%A9%D9%86%D9%85-%D9%84%DB%8C%D9%88%D8%B1%D9%BE%D9%88%D9%84-%D9%BE%DB%8C%D8%B4%D8%B1%D9%81%D8%AA-%D8%B2%DB%8C%D8%A7%D8%AF%DB%8C-%D8%AF%D8%A7%D8%B4%D8%AA%D9%87",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "ریچارلیسون در راه ترکیه؛ توافق تاتنهام با ترابزون",
-      "description": "مهاجم برزیلی هرگز نتوانست عملکردی در حد تبلیغات شدید رسانهای از خود به جا بگذارد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261221123/%D8%B1%DB%8C%DA%86%D8%A7%D8%B1%D9%84%DB%8C%D8%B3%D9%88%D9%86-%D8%AF%D8%B1-%D8%B1%D8%A7%D9%87-%D8%AA%D8%B1%DA%A9%DB%8C%D9%87-%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D8%AA%D8%A7%D8%AA%D9%86%D9%87%D8%A7%D9%85-%D8%A8%D8%A7-%D8%AA%D8%B1%D8%A7%D8%A8%D8%B2%D9%88%D9%86",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
       "title": "لایو ۳۶۰ با عادل فردوسیپور | هزاران چَشم، هزاران خَشم!",
       "description": "برنامه ۲۳ آذر ۱۴۰۵؛ هوشنگ نصیرزاده و رسول باختر دو کارشناس حقوقی، پرونده فجر-تراکتور و تبعات شکایت پرسپولیس از AFC را بررسی کردند. حسین عمادی مدیر فجرسپاسی و رضا جاودانی از اعضای کمیته انضباطی هم روی خط برنامه آمدند. یادگار رستمی، میهمان لایو ۳۶۰ بود.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/2026121525/%D9%84%D8%A7%DB%8C%D9%88-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1-%D9%87%D8%B2%D8%A7%D8%B1%D8%A7%D9%86-%DA%86%D8%B4%D9%85-%D9%87%D8%B2%D8%A7%D8%B1%D8%A7%D9%86-%D8%AE%D8%B4%D9%85",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "حریم خصوصی | خبرگزاری اسپورت پرشین",
-      "description": "سیاست حریم خصوصی خبرگزاری اسپورت پرشین؛ چه دادههایی از طریق فرم تماس، خبرنامه و کوکیها جمعآوری میشود، چقدر نگهداری میشود و چگونه میتوانید به دادههای خود",
-      "image": "https://sportpersian.com/img/og-default.png",
-      "link": "https://sportpersian.com/privacy",
-      "source": "اسپورت پرشین",
-      "source_domain": "sportpersian.com",
       "published": ""
     },
     {
@@ -340,6 +295,15 @@
       "link": "https://football360.ir/post/2026120111/%D9%84%D8%A7%DB%8C%D9%88-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1-UhUyz",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "حریم خصوصی | خبرگزاری اسپورت پرشین",
+      "description": "سیاست حریم خصوصی خبرگزاری اسپورت پرشین؛ چه دادههایی از طریق فرم تماس، خبرنامه و کوکیها جمعآوری میشود، چقدر نگهداری میشود و چگونه میتوانید به دادههای خود",
+      "image": "https://sportpersian.com/img/og-default.png",
+      "link": "https://sportpersian.com/privacy",
+      "source": "اسپورت پرشین",
+      "source_domain": "sportpersian.com",
       "published": ""
     },
     {
