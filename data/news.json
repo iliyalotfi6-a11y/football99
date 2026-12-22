@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22T03:09:59.047333+00:00",
+  "updated": "2026-12-22T04:07:32.820923+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 43,
+  "total": 44,
   "news": [
     {
       "title": "چلسی ۰-۲ استون ویلا؛ پیروزی شاگردان امری در استمفوردبریج",
@@ -145,12 +145,30 @@
       "published": "2026-12-21T12:26:03+00:00"
     },
     {
+      "title": "نگاهی به سه پرونده کسر امتیاز پرسپولیس در تاریخ لیگ برتر",
+      "description": "پایگاه خبری فوتبالی - یکی از جرایم احتمالی برای باشگاه پرسپولیس بعد از ابطال مجوز حرفهای این تیم، کسر امتیاز است که بارها در لیگ برتر برای این تیم اعمال شده است.به گزارش فوتبالی، پس از قطعی شدن لغو مجوز حرفهای باشگاه پرسپولیس، اخباری مبنی بر احتمال کسر امتیاز هم از این تیم منتشر شد که امکان دارد در ادامه سلسله جرایم و تنبیهاتی که از سوی کنفدراسیون فوتبال آسیا برای این تیم در نظر گرفته شده، برای پرسپولیس اعمال شود.این اولین بار نیست که پرافتخارترین تیم تاریخ لیگ برتر ایران با کسر امتیاز جریمه ش..",
+      "image": "https://cdn.oddrun.ir/news/800/images/48mzdX4BZrIl1fh2wy4xkZISgRKA2JrSN9ArG8Ay.jpg",
+      "link": "https://footballi.net/news/r/1083873/%D9%86%DA%AF%D8%A7%D9%87%DB%8C-%D8%A8%D9%87-%D8%B3%D9%87-%D9%BE%D8%B1%D9%88%D9%86%D8%AF%D9%87-%DA%A9%D8%B3%D8%B1-%D8%A7%D9%85%D8%AA%DB%8C%D8%A7%D8%B2-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D8%AF%D8%B1-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D9%84%DB%8C%DA%AF-%D8%A8%D8%B1%D8%AA%D8%B1",
+      "source": "فوتبالی",
+      "source_domain": "footballi.net",
+      "published": "2026-12-21T09:20:05+00:00"
+    },
+    {
       "title": "ویدیوهای فوتبال | فوتبالی",
       "description": "ویدیوهای فوتبال؛ گلها، خلاصه بازیها و لحظات جذاب ورزشی را در فوتبالی تماشا کنید.",
       "image": "https://assets.oddrun.ir/desktop/assets/shared-application/images/favicons/android-chrome-192x192.png",
       "link": "https://footballi.net/news/video",
       "source": "فوتبالی",
       "source_domain": "footballi.net",
+      "published": ""
+    },
+    {
+      "title": "تیم رویایی دور سیزدهم فوتبال فانتزی؛ 11 ستاره از 10 تیم",
+      "description": "در ترکیب تیم رویایی این دور از فوتبال فانتزی، حتی تیمهای بازنده هم نماینده دارند.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/202612223/%D8%AA%DB%8C%D9%85-%D8%B1%D9%88%DB%8C%D8%A7%DB%8C%DB%8C-%D8%AF%D9%88%D8%B1-%D8%B3%DB%8C%D8%B2%D8%AF%D9%87%D9%85-%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84-%D9%81%D8%A7%D9%86%D8%AA%D8%B2%DB%8C-11-%D8%B3%D8%AA%D8%A7%D8%B1%D9%87-%D8%A7%D8%B2-10-%D8%AA%DB%8C%D9%85",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
       "published": ""
     },
     {
@@ -185,15 +203,6 @@
       "description": "کمیته انضباطی فدراسیون فوتبال به حضور یک تماشاگر در زمین مسابقه در دیدار استقلال برابر فجرسپاسی شیراز واکنش نشان داد.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/20261221114/%D8%AC%DB%8C%D9%85%DB%8C%D8%AC%D8%A7%D9%85%D9%BE-%D8%AE%D8%A8%D8%B1%D8%B3%D8%A7%D8%B2-%DA%A9%D8%A7%D8%B1-%D8%AF%D8%B3%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84%DB%8C%D9%87%D8%A7-%D8%AF%D8%A7%D8%AF-%D8%AC%D8%B1%DB%8C%D9%85%D9%87-%D9%86%D9%82%D8%AF%DB%8C-%D9%88-%D9%85%D8%AD%D8%B1%D9%88%D9%85%DB%8C%D8%AA",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "داستان چپ پرسپولیس؛ بر باد رفتن رویای تیکی؟",
-      "description": "پرسپولیس با خریدن مدافع چپ تخصصی، به طور رسمی رویای 2 بازیکن تیمش را بر باد میدهد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122198/%D8%AF%D8%A7%D8%B3%D8%AA%D8%A7%D9%86-%DA%86%D9%BE-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D8%A8%D8%B1-%D8%A8%D8%A7%D8%AF-%D8%B1%D9%81%D8%AA%D9%86-%D8%B1%D9%88%DB%8C%D8%A7%DB%8C-%D8%AA%DB%8C%DA%A9%DB%8C",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
