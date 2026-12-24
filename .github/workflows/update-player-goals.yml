@@ -1,51 +1,50 @@
 name: Update Player Goals
 
 on:
-workflow_dispatch:
-
-schedule:
-- cron: "15 2 * * *"
+  workflow_dispatch:
+  schedule:
+    - cron: "15 2 * * *"
 
 permissions:
-contents: write
+  contents: write
 
 concurrency:
-group: update-player-goals
-cancel-in-progress: false
+  group: update-player-goals
+  cancel-in-progress: false
 
 jobs:
-update:
-runs-on: ubuntu-latest
+  update:
+    runs-on: ubuntu-latest
 
-steps:
-  - name: Checkout repository
-    uses: actions/checkout@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-  - name: Set up Python
-    uses: actions/setup-python@v5
-    with:
-      python-version: "3.12"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
 
-  - name: Install dependencies
-    run: |
-      python -m pip install --upgrade pip
-      pip install requests
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
 
-  - name: Update player goals
-    env:
-      API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
-    run: python scripts/update_player_goals.py
+      - name: Update player goals
+        env:
+          API_FOOTBALL_KEY: ${{ secrets.API_FOOTBALL_KEY }}
+        run: python scripts/update_player_goals.py
 
-  - name: Commit updated data
-    run: |
-      git config user.name "github-actions[bot]"
-      git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      git add data/player-goals.json
+          git add data/player-goals.json
 
-      if git diff --cached --quiet; then
-        echo "No changes to commit."
-      else
-        git commit -m "Update player goals for 2026-2027"
-        git push
-      fi
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update player goals for 2026-2027"
+            git push
+          fi
