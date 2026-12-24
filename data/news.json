@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T01:15:23.684732+00:00",
+  "updated": "2026-12-24T02:19:06.837598+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 44,
+  "total": 48,
   "news": [
     {
       "title": "رقابت قهرمانی نیمفصل دوجانبه شد؛ استقلال یا پرسپولیس؟",
@@ -125,6 +125,42 @@
       "source": "فوتبالی",
       "source_domain": "footballi.net",
       "published": "2026-12-23T20:59:41+00:00"
+    },
+    {
+      "title": "استقلال در مرداب انزلی صدرنشین شد؛ هفتمین شکست متوالی برای ملوان",
+      "description": "تیم فوتبال استقلال در دیداری خارج از خانه و با نتیجه ای پُر گل موفق شد ملوان را شکست دهد.به گزارش مهر، تیمهای فوتبال استقلال و ملوان در هفته هفدهم لیگ برتر امروز چهارشنب",
+      "image": "https://media.sarpoosh.com/images/0510/05-10-admin1-31.jpg",
+      "link": "https://www.sarpoosh.com/football/iran-pro-league/iran-pro-league1405100057.html",
+      "source": "سرپوش",
+      "source_domain": "sarpoosh.com",
+      "published": "2026-12-23T13:52:07+00:00"
+    },
+    {
+      "title": "عکس | اعتراض مسئولان استقلال به وضعیت چمن",
+      "description": "به گزارش رسانه رسمی باشگاه استقلال، پس از ورود اعضای تیم استقلال به ورزشگاه مرحوم سیروس قایقران، مشخص شد که به دلیل بارش شدید باران، چمن این ورزشگاه از کیفیت بسیار نامطلو",
+      "image": "https://media.sarpoosh.com/images/0510/05-10-admin1-26.jpg",
+      "link": "https://www.sarpoosh.com/football/iran-pro-league/iran-pro-league1405100053.html",
+      "source": "سرپوش",
+      "source_domain": "sarpoosh.com",
+      "published": "2026-12-23T11:08:40+00:00"
+    },
+    {
+      "title": "ترکیب رسمی استقلال مقابل ملوان اعلام شد؛ ماشاریپوف و آسانی در ترکیب اصلی آبیها",
+      "description": "ترکیب تیم فوتبال استقلال برای دیدار مقابل ملوان بندرانزلی اعلام شد...بر این اساس، حبیب فرعباسی، رستم آشورماتوف، عارف آقاسی، سامان فلاح، ابوالفضل زمانی، سامان تورانیان، رو",
+      "image": "https://media.sarpoosh.com/images/0510/05-10-admin1-24.jpg",
+      "link": "https://www.sarpoosh.com/football/iran-pro-league/iran-pro-league1405100052.html",
+      "source": "سرپوش",
+      "source_domain": "sarpoosh.com",
+      "published": "2026-12-23T11:02:00+00:00"
+    },
+    {
+      "title": "سهراب: امیدوارم سردار نیم فصل به استقلال بیاید/ حسیننژاد تمایل ندارد به ایران بیاید",
+      "description": "سهراب بختیاریزاده ضمن تشریح آخرین وضعیت مذاکرات با سردار آزمون و محمدجواد حسیننژاد، به شایعات پیرامون هزینههای نقلوانتقالاتی استقلال واکنش نشان داد.به گزارش 'ورزش سه'",
+      "image": "https://media.sarpoosh.com/images/0510/05-10-admin1-21.jpg",
+      "link": "https://www.sarpoosh.com/football/iran-pro-league/iran-pro-league1405100051.html",
+      "source": "سرپوش",
+      "source_domain": "sarpoosh.com",
+      "published": "2026-12-23T07:11:42+00:00"
     },
     {
       "title": "ویدیوهای فوتبال | فوتبالی",
