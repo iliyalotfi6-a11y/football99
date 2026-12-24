@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر ایران",
   "competition_slug": "iran-pro-league",
   "competition_logo": "https://img.thesports.com/football/competition/613992f25f20f204d13e4b690e25d840.png",
-  "updated": "2026-12-24T13:39:27.402530+00:00",
+  "updated": "2026-12-24T14:54:20.522427+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=iran-pro-league",
   "teams": [
@@ -99,6 +99,24 @@
     },
     {
       "pos": 6,
+      "team": "Kheybar Khorramabad",
+      "team_logo": "https://img.thesports.com/football/team/ae71d18a647f7a80c639a3d5b648b70b.png",
+      "team_slug": "kheybar-khorramabad",
+      "team_url": "/football/team/kheybar-khorramabad/",
+      "p": 16,
+      "w": 6,
+      "d": 6,
+      "l": 4,
+      "gf": 20,
+      "ga": 18,
+      "gd": 2,
+      "pts": 24,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "LWDWW"
+    },
+    {
+      "pos": 7,
       "team": "Aluminium Arak FC",
       "team_logo": "https://img.thesports.com/football/team/551b5ae29251af9a23b2af26e27d92c5.png",
       "team_slug": "aluminium-arak-fc",
@@ -116,7 +134,7 @@
       "form": "DDDWL"
     },
     {
-      "pos": 7,
+      "pos": 8,
       "team": "Fajr Sepasi",
       "team_logo": "https://img.thesports.com/football/team/9950199641f524d940d22e52c30c19a4.png",
       "team_slug": "fajr-sepasi",
@@ -134,7 +152,7 @@
       "form": "DDDDD"
     },
     {
-      "pos": 8,
+      "pos": 9,
       "team": "Gol Gohar FC",
       "team_logo": "https://img.thesports.com/football/team/69625f17e031ad1fcb33823338b74d95.png",
       "team_slug": "gol-gohar-fc",
@@ -150,24 +168,6 @@
       "promo_color": "",
       "promo_name": "",
       "form": "WDDWL"
-    },
-    {
-      "pos": 9,
-      "team": "Kheybar Khorramabad",
-      "team_logo": "https://img.thesports.com/football/team/ae71d18a647f7a80c639a3d5b648b70b.png",
-      "team_slug": "kheybar-khorramabad",
-      "team_url": "/football/team/kheybar-khorramabad/",
-      "p": 15,
-      "w": 5,
-      "d": 6,
-      "l": 4,
-      "gf": 18,
-      "ga": 17,
-      "gd": 1,
-      "pts": 21,
-      "promo_color": "",
-      "promo_name": "",
-      "form": "LLWDW"
     },
     {
       "pos": 10,
@@ -193,17 +193,17 @@
       "team_logo": "https://img.thesports.com/football/team/5aefafa661e2f37f2b39022fa7cad8c6.png",
       "team_slug": "zob-ahan",
       "team_url": "/football/team/zob-ahan/",
-      "p": 16,
+      "p": 17,
       "w": 3,
       "d": 8,
-      "l": 5,
-      "gf": 13,
-      "ga": 13,
-      "gd": 0,
+      "l": 6,
+      "gf": 14,
+      "ga": 15,
+      "gd": -1,
       "pts": 17,
       "promo_color": "",
       "promo_name": "",
-      "form": "DWWLD"
+      "form": "WWLDL"
     },
     {
       "pos": 12,
