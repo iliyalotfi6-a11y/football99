@@ -1021,7 +1021,7 @@ function renderMatchTimeline(events){
   .sort((a,b)=>a.minuteNumber-b.minuteNumber);
  if(!parsed.length)return '<div class="f99-match-empty">اطلاعات گل‌ها، گل‌زنان، تعویض‌ها و کارت‌های این مسابقه در داده‌های دریافتی موجود نیست.</div>';
  return parsed.map(item=>`
-  <div class="f99-match-event">
+  <div class="f99-match-event" data-f99-minute="${esc(item.minuteNumber)}">
    <span class="f99-match-minute">${esc(item.minute)}</span>
    <span class="f99-match-event-icon" aria-hidden="true">${item.icon}</span>
    <div class="f99-match-event-text">${esc(item.title)}${item.team?`<small>${esc(item.team)}</small>`:''}</div>
@@ -1438,6 +1438,7 @@ async function openMatchDetails(match){
  const dialog=$('.f99-match-dialog',modal);
  if(!modal||!content)return;
  modal.dataset.previousOverflow=document.body.style.overflow||'';
+ modal.dataset.f99MatchKey=String(match.id??match.apiId??match.matchId??'');
  modal.hidden=false;
  document.body.style.overflow='hidden';
  dialog?.focus();
