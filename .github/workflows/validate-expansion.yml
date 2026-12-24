@@ -1,0 +1,47 @@
+name: Validate Football 99 Expansion
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'admin.html'
+      - 'football99-expansion.js'
+      - 'football99-expansion.css'
+      - 'data/transfers.json'
+      - 'data/history.json'
+      - 'data/videos.json'
+      - 'data/insights.json'
+      - 'validate_expansion.py'
+      - '.github/workflows/validate-expansion.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'admin.html'
+      - 'football99-expansion.js'
+      - 'football99-expansion.css'
+      - 'data/transfers.json'
+      - 'data/history.json'
+      - 'data/videos.json'
+      - 'data/insights.json'
+      - 'validate_expansion.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate expansion datasets and asset references
+        run: python validate_expansion.py
+      - name: Validate existing football database
+        run: python validate_data.py
