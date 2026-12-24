@@ -28,3 +28,8 @@
 @media(max-width:390px){:root{--wrap:calc(100% - 24px)}.toplinks time{font-size:8px}.profilebtn{display:none}.hero-copy h1{font-size:33px}.hero-actions{gap:7px}.action-primary,.action-secondary{font-size:9px;padding:11px 10px}.hero-rail a{padding-inline:5px}.hero-rail b{font-size:9px}.hero-rail small{font-size:7px}.section-heading h2{font-size:21px}.section-action{font-size:7px;padding:8px}.league-card{min-height:145px}.league-info b{font-size:9px}.footer-main{gap:23px 13px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 :focus-visible{outline:3px solid #8dbd4c!important;outline-offset:3px!important}
+
+/* Football 99 theme polish: compact crests in standings tables */
+.standings .mini-crest{width:21px;height:21px;min-width:21px;border-radius:6px;overflow:hidden}
+.standings .mini-crest img,.standings .club img,.table-scroll .club img{display:block;width:15px!important;height:15px!important;max-width:15px;max-height:15px;object-fit:contain}
+.standings .club{gap:7px}
