@@ -6,8 +6,8 @@
 @media(max-width:760px){.layout{grid-template-columns:1fr}.side{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:1fr 1fr}.wrap{margin:16px auto}.card{padding:16px}}
 </style></head><body><main class="wrap">
 <section id="loginBox" class="card login"><div class="brand"><div class="logo">99</div><div><strong>فوتبال ۹۹</strong><small>ADMINISTRATION</small></div></div><h1>ورود به پنل مدیریت</h1><p class="muted">فقط حساب مدیر تأییدشده دسترسی دارد.</p><form id="loginForm"><label class="field" for="email">ایمیل مدیر</label><input id="email" type="email" autocomplete="username" required><label class="field" for="password">رمز عبور</label><input id="password" type="password" autocomplete="current-password" required><div class="actions"><button class="btn" id="loginBtn">ورود امن</button></div></form><div id="loginMsg" class="msg" role="status"></div></section>
-<section id="dashboard"><header class="top"><div class="brand"><div class="logo">99</div><div><strong>پنل مدیریت فوتبال ۹۹</strong><small>FOOTBALL 99 CONTROL CENTER</small></div></div><button id="logoutBtn" class="btn secondary">خروج</button></header><div class="stats"><div class="stat"><b>مدیر تأییدشده</b><span>وضعیت دسترسی</span></div><div class="stat"><b>۹ بخش</b><span>محتوای قابل مدیریت</span></div><div class="stat"><b id="lastSave">—</b><span>آخرین ذخیره</span></div></div>
-<div class="layout"><nav class="card side" aria-label="بخش‌های مدیریت"><button class="navbtn active" data-key="news">اخبار</button><button class="navbtn" data-key="matches">مسابقات</button><button class="navbtn" data-key="leagues">جدول لیگ‌ها</button><button class="navbtn" data-key="teams">باشگاه‌ها و بازیکنان</button><button class="navbtn" data-key="players">بازیکنان مستقل</button><button class="navbtn" data-key="events">رویدادها</button><button class="navbtn" data-key="stats">آمار</button><button class="navbtn" data-key="teamOfWeek">تیم منتخب هفته</button><button class="navbtn" data-key="goalScenes">صحنه‌های گل</button></nav>
+<section id="dashboard"><header class="top"><div class="brand"><div class="logo">99</div><div><strong>پنل مدیریت فوتبال ۹۹</strong><small>FOOTBALL 99 CONTROL CENTER</small></div></div><button id="logoutBtn" class="btn secondary">خروج</button></header><div class="stats"><div class="stat"><b>مدیر تأییدشده</b><span>وضعیت دسترسی</span></div><div class="stat"><b>۸ بخش</b><span>محتوای قابل مدیریت</span></div><div class="stat"><b id="lastSave">—</b><span>آخرین ذخیره</span></div></div>
+<div class="layout"><nav class="card side" aria-label="بخش‌های مدیریت"><button class="navbtn active" data-key="news">اخبار</button><button class="navbtn" data-key="matches">مسابقات</button><button class="navbtn" data-key="leagues">جدول لیگ‌ها</button><button class="navbtn" data-key="teams">باشگاه‌ها و بازیکنان</button><button class="navbtn" data-key="players">بازیکنان مستقل</button><button class="navbtn" data-key="events">رویدادها</button><button class="navbtn" data-key="stats">آمار</button><button class="navbtn" data-key="teamOfWeek">تیم منتخب هفته</button></nav>
 <section class="card workspace"><div class="toolbar"><div><h2 id="sectionTitle">مدیریت اخبار</h2><div class="hint" id="modeStatus">در حال دریافت وضعیت...</div></div><button id="reloadBtn" class="btn secondary">بارگذاری دوباره</button></div><p class="hint">اطلاعات خودکار سایت دست‌نخورده باقی می‌ماند. ویرایش دستی جداگانه ذخیره می‌شود و به‌روزرسانی خودکار آن را پاک نمی‌کند. برای بخش لیگ‌ها، محتوا باید یک شیء JSON با کلید شناسه لیگ‌ها باشد.</p>
 <div id="playerEditor" class="player-editor">
  <h3>✏️ ویرایش سریع پروفایل بازیکن</h3>
@@ -29,31 +29,12 @@
  </div>
  <div id="playerEditorMsg" class="msg" role="status" aria-live="polite"></div>
 </div>
-<section id="teamOfWeekPanel" hidden aria-label="مدیریت تیم منتخب هفته"></section><section id="goalScenesPanel" hidden>
- <h2>مدیریت صحنه‌های گل</h2>
- <p class="hint">ویدیو را به مسابقه و دقیقهٔ گل وصل کن. فقط موارد منتشرشده در سایت عمومی دیده می‌شوند. برای هر مسابقه و دقیقه می‌توان چند ویدیو ثبت کرد.</p>
- <label class="field" for="goalMatchSelect">انتخاب مسابقه از مسابقات ذخیره‌شده</label>
- <select id="goalMatchSelect"><option value="">در حال بارگذاری مسابقات...</option></select>
- <div class="hint">اگر مسابقه در فهرست نبود، گزینهٔ ثبت دستی را انتخاب کن و شناسهٔ مسابقه را وارد کن.</div>
- <div id="goalManualMatch" hidden>
-  <label class="field" for="goalMatchKey">شناسهٔ پایدار مسابقه (Match ID)</label><input id="goalMatchKey" placeholder="شناسهٔ مسابقه در Football 99">
-  <label class="field" for="goalHome">تیم میزبان</label><input id="goalHome" placeholder="نام تیم میزبان">
-  <label class="field" for="goalAway">تیم میهمان</label><input id="goalAway" placeholder="نام تیم میهمان">
- </div>
- <label class="field" for="goalMinute">دقیقهٔ گل</label><input id="goalMinute" type="number" min="0" max="150" placeholder="مثلاً ۴۵">
- <label class="field" for="goalTitle">عنوان صحنه</label><input id="goalTitle" maxlength="160" placeholder="مثلاً گل اول مسابقه">
- <label class="field" for="goalDescription">توضیحات</label><textarea id="goalDescription" style="min-height:90px;direction:rtl;text-align:right" maxlength="1200" placeholder="توضیح کوتاه دربارهٔ صحنه"></textarea>
- <label class="field" for="goalVideo">انتخاب ویدیو (MP4 / WebM / MOV، حداکثر 100 مگابایت)</label><input id="goalVideo" type="file" accept="video/mp4,video/webm,video/quicktime">
- <div class="actions"><button id="goalUploadBtn" class="btn green">آپلود و ذخیره به‌صورت پیش‌نویس</button></div>
- <div id="goalAdminMsg" class="msg" role="status" aria-live="polite"></div>
- <h3 style="margin-top:24px">ویدیوهای ثبت‌شده</h3><div id="goalAdminList" class="hint">در حال بارگذاری...</div>
-</section>
-<div id="contentEditorPanel"><label class="field" for="jsonFile">بارگذاری JSON از دستگاه</label><input id="jsonFile" type="file" accept=".json,application/json"><label class="field" for="jsonEditor">محتوا</label><textarea id="jsonEditor" spellcheck="false" placeholder="JSON این بخش..."></textarea><div class="actions"><button id="manualBtn" class="btn green">ذخیره و فعال‌کردن ویرایش دستی</button><button id="autoBtn" class="btn secondary">بازگشت به اطلاعات خودکار</button><button id="formatBtn" class="btn secondary">مرتب‌سازی JSON</button></div><div id="appMsg" class="msg" role="status" aria-live="polite"></div></div></section></div></section></main>
+<section id="teamOfWeekPanel" hidden aria-label="مدیریت تیم منتخب هفته"></section><div id="contentEditorPanel"><label class="field" for="jsonFile">بارگذاری JSON از دستگاه</label><input id="jsonFile" type="file" accept=".json,application/json"><label class="field" for="jsonEditor">محتوا</label><textarea id="jsonEditor" spellcheck="false" placeholder="JSON این بخش..."></textarea><div class="actions"><button id="manualBtn" class="btn green">ذخیره و فعال‌کردن ویرایش دستی</button><button id="autoBtn" class="btn secondary">بازگشت به اطلاعات خودکار</button><button id="formatBtn" class="btn secondary">مرتب‌سازی JSON</button></div><div id="appMsg" class="msg" role="status" aria-live="polite"></div></div></section></div></section></main>
 <script>
 'use strict';
 const SUPABASE_URL='https://wwfjyatbyozwcupkklir.supabase.co';
 const SUPABASE_KEY='sb_publishable_wlt99ysOK2ljRjprhve2wA_gjy92g4c';
-const SECTIONS={news:'مدیریت اخبار',matches:'مدیریت مسابقات',leagues:'مدیریت جدول لیگ‌ها',teams:'مدیریت باشگاه‌ها و بازیکنان',players:'مدیریت بازیکنان مستقل',events:'مدیریت رویدادها',stats:'مدیریت آمار',teamOfWeek:'مدیریت تیم منتخب هفته',goalScenes:'مدیریت صحنه‌های گل'};
+const SECTIONS={news:'مدیریت اخبار',matches:'مدیریت مسابقات',leagues:'مدیریت جدول لیگ‌ها',teams:'مدیریت باشگاه‌ها و بازیکنان',players:'مدیریت بازیکنان مستقل',events:'مدیریت رویدادها',stats:'مدیریت آمار',teamOfWeek:'مدیریت تیم منتخب هفته'};
 let db=null,currentKey='news',isAdmin=false,currentContent=null;
 const $=id=>document.getElementById(id);
 function message(el,text,type='info'){el.textContent=text;el.className='msg '+type;}
@@ -62,8 +43,8 @@ function loadLibrary(){return new Promise((resolve,reject)=>{if(window.supabase?
 function showLogin(){ $('loginBox').style.display='block';$('dashboard').style.display='none'; }
 function showDashboard(){ $('loginBox').style.display='none';$('dashboard').style.display='block';selectSection(currentKey);if(currentKey!=='teamOfWeek')loadSection(); }
 async function verifyAdmin(){const {data,error}=await db.auth.getSession();if(error)throw error;if(!data.session){isAdmin=false;showLogin();return false;}const {data:allowed,error:rpcError}=await db.rpc('f99_is_admin');if(rpcError)throw rpcError;if(allowed!==true){await db.auth.signOut();throw Error('این حساب در فهرست مدیران مجاز نیست.');}isAdmin=true;showDashboard();return true;}
-function selectSection(key){if(!SECTIONS[key])return;currentKey=key;$('sectionTitle').textContent=SECTIONS[key];document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.key===key));$('jsonFile').value='';hide($('appMsg'));$('playerEditor').style.display=key==='teams'?'block':'none';$('contentEditorPanel').hidden=(key==='teamOfWeek'||key==='goalScenes');$('teamOfWeekPanel').hidden=key!=='teamOfWeek';$('goalScenesPanel').hidden=key!=='goalScenes';$('reloadBtn').style.display=(key==='teamOfWeek'||key==='goalScenes')?'none':'';if(key==='teams')loadPlayerDirectory();if(key==='teamOfWeek')mountTeamOfWeek().catch(e=>console.error(e));if(key==='goalScenes')initGoalScenes().catch(e=>goalMsg(e.message,'error'));}
-async function loadSection(){if(!isAdmin||currentKey==='teamOfWeek'||currentKey==='goalScenes')return;const reload=$('reloadBtn');reload.disabled=true;hide($('appMsg'));try{const {data,error}=await db.from('site_content').select('content,mode,updated_at').eq('id',currentKey).maybeSingle();if(error)throw error;currentContent=data?.content??null;$('jsonEditor').value=currentContent===null?'':JSON.stringify(currentContent,null,2);$('modeStatus').textContent=data?.mode==='manual'?'وضعیت: ویرایش دستی فعال است.':'وضعیت: نمایش اطلاعات خودکار فعال است.';message($('appMsg'),data?'اطلاعات ذخیره‌شده بارگذاری شد.':'برای این بخش هنوز ویرایش دستی ذخیره نشده است.','ok');}catch(e){message($('appMsg'),'دریافت ناموفق: '+e.message,'error');}finally{reload.disabled=false;}}
+function selectSection(key){if(!SECTIONS[key])return;currentKey=key;$('sectionTitle').textContent=SECTIONS[key];document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.key===key));$('jsonFile').value='';hide($('appMsg'));$('playerEditor').style.display=key==='teams'?'block':'none';$('contentEditorPanel').hidden=key==='teamOfWeek';$('teamOfWeekPanel').hidden=key!=='teamOfWeek';$('reloadBtn').style.display=key==='teamOfWeek'?'none':'';if(key==='teams')loadPlayerDirectory();if(key==='teamOfWeek')mountTeamOfWeek().catch(e=>console.error(e));}
+async function loadSection(){if(!isAdmin||currentKey==='teamOfWeek')return;const reload=$('reloadBtn');reload.disabled=true;hide($('appMsg'));try{const {data,error}=await db.from('site_content').select('content,mode,updated_at').eq('id',currentKey).maybeSingle();if(error)throw error;currentContent=data?.content??null;$('jsonEditor').value=currentContent===null?'':JSON.stringify(currentContent,null,2);$('modeStatus').textContent=data?.mode==='manual'?'وضعیت: ویرایش دستی فعال است.':'وضعیت: نمایش اطلاعات خودکار فعال است.';message($('appMsg'),data?'اطلاعات ذخیره‌شده بارگذاری شد.':'برای این بخش هنوز ویرایش دستی ذخیره نشده است.','ok');}catch(e){message($('appMsg'),'دریافت ناموفق: '+e.message,'error');}finally{reload.disabled=false;}}
 function validationError(text){throw new Error(text);}
 function isPlainObject(value){return value!==null&&typeof value==='object'&&!Array.isArray(value);}
 function validateSectionData(key,data){
@@ -186,155 +167,13 @@ function initPlayerEditor(){
 
 async function saveManual(){if(!isAdmin)return;let parsed;try{parsed=JSON.parse($('jsonEditor').value);validateSectionData(currentKey,parsed);}catch(e){message($('appMsg'),'ذخیره انجام نشد: '+e.message,'error');return;}const btn=$('manualBtn');btn.disabled=true;try{const {error}=await db.from('site_content').upsert({id:currentKey,content:parsed,mode:'manual',updated_by:(await db.auth.getUser()).data.user.id},{onConflict:'id'});if(error)throw error;currentContent=parsed;$('lastSave').textContent=new Date().toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'});$('modeStatus').textContent='وضعیت: ویرایش دستی فعال است.';message($('appMsg'),'ویرایش دستی ذخیره و فعال شد. داده خودکار اصلی حذف یا بازنویسی نشد.','ok');}catch(e){message($('appMsg'),'ذخیره ناموفق: '+e.message,'error');}finally{btn.disabled=false;}}
 async function useAutomatic(){if(!isAdmin)return;if(!confirm('نمایش این بخش به اطلاعات خودکار برگردد؟ نسخه دستی ذخیره‌شده حذف نمی‌شود.'))return;const btn=$('autoBtn');btn.disabled=true;try{const {data:old,error:readError}=await db.from('site_content').select('content').eq('id',currentKey).maybeSingle();if(readError)throw readError;if(old){const {error}=await db.from('site_content').update({mode:'automatic',updated_by:(await db.auth.getUser()).data.user.id}).eq('id',currentKey);if(error)throw error;} $('modeStatus').textContent='وضعیت: نمایش اطلاعات خودکار فعال است؛ نسخه دستی نگهداری شده است.';message($('appMsg'),'به حالت خودکار برگشت. نسخه دستی حذف نشده و هر زمان می‌توانی دوباره فعالش کنی.','ok');}catch(e){message($('appMsg'),'تغییر حالت ناموفق: '+e.message,'error');}finally{btn.disabled=false;}}
-
-const GOAL_BUCKET='goal-scenes';
-let goalSceneInitialized=false;
-function goalMsg(text,type='info'){const el=$('goalAdminMsg');if(el){el.textContent=text;el.className='msg '+type;}}
-function goalEsc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-async function initGoalScenes(){
- if(!isAdmin)return;
- if(!goalSceneInitialized){
-  $('goalMatchSelect').addEventListener('change',()=>{$('goalManualMatch').hidden=$('goalMatchSelect').value!=='__manual';});
-  $('goalUploadBtn').addEventListener('click',uploadGoalScene);
-  $('goalAdminList').addEventListener('click',manageGoalScene);
-  goalSceneInitialized=true;
- }
- await loadGoalMatchOptions();
- await loadGoalSceneRows();
-}
-const GOAL_SCENE_LEAGUES=[
- ['iran-pro-league','لیگ برتر ایران'],['english-premier-league','لیگ برتر انگلیس'],
- ['spanish-la-liga','لالیگا'],['bundesliga','بوندس‌لیگا'],
- ['italian-serie-a','سری آ ایتالیا'],['french-ligue-1','لیگ ۱ فرانسه'],
- ['uefa-champions-league','لیگ قهرمانان اروپا'],['afc-champions-league-elite','لیگ نخبگان آسیا']
-];
-function goalSportScoreId(fixture){
- const objects=[fixture,fixture?.match,fixture?.fixture,fixture?.event].filter(x=>x&&typeof x==='object');
- for(const o of objects){
-  const urls=[o.url,o.match_url,o.matchUrl,o.link,o.match_link,o.matchLink];
-  for(const u of urls){if(typeof u==='string'){const m=u.match(/\/football\/match\/[^/?#]+\/([a-z0-9]{8,})\/?(?:[?#].*)?$/i);if(m)return m[1];}}
- }
- for(const o of objects){
-  const vals=[o.sportscore_match_id,o.sportScoreMatchId,o.match_id,o.matchId,o.widget_match_id,o.widgetMatchId,o.tracker?.id,o.ids?.match,o.ids?.match_id];
-  const v=vals.find(x=>x!==undefined&&x!==null&&String(x).trim());if(v!==undefined)return String(v).trim();
- }
- for(const o of objects){for(const v of [o.id,o.ids?.id,o.match?.id])if(typeof v==='string'&&/^(?=.*[a-z])(?=.*\d)[a-z0-9]{10,}$/i.test(v.trim()))return v.trim();}
- return '';
-}
-async function fetchGoalSceneFixtures(slug,date){
- const url=new URL('https://sportscore.com/api/v1/fixtures/');
- url.search=new URLSearchParams({sport:'football',date,competition:slug,limit:'100'});
- const response=await fetch(url.href,{headers:{accept:'application/json'}});
- if(!response.ok)throw new Error(`SportScore ${response.status}`);
- const payload=await response.json();
- const rows=Array.isArray(payload)?payload:payload.fixtures||payload.matches||payload.data||payload.results||[];
- return rows.map(x=>{
-  const m=x?.match||x?.fixture||x?.event||x;
-  const teamName=v=>typeof v==='string'?v:(v?.name||v?.display_name||v?.short_name||'');
-  const home=teamName(m.home_team||m.homeTeam||m.home||m.localteam);
-  const away=teamName(m.away_team||m.awayTeam||m.away||m.visitorteam);
-  const id=goalSportScoreId(x)||goalSportScoreId(m)||(m.id!=null?String(m.id):'');
-  return {id,home,away,date:m.date||m.start_date||m.match_date||'',league:GOAL_SCENE_LEAGUES.find(l=>l[0]===slug)?.[1]||slug};
- }).filter(m=>m.id&&m.home&&m.away);
-}
-async function loadGoalMatchOptions(){
- const select=$('goalMatchSelect');select.innerHTML='<option value="">در حال دریافت مسابقات واقعی Football 99...</option>';
- const byId=new Map();let failures=0;
- try{
-  // همان بازهٔ زمانی و همان API مورد استفادهٔ صفحهٔ مسابقات سایت
-  const dates=[];const today=new Date();
-  for(let offset=-1;offset<=5;offset++){const d=new Date(today);d.setDate(d.getDate()+offset);dates.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);}
-  const jobs=GOAL_SCENE_LEAGUES.flatMap(([slug])=>dates.map(date=>({slug,date})));
-  for(let i=0;i<jobs.length;i+=6){
-   const results=await Promise.allSettled(jobs.slice(i,i+6).map(j=>fetchGoalSceneFixtures(j.slug,j.date)));
-   results.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(m=>byId.set(String(m.id),m));else failures++;});
-  }
-  // مسابقات دستی ذخیره‌شده نیز در کنار مسابقات زنده حفظ می‌شوند.
-  const {data,error}=await db.from('site_content').select('content').eq('id','matches').maybeSingle();
-  if(error)throw error;
-  const saved=Array.isArray(data?.content)?data.content:[];
-  saved.forEach(m=>{const id=String(m.id??m.apiId??m.matchId??'');const home=m.home||m.homeTeam||'';const away=m.away||m.awayTeam||'';if(id&&home&&away&&!byId.has(id))byId.set(id,{id,home,away,date:m.date||'',league:'مسابقات ذخیره‌شده'});});
-  const list=[...byId.values()].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
-  select.innerHTML='<option value="">انتخاب مسابقه...</option>';
-  list.forEach(m=>{
-   const opt=document.createElement('option');opt.value=m.id;
-   opt.textContent=`${m.home} – ${m.away}${m.date?' · '+String(m.date).slice(0,10):''} · ${m.league}`;
-   opt.dataset.home=m.home;opt.dataset.away=m.away;select.append(opt);
-  });
-  const manual=document.createElement('option');manual.value='__manual';manual.textContent='مسابقه در فهرست نیست؛ ثبت دستی شناسه و تیم‌ها';select.append(manual);
-  if(!list.length){select.value='__manual';$('goalManualMatch').hidden=false;goalMsg(failures?'دریافت مسابقات از SportScore ناموفق بود؛ امکان ثبت دستی همچنان فعال است.':'در بازهٔ فعلی مسابقه‌ای پیدا نشد؛ امکان ثبت دستی همچنان فعال است.','info');}
-  else goalMsg(`${list.length} مسابقه از مسابقات Football 99 برای انتخاب بارگذاری شد.${failures?' برخی درخواست‌ها پاسخ ندادند.':''}`,'ok');
- }catch(e){
-  select.innerHTML='<option value="__manual">ثبت دستی مسابقه</option>';select.value='__manual';$('goalManualMatch').hidden=false;
-  goalMsg('دریافت فهرست مسابقات ناموفق بود: '+(e.message||e)+'؛ ثبت دستی همچنان فعال است.','error');
- }
-}
-async function uploadGoalScene(){
- if(!isAdmin)return;
- const btn=$('goalUploadBtn'),file=$('goalVideo').files?.[0],sel=$('goalMatchSelect'),minute=Number($('goalMinute').value);
- try{
-  if(!file)throw Error('ابتدا فایل ویدیو را انتخاب کن.');
-  if(!['video/mp4','video/webm','video/quicktime'].includes(file.type))throw Error('فرمت ویدیو باید MP4، WebM یا MOV باشد.');
-  if(file.size>100*1024*1024)throw Error('حجم ویدیو نباید بیشتر از ۱۰۰ مگابایت باشد.');
-  if(!Number.isInteger(minute)||minute<0||minute>150)throw Error('دقیقهٔ گل باید عددی بین ۰ تا ۱۵۰ باشد.');
-  let matchKey,home,away;
-  if(sel.value==='__manual'){
-   matchKey=$('goalMatchKey').value.trim();home=$('goalHome').value.trim();away=$('goalAway').value.trim();
-  }else{
-   const opt=sel.selectedOptions[0];matchKey=sel.value;home=opt?.dataset.home||'';away=opt?.dataset.away||'';
-  }
-  if(!matchKey)throw Error('مسابقه را انتخاب کن یا شناسهٔ آن را وارد کن.');
-  if(!home||!away)throw Error('نام هر دو تیم لازم است.');
-  const user=(await db.auth.getUser()).data.user;if(!user)throw Error('نشست مدیر منقضی شده است؛ دوباره وارد شو.');
-  btn.disabled=true;goalMsg('در حال آپلود ویدیو...','info');
-  const ext=file.name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'')||'mp4';
-  const path=`${matchKey}/${crypto.randomUUID()}.${ext}`;
-  const {error:upErr}=await db.storage.from(GOAL_BUCKET).upload(path,file,{contentType:file.type,upsert:false});
-  if(upErr)throw upErr;
-  const {data:pub}=db.storage.from(GOAL_BUCKET).getPublicUrl(path);
-  const row={match_key:matchKey,home_team:home,away_team:away,minute,title:$('goalTitle').value.trim()||`صحنه گل دقیقه ${minute}`,description:$('goalDescription').value.trim(),storage_path:path,video_url:pub.publicUrl,published:false,created_by:user.id};
-  const {error}=await db.from('goal_scenes').insert(row);
-  if(error){await db.storage.from(GOAL_BUCKET).remove([path]);throw error;}
-  $('goalVideo').value='';$('goalTitle').value='';$('goalDescription').value='';
-  goalMsg('ویدیو آپلود شد و به‌صورت پیش‌نویس ذخیره شد. برای نمایش عمومی، آن را منتشر کن.','ok');
-  await loadGoalSceneRows();
- }catch(e){goalMsg('ذخیره ناموفق: '+(e.message||e),'error');}
- finally{btn.disabled=false;}
-}
-async function loadGoalSceneRows(){
- const box=$('goalAdminList');box.textContent='در حال دریافت...';
- const {data,error}=await db.from('goal_scenes').select('*').order('created_at',{ascending:false}).limit(100);
- if(error){box.textContent='دریافت ناموفق: '+error.message+' — فایل SQL راه‌اندازی صحنه‌های گل را در Supabase اجرا کن.';return;}
- if(!data?.length){box.textContent='هنوز صحنه‌ای ثبت نشده است.';return;}
- box.innerHTML=data.map(row=>`<article style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0">
- <b>${goalEsc(row.home_team)} – ${goalEsc(row.away_team)}</b><div>دقیقه ${goalEsc(row.minute)} · ${goalEsc(row.title)}</div>
- <div>${row.published?'🟢 منتشرشده':'🟡 پیش‌نویس'}</div>
- <div class="actions"><button class="btn ${row.published?'secondary':'green'}" data-goal-action="toggle" data-id="${row.id}" data-published="${row.published}">${row.published?'لغو انتشار':'انتشار'}</button><button class="btn danger" data-goal-action="delete" data-id="${row.id}">حذف</button></div></article>`).join('');
-}
-async function manageGoalScene(e){
- const b=e.target.closest('[data-goal-action]');if(!b)return;
- const id=b.dataset.id;
- if(b.dataset.goalAction==='delete'&&!confirm('این ویدیو و رکورد آن حذف شود؟'))return;
- b.disabled=true;
- try{
-  const {data:row,error:readError}=await db.from('goal_scenes').select('id,storage_path,published').eq('id',id).single();if(readError)throw readError;
-  if(b.dataset.goalAction==='toggle'){
-   const {error}=await db.from('goal_scenes').update({published:!row.published}).eq('id',id);if(error)throw error;
-  }else{
-   const {error}=await db.from('goal_scenes').delete().eq('id',id);if(error)throw error;
-   if(row.storage_path){const {error:removeError}=await db.storage.from(GOAL_BUCKET).remove([row.storage_path]);if(removeError)console.warn('Storage cleanup failed',removeError);}
-  }
-  await loadGoalSceneRows();goalMsg('تغییرات ذخیره شد.','ok');
- }catch(e){goalMsg('عملیات ناموفق: '+e.message,'error');b.disabled=false;}
-}
-
 let teamOfWeekMountPromise=null;
 async function loadTeamOfWeekScript(){
  if(window.F99TeamOfWeekAdmin?.init)return;
  const candidates=[
-  new URL('./team-of-the-week-admin.js?v=20261221-fix2',document.baseURI).href,
-  new URL('/football99/team-of-the-week-admin.js?v=20261221-fix2',location.origin).href,
-  'https://raw.githubusercontent.com/iliyalotfi6-a11y/football99/main/team-of-the-week-admin.js?v=20261221-fix2'
+  new URL('./team-of-the-week-admin.js?v=20261224-tow-fix1',document.baseURI).href,
+  new URL('/football99/team-of-the-week-admin.js?v=20261224-tow-fix1',location.origin).href,
+  'https://raw.githubusercontent.com/iliyalotfi6-a11y/football99/main/team-of-the-week-admin.js?v=20261224-tow-fix1'
  ];
  const failures=[];
  for(const src of [...new Set(candidates)]){
