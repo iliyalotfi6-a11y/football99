@@ -477,12 +477,12 @@ k.includes(n.toLocaleLowerCase())
 const recent=related
 .filter(m=>m.done||(/پایان/.test(m.status)))
 .sort((a,b)=>new Date(b.date)-new Date(a.date))
-.slice(0,3);
+.slice(0,5);
 
 const upcoming=related
 .filter(m=>!m.done&&!/پایان/.test(m.status))
 .sort((a,b)=>new Date(a.date)-new Date(b.date))
-.slice(0,2);
+.slice(0,5);
 
 const rows=[...recent,...upcoming];
 
