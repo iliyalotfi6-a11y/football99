@@ -26,25 +26,25 @@
     if (document.getElementById('f99-tow-public-style')) return;
     const s = document.createElement('style'); s.id = 'f99-tow-public-style';
     s.textContent = `
-      #f99-team-of-week{direction:rtl;color:#f4f8ff;background:linear-gradient(145deg,#172e47,#0c1e32);border:1px solid rgba(151,190,235,.2);border-radius:22px;padding:20px;box-shadow:0 18px 45px #0003}
+      #f99-team-of-week{direction:rtl;color:#f4f8ff;background:linear-gradient(145deg,#19251d,#19251d);border:1px solid rgba(151,190,235,.2);border-radius:22px;padding:20px;box-shadow:0 18px 45px #0003}
       #f99-team-of-week *{box-sizing:border-box}#f99-team-of-week .tow-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-      #f99-team-of-week h2{margin:0;font-size:21px}#f99-team-of-week .tow-sub,#f99-tow-status{color:#a9bfd7;font-size:11px;line-height:1.9;margin:5px 0 0}
-      #f99-team-of-week .tow-controls{display:flex;gap:9px;flex-wrap:wrap}#f99-team-of-week select{background:#102944;color:#fff;border:1px solid #385777;border-radius:10px;padding:10px;font:inherit;min-width:145px}
+      #f99-team-of-week h2{margin:0;font-size:21px}#f99-team-of-week .tow-sub,#f99-tow-status{color:#a9df3d;font-size:11px;line-height:1.9;margin:5px 0 0}
+      #f99-team-of-week .tow-controls{display:flex;gap:9px;flex-wrap:wrap}#f99-team-of-week select{background:#19251d;color:#fff;border:1px solid #405347;border-radius:10px;padding:10px;font:inherit;min-width:145px}
       #f99-team-of-week .tow-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:15px;align-items:start}
       #f99-team-of-week .tow-pitch{min-height:450px;position:relative;overflow:hidden;border:2px solid #6aa68d;border-radius:15px;background:repeating-linear-gradient(0deg,#176044 0 55px,#1b6a4c 55px 110px);padding:16px 10px;display:flex;flex-direction:column;justify-content:space-around;gap:12px}
       #f99-team-of-week .tow-pitch:before{content:"";position:absolute;inset:10px;border:1px solid #ffffff80;border-radius:9px;pointer-events:none}
       #f99-team-of-week .tow-line{position:absolute;left:0;right:0;top:50%;border-top:1px solid #ffffff80}#f99-team-of-week .tow-circle{position:absolute;width:100px;height:100px;border:1px solid #ffffff80;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
       #f99-team-of-week .tow-row{position:relative;z-index:1;display:flex;justify-content:space-evenly;align-items:center;gap:6px;flex-wrap:nowrap}
       #f99-team-of-week .tow-player{width:88px;min-width:0;text-align:center;text-shadow:0 1px 3px #000;font-size:10px;line-height:1.5}
-      #f99-team-of-week .tow-avatar{width:40px;height:40px;margin:0 auto 4px;border-radius:50%;background:#e8f1ff;color:#173b60;border:2px solid #fff;display:grid;place-items:center;overflow:hidden;font-size:18px;font-weight:900}
+      #f99-team-of-week .tow-avatar{width:40px;height:40px;margin:0 auto 4px;border-radius:50%;background:#e8f1ff;color:#26382c;border:2px solid #fff;display:grid;place-items:center;overflow:hidden;font-size:18px;font-weight:900}
       #f99-team-of-week .tow-avatar img{width:100%;height:100%;object-fit:cover}#f99-team-of-week .tow-player b{display:block;overflow-wrap:anywhere}
-      #f99-team-of-week .tow-rating{display:inline-block;background:#0b2949d9;border-radius:6px;padding:1px 5px;color:#ffe08b;font-weight:800}
-      #f99-team-of-week .tow-side{background:#10263d;border:1px solid #304b68;border-radius:14px;padding:14px}
+      #f99-team-of-week .tow-rating{display:inline-block;background:#19251dd9;border-radius:6px;padding:1px 5px;color:#ffe08b;font-weight:800}
+      #f99-team-of-week .tow-side{background:#19251d;border:1px solid #26382c;border-radius:14px;padding:14px}
       #f99-team-of-week .tow-side h3{margin:0 0 10px;font-size:14px}#f99-team-of-week .tow-mvp{border:1px solid #b98c3f;background:#382f20;border-radius:10px;padding:10px;margin-bottom:12px}
       #f99-team-of-week .tow-mvp strong{color:#ffdc91}#f99-team-of-week .tow-list{display:grid;gap:7px;max-height:340px;overflow:auto}
-      #f99-team-of-week .tow-list button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:right;background:#193550;color:#edf5ff;border:1px solid #35516e;border-radius:8px;padding:9px;font:inherit;font-size:11px;cursor:pointer}
-      #f99-team-of-week .tow-list button[aria-pressed="true"]{border-color:#69aaff;background:#214b75}
-      #f99-team-of-week .tow-empty{padding:24px;text-align:center;color:#afc2d8;background:#10263d;border:1px dashed #47627f;border-radius:12px}
+      #f99-team-of-week .tow-list button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:right;background:#26382c;color:#edf5ff;border:1px solid #26382c;border-radius:8px;padding:9px;font:inherit;font-size:11px;cursor:pointer}
+      #f99-team-of-week .tow-list button[aria-pressed="true"]{border-color:#c8f169;background:#26382c}
+      #f99-team-of-week .tow-empty{padding:24px;text-align:center;color:#a9df3d;background:#19251d;border:1px dashed #405347;border-radius:12px}
       @media(max-width:760px){#f99-team-of-week .tow-layout{grid-template-columns:1fr}#f99-team-of-week .tow-pitch{min-height:410px}#f99-team-of-week .tow-player{width:70px;font-size:9px}#f99-team-of-week .tow-avatar{width:35px;height:35px}}
     `;
     document.head.appendChild(s);
