@@ -248,6 +248,17 @@ function f99LeagueOverride(slug){
  if(value.leagues&&Object.prototype.hasOwnProperty.call(value.leagues,slug))return value.leagues[slug];
  return undefined;
 }
+// جلوگیری از معطل ماندن درخواست‌های شبکه؛ هر درخواست حداکثر ۱۵ ثانیه فرصت دارد.
+async function f99FetchWithTimeout(url,options={},timeoutMs=15000){
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  return await fetch(url,{...options,signal:controller.signal});
+ }finally{
+  clearTimeout(timer);
+ }
+}
+
 async function json(url){
  const clean=String(url).split('?')[0];
  if(clean.endsWith('/data/teams.json')||clean==='./data/teams.json'){
@@ -257,7 +268,7 @@ async function json(url){
   // خبرهای دستی پنل را با خبرهای خودکار ادغام می‌کنیم؛ هیچ‌کدام جای دیگری را نمی‌گیرد.
   let automatic=[];
   try{
-   const response=await fetch(url+(url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
+   const response=await f99FetchWithTimeout(url+(url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
    if(!response.ok)throw Error('HTTP '+response.status+' '+url);
    const payload=await response.json();
    automatic=Array.isArray(payload)?payload:(payload.news||payload.items||[]);
@@ -281,7 +292,7 @@ async function json(url){
  }
  const standingMatch=clean.match(/(?:^|\/)data\/standings\/([^/]+)\.json$/);
  if(standingMatch){const value=f99LeagueOverride(standingMatch[1]);if(value!==undefined)return value;}
- const r=await fetch(url+(url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
+ const r=await f99FetchWithTimeout(url+(url.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
  if(!r.ok)throw Error('HTTP '+r.status+' '+url);
  return r.json();
 }
@@ -2521,6 +2532,9 @@ console.info('No local news file yet',e);
 
 }
 
+// جدول لیگ مستقل از دریافت مسابقات آغاز می‌شود تا تأخیر منبع مسابقات مانع نمایش آن نشود.
+renderStandings('iran-pro-league');
+
 try{
 await loadMatches();
 }catch(e){
@@ -2528,8 +2542,6 @@ console.warn('fixtures',e);
 renderScores();
 renderEvents();
 }
-
-renderStandings('iran-pro-league');
 
 setInterval(()=>{
 loadMatches().catch(()=>{});
