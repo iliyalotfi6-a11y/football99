@@ -216,7 +216,7 @@ function addStyles() {
             margin: 18px 0;
             padding: 18px;
             border-radius: 16px;
-            background: linear-gradient(135deg, #092b52, #0756a0);
+            background: linear-gradient(135deg, #26382c, #405347);
             color: #fff;
             text-align: center;
             direction: rtl;
