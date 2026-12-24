@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071321"><title>تماشای صحنه گل | فوتبال ۹۹</title><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 80% 0,#123d70,transparent 38%),#071321;color:#edf5ff;font-family:Vazirmatn,Tahoma,sans-serif}.wrap{width:min(900px,94%);margin:38px auto}.card{background:#101f32;border:1px solid #263c56;border-radius:20px;padding:22px;box-shadow:0 20px 60px #0004}.brand{font-weight:900;color:#8dcaff;margin-bottom:16px}video{width:100%;max-height:70vh;background:#000;border-radius:14px}.muted{color:#9bb0c9;line-height:2}.btn{display:inline-block;margin-top:18px;padding:10px 15px;border-radius:10px;background:#1766d9;color:white;text-decoration:none;font-weight:700}
+</style></head><body><main class="wrap"><article class="card"><div class="brand">⚽ فوتبال ۹۹ · FOOTBALL 99</div><div id="state" class="muted">در حال دریافت صحنه...</div><div id="scene" hidden><h1 id="title"></h1><p id="teams" class="muted"></p><video id="video" controls playsinline preload="metadata"></video><p id="description" class="muted"></p></div><a class="btn" href="./index.html#matches">بازگشت به مسابقات</a></article></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+(async()=>{
+ const URL='https://wwfjyatbyozwcupkklir.supabase.co',KEY='sb_publishable_wlt99ysOK2ljRjprhve2wA_gjy92g4c';
+ const state=document.getElementById('state');
+ try{
+  const id=new URLSearchParams(location.search).get('id');if(!id)throw Error('شناسهٔ صحنه مشخص نیست.');
+  const db=supabase.createClient(URL,KEY);
+  const {data,error}=await db.from('goal_scenes').select('home_team,away_team,minute,title,description,video_url').eq('id',id).eq('published',true).single();
+  if(error)throw error;
+  document.getElementById('title').textContent=data.title||`صحنه گل دقیقه ${data.minute}`;
+  document.getElementById('teams').textContent=`${data.home_team} – ${data.away_team} · دقیقه ${data.minute}`;
+  document.getElementById('description').textContent=data.description||'';
+  const video=document.getElementById('video');video.src=data.video_url;
+  document.getElementById('scene').hidden=false;state.hidden=true;
+ }catch(e){state.textContent='این صحنه در دسترس نیست یا هنوز منتشر نشده است.';console.error(e);}
+})();
+</script></body></html>
