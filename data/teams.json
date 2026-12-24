@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T23:50:25Z",
+  "updatedAt": "2026-12-24T01:10:35Z",
   "sourcePolicy": "local_only",
   "description": "بانک محلی پروفایل باشگاه‌ها برای فصل ۲۰۲۶/۲۷؛ اطلاعات ناموجود حدس زده نشده و مربیان/مدیران ذخیره نمی‌شوند.",
   "leagues": {
@@ -4325,15 +4325,6 @@
                 "date": "2026-12-21T20:00:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
-              },
-              {
-                "home": "RC Deportivo",
-                "away": "Athletic Club",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-12-13T15:15:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
               }
             ],
             "upcoming": [
@@ -4701,15 +4692,6 @@
                 "date": "2026-12-20T15:15:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Atletico Madrid",
-                "away": "Valencia CF",
-                "homeScore": "2",
-                "awayScore": "2",
-                "date": "2026-12-13T13:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
               }
             ],
             "upcoming": [
@@ -4764,15 +4746,6 @@
                 "homeScore": "1",
                 "awayScore": "3",
                 "date": "2026-12-19T17:30:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Real Madrid",
-                "away": "CA Osasuna",
-                "homeScore": "5",
-                "awayScore": "0",
-                "date": "2026-12-13T20:00:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
               }
@@ -5333,15 +5306,6 @@
                 "date": "2026-12-20T17:30:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Real Sociedad",
-                "away": "Getafe",
-                "homeScore": "2",
-                "awayScore": "0",
-                "date": "2026-12-13T17:30:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
               }
             ],
             "upcoming": [
@@ -5599,15 +5563,6 @@
                 "homeScore": "0",
                 "awayScore": "3",
                 "date": "2026-12-20T20:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
-              },
-              {
-                "home": "RC Deportivo",
-                "away": "Athletic Club",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-12-13T15:15:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
               }
@@ -6012,15 +5967,6 @@
                 "date": "2026-12-20T20:00:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Real Madrid",
-                "away": "CA Osasuna",
-                "homeScore": "5",
-                "awayScore": "0",
-                "date": "2026-12-13T20:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
               }
             ],
             "upcoming": [
@@ -6074,15 +6020,6 @@
                 "homeScore": "3",
                 "awayScore": "0",
                 "date": "2026-12-19T20:00:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Real Sociedad",
-                "away": "Getafe",
-                "homeScore": "2",
-                "awayScore": "0",
-                "date": "2026-12-13T17:30:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
               }
@@ -6183,15 +6120,6 @@
                 "homeScore": "0",
                 "awayScore": "2",
                 "date": "2026-12-19T15:15:00+00:00",
-                "status": "finished",
-                "competition": "Spanish La Liga"
-              },
-              {
-                "home": "Atletico Madrid",
-                "away": "Valencia CF",
-                "homeScore": "2",
-                "awayScore": "2",
-                "date": "2026-12-13T13:00:00+00:00",
                 "status": "finished",
                 "competition": "Spanish La Liga"
               }
@@ -6497,15 +6425,6 @@
                 "date": "2026-12-20T16:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Arsenal",
-                "away": "Bournemouth AFC",
-                "homeScore": "4",
-                "awayScore": "1",
-                "date": "2026-12-13T14:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -6787,15 +6706,6 @@
                 "date": "2026-12-21T20:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Coventry City",
-                "away": "Aston Villa",
-                "homeScore": "0",
-                "awayScore": "6",
-                "date": "2026-12-13T16:30:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -7011,15 +6921,6 @@
                 "homeScore": "1",
                 "awayScore": "1",
                 "date": "2026-12-19T15:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Arsenal",
-                "away": "Bournemouth AFC",
-                "homeScore": "4",
-                "awayScore": "1",
-                "date": "2026-12-13T14:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -7513,15 +7414,6 @@
                 "homeScore": "4",
                 "awayScore": "0",
                 "date": "2026-12-20T14:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Brighton Hove Albion",
-                "away": "Everton",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-13T14:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -8033,15 +7925,6 @@
                 "date": "2026-12-19T15:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Coventry City",
-                "away": "Aston Villa",
-                "homeScore": "0",
-                "awayScore": "6",
-                "date": "2026-12-13T16:30:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -8313,15 +8196,6 @@
                 "date": "2026-12-20T14:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Crystal Palace",
-                "away": "Manchester United",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-13T19:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -8526,15 +8400,6 @@
                 "homeScore": "2",
                 "awayScore": "1",
                 "date": "2026-12-20T14:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Brighton Hove Albion",
-                "away": "Everton",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-13T14:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -10409,15 +10274,6 @@
                 "date": "2026-12-20T16:30:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Crystal Palace",
-                "away": "Manchester United",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-13T19:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -10919,15 +10775,6 @@
                 "date": "2026-12-20T14:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
-              },
-              {
-                "home": "Sunderland",
-                "away": "Nottingham Forest",
-                "homeScore": "2",
-                "awayScore": "2",
-                "date": "2026-12-13T14:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
               }
             ],
             "upcoming": [
@@ -11183,15 +11030,6 @@
                 "homeScore": "2",
                 "awayScore": "2",
                 "date": "2026-12-20T14:00:00+00:00",
-                "status": "finished",
-                "competition": "English Premier League"
-              },
-              {
-                "home": "Sunderland",
-                "away": "Nottingham Forest",
-                "homeScore": "2",
-                "awayScore": "2",
-                "date": "2026-12-13T14:00:00+00:00",
                 "status": "finished",
                 "competition": "English Premier League"
               }
@@ -12185,6 +12023,15 @@
                 "date": "2027-01-02T11:30:00+00:00",
                 "status": "upcoming",
                 "competition": "Italian Serie A"
+              },
+              {
+                "home": "Napoli",
+                "away": "Cagliari",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2027-01-07T19:45:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
               }
             ]
           },
@@ -12653,15 +12500,6 @@
                 "homeScore": "1",
                 "awayScore": "3",
                 "date": "2026-12-20T11:30:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Parma",
-                "away": "Fiorentina",
-                "homeScore": "1",
-                "awayScore": "0",
-                "date": "2026-12-13T17:00:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
@@ -13282,15 +13120,6 @@
                 "date": "2026-12-18T19:45:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
-              },
-              {
-                "home": "Inter Milan",
-                "away": "Torino",
-                "homeScore": "3",
-                "awayScore": "3",
-                "date": "2026-12-13T14:00:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
               }
             ],
             "upcoming": [
@@ -13763,15 +13592,6 @@
                 "date": "2026-12-18T17:30:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
-              },
-              {
-                "home": "Lazio",
-                "away": "AS Roma",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-13T11:30:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
               }
             ],
             "upcoming": [
@@ -14222,15 +14042,6 @@
                 "homeScore": "1",
                 "awayScore": "1",
                 "date": "2026-12-19T17:00:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Napoli",
-                "away": "AC Milan",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-12-13T19:45:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
@@ -14704,15 +14515,6 @@
                 "date": "2026-12-20T19:45:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
-              },
-              {
-                "home": "Napoli",
-                "away": "AC Milan",
-                "homeScore": "1",
-                "awayScore": "1",
-                "date": "2026-12-13T19:45:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
               }
             ],
             "upcoming": [
@@ -14722,6 +14524,15 @@
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2027-01-03T17:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Napoli",
+                "away": "Cagliari",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2027-01-07T19:45:00+00:00",
                 "status": "upcoming",
                 "competition": "Italian Serie A"
               }
@@ -14901,15 +14712,6 @@
                 "homeScore": "4",
                 "awayScore": "1",
                 "date": "2026-12-19T14:00:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Parma",
-                "away": "Fiorentina",
-                "homeScore": "1",
-                "awayScore": "0",
-                "date": "2026-12-13T17:00:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
@@ -15126,15 +14928,6 @@
                 "homeScore": "0",
                 "awayScore": "3",
                 "date": "2026-12-19T19:45:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Lazio",
-                "away": "AS Roma",
-                "homeScore": "2",
-                "awayScore": "1",
-                "date": "2026-12-13T11:30:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
@@ -15406,6 +15199,15 @@
                 "date": "2027-01-03T11:30:00+00:00",
                 "status": "upcoming",
                 "competition": "Italian Serie A"
+              },
+              {
+                "home": "Sassuolo",
+                "away": "Udinese",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2027-01-07T17:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
               }
             ]
           },
@@ -15583,15 +15385,6 @@
                 "homeScore": "1",
                 "awayScore": "0",
                 "date": "2026-12-20T14:00:00+00:00",
-                "status": "finished",
-                "competition": "Italian Serie A"
-              },
-              {
-                "home": "Inter Milan",
-                "away": "Torino",
-                "homeScore": "3",
-                "awayScore": "3",
-                "date": "2026-12-13T14:00:00+00:00",
                 "status": "finished",
                 "competition": "Italian Serie A"
               }
@@ -15813,6 +15606,15 @@
                 "homeScore": null,
                 "awayScore": null,
                 "date": "2027-01-03T14:00:00+00:00",
+                "status": "upcoming",
+                "competition": "Italian Serie A"
+              },
+              {
+                "home": "Sassuolo",
+                "away": "Udinese",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2027-01-07T17:30:00+00:00",
                 "status": "upcoming",
                 "competition": "Italian Serie A"
               }
@@ -16368,15 +16170,6 @@
                 "homeScore": "2",
                 "awayScore": "0",
                 "date": "2026-12-18T19:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
-              },
-              {
-                "home": "TSG Hoffenheim",
-                "away": "FC Bayern Munich",
-                "homeScore": "3",
-                "awayScore": "1",
-                "date": "2026-12-13T16:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
               }
@@ -17689,15 +17482,6 @@
                 "date": "2026-12-20T16:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
-              },
-              {
-                "home": "TSG Hoffenheim",
-                "away": "FC Bayern Munich",
-                "homeScore": "3",
-                "awayScore": "1",
-                "date": "2026-12-13T16:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
               }
             ],
             "upcoming": []
@@ -18000,15 +17784,6 @@
                 "date": "2026-12-19T14:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
-              },
-              {
-                "home": "SV Werder Bremen",
-                "away": "Bayer 04 Leverkusen",
-                "homeScore": "0",
-                "awayScore": "3",
-                "date": "2026-12-13T18:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
               }
             ],
             "upcoming": []
@@ -18291,15 +18066,6 @@
                 "homeScore": "2",
                 "awayScore": "1",
                 "date": "2026-12-20T14:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
-              },
-              {
-                "home": "1. FSV Mainz 05",
-                "away": "SC Freiburg",
-                "homeScore": "1",
-                "awayScore": "4",
-                "date": "2026-12-13T14:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
               }
@@ -19179,15 +18945,6 @@
                 "homeScore": "2",
                 "awayScore": "2",
                 "date": "2026-12-19T14:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
-              },
-              {
-                "home": "1. FSV Mainz 05",
-                "away": "SC Freiburg",
-                "homeScore": "1",
-                "awayScore": "4",
-                "date": "2026-12-13T14:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
               }
@@ -20832,15 +20589,6 @@
                 "homeScore": "2",
                 "awayScore": "0",
                 "date": "2026-12-18T19:30:00+00:00",
-                "status": "finished",
-                "competition": "Bundesliga"
-              },
-              {
-                "home": "SV Werder Bremen",
-                "away": "Bayer 04 Leverkusen",
-                "homeScore": "0",
-                "awayScore": "3",
-                "date": "2026-12-13T18:30:00+00:00",
                 "status": "finished",
                 "competition": "Bundesliga"
               }
@@ -23541,17 +23289,7 @@
             }
           ],
           "matches": {
-            "recent": [
-              {
-                "home": "Lorient",
-                "away": "LOSC Lille",
-                "homeScore": "2",
-                "awayScore": "0",
-                "date": "2026-12-13T14:00:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
-              }
-            ],
+            "recent": [],
             "upcoming": [
               {
                 "home": "LOSC Lille",
@@ -23799,17 +23537,7 @@
             }
           ],
           "matches": {
-            "recent": [
-              {
-                "home": "Lorient",
-                "away": "LOSC Lille",
-                "homeScore": "2",
-                "awayScore": "0",
-                "date": "2026-12-13T14:00:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
-              }
-            ],
+            "recent": [],
             "upcoming": [
               {
                 "home": "Lorient",
@@ -24107,17 +23835,7 @@
             }
           ],
           "matches": {
-            "recent": [
-              {
-                "home": "Lyon",
-                "away": "Marseille",
-                "homeScore": "1",
-                "awayScore": "2",
-                "date": "2026-12-13T19:45:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
-              }
-            ],
+            "recent": [],
             "upcoming": [
               {
                 "home": "Le Mans",
@@ -24349,17 +24067,7 @@
             }
           ],
           "matches": {
-            "recent": [
-              {
-                "home": "Lyon",
-                "away": "Marseille",
-                "homeScore": "1",
-                "awayScore": "2",
-                "date": "2026-12-13T19:45:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
-              }
-            ],
+            "recent": [],
             "upcoming": [
               {
                 "home": "Stade Brestois 29",
@@ -24590,17 +24298,7 @@
             }
           ],
           "matches": {
-            "recent": [
-              {
-                "home": "Stade Rennais FC",
-                "away": "AS Monaco",
-                "homeScore": "4",
-                "awayScore": "2",
-                "date": "2026-12-13T16:15:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
-              }
-            ],
+            "recent": [],
             "upcoming": [
               {
                 "home": "AS Monaco",
@@ -25590,17 +25288,7 @@
             }
           ],
           "matches": {
-            "recent": [
-              {
-                "home": "Stade Rennais FC",
-                "away": "AS Monaco",
-                "homeScore": "4",
-                "awayScore": "2",
-                "date": "2026-12-13T16:15:00+00:00",
-                "status": "finished",
-                "competition": "French Ligue 1"
-              }
-            ],
+            "recent": [],
             "upcoming": [
               {
                 "home": "Troyes",
@@ -39226,11 +38914,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "آتلانتا یونایتد باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18418/roster?limit=500"
         },
         {
@@ -39600,11 +39288,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "آستین اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/20906/roster?limit=500"
         },
         {
@@ -40058,11 +39746,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "شارلوت اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/21300/roster?limit=500"
         },
         {
@@ -40457,11 +40145,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "شیکاگو فایر باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/182/roster?limit=500"
         },
         {
@@ -40909,11 +40597,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "کلرادو رپیدز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/184/roster?limit=500"
         },
         {
@@ -41371,11 +41059,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "کلمبوس کرو باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/183/roster?limit=500"
         },
         {
@@ -41759,11 +41447,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "دی‌سی یونایتد باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/193/roster?limit=500"
         },
         {
@@ -42191,11 +41879,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اف‌سی سینسیناتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18267/roster?limit=500"
         },
         {
@@ -42665,11 +42353,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اف‌سی دالاس باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/185/roster?limit=500"
         },
         {
@@ -43060,11 +42748,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "هیوستون دینامو باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/6077/roster?limit=500"
         },
         {
@@ -43513,11 +43201,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اینتر میامی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/20232/roster?limit=500"
         },
         {
@@ -43972,11 +43660,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "لس‌آنجلس اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18966/roster?limit=500"
         },
         {
@@ -44424,11 +44112,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "لس‌آنجلس گلکسی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/187/roster?limit=500"
         },
         {
@@ -44840,11 +44528,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "مینسوتا یونایتد باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/17362/roster?limit=500"
         },
         {
@@ -45207,11 +44895,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سی‌اف مونترآل باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9720/roster?limit=500"
         },
         {
@@ -45632,11 +45320,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نشویل اس‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18986/roster?limit=500"
         },
         {
@@ -46150,11 +45838,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نیوانگلند رولوشن باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/189/roster?limit=500"
         },
         {
@@ -46637,11 +46325,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نیویورک سیتی اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/17606/roster?limit=500"
         },
         {
@@ -47028,11 +46716,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نیویورک رد بولز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/190/roster?limit=500"
         },
         {
@@ -47467,11 +47155,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اورلاندو سیتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/12011/roster?limit=500"
         },
         {
@@ -47902,11 +47590,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "فیلادلفیا یونیون باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/10739/roster?limit=500"
         },
         {
@@ -48312,11 +48000,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "پورتلند تیمبرز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9723/roster?limit=500"
         },
         {
@@ -48849,11 +48537,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "رئال سالت لیک باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/4771/roster?limit=500"
         },
         {
@@ -49273,11 +48961,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سن‌دیگو اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/22529/roster?limit=500"
         },
         {
@@ -49751,11 +49439,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سن‌خوزه ارث‌کوئیکز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/191/roster?limit=500"
         },
         {
@@ -50198,11 +49886,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سیاتل ساوندرز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9726/roster?limit=500"
         },
         {
@@ -50656,11 +50344,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اسپورتینگ کانزاس‌سیتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/186/roster?limit=500"
         },
         {
@@ -51125,11 +50813,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سن‌لوئیس سیتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/21812/roster?limit=500"
         },
         {
@@ -51624,11 +51312,11 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "تورنتو اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/7318/roster?limit=500"
         },
         {
@@ -52070,26 +51758,17 @@
                 "date": "2026-12-19T02:15:00+00:00",
                 "status": "finished",
                 "competition": "United States Major League Soccer"
-              },
-              {
-                "home": "Vancouver Whitecaps",
-                "away": "St. Louis City SC",
-                "homeScore": "2",
-                "awayScore": "0",
-                "date": "2026-12-13T02:10:00+00:00",
-                "status": "finished",
-                "competition": "United States Major League Soccer"
               }
             ],
             "upcoming": []
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "ونکوور وایتکپس باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9727/roster?limit=500"
         }
       ],
@@ -52100,7 +51779,7 @@
       ],
       "profileDataNote": "مشخصات شهر، ورزشگاه و سال تأسیس بر اساس فهرست‌های عمومی فصل ۲۰۲۶ / ۲۰۲۶–۲۷ تکمیل شده‌اند؛ ترکیب بازیکنان و افتخارات فقط پس از تأیید منبع مستقل افزوده می‌شوند.",
       "rosterProvider": "ESPN public soccer API",
-      "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+      "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
       "rosterTeamsVerified": 30
     },
     "saudi-professional-league": {
@@ -52498,10 +52177,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "ابها باشگاهی از Abha و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21833/roster?limit=500"
         },
         {
@@ -52979,10 +52658,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الاهلی باشگاهی از Jeddah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/8346/roster?limit=500"
         },
         {
@@ -53455,10 +53134,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الاتفاق باشگاهی از Dammam و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/8363/roster?limit=500"
         },
         {
@@ -53891,10 +53570,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الفيصلی باشگاهی از Harmah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21446/roster?limit=500"
         },
         {
@@ -54334,15 +54013,24 @@
                 "date": "2027-01-01T12:50:00+00:00",
                 "status": "upcoming",
                 "competition": "Saudi Professional League"
+              },
+              {
+                "home": "Al Fateh",
+                "away": "Al Nassr",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2027-01-07T16:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Saudi Professional League"
               }
             ]
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الفتح باشگاهی از Al Ahsa و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/13033/roster?limit=500"
         },
         {
@@ -54782,15 +54470,24 @@
                 "date": "2026-12-31T13:10:00+00:00",
                 "status": "upcoming",
                 "competition": "Saudi Professional League"
+              },
+              {
+                "home": "Al Fayha",
+                "away": "NEOM Sports Club",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2027-01-07T13:35:00+00:00",
+                "status": "upcoming",
+                "competition": "Saudi Professional League"
               }
             ]
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الفیحا باشگاهی از Al Majma’ah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21827/roster?limit=500"
         },
         {
@@ -55219,10 +54916,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الحزم باشگاهی از Ar Rass و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21964/roster?limit=500"
         },
         {
@@ -55736,10 +55433,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الهلال باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/929/roster?limit=500"
         },
         {
@@ -56204,15 +55901,24 @@
                 "date": "2026-12-31T17:00:00+00:00",
                 "status": "upcoming",
                 "competition": "Saudi Professional League"
+              },
+              {
+                "home": "Al Kholood",
+                "away": "Al Ittihad",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2027-01-07T15:10:00+00:00",
+                "status": "upcoming",
+                "competition": "Saudi Professional League"
               }
             ]
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الاتحاد باشگاهی از Jeddah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/2276/roster?limit=500"
         },
         {
@@ -56710,10 +56416,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الخلیج باشگاهی از Saihat و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21829/roster?limit=500"
         },
         {
@@ -57106,15 +56812,24 @@
                 "date": "2026-12-31T15:10:00+00:00",
                 "status": "upcoming",
                 "competition": "Saudi Professional League"
+              },
+              {
+                "home": "Al Kholood",
+                "away": "Al Ittihad",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2027-01-07T15:10:00+00:00",
+                "status": "upcoming",
+                "competition": "Saudi Professional League"
               }
             ]
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الخلود باشگاهی از Ar Rass و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/22028/roster?limit=500"
         },
         {
@@ -57575,15 +57290,24 @@
                 "date": "2027-01-01T16:30:00+00:00",
                 "status": "upcoming",
                 "competition": "Saudi Professional League"
+              },
+              {
+                "home": "Al Fateh",
+                "away": "Al Nassr",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2027-01-07T16:30:00+00:00",
+                "status": "upcoming",
+                "competition": "Saudi Professional League"
               }
             ]
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "النصر باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/817/roster?limit=500"
         },
         {
@@ -58067,10 +57791,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "القادسیه باشگاهی از Khobar و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/22022/roster?limit=500"
         },
         {
@@ -58525,10 +58249,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الریاض باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21965/roster?limit=500"
         },
         {
@@ -59001,10 +58725,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الشباب باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/793/roster?limit=500"
         },
         {
@@ -59468,10 +59192,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "التعاون باشگاهی از Buraidah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/18459/roster?limit=500"
         },
         {
@@ -59903,10 +59627,10 @@
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الدرعیه باشگاهی از Diriyah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/131746/roster?limit=500"
         },
         {
@@ -60311,15 +60035,24 @@
                 "date": "2027-01-01T14:00:00+00:00",
                 "status": "upcoming",
                 "competition": "Saudi Professional League"
+              },
+              {
+                "home": "Al Fayha",
+                "away": "NEOM Sports Club",
+                "homeScore": null,
+                "awayScore": null,
+                "date": "2027-01-07T13:35:00+00:00",
+                "status": "upcoming",
+                "competition": "Saudi Professional League"
               }
             ]
           },
           "dataStatus": "club_profile_enriched",
           "rosterStatus": "verified_api_roster",
-          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-23 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
+          "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2026-12-24 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "نئوم اس‌سی باشگاهی از Tabuk و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+          "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/130899/roster?limit=500"
         }
       ],
@@ -60330,7 +60063,7 @@
       ],
       "profileDataNote": "مشخصات شهر، ورزشگاه و سال تأسیس بر اساس فهرست‌های عمومی فصل ۲۰۲۶ / ۲۰۲۶–۲۷ تکمیل شده‌اند؛ ترکیب بازیکنان و افتخارات فقط پس از تأیید منبع مستقل افزوده می‌شوند.",
       "rosterProvider": "ESPN public soccer API",
-      "rosterUpdatedAt": "2026-12-23T23:43:10.110510+00:00",
+      "rosterUpdatedAt": "2026-12-24T01:03:19.980309+00:00",
       "rosterTeamsVerified": 18
     }
   },
@@ -60388,7 +60121,7 @@
     },
     "mlsSaudiRosterSync": {
       "provider": "ESPN public soccer API",
-      "updatedAt": "2026-12-23T23:43:10.110510+00:00",
+      "updatedAt": "2026-12-24T01:03:19.980309+00:00",
       "teamsVerified": 48,
       "playersImported": 1511,
       "coachesExcluded": true
@@ -60436,7 +60169,7 @@
       "matchedPlayers": 3188,
       "recordsUpdated": 896,
       "method": "WDQS v2 raw SPARQL POST batches; existing QIDs reused; exact English labels; ambiguous/missing facts left blank",
-      "runAt": "2026-12-23T23:50:25Z"
+      "runAt": "2026-12-24T01:10:35Z"
     }
   },
   "integrationAudit": {
