@@ -202,20 +202,72 @@ async function initGoalScenes(){
  await loadGoalMatchOptions();
  await loadGoalSceneRows();
 }
+const GOAL_SCENE_LEAGUES=[
+ ['iran-pro-league','لیگ برتر ایران'],['english-premier-league','لیگ برتر انگلیس'],
+ ['spanish-la-liga','لالیگا'],['bundesliga','بوندس‌لیگا'],
+ ['italian-serie-a','سری آ ایتالیا'],['french-ligue-1','لیگ ۱ فرانسه'],
+ ['uefa-champions-league','لیگ قهرمانان اروپا'],['afc-champions-league-elite','لیگ نخبگان آسیا']
+];
+function goalSportScoreId(fixture){
+ const objects=[fixture,fixture?.match,fixture?.fixture,fixture?.event].filter(x=>x&&typeof x==='object');
+ for(const o of objects){
+  const urls=[o.url,o.match_url,o.matchUrl,o.link,o.match_link,o.matchLink];
+  for(const u of urls){if(typeof u==='string'){const m=u.match(/\/football\/match\/[^/?#]+\/([a-z0-9]{8,})\/?(?:[?#].*)?$/i);if(m)return m[1];}}
+ }
+ for(const o of objects){
+  const vals=[o.sportscore_match_id,o.sportScoreMatchId,o.match_id,o.matchId,o.widget_match_id,o.widgetMatchId,o.tracker?.id,o.ids?.match,o.ids?.match_id];
+  const v=vals.find(x=>x!==undefined&&x!==null&&String(x).trim());if(v!==undefined)return String(v).trim();
+ }
+ for(const o of objects){for(const v of [o.id,o.ids?.id,o.match?.id])if(typeof v==='string'&&/^(?=.*[a-z])(?=.*\d)[a-z0-9]{10,}$/i.test(v.trim()))return v.trim();}
+ return '';
+}
+async function fetchGoalSceneFixtures(slug,date){
+ const url=new URL('https://sportscore.com/api/v1/fixtures/');
+ url.search=new URLSearchParams({sport:'football',date,competition:slug,limit:'100'});
+ const response=await fetch(url.href,{headers:{accept:'application/json'}});
+ if(!response.ok)throw new Error(`SportScore ${response.status}`);
+ const payload=await response.json();
+ const rows=Array.isArray(payload)?payload:payload.fixtures||payload.matches||payload.data||payload.results||[];
+ return rows.map(x=>{
+  const m=x?.match||x?.fixture||x?.event||x;
+  const teamName=v=>typeof v==='string'?v:(v?.name||v?.display_name||v?.short_name||'');
+  const home=teamName(m.home_team||m.homeTeam||m.home||m.localteam);
+  const away=teamName(m.away_team||m.awayTeam||m.away||m.visitorteam);
+  const id=goalSportScoreId(x)||goalSportScoreId(m)||(m.id!=null?String(m.id):'');
+  return {id,home,away,date:m.date||m.start_date||m.match_date||'',league:GOAL_SCENE_LEAGUES.find(l=>l[0]===slug)?.[1]||slug};
+ }).filter(m=>m.id&&m.home&&m.away);
+}
 async function loadGoalMatchOptions(){
- const select=$('goalMatchSelect');select.innerHTML='<option value="">انتخاب مسابقه...</option>';
+ const select=$('goalMatchSelect');select.innerHTML='<option value="">در حال دریافت مسابقات واقعی Football 99...</option>';
+ const byId=new Map();let failures=0;
  try{
-  const {data,error}=await db.from('site_content').select('content,mode').eq('id','matches').maybeSingle();
+  // همان بازهٔ زمانی و همان API مورد استفادهٔ صفحهٔ مسابقات سایت
+  const dates=[];const today=new Date();
+  for(let offset=-1;offset<=5;offset++){const d=new Date(today);d.setDate(d.getDate()+offset);dates.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`);}
+  const jobs=GOAL_SCENE_LEAGUES.flatMap(([slug])=>dates.map(date=>({slug,date})));
+  for(let i=0;i<jobs.length;i+=6){
+   const results=await Promise.allSettled(jobs.slice(i,i+6).map(j=>fetchGoalSceneFixtures(j.slug,j.date)));
+   results.forEach(r=>{if(r.status==='fulfilled')r.value.forEach(m=>byId.set(String(m.id),m));else failures++;});
+  }
+  // مسابقات دستی ذخیره‌شده نیز در کنار مسابقات زنده حفظ می‌شوند.
+  const {data,error}=await db.from('site_content').select('content').eq('id','matches').maybeSingle();
   if(error)throw error;
-  const list=Array.isArray(data?.content)?data.content:[];
+  const saved=Array.isArray(data?.content)?data.content:[];
+  saved.forEach(m=>{const id=String(m.id??m.apiId??m.matchId??'');const home=m.home||m.homeTeam||'';const away=m.away||m.awayTeam||'';if(id&&home&&away&&!byId.has(id))byId.set(id,{id,home,away,date:m.date||'',league:'مسابقات ذخیره‌شده'});});
+  const list=[...byId.values()].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+  select.innerHTML='<option value="">انتخاب مسابقه...</option>';
   list.forEach(m=>{
-   const id=String(m.id??m.apiId??m.matchId??'');if(!id)return;
-   const label=`${m.home||m.homeTeam||'میزبان'} – ${m.away||m.awayTeam||'میهمان'}${m.date?' · '+String(m.date).slice(0,10):''}`;
-   const opt=document.createElement('option');opt.value=id;opt.textContent=label;opt.dataset.home=m.home||m.homeTeam||'';opt.dataset.away=m.away||m.awayTeam||'';select.append(opt);
+   const opt=document.createElement('option');opt.value=m.id;
+   opt.textContent=`${m.home} – ${m.away}${m.date?' · '+String(m.date).slice(0,10):''} · ${m.league}`;
+   opt.dataset.home=m.home;opt.dataset.away=m.away;select.append(opt);
   });
   const manual=document.createElement('option');manual.value='__manual';manual.textContent='مسابقه در فهرست نیست؛ ثبت دستی شناسه و تیم‌ها';select.append(manual);
-  if(!list.length)select.value='__manual';
- }catch(e){select.innerHTML='<option value="__manual">ثبت دستی مسابقه</option>';select.value='__manual';$('goalManualMatch').hidden=false;}
+  if(!list.length){select.value='__manual';$('goalManualMatch').hidden=false;goalMsg(failures?'دریافت مسابقات از SportScore ناموفق بود؛ امکان ثبت دستی همچنان فعال است.':'در بازهٔ فعلی مسابقه‌ای پیدا نشد؛ امکان ثبت دستی همچنان فعال است.','info');}
+  else goalMsg(`${list.length} مسابقه از مسابقات Football 99 برای انتخاب بارگذاری شد.${failures?' برخی درخواست‌ها پاسخ ندادند.':''}`,'ok');
+ }catch(e){
+  select.innerHTML='<option value="__manual">ثبت دستی مسابقه</option>';select.value='__manual';$('goalManualMatch').hidden=false;
+  goalMsg('دریافت فهرست مسابقات ناموفق بود: '+(e.message||e)+'؛ ثبت دستی همچنان فعال است.','error');
+ }
 }
 async function uploadGoalScene(){
  if(!isAdmin)return;
