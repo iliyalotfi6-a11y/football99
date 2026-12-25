@@ -105,15 +105,18 @@
     }
     league.addEventListener('change',refreshWeeks);
     week.addEventListener('change',()=>{ const r=records.find(x=>x.competition_id===league.value && String(x.week_number)===week.value); if(r) showRecord(r); });
-    loadLibrary().then(()=>{
+    const request = loadLibrary().then(()=>{
       db=window.supabase.createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
       return db.from(TABLE).select('id,competition_id,week_number,formation,players,mvp_player_key,created_at,updated_at').order('week_number',{ascending:false});
-    }).then(({data,error})=>{
+    });
+    let timeoutId;
+    const timeout = new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('مهلت اتصال به آرشیو تمام شد.')),12000)});
+    Promise.race([request,timeout]).then(({data,error})=>{
       if(error) throw error; records=Array.isArray(data)?data:[]; refreshWeeks();
     }).catch(error=>{
       status.textContent=`دریافت آرشیو ناموفق بود: ${error.message}`;
-      content.innerHTML='<div class="tow-empty">اتصال به آرشیو برقرار نشد. دسترسی خواندن عمومی جدول باید بررسی شود.</div>';
-    });
+      content.innerHTML='<div class="tow-empty">آرشیو در حال حاضر پاسخ نمی‌دهد؛ پس از برقراری دسترسی عمومی Supabase دوباره تلاش کن.</div>';
+    }).finally(()=>clearTimeout(timeoutId));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
 })();
