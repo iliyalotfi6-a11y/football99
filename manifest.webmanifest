@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "فوتبال ۹۹ | Football 99",
-  "short_name": "فوتبال ۹۹",
-  "description": "مرکز فوتبال ایران و جهان؛ نتایج زنده، مسابقات، اخبار، جدول رقابت‌ها و آمار بازیکنان.",
+  "name": "Football 99",
+  "short_name": "Football 99",
+  "description": "Football 99 — live scores, fixtures, football news, league tables and player statistics.",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./?source=pwa",
