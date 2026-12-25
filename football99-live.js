@@ -361,7 +361,12 @@ return out;
 }
 
 function teamName(t){
-return t.nameFa||t.persianName||t.name||t.id||'ثبت نشده';
+if(!t||typeof t!=='object')return 'ثبت نشده';
+for(const value of [t.nameFa,t.persianName,t.name,t.display_name,t.id]){
+const clean=String(value??'').trim();
+if(clean)return clean;
+}
+return 'ثبت نشده';
 }
 
 function safeLink(s){
@@ -1721,7 +1726,7 @@ note.textContent=matches.length
 
 /* جدول کامل لیگ‌ها */
 
-function getStandingGroups(payload){
+function getStandingGroups(payload,slug){
 
 if(Array.isArray(payload)){
 return[{name:'',teams:payload}];
@@ -1739,6 +1744,14 @@ payload.rows||
 payload.standings||
 [];
 
+// The AFC Elite standings endpoint returns two consecutive 16-club regional tables.
+// Keep their original provider positions and label the regions instead of merging ranks.
+if(slug==='afc-champions-league-elite' && rows.length===32){
+return [
+{name:'منطقه غرب',teams:rows.slice(0,16)},
+{name:'منطقه شرق',teams:rows.slice(16,32)}
+];
+}
 return[{name:'',teams:rows}];
 }
 
@@ -1770,7 +1783,7 @@ body.innerHTML=`
 json('./data/standings/'+slug+'.json')
 .then(payload=>{
 
-const groups=getStandingGroups(payload);
+const groups=getStandingGroups(payload,slug);
 
 if(!groups.some(g=>g.teams.length)){
 body.innerHTML=`
