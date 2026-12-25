@@ -1815,9 +1815,12 @@ const team=String(
 teamObject?.name||teamObject?.display_name||teamObject?.nameFa||
 (typeof r.team==='string'?r.team:'')||r.name||r.team_name||r.club||''
 ).trim();
-
-const t=findTeam(team,slug);
-const displayTeam=team||(t?teamName(t):'نام باشگاه ثبت نشده');
+const teamSlug=String(r.team_slug||r.slug||r.team_id||teamObject?.slug||teamObject?.id||'').trim();
+const normalizedSlug=teamSlug.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const t=findTeam(team,slug)||teams.find(x=>x.league===slug&&[
+ x.id,x.slug,x.name,...(x.aliases||[])
+].some(v=>String(v||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')===normalizedSlug));
+const displayTeam=(t?teamName(t):'')||team||teamSlug||'نام باشگاه ثبت نشده';
 
 const logo=
 r.team_logo||
@@ -1852,7 +1855,7 @@ class="f99-team-open"
 data-team-id="${esc(t?.id||'')}"
 data-team-name="${esc(displayTeam)}" aria-label="نمایش پرونده ${esc(displayTeam)}">
 
-${esc(displayTeam)}
+${esc(displayTeam || 'نام باشگاه ثبت نشده')}
 
 </button>
 </div>
