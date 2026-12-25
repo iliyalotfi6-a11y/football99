@@ -3,3 +3,11 @@
 @media(max-width:850px){.f99x-cards,.f99x-video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f99x-insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f99x-nav{position:relative;top:auto}}
 @media(max-width:560px){.f99x-section{padding:42px 0}.f99x-head{align-items:flex-start}.f99x-mark{width:48px;height:48px;border-radius:14px;font-size:15px}.f99x-head p{font-size:10px}.f99x-panel{padding:13px;border-radius:14px}.f99x-title h3{font-size:16px}.f99x-cards,.f99x-video-grid,.f99x-personal-grid{grid-template-columns:1fr}.f99x-insight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.f99x-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.f99x-kpis>div{padding:9px}.f99x-kpis b{font-size:16px}.f99x-tools input,.f99x-tools select{min-width:100%;flex-basis:100%}.f99x-leaders ol{grid-template-columns:1fr}.f99x-foot{flex-direction:column}.f99x-nav a{font-size:10px;padding:8px 9px}}
 @media(prefers-reduced-motion:reduce){.f99x-section *{animation:none!important;transition:none!important}}
+
+/* Accessibility and layout hardening (Expansion v2). */
+.f99x-section a:focus-visible,.f99x-section button:focus-visible,.f99x-section input:focus-visible,.f99x-section select:focus-visible{outline:2px solid #c8f169;outline-offset:3px}
+.f99x-section,.f99x-section *{min-width:0}
+.f99x-video-card iframe{display:block}
+.f99x-section [hidden]{display:none!important}
+html.f99x-reduced-motion{scroll-behavior:auto!important}
+@media(max-width:380px){.f99x-kpis{grid-template-columns:1fr}.f99x-insight-grid{grid-template-columns:1fr}.f99x-title{align-items:flex-start;flex-direction:column}}
