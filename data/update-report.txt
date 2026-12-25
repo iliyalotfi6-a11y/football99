@@ -118,36 +118,36 @@ WIKIDATA V2 SEARCH: 2880/3052 new names
 WIKIDATA V2 SEARCH: 2940/3052 new names
 WIKIDATA V2 SEARCH: 3000/3052 new names
 WIKIDATA V2 SEARCH: 3052/3052 new names
-WIKIDATA V2 FACTS: 100/2829 entities
-WIKIDATA V2 FACTS: 200/2829 entities
-WIKIDATA V2 FACTS: 300/2829 entities
-WIKIDATA V2 FACTS: 400/2829 entities
-WIKIDATA V2 FACTS: 500/2829 entities
-WIKIDATA V2 FACTS: 600/2829 entities
-WIKIDATA V2 FACTS: 700/2829 entities
-WIKIDATA V2 FACTS: 800/2829 entities
-WIKIDATA V2 FACTS: 900/2829 entities
-WIKIDATA V2 FACTS: 1000/2829 entities
-WIKIDATA V2 FACTS: 1100/2829 entities
-WIKIDATA V2 FACTS: 1200/2829 entities
-WIKIDATA V2 FACTS: 1300/2829 entities
-WIKIDATA V2 FACTS: 1400/2829 entities
-WIKIDATA V2 FACTS: 1500/2829 entities
-WIKIDATA V2 FACTS: 1600/2829 entities
-WIKIDATA V2 FACTS: 1700/2829 entities
-WIKIDATA V2 FACTS: 1800/2829 entities
-WIKIDATA V2 FACTS: 1900/2829 entities
-WIKIDATA V2 FACTS: 2000/2829 entities
-WIKIDATA V2 FACTS: 2100/2829 entities
-WIKIDATA V2 FACTS: 2200/2829 entities
-WIKIDATA V2 FACTS: 2300/2829 entities
-WIKIDATA V2 FACTS: 2400/2829 entities
-WIKIDATA V2 FACTS: 2500/2829 entities
-WIKIDATA V2 FACTS: 2600/2829 entities
-WIKIDATA V2 FACTS: 2700/2829 entities
-WIKIDATA V2 FACTS: 2800/2829 entities
-WIKIDATA V2 FACTS: 2829/2829 entities
+WIKIDATA V2 FACTS: 100/2830 entities
+WIKIDATA V2 FACTS: 200/2830 entities
+WIKIDATA V2 FACTS: 300/2830 entities
+WIKIDATA V2 FACTS: 400/2830 entities
+WIKIDATA V2 FACTS: 500/2830 entities
+WIKIDATA V2 FACTS: 600/2830 entities
+WIKIDATA V2 FACTS: 700/2830 entities
+WIKIDATA V2 FACTS: 800/2830 entities
+WIKIDATA V2 FACTS: 900/2830 entities
+WIKIDATA V2 FACTS: 1000/2830 entities
+WIKIDATA V2 FACTS: 1100/2830 entities
+WIKIDATA V2 FACTS: 1200/2830 entities
+WIKIDATA V2 FACTS: 1300/2830 entities
+WIKIDATA V2 FACTS: 1400/2830 entities
+WIKIDATA V2 FACTS: 1500/2830 entities
+WIKIDATA V2 FACTS: 1600/2830 entities
+WIKIDATA V2 FACTS: 1700/2830 entities
+WIKIDATA V2 FACTS: 1800/2830 entities
+WIKIDATA V2 FACTS: 1900/2830 entities
+WIKIDATA V2 FACTS: 2000/2830 entities
+WIKIDATA V2 FACTS: 2100/2830 entities
+WIKIDATA V2 FACTS: 2200/2830 entities
+WIKIDATA V2 FACTS: 2300/2830 entities
+WIKIDATA V2 FACTS: 2400/2830 entities
+WIKIDATA V2 FACTS: 2500/2830 entities
+WIKIDATA V2 FACTS: 2600/2830 entities
+WIKIDATA V2 FACTS: 2700/2830 entities
+WIKIDATA V2 FACTS: 2800/2830 entities
+WIKIDATA V2 FACTS: 2830/2830 entities
 WIKIDATA V2 FACTS: 100/130 entities
 WIKIDATA V2 FACTS: 130/130 entities
-PLAYER PROFILE FIELD COVERAGE: {"jerseyNumber": {"filled": 1508, "total": 5610, "percent": 26.9}, "nationality": {"filled": 3304, "total": 5610, "percent": 58.9}, "birthDate": {"filled": 3727, "total": 5610, "percent": 66.4}, "age": {"filled": 3723, "total": 5610, "percent": 66.4}, "height": {"filled": 3015, "total": 5610, "percent": 53.7}, "preferredFoot": {"filled": 48, "total": 5610, "percent": 0.9}, "status": {"filled": 0, "total": 5610, "percent": 0.0}}
-{"checkedPlayers": 5610, "matchedPlayers": 3188, "recordsUpdated": 896, "fieldCoverage": {"jerseyNumber": {"filled": 1508, "total": 5610, "percent": 26.9}, "nationality": {"filled": 3304, "total": 5610, "percent": 58.9}, "birthDate": {"filled": 3727, "total": 5610, "percent": 66.4}, "age": {"filled": 3723, "total": 5610, "percent": 66.4}, "height": {"filled": 3015, "total": 5610, "percent": 53.7}, "preferredFoot": {"filled": 48, "total": 5610, "percent": 0.9}, "status": {"filled": 0, "total": 5610, "percent": 0.0}}}
+PLAYER PROFILE FIELD COVERAGE: {"jerseyNumber": {"filled": 1508, "total": 5610, "percent": 26.9}, "nationality": {"filled": 3304, "total": 5610, "percent": 58.9}, "birthDate": {"filled": 3729, "total": 5610, "percent": 66.5}, "age": {"filled": 3725, "total": 5610, "percent": 66.4}, "height": {"filled": 3015, "total": 5610, "percent": 53.7}, "preferredFoot": {"filled": 48, "total": 5610, "percent": 0.9}, "status": {"filled": 0, "total": 5610, "percent": 0.0}}
+{"checkedPlayers": 5610, "matchedPlayers": 3190, "recordsUpdated": 898, "fieldCoverage": {"jerseyNumber": {"filled": 1508, "total": 5610, "percent": 26.9}, "nationality": {"filled": 3304, "total": 5610, "percent": 58.9}, "birthDate": {"filled": 3729, "total": 5610, "percent": 66.5}, "age": {"filled": 3725, "total": 5610, "percent": 66.4}, "height": {"filled": 3015, "total": 5610, "percent": 53.7}, "preferredFoot": {"filled": 48, "total": 5610, "percent": 0.9}, "status": {"filled": 0, "total": 5610, "percent": 0.0}}}
