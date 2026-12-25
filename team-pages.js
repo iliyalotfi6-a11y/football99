@@ -220,7 +220,7 @@
 
   function renderTeam(team) {
     const name = team.nameFa || team.name || "تیم";
-    const logo = safeLocalAsset(team.logo);
+    const logo = safePlayerPhoto(team.logo);
     const capacityValue = team.stadiumCapacity ?? team.capacity ?? null;
     const capacity = capacityValue !== null && capacityValue !== "" && Number.isFinite(Number(capacityValue))
       ? `ظرفیت: ${Number(capacityValue).toLocaleString("fa-IR")}` : "";
