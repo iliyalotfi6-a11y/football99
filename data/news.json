@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T23:53:48.746311+00:00",
+  "updated": "2026-12-25T01:15:15.774391+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 34,
+  "total": 33,
   "news": [
     {
       "title": "استقلال و آزمون؛ نزدیک و نزدیکتر!",
@@ -17,15 +17,6 @@
       "source": "فوتبالی",
       "source_domain": "footballi.net",
       "published": "2026-12-24T21:34:38+00:00"
-    },
-    {
-      "title": "قاب هایی از کامبک خیبر مقابل ذوب آهن در نقش جهان",
-      "description": "پایگاه خبری فوتبالی-در چارچوب هفته هفدهم رقابتهای لیگ برتر، ذوبآهن اصفهان در ورزشگاه نقش جهان میزبان خیبر خرمآباد بود، دیداری که با برتری ۲ بر ۱ شاگردان فراز کمالوند به پایان رسید. امید لطیفی در دقیقه ۱۵ ذوبآهن را پیش انداخت، اما عیسی مرادی در واپسین دقایق نیمه نخست بازی را به تساوی کشاند. در حالی که دو تیم در آستانه تقسیم امتیازات بودند، اسماعیل بابایی در دقیقه ۹۷ و از روی نقطه پنالتی گل دوم خیبر را به ثمر رساند تا سه امتیاز شیرین این مسابقه به خرمآبادیها برسد.,ذوب آهن,فراز کمالوند,خیبر خرم آبا",
-      "image": "https://cdn.oddrun.ir/news/800/images/TQCOgebO8LI3MqiUu42nTWDK25qPhF95nxUBSjqD.jpg",
-      "link": "https://footballi.net/news/r/1084628/%D9%82%D8%A7%D8%A8-%D9%87%D8%A7%DB%8C%DB%8C-%D8%A7%D8%B2-%DA%A9%D8%A7%D9%85%D8%A8%DA%A9-%D8%AE%DB%8C%D8%A8%D8%B1-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%B0%D9%88%D8%A8-%D8%A2%D9%87%D9%86-%D8%AF%D8%B1-%D9%86%D9%82%D8%B4-%D8%AC%D9%87%D8%A7%D9%86",
-      "source": "فوتبالی",
-      "source_domain": "footballi.net",
-      "published": "2026-12-24T21:25:44+00:00"
     },
     {
       "title": "سهم سرمربیان استقلال از 1400+ امتیاز؛ امیر و سهراب!",
@@ -73,10 +64,37 @@
       "published": ""
     },
     {
+      "title": "گزارش بازی آلومینیوم و تراکتور؛ کمی خوب، کمی خوششانس!",
+      "description": "",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/202612255/%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4-%D8%A8%D8%A7%D8%B2%DB%8C-%D8%A2%D9%84%D9%88%D9%85%DB%8C%D9%86%DB%8C%D9%88%D9%85-%D9%88-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%DA%A9%D9%85%DB%8C-%D8%AE%D9%88%D8%A8-%DA%A9%D9%85%DB%8C-%D8%AE%D9%88%D8%B4%D8%B4%D8%A7%D9%86%D8%B3",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "دو برادر، دو سرنوشت؛ یکی رویا دید، آن یکی نابود شد!",
+      "description": "در فاصلهای کوتاه، دو برادر در دو سوی فوتبال ایران دو تصویر کاملاً متفاوت از یک دروازهبان ساختند.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261224120/%D8%AF%D9%88-%D8%A8%D8%B1%D8%A7%D8%AF%D8%B1-%D8%AF%D9%88-%D8%B3%D8%B1%D9%86%D9%88%D8%B4%D8%AA-%DB%8C%DA%A9%DB%8C-%D8%B1%D9%88%DB%8C%D8%A7-%D8%AF%DB%8C%D8%AF-%D8%A2%D9%86-%DB%8C%DA%A9%DB%8C-%D9%86%D8%A7%D8%A8%D9%88%D8%AF-%D8%B4%D8%AF",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
       "title": "تحلیل داوری بازی پیکان - سپاهان؛ بهت کسری!",
       "description": "",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/20261224121/%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%D8%AF%D8%A7%D9%88%D8%B1%DB%8C-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%BE%DB%8C%DA%A9%D8%A7%D9%86-%D8%B3%D9%BE%D8%A7%D9%87%D8%A7%D9%86-%D8%A8%D9%87%D8%AA-%DA%A9%D8%B3%D8%B1%DB%8C",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "سپاهان دوباره در بحرانِ جدی؛ اولتیماتوم محرم به خودش و فرصت ۲۰ روزه",
+      "description": "3 هفته بدون برد، ازدسترفتن صدر جدول و توقف مقابل پیکان؛ سپاهان حالا برای بازگشت به روزهای خوب، به بازسازی جدی نیاز دارد.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261224117/%D8%B3%D9%BE%D8%A7%D9%87%D8%A7%D9%86-%D8%AF%D9%88%D8%A8%D8%A7%D8%B1%D9%87-%D8%AF%D8%B1-%D8%A8%D8%AD%D8%B1%D8%A7%D9%86-%D8%AC%D8%AF%DB%8C-%D8%A7%D9%88%D9%84%D8%AA%DB%8C%D9%85%D8%A7%D8%AA%D9%88%D9%85-%D9%85%D8%AD%D8%B1%D9%85-%D8%A8%D9%87-%D8%AE%D9%88%D8%AF%D8%B4-%D9%88-%D9%81%D8%B1%D8%B5%D8%AA-%DB%B2%DB%B0-%D8%B1%D9%88%D8%B2%D9%87",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -91,37 +109,10 @@
       "published": ""
     },
     {
-      "title": "از بردهای با کلینشیت تا کابوس تورنمنت 3جانبه؛ روز انتقام سرخها در قلعهحسنخان؟",
-      "description": "تیمهای پرسپولیس و چادرملو برای ششمینبار قرار است به مصاف هم بروند که سرخپوشان پایتخت از آخرین جدالشان با حریف اردکانی خاطره خوشی ندارند و در سودای انتقامگیری هستند.",
+      "title": "تمدید روزهای خوش خیبر با شکست ذوبآهن؛ فراز برای استقلال خطونشان کشید",
+      "description": "خیبر خرمآباد با پیروزی مقابل ذوبآهن در اصفهان به استقبال دیدار مقابل استقلال تهران رفت.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122337/%D8%A7%D8%B2-%D8%A8%D8%B1%D8%AF%D9%87%D8%A7%DB%8C-%D8%A8%D8%A7-%DA%A9%D9%84%DB%8C%D9%86%D8%B4%DB%8C%D8%AA-%D8%AA%D8%A7-%DA%A9%D8%A7%D8%A8%D9%88%D8%B3-%D8%AA%D9%88%D8%B1%D9%86%D9%85%D9%86%D8%AA-3%D8%AC%D8%A7%D9%86%D8%A8%D9%87-%D8%B1%D9%88%D8%B2-%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%85-%D8%B3%D8%B1%D8%AE%D9%87%D8%A7-%D8%AF%D8%B1-%D9%82%D9%84%D8%B9%D9%87%D8%AD%D8%B3%D9%86%D8%AE%D8%A7%D9%86",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "صحبتهای مهدی تارتار پیش از دیدار با چادرملو؛ از بیفوما ناراحتم، باید به کمیته انضباطی برود",
-      "description": "مهدی تارتار پیش از دیدار فردا با چادرملو از غیبت تیوی بیفوما گلایه کرد و اعلام کرد او را در اختیار کمیته انضباطی باشگاه قرار داده است.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122439/%D8%B5%D8%AD%D8%A8%D8%AA%D9%87%D8%A7%DB%8C-%D9%85%D9%87%D8%AF%DB%8C-%D8%AA%D8%A7%D8%B1%D8%AA%D8%A7%D8%B1-%D9%BE%DB%8C%D8%B4-%D8%A7%D8%B2-%D8%AF%DB%8C%D8%AF%D8%A7%D8%B1-%D8%A8%D8%A7-%DA%86%D8%A7%D8%AF%D8%B1%D9%85%D9%84%D9%88-%D8%A7%D8%B2-%D8%A8%DB%8C%D9%81%D9%88%D9%85%D8%A7-%D9%86%D8%A7%D8%B1%D8%A7%D8%AD%D8%AA%D9%85-%D8%A8%D8%A7%DB%8C%D8%AF-%D8%A8%D9%87-%DA%A9%D9%85%DB%8C%D8%AA%D9%87-%D8%A7%D9%86%D8%B6%D8%A8%D8%A7%D8%B7%DB%8C-%D8%A8%D8%B1%D9%88%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "آقای گل ازبکستان در انتظار چراغ سبز مهدی تارتار؛ «میخواهم بروم!»",
-      "description": "مهاجم ازبکستانی پرسپولیس از شرایط خود در این تیم راضی نیست و امیدوار است که با موافقت کادرفنی بتواند از جمع سرخپوشان پایتخت جدا شود و به رقابتهای باشگاهی کشورش برگردد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122335/%D8%A2%D9%82%D8%A7%DB%8C-%DA%AF%D9%84-%D8%A7%D8%B2%D8%A8%DA%A9%D8%B3%D8%AA%D8%A7%D9%86-%D8%AF%D8%B1-%D8%A7%D9%86%D8%AA%D8%B8%D8%A7%D8%B1-%DA%86%D8%B1%D8%A7%D8%BA-%D8%B3%D8%A8%D8%B2-%D9%85%D9%87%D8%AF%DB%8C-%D8%AA%D8%A7%D8%B1%D8%AA%D8%A7%D8%B1-%D9%85%DB%8C%D8%AE%D9%88%D8%A7%D9%87%D9%85-%D8%A8%D8%B1%D9%88%D9%85",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "سپاهان دوباره در بحرانِ جدی؛ اولتیماتوم محرم به خودش و فرصت ۲۰ روزه",
-      "description": "3 هفته بدون برد، ازدسترفتن صدر جدول و توقف مقابل پیکان؛ سپاهان حالا برای بازگشت به روزهای خوب، به بازسازی جدی نیاز دارد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261224117/%D8%B3%D9%BE%D8%A7%D9%87%D8%A7%D9%86-%D8%AF%D9%88%D8%A8%D8%A7%D8%B1%D9%87-%D8%AF%D8%B1-%D8%A8%D8%AD%D8%B1%D8%A7%D9%86-%D8%AC%D8%AF%DB%8C-%D8%A7%D9%88%D9%84%D8%AA%DB%8C%D9%85%D8%A7%D8%AA%D9%88%D9%85-%D9%85%D8%AD%D8%B1%D9%85-%D8%A8%D9%87-%D8%AE%D9%88%D8%AF%D8%B4-%D9%88-%D9%81%D8%B1%D8%B5%D8%AA-%DB%B2%DB%B0-%D8%B1%D9%88%D8%B2%D9%87",
+      "link": "https://football360.ir/post/2026122476/%D8%AA%D9%85%D8%AF%DB%8C%D8%AF-%D8%B1%D9%88%D8%B2%D9%87%D8%A7%DB%8C-%D8%AE%D9%88%D8%B4-%D8%AE%DB%8C%D8%A8%D8%B1-%D8%A8%D8%A7-%D8%B4%DA%A9%D8%B3%D8%AA-%D8%B0%D9%88%D8%A8%D8%A2%D9%87%D9%86-%D9%81%D8%B1%D8%A7%D8%B2-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D8%AE%D8%B7%D9%88%D9%86%D8%B4%D8%A7%D9%86-%DA%A9%D8%B4%DB%8C%D8%AF",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -154,19 +145,19 @@
       "published": ""
     },
     {
-      "title": "دوئل سرنوشتساز استقلال - گلگهر در فوتبال زنان؛ صدرنشینی خاتون بیدردسر تمدید میشود؟",
-      "description": "هفته دوازدهم لیگ برتر فوتبال زنان ایران تحتتاثیر دوئل حساس استقلال - گلگهر دنبال میشود.",
+      "title": "از بردهای با کلینشیت تا کابوس تورنمنت 3جانبه؛ روز انتقام سرخها در قلعهحسنخان؟",
+      "description": "تیمهای پرسپولیس و چادرملو برای ششمینبار قرار است به مصاف هم بروند که سرخپوشان پایتخت از آخرین جدالشان با حریف اردکانی خاطره خوشی ندارند و در سودای انتقامگیری هستند.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122336/%D8%AF%D9%88%D8%A6%D9%84-%D8%B3%D8%B1%D9%86%D9%88%D8%B4%D8%AA%D8%B3%D8%A7%D8%B2-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%DA%AF%D9%84%DA%AF%D9%87%D8%B1-%D8%AF%D8%B1-%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84-%D8%B2%D9%86%D8%A7%D9%86-%D8%B5%D8%AF%D8%B1%D9%86%D8%B4%DB%8C%D9%86%DB%8C-%D8%AE%D8%A7%D8%AA%D9%88%D9%86-%D8%A8%DB%8C%D8%AF%D8%B1%D8%AF%D8%B3%D8%B1-%D8%AA%D9%85%D8%AF%DB%8C%D8%AF-%D9%85%DB%8C%D8%B4%D9%88%D8%AF",
+      "link": "https://football360.ir/post/2026122337/%D8%A7%D8%B2-%D8%A8%D8%B1%D8%AF%D9%87%D8%A7%DB%8C-%D8%A8%D8%A7-%DA%A9%D9%84%DB%8C%D9%86%D8%B4%DB%8C%D8%AA-%D8%AA%D8%A7-%DA%A9%D8%A7%D8%A8%D9%88%D8%B3-%D8%AA%D9%88%D8%B1%D9%86%D9%85%D9%86%D8%AA-3%D8%AC%D8%A7%D9%86%D8%A8%D9%87-%D8%B1%D9%88%D8%B2-%D8%A7%D9%86%D8%AA%D9%82%D8%A7%D9%85-%D8%B3%D8%B1%D8%AE%D9%87%D8%A7-%D8%AF%D8%B1-%D9%82%D9%84%D8%B9%D9%87%D8%AD%D8%B3%D9%86%D8%AE%D8%A7%D9%86",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
     },
     {
-      "title": "فرصت ویژهای که از دست رفت؛ زمان برای مجتبی رو به پایان است",
-      "description": "مس شهربابک در خانه مقابل استقلال خوزستان فرصت مهمی برای نزدیک شدن به منطقه امن جدول داشت، اما استفاده نکرد.",
+      "title": "دوئل سرنوشتساز استقلال - گلگهر در فوتبال زنان؛ صدرنشینی خاتون بیدردسر تمدید میشود؟",
+      "description": "هفته دوازدهم لیگ برتر فوتبال زنان ایران تحتتاثیر دوئل حساس استقلال - گلگهر دنبال میشود.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261223176/%D9%81%D8%B1%D8%B5%D8%AA-%D9%88%DB%8C%DA%98%D9%87%D8%A7%DB%8C-%DA%A9%D9%87-%D8%A7%D8%B2-%D8%AF%D8%B3%D8%AA-%D8%B1%D9%81%D8%AA-%D8%B2%D9%85%D8%A7%D9%86-%D8%A8%D8%B1%D8%A7%DB%8C-%D9%85%D8%AC%D8%AA%D8%A8%DB%8C-%D8%B1%D9%88-%D8%A8%D9%87-%D9%BE%D8%A7%DB%8C%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA",
+      "link": "https://football360.ir/post/2026122336/%D8%AF%D9%88%D8%A6%D9%84-%D8%B3%D8%B1%D9%86%D9%88%D8%B4%D8%AA%D8%B3%D8%A7%D8%B2-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%DA%AF%D9%84%DA%AF%D9%87%D8%B1-%D8%AF%D8%B1-%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84-%D8%B2%D9%86%D8%A7%D9%86-%D8%B5%D8%AF%D8%B1%D9%86%D8%B4%DB%8C%D9%86%DB%8C-%D8%AE%D8%A7%D8%AA%D9%88%D9%86-%D8%A8%DB%8C%D8%AF%D8%B1%D8%AF%D8%B3%D8%B1-%D8%AA%D9%85%D8%AF%DB%8C%D8%AF-%D9%85%DB%8C%D8%B4%D9%88%D8%AF",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
