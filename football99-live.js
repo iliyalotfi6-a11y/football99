@@ -440,19 +440,14 @@ renderTicker();
 /* جست‌وجوی تیم */
 
 function findTeam(name,slug){
-const q=String(name||'').toLocaleLowerCase();
-
-return teams.find(t=>
-(!slug||t.league===slug)&&
-[teamName(t),t.name,t.id,...(t.aliases||[])]
-.filter(Boolean)
-.some(x=>String(x).toLocaleLowerCase()===q)
-)||
-teams.find(t=>
-[teamName(t),t.name,...(t.aliases||[])]
-.filter(Boolean)
-.some(x=>String(x).toLocaleLowerCase()===q)
-);
+const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^a-z0-9\u0600-\u06ff]/g,'');
+const q=norm(name);
+const exact=t=>[teamName(t),t.name,t.nameFa,t.id,...(t.aliases||[])].filter(Boolean).some(x=>norm(x)===q);
+let found=teams.find(t=>(!slug||t.league===slug)&&exact(t));
+if(found)return found;
+const slugQ=String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+found=teams.find(t=>(!slug||t.league===slug)&&(String(t.id||'').toLowerCase()===slugQ||String(t.id||'').toLowerCase().endsWith(slugQ)));
+return found||teams.find(exact);
 }
 
 /* مسابقات باشگاه */
