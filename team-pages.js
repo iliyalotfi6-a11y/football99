@@ -178,11 +178,12 @@
     return `<p class="f99-team-muted f99-team-empty">${esc(message)}</p>`;
   }
 
-  function safeLocalAsset(value) {
+  function safePlayerPhoto(value) {
     if (typeof value !== "string" || !value.trim()) return "";
     const path = value.trim();
-    // Do not let a local profile trigger a third-party image request.
-    if (/^(?:https?:)?\/\//i.test(path) || /^[a-z][a-z0-9+.-]*:/i.test(path)) return "";
+    // Only HTTPS remote images or safe relative paths are accepted.
+    if (/^https:\/\//i.test(path)) return path;
+    if (/^(?:\/\/|http:|data:|blob:|javascript:)/i.test(path) || /^[a-z][a-z0-9+.-]*:/i.test(path)) return "";
     if (path.split(/[\\/]/).includes("..")) return "";
     return path;
   }
@@ -302,7 +303,7 @@
     const leagueName = LEAGUE_LABELS[team.league] || team.league || "ثبت نشده";
     const birthDate = player.dateOfBirth || player.birthDate || player.dob || "";
     const age = player.age ?? calculateAge(birthDate);
-    const photo = safeLocalAsset(player.photo || player.image || player.imageUrl || player.avatar);
+    const photo = safePlayerPhoto(player.photo || player.image || player.imageUrl || player.avatar);
     const facts = [
       ["نام کامل", playerName],
       ["پست تخصصی", position],
@@ -435,7 +436,18 @@
       const content = $("#f99-team-content", section);
       const index = Number(playerButton.dataset.playerIndex);
       const player = activeTeam?.players?.[index];
-      if (player && activeTeam && content) content.innerHTML = renderPlayer(player, activeTeam);
+      if (player && activeTeam && content) {
+        content.innerHTML = renderPlayer(player, activeTeam);
+        const photo = content.querySelector(".f99-player-photo");
+        if (photo) photo.addEventListener("error", () => {
+          const fallback = document.createElement("div");
+          fallback.className = "f99-player-photo-fallback";
+          fallback.setAttribute("role", "img");
+          fallback.setAttribute("aria-label", "تصویر بازیکن موجود نیست");
+          fallback.textContent = "⚽";
+          photo.replaceWith(fallback);
+        }, { once: true });
+      }
       return;
     }
     if (event.target?.closest?.(".f99-player-back")) {
