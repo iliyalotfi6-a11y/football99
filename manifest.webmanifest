@@ -1,0 +1,42 @@
+{
+  "id": "./",
+  "name": "فوتبال ۹۹ | Football 99",
+  "short_name": "فوتبال ۹۹",
+  "description": "مرکز فوتبال ایران و جهان؛ نتایج زنده، مسابقات، اخبار، جدول رقابت‌ها و آمار بازیکنان.",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "theme_color": "#101813",
+  "background_color": "#07111f",
+  "categories": [
+    "sports",
+    "news"
+  ],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
