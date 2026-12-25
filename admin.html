@@ -23,6 +23,7 @@
    <div><label class="field" for="pfBirthDate">تاریخ تولد</label><input id="pfBirthDate" placeholder="YYYY-MM-DD"></div>
    <div><label class="field" for="pfHeight">قد</label><input id="pfHeight" placeholder="مثلاً ۱۸۴"></div>
    <div><label class="field" for="pfFoot">پای تخصصی</label><input id="pfFoot" placeholder="راست / چپ"></div>
+   <div class="wide"><label class="field" for="pfPhoto">آدرس عکس بازیکن (HTTPS یا مسیر فایل محلی)</label><input id="pfPhoto" type="text" inputmode="url" placeholder="https://... یا images/players/player.jpg"><small class="hint">فقط عکس معتبر همان بازیکن وارد شود؛ در صورت خرابی یا نبود عکس، تصویر پیش‌فرض نمایش داده می‌شود.</small></div>
    <div class="wide"><label class="field" for="pfStatus">وضعیت</label><input id="pfStatus" placeholder="اختیاری"></div>
   </div>
   <div class="player-editor-actions"><button id="savePlayerProfile" class="btn green" type="button">ذخیره پروفایل بازیکن</button><button id="clearPlayerSelection" class="btn secondary" type="button">لغو انتخاب</button></div>
@@ -127,7 +128,7 @@ function validateSectionData(key,data){
 }
 const PLAYER_PROFILE_FIELDS=[
  ['nationality','pfNationality'],['position','pfPosition'],['number','pfNumber'],
- ['birthDate','pfBirthDate'],['height','pfHeight'],['preferredFoot','pfFoot'],['status','pfStatus']
+ ['birthDate','pfBirthDate'],['height','pfHeight'],['preferredFoot','pfFoot'],['photo','pfPhoto'],['status','pfStatus']
 ];
 let playerDirectory=[],selectedPlayer=null,playerDirectoryLoaded=false;
 function playerNorm(value){return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim().replace(/\s+/g,' ');}
@@ -173,14 +174,14 @@ function selectPlayerForEdit(item){
  selectedPlayer=item;$('playerFields').hidden=false;
  $('selectedPlayerLabel').textContent=`${item.name} — ${item.teamName} (${item.leagueName})`;
  const p=item.player||{};
- const values={pfNationality:p.nationality??p.citizenship??p.country??p.nationalTeam??'',pfPosition:p.position??p.positionName??p.positionFa??'',pfNumber:p.number??p.jerseyNumber??p.jersey??'',pfBirthDate:p.birthDate??p.dateOfBirth??p.dob??'',pfHeight:p.height??p.displayHeight??'',pfFoot:p.preferredFoot??p.preferred_foot??p.foot??'',pfStatus:p.status??p.rosterStatus??''};
+ const values={pfNationality:p.nationality??p.citizenship??p.country??p.nationalTeam??'',pfPosition:p.position??p.positionName??p.positionFa??'',pfNumber:p.number??p.jerseyNumber??p.jersey??'',pfBirthDate:p.birthDate??p.dateOfBirth??p.dob??'',pfHeight:p.height??p.displayHeight??'',pfFoot:p.preferredFoot??p.preferred_foot??p.foot??'',pfPhoto:p.photo??p.image??p.imageUrl??p.avatar??'',pfStatus:p.status??p.rosterStatus??''};
  for(const [id,value] of Object.entries(values))$(id).value=value??'';
  renderPlayerSearchResults($('playerSearch').value);hide($('playerEditorMsg'));
 }
 async function savePlayerProfile(){
  if(!isAdmin||!selectedPlayer)return;
  const overrides={};
- for(const [field,id] of PLAYER_PROFILE_FIELDS){const value=$(id).value.trim();if(value!=='')overrides[field]=field==='number'||field==='height'?(/^-?\d+(\.\d+)?$/.test(value)?Number(value):value):value;}
+ for(const [field,id] of PLAYER_PROFILE_FIELDS){const value=$(id).value.trim();if(value!==''){if(field==='photo'){if(!/^https:\/\//i.test(value)&&(/^(?:\/\/|[a-z][a-z0-9+.-]*:)/i.test(value)||value.split(/[\\/]/).includes('..'))){playerEditorMessage('آدرس عکس باید HTTPS یا مسیر محلی معتبر و بدون .. باشد.','error');return;} }overrides[field]=field==='number'||field==='height'?(/^-?\d+(\.\d+)?$/.test(value)?Number(value):value):value;}}
  if(!Object.keys(overrides).length){playerEditorMessage('حداقل یک فیلد را تکمیل کن.','error');return;}
  const btn=$('savePlayerProfile');btn.disabled=true;
  try{
