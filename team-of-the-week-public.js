@@ -44,7 +44,7 @@
       #f99-team-of-week .tow-mvp strong{color:#ffdc91}#f99-team-of-week .tow-list{display:grid;gap:7px;max-height:340px;overflow:auto}
       #f99-team-of-week .tow-list button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:right;background:#26382c;color:#edf5ff;border:1px solid #26382c;border-radius:8px;padding:9px;font:inherit;font-size:11px;cursor:pointer}
       #f99-team-of-week .tow-list button[aria-pressed="true"]{border-color:#c8f169;background:#26382c}
-      #f99-team-of-week .tow-empty{padding:24px;text-align:center;color:#a9df3d;background:#19251d;border:1px dashed #405347;border-radius:12px}
+      #f99-team-of-week .tow-empty{padding:24px;text-align:center;color:#a9df3d;background:#19251d;border:1px dashed #405347;border-radius:12px}#f99-team-of-week .tow-retry{display:block;margin:12px auto 0;padding:10px 18px;border:1px solid #8eae56;border-radius:9px;background:#c8f169;color:#17231c;font:inherit;font-weight:900;cursor:pointer}#f99-team-of-week .tow-retry:disabled{opacity:.6;cursor:wait}
       @media(max-width:760px){#f99-team-of-week .tow-layout{grid-template-columns:1fr}#f99-team-of-week .tow-pitch{min-height:410px}#f99-team-of-week .tow-player{width:70px;font-size:9px}#f99-team-of-week .tow-avatar{width:35px;height:35px}}
     `;
     document.head.appendChild(s);
@@ -79,15 +79,19 @@
     let records = [];
     const loadArchive = async () => {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      const timeoutId = setTimeout(() => controller.abort(), 15000);
       try {
         const endpoint = url.replace(/\/$/,'') + '/rest/v1/' + TABLE +
           '?select=id,competition_id,week_number,formation,players,mvp_player_key,created_at,updated_at&order=week_number.desc';
-        const response = await fetch(endpoint, {
+        const request = fetch(endpoint, {
           method: 'GET',
           headers: { apikey: key, Authorization: 'Bearer ' + key, Accept: 'application/json' },
           cache: 'no-store', signal: controller.signal
         });
+        let hardTimeout;
+        const response = await Promise.race([request, new Promise((_, reject) => {
+          hardTimeout = setTimeout(() => { controller.abort(); reject(new Error('مهلت اتصال به آرشیو تمام شد.')); }, 15500);
+        })]).finally(() => clearTimeout(hardTimeout));
         if (!response.ok) {
           let detail = '';
           try { const body = await response.json(); detail = body.message || body.error || ''; } catch (_) {}
@@ -97,7 +101,7 @@
         if (!Array.isArray(data)) throw new Error('ساختار پاسخ آرشیو معتبر نیست.');
         return data;
       } catch (error) {
-        if (error.name === 'AbortError') throw new Error('پاسخ آرشیو در ۱۲ ثانیه دریافت نشد؛ اتصال یا دسترسی جدول بررسی شود.');
+        if (error.name === 'AbortError') throw new Error('پاسخ آرشیو در ۱۵ ثانیه دریافت نشد؛ اتصال یا دسترسی جدول بررسی شود.');
         throw error;
       } finally { clearTimeout(timeoutId); }
     };
@@ -115,7 +119,7 @@
       }));
     }
     function refreshWeeks() {
-      const found = records.filter(r=>r.competition_id===league.value).sort((a,b)=>Number(b.week_number)-Number(a.week_number));
+      const found = [...new Map(records.filter(r=>r.competition_id===league.value).sort((a,b)=>Number(b.week_number)-Number(a.week_number)).map(r=>[String(r.week_number),r])).values()];
       week.innerHTML='<option value="">انتخاب هفته</option>';
       found.forEach(r=>week.add(new Option(`هفته ${r.week_number}`,String(r.week_number))));
       week.disabled = !found.length;
@@ -124,13 +128,16 @@
     }
     league.addEventListener('change',refreshWeeks);
     week.addEventListener('change',()=>{ const r=records.find(x=>x.competition_id===league.value && String(x.week_number)===week.value); if(r) showRecord(r); });
-    loadArchive().then(data=>{
-      records=data;
-      refreshWeeks();
-    }).catch(error=>{
+    content.addEventListener('click', async event => {
+      const button=event.target.closest('#f99-tow-retry'); if(!button)return;
+      button.disabled=true;button.textContent='در حال تلاش…';status.textContent='در حال اتصال دوباره به آرشیو…';
+      try{records=await loadArchive();refreshWeeks();}
+      catch(error){console.error('[Football 99] Team of the Week retry:',error);status.textContent=`دریافت آرشیو ناموفق بود: ${error.message||'خطای نامشخص'}`;content.innerHTML='<div class="tow-empty">اتصال برقرار نشد. مجوز SELECT عمومی جدول team_of_the_week و تنظیمات Supabase را بررسی کن.</div><button type="button" id="f99-tow-retry" class="tow-retry">تلاش دوباره</button>';}
+    });
+    loadArchive().then(data=>{records=data;refreshWeeks();}).catch(error=>{
       console.error('[Football 99] Team of the Week archive:', error);
-      status.textContent=`دریافت آرشیو ناموفق بود: ${error.message}`;
-      content.innerHTML='<div class="tow-empty">اتصال به آرشیو برقرار نشد. آدرس پروژه، کلید عمومی و مجوز SELECT عمومی جدول team_of_the_week را بررسی کن.</div>';
+      status.textContent=`دریافت آرشیو ناموفق بود: ${error.message || 'خطای نامشخص'}`;
+      content.innerHTML='<div class="tow-empty">آرشیو در دسترس نیست. اگر خطا مربوط به مجوز باشد، مدیر پایگاه داده باید دسترسی خواندن عمومی (SELECT) را برای جدول team_of_the_week بررسی کند.</div><button type="button" id="f99-tow-retry" class="tow-retry">تلاش دوباره</button>';
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
