@@ -1807,15 +1807,17 @@ html+=`
 
 html+=group.teams.map((r,i)=>{
 
-const teamObject=typeof r.team==='object'
+const teamObject=typeof r.team==='object'&&r.team!==null
 ?r.team
 :null;
 
-const team=teamObject
-?(teamObject.name||teamObject.display_name||'ثبت نشده')
-:r.team||r.name||'ثبت نشده';
+const team=String(
+teamObject?.name||teamObject?.display_name||teamObject?.nameFa||
+(typeof r.team==='string'?r.team:'')||r.name||r.team_name||r.club||''
+).trim();
 
 const t=findTeam(team,slug);
+const displayTeam=team||(t?teamName(t):'نام باشگاه ثبت نشده');
 
 const logo=
 r.team_logo||
@@ -1848,9 +1850,9 @@ return`
 type="button"
 class="f99-team-open"
 data-team-id="${esc(t?.id||'')}"
-data-team-name="${esc(team)}">
+data-team-name="${esc(displayTeam)}" aria-label="نمایش پرونده ${esc(displayTeam)}">
 
-${esc(t?teamName(t):team)}
+${esc(displayTeam)}
 
 </button>
 </div>
