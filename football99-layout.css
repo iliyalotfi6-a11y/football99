@@ -1,0 +1,50 @@
+/* Football 99 — cleaner shared rhythm without removing or hiding any section. */
+#home.f99-layout-ready > section:not(.hero-area):not(.quick-strip) {
+  scroll-margin-top: 92px;
+  position: relative;
+}
+#home.f99-layout-ready > section + section {
+  border-top: 1px solid rgba(112, 137, 108, .12);
+}
+#home.f99-layout-ready > .section,
+#home.f99-layout-ready > .f99pro-section,
+#home.f99-layout-ready > .f99u-section,
+#home.f99-layout-ready > .f99x-section {
+  padding-top: clamp(48px, 5.2vw, 76px);
+  padding-bottom: clamp(48px, 5.2vw, 76px);
+}
+#home.f99-layout-ready .section-heading,
+#home.f99-layout-ready .f99pro-heading,
+#home.f99-layout-ready .f99x-head,
+#home.f99-layout-ready .f99u-heading {
+  margin-bottom: clamp(18px, 2.4vw, 30px);
+}
+#home.f99-layout-ready .wrap {
+  width: min(var(--wrap, 1180px), calc(100% - 36px));
+  margin-inline: auto;
+}
+#home.f99-layout-ready .f99pro-main-grid,
+#home.f99-layout-ready .f99pro-discovery-grid {
+  align-items: stretch;
+}
+#home.f99-layout-ready .f99pro-card,
+#home.f99-layout-ready .f99x-panel,
+#home.f99-layout-ready .f99u-block,
+#home.f99-layout-ready .panel {
+  min-width: 0;
+}
+#home.f99-layout-ready .f99x-nav,
+#home.f99-layout-ready .f99u-feature-nav {
+  margin-bottom: 20px;
+}
+.f99pro-match-shortcut-static { cursor: default; }
+@media (max-width: 760px) {
+  #home.f99-layout-ready > .section,
+  #home.f99-layout-ready > .f99pro-section,
+  #home.f99-layout-ready > .f99u-section,
+  #home.f99-layout-ready > .f99x-section {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+  #home.f99-layout-ready .wrap { width: calc(100% - 30px); }
+}
