@@ -1,0 +1,38 @@
+name: Football 99 PWA Version
+
+on:
+  push:
+    paths-ignore:
+      - "sw.js"
+      - "data/**"
+      - "*.md"
+      - "*.txt"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  bump-service-worker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Update PWA shell version
+        run: |
+          VERSION="shell-${GITHUB_SHA:0:12}"
+          sed -i "s/const CACHE_VERSION = 'shell-[^']*';/const CACHE_VERSION = '${VERSION}';/" sw.js
+          grep -q "const CACHE_VERSION = '${VERSION}';" sw.js
+
+      - name: Commit service worker version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sw.js
+          if git diff --cached --quiet; then
+            echo "PWA version is already current."
+          else
+            git commit -m "Update Football 99 PWA version"
+            git push
+          fi
