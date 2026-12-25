@@ -39,7 +39,21 @@ function makeDashboard(){if($('#f99-pro-dashboard'))return;const anchor=$('.quic
  anchor.insertAdjacentElement('afterend',section);
 }
 function renderKpis(){const box=$('#f99pro-kpis');if(!box||!db)return;const leagues=Object.keys(db.leagues||{}).length,tc=teams.length,pc=players.length,nc=newsData.length;box.innerHTML=[[leagues,'رقابت‌ها'],[tc,'باشگاه‌ها'],[pc,'بازیکنان ثبت‌شده'],[nc,'خبرهای دریافت‌شده']].map(([n,l])=>`<div><b>${faNum(n)}</b><small>${l}</small></div>`).join('');}
-function renderMatchPreview(){const box=$('#f99pro-match-preview');if(!box)return;const cards=$$('.score-grid .f99-match-card').slice(0,3);if(!cards.length){const empty='<p class="f99pro-muted">در حال حاضر مسابقه‌ای برای نمایش در تابلوی روز در دسترس نیست.</p>';if(box.innerHTML!==empty)box.innerHTML=empty;box.dataset.signature='empty';return;}const signature=cards.map(c=>`${c.dataset.matchId}:${c.innerText}`).join('|');if(box.dataset.signature===signature)return;box.dataset.signature=signature;box.innerHTML=cards.map((c,i)=>`<button type="button" class="f99pro-match-shortcut" data-f99pro-match="${esc(c.dataset.matchId)}"><span class="f99pro-match-num">${String(i+1).padStart(2,'0')}</span><span class="f99pro-match-text">${esc(c.innerText.replace(/\s+/g,' · ').slice(0,155))}</span><b>↙</b></button>`).join('');}
+function renderMatchPreview(){
+ const box=$('#f99pro-match-preview');if(!box)return;
+ const cards=$$('.score-grid .f99-match-card').slice(0,3);
+ if(cards.length){
+  const signature=cards.map(c=>`${c.dataset.matchId}:${c.innerText}`).join('|');
+  if(box.dataset.signature===signature)return;box.dataset.signature=signature;
+  box.innerHTML=cards.map((c,i)=>`<button type="button" class="f99pro-match-shortcut" data-f99pro-match="${esc(c.dataset.matchId)}"><span class="f99pro-match-num">${String(i+1).padStart(2,'0')}</span><span class="f99pro-match-text">${esc(c.innerText.replace(/\s+/g,' · ').slice(0,155))}</span><b>↙</b></button>`).join('');return;
+ }
+ // The event calendar is rendered from the same match collection. Use it as a
+ // read-only fallback so the dashboard never contradicts the upcoming-events panel.
+ const events=$$('.event-list .event').filter(el=>!(/رویدادی برای نمایش|رویداد معتبر ثبت نشده/.test(el.innerText||''))).slice(0,3);
+ if(events.length){const signature='events:'+events.map(x=>x.innerText).join('|');if(box.dataset.signature===signature)return;box.dataset.signature=signature;box.innerHTML=events.map((el,i)=>`<div class="f99pro-match-shortcut f99pro-match-shortcut-static"><span class="f99pro-match-num">${String(i+1).padStart(2,'0')}</span><span class="f99pro-match-text">${esc((el.innerText||'').replace(/\s+/g,' · ').slice(0,155))}</span></div>`).join('');return;}
+ const empty='<p class="f99pro-muted">در حال حاضر مسابقه‌ای برای نمایش در تابلوی روز در دسترس نیست.</p>';
+ if(box.innerHTML!==empty)box.innerHTML=empty;box.dataset.signature='empty';
+}
 function renderNewsPreview(){const box=$('#f99pro-news-preview');if(!box)return;const n=newsData[0];if(!n){box.innerHTML='<p class="f99pro-muted">خبر معتبری برای نمایش در فایل اخبار وجود ندارد.</p>';return;}const title=n.title_fa||n.title||'خبر فوتبال',desc=n.summary_fa||n.description_fa||n.summary||n.description||'',href=safeUrl(n.url||n.link),img=safeUrl(n.image||n.image_url||n.thumbnail);box.innerHTML=`<article class="f99pro-feature-news">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:'<div class="f99pro-news-placeholder">99</div>'}<div><small>${esc(n.source||'منبع ثبت نشده')} · ${esc(n.date||n.published||'')}</small><h4>${esc(title)}</h4><p>${esc(desc.slice(0,190))}${desc.length>190?'…':''}</p>${href?`<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">خواندن خبر ↙</a>`:''}</div></article>`;}
 function completeness(p){return ['birthDate','dateOfBirth','nationality','height','number','preferredFoot','wikidataId'].reduce((n,k)=>n+(p[k]!=null&&p[k]!==''?1:0),0);}
 function renderDiscovery(){const pb=$('#f99pro-players'),tb=$('#f99pro-clubs');if(pb){const list=[...players].sort((a,b)=>completeness(b)-completeness(a)).slice(0,5);pb.innerHTML=list.map((p,i)=>`<button type="button" class="f99pro-discovery-item" data-f99pro-open-player="${esc(playerKey(p))}"><span>${String(i+1).padStart(2,'0')}</span><b>${esc(p.nameFa||p.name||p.fullName||'بازیکن')}</b><small>${esc(p.teamName)} · ${esc(p.position||'پست ثبت نشده')}</small><i>↙</i></button>`).join('')||'<p class="f99pro-muted">پرونده بازیکنی در داده‌های فعلی موجود نیست.</p>';}
