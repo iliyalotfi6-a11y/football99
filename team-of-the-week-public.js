@@ -76,12 +76,31 @@
       content.innerHTML = '<div class="tow-empty">آرشیو تیم منتخب پس از تکمیل تنظیمات اتصال نمایش داده می‌شود.</div>';
       return;
     }
-    let db;
-    const loadLibrary = () => new Promise((resolve,reject) => {
-      if (window.supabase?.createClient) return resolve();
-      const script = document.createElement('script'); script.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'; script.onload=resolve; script.onerror=()=>reject(new Error('کتابخانه اتصال بارگذاری نشد.')); document.head.appendChild(script);
-    });
     let records = [];
+    const loadArchive = async () => {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+      try {
+        const endpoint = url.replace(/\/$/,'') + '/rest/v1/' + TABLE +
+          '?select=id,competition_id,week_number,formation,players,mvp_player_key,created_at,updated_at&order=week_number.desc';
+        const response = await fetch(endpoint, {
+          method: 'GET',
+          headers: { apikey: key, Authorization: 'Bearer ' + key, Accept: 'application/json' },
+          cache: 'no-store', signal: controller.signal
+        });
+        if (!response.ok) {
+          let detail = '';
+          try { const body = await response.json(); detail = body.message || body.error || ''; } catch (_) {}
+          throw new Error(`HTTP ${response.status}${detail ? ' · ' + detail : ''}`);
+        }
+        const data = await response.json();
+        if (!Array.isArray(data)) throw new Error('ساختار پاسخ آرشیو معتبر نیست.');
+        return data;
+      } catch (error) {
+        if (error.name === 'AbortError') throw new Error('پاسخ آرشیو در ۱۲ ثانیه دریافت نشد؛ اتصال یا دسترسی جدول بررسی شود.');
+        throw error;
+      } finally { clearTimeout(timeoutId); }
+    };
     function showRecord(record) {
       const players = Array.isArray(record.players) ? record.players.slice(0,11) : [];
       if (!players.length) { content.innerHTML='<div class="tow-empty">اطلاعات بازیکنان این ترکیب موجود نیست.</div>'; return; }
@@ -105,18 +124,14 @@
     }
     league.addEventListener('change',refreshWeeks);
     week.addEventListener('change',()=>{ const r=records.find(x=>x.competition_id===league.value && String(x.week_number)===week.value); if(r) showRecord(r); });
-    const request = loadLibrary().then(()=>{
-      db=window.supabase.createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
-      return db.from(TABLE).select('id,competition_id,week_number,formation,players,mvp_player_key,created_at,updated_at').order('week_number',{ascending:false});
-    });
-    let timeoutId;
-    const timeout = new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('مهلت اتصال به آرشیو تمام شد.')),12000)});
-    Promise.race([request,timeout]).then(({data,error})=>{
-      if(error) throw error; records=Array.isArray(data)?data:[]; refreshWeeks();
+    loadArchive().then(data=>{
+      records=data;
+      refreshWeeks();
     }).catch(error=>{
+      console.error('[Football 99] Team of the Week archive:', error);
       status.textContent=`دریافت آرشیو ناموفق بود: ${error.message}`;
-      content.innerHTML='<div class="tow-empty">آرشیو در حال حاضر پاسخ نمی‌دهد؛ پس از برقراری دسترسی عمومی Supabase دوباره تلاش کن.</div>';
-    }).finally(()=>clearTimeout(timeoutId));
+      content.innerHTML='<div class="tow-empty">اتصال به آرشیو برقرار نشد. آدرس پروژه، کلید عمومی و مجوز SELECT عمومی جدول team_of_the_week را بررسی کن.</div>';
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true}); else init();
 })();
