@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T05:02:15.563105+00:00",
+  "updated": "2026-12-26T05:56:19.988421+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -9,6 +9,15 @@
   ],
   "total": 41,
   "news": [
+    {
+      "title": "پاسخ قاطع سردار آزمون به پیشنهاد پرسپولیس",
+      "description": "سردار آزمون پس از پیشنهاد رسمی پرسپولیس برای جذب او، ضمن ابراز احترام به هواداران این تیم، اعلام کرد در فوتبال ایران برای سرخپوشان بازی نخواهد کرد.",
+      "image": "https://media.sarpoosh.com/images/0510/sp-eeaf0d45ffb5665b17607cdb-m001.jpg",
+      "link": "https://www.sarpoosh.com/football/iran-pro-league/iran-pro-league1405100085.html",
+      "source": "سرپوش",
+      "source_domain": "sarpoosh.com",
+      "published": "2026-12-26T05:28:04+00:00"
+    },
     {
       "title": "نامه پرسپولیس برای جذب طارمی، آزمون و حسیننژاد؛ سنگ بزرگ علامت نزدن است؟",
       "description": "پایگاه خبری فوتبالی- باشگاه پرسپولیس در چند ساعت توفانی برای جذب مهدی طارمی، سردار آزمون و محمدجواد حسین نژاد به باشگاههای این بازیکنان نامه رسمی فرستاد.به گزارش فوتبالی- در حالی که هنوز دو بازی دیگر تا پایان نیم فصل اول لیگ برتر ایران باقی مانده است اما خیلی از باشگاههای لیگ برتری از چند هفته پیش فعالیتشان را در بازار نقل و انتقالات به صورت غیر رسمی شروع کردهاند.اما اتفاق عجیب و غیر منتظره این بود که چند نام بزرگ و غیر قابل پیش بینی در این بازار مطرح شده است و این مساله بازار شایعات و اخبار...,",
@@ -109,6 +118,15 @@
       "published": ""
     },
     {
+      "title": "۵ بازی، صفر گل؛ پرسپولیس در یک قدمی رکورد تاریخ لیگ برتر",
+      "description": "پرسپولیس در پنجمین تقابل خود با چادرملو هم موفق به بسته نگه داشتن دروازهاش شد.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261225154/%D8%A6%D8%A6%D8%A6",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
       "title": "پرسپولیس با توپ پُر وارد شد؛ هم سردار آزمون را میخواهیم هم طارمی را!",
       "description": "پرسپولیس برای به خدمت گرفتن ستارههای ملیپوش ایران دست به کار شده است.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
@@ -149,24 +167,6 @@
       "description": "هافبک 20 ساله و خوشتکنیک پرسپولیس در اولین حضور کامل خود در لیگ 26 نمایش درخشانی برابر چادرملو داشت و روی تنها گل تیمش تاثیر مستقیم گذاشت.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/20261225117/%D8%AF%D8%B1%D8%AE%D8%B4%D8%B4-%D9%85%D8%AD%D9%85%D9%88%D8%AF%DB%8C-%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%AA%DB%8C%D9%85-%D9%85%D8%AD%D8%A8%D9%88%D8%A8%D8%B4-%D9%88%D8%A7%DB%8C-%D8%A7%DA%AF%D8%B1-%D8%A2%D9%86-%D8%AA%D9%88%D9%BE-%DA%AF%D9%84-%D9%85%DB%8C%D8%B4%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "رکورددار مساوی در لیگ؛ «کاش خسته شوید!»",
-      "description": "فولاد در هفته هفدهم رقابتهای لیگ برتر هم مساوی کرد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261225119/%D8%B1%DA%A9%D9%88%D8%B1%D8%AF%D8%AF%D8%A7%D8%B1-%D9%85%D8%B3%D8%A7%D9%88%DB%8C-%D8%AF%D8%B1-%D9%84%DB%8C%DA%AF-%DA%A9%D8%A7%D8%B4-%D8%AE%D8%B3%D8%AA%D9%87-%D8%B4%D9%88%DB%8C%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "صدرنشینی در قلعهحسنخان؛ چه کسی تاج را از پرسپولیس میگیرد؟",
-      "description": "پرسپولیس برد ارزشمندی در هفته هفدهم مقابل چادرملو کسب کرد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122596/%D8%B5%D8%AF%D8%B1%D9%86%D8%B4%DB%8C%D9%86%DB%8C-%D8%AF%D8%B1-%D9%82%D9%84%D8%B9%D9%87%D8%AD%D8%B3%D9%86%D8%AE%D8%A7%D9%86-%DA%86%D9%87-%DA%A9%D8%B3%DB%8C-%D8%AA%D8%A7%D8%AC-%D8%B1%D8%A7-%D8%A7%D8%B2-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D9%85%DB%8C%DA%AF%DB%8C%D8%B1%D8%AF",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -226,6 +226,15 @@
       "published": ""
     },
     {
+      "title": "نیاز تیمهای لیگ برتر در پنجره زمستان؛ مهمترین ژانویه تاریخ منچستریونایتد",
+      "description": "منچستریونایتد میتواند ایوان تونی را به لیگ برتر انگلیس بازگرداند.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261225169/%D9%86%DB%8C%D8%A7%D8%B2-%D8%AA%DB%8C%D9%85%D9%87%D8%A7%DB%8C-%D9%84%DB%8C%DA%AF-%D8%A8%D8%B1%D8%AA%D8%B1-%D8%AF%D8%B1-%D9%BE%D9%86%D8%AC%D8%B1%D9%87-%D8%B2%D9%85%D8%B3%D8%AA%D8%A7%D9%86-%D9%85%D9%87%D9%85%D8%AA%D8%B1%DB%8C%D9%86-%DA%98%D8%A7%D9%86%D9%88%DB%8C%D9%87-%D8%AA%D8%A7%D8%B1%DB%8C%D8%AE-%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1%DB%8C%D9%88%D9%86%D8%A7%DB%8C%D8%AA%D8%AF",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
       "title": "عروسک ببر در جعبه کادوی لیورپول؛ طلسم هال در باکسینگدی",
       "description": "هال سیتی در هر 3 دیدار خانگی اخیرش مقابل لیورپول در لیگ برتر به پیروزی رسیده.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
@@ -275,15 +284,6 @@
       "description": "رافینیا هدف خود را رسیدن به رکورد لیونل مسی نامید.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/20261225102/%D8%B1%D8%A7%D9%81%DB%8C%D9%86%DB%8C%D8%A7-%D8%B1%D8%B3%DB%8C%D8%AF%D9%86-%D8%A8%D9%87-%D8%B1%DA%A9%D9%88%D8%B1%D8%AF-%D9%85%D8%B3%DB%8C-%D9%85%D9%85%DA%A9%D9%86-%D8%A7%D8%B3%D8%AA-%D8%B1%D9%88%DB%8C%D8%A7%DB%8C-%D9%82%D9%87%D8%B1%D9%85%D8%A7%D9%86%DB%8C-%D8%AF%D8%B1-%D9%84%DB%8C%DA%AF-%D9%82%D9%87%D8%B1%D9%85%D8%A7%D9%86%D8%A7%D9%86-%D8%A7%D8%B1%D9%88%D9%BE%D8%A7-%D8%B1%D8%A7-%D8%AF%D8%A7%D8%B1%D9%85",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "فلیک: شاید لیگ قهرمانان اروپا را انتخاب کنم؛ از کار با تیم لذت میبرم",
-      "description": "هانسی فلیک از فتح لیگ قهرمانان اروپا به عنوان هدف تیم نام برد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122592/%D9%81%D9%84%DB%8C%DA%A9-%D8%B4%D8%A7%DB%8C%D8%AF-%D9%84%DB%8C%DA%AF-%D9%82%D9%87%D8%B1%D9%85%D8%A7%D9%86%D8%A7%D9%86-%D8%A7%D8%B1%D9%88%D9%BE%D8%A7-%D8%B1%D8%A7-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%DA%A9%D9%86%D9%85-%D8%A7%D8%B2-%DA%A9%D8%A7%D8%B1-%D8%A8%D8%A7-%D8%AA%DB%8C%D9%85-%D9%84%D8%B0%D8%AA-%D9%85%DB%8C%D8%A8%D8%B1%D9%85",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
