@@ -3,7 +3,7 @@
   "competition_fa": "لیگ قهرمانان اروپا",
   "competition_slug": "uefa-champions-league",
   "competition_logo": "https://img.thesports.com/football/competition/631756c938574d2095e62448ec2e741b.png",
-  "updated": "2026-12-26T07:57:24.406879+00:00",
+  "updated": "2026-12-26T08:47:59.013224+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=uefa-champions-league",
   "teams": [
