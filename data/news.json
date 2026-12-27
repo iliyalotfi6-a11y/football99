@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T07:09:42.305352+00:00",
+  "updated": "2026-12-27T08:09:53.297132+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 40,
+  "total": 38,
   "news": [
     {
       "title": "لوک شاو پس از ۱۳ سال در آستانه جدایی از منچستریونایتد",
@@ -46,15 +46,6 @@
       "published": "2026-12-27T00:17:07+00:00"
     },
     {
-      "title": "سرنوشت قهرمانی پرسپولیس در دست یک مربی پرسپولیسی",
-      "description": "پایگاه خبری فوتبالی- فراز کمالوند یکی از هواداران قدیمی پرسپولیس است که حالا سرنوشت قهرمانی این تیم در نیم فصل به عملکرد تیم او یعنی خیبر خرم آباد ربط پیدا کرده است.به گزارش فوتبالی، استقلال برای قهرمانی نیم فصل نیاز دارد تا در خرم آباد تیم آماده خیبر را شکست دهد و در صورت کسب هر نتیجه دیگری پرسپولیس قهرمانی نیم فصل میشود. در واقع سرنوشت پرسپولیس به عملکرد یک مربی پرسپولیسی یعنی فراز کمالوند گره خورده و باید دید آیا او میتواند خواسته یا ناخواسته کار خاصی برای پرسپولیسیها انجام دهد یا نه.کمالو...",
-      "image": "https://cdn.oddrun.ir/news/800/images/pHuH4vp32RhCnhHBFvIdJLAGEMvLVmsj3nMyMkTv.jpg",
-      "link": "https://footballi.net/news/r/1085072/%D8%B3%D8%B1%D9%86%D9%88%D8%B4%D8%AA-%D9%82%D9%87%D8%B1%D9%85%D8%A7%D9%86%DB%8C-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D8%AF%D8%B1-%D8%AF%D8%B3%D8%AA-%DB%8C%DA%A9-%D9%85%D8%B1%D8%A8%DB%8C-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3%DB%8C",
-      "source": "فوتبالی",
-      "source_domain": "footballi.net",
-      "published": "2026-12-27T00:05:25+00:00"
-    },
-    {
       "title": "روزهای خوش پرسپولیس بدون اورونوف؛ فراموششده بزرگ سکوها!",
       "description": "پایگاه خبری فوتبالی- غیبت اورونوف در بازیهای اخیر پرسپولیس اصلا به چشم نیامده است.به گزارش فوتبالی، پرسپولیس با 3 پیروزی متوالی در 3 هفته پایانی نیمفصل اول، صدرنشین جدول ردهبندی لیگ برتر شد و حالا حتی این امید را هم دارد که استقلال روز سهشنبه نتواند از پس خیبر در خرمآباد بربیاید و به این ترتیب شاگردان مهدی تارتار، نیمفصل اول را با صدرنشینی به پایان ببرند.این روزهای خوش برای پرسپولیس و هوادارانش در شرایطی رقم خورد که محبوبترین بازیکن این تیم در میان هواداران یعنی اوستون اورونوف در 3 بازی آ...,مهد",
       "image": "https://cdn.oddrun.ir/news/800/images/aQ0ErkOXEpbd9q8LNoIQxIlqUuw8di07PZtVbJON.jpg",
@@ -71,15 +62,6 @@
       "source": "فوتبالی",
       "source_domain": "footballi.net",
       "published": "2026-12-26T17:07:05+00:00"
-    },
-    {
-      "title": "توافق استقلال برای جذب آزمون؛ قربانی به پرسپولیس نمیآید",
-      "description": "مذاکرات استقلال و شبابالاهلی بر سر انتقال سردار آزمون به مرحله پرداخت رضایتنامه رسید. همزمان محمد قربانی در الوحده ماندنی شد و استقلال برای تمدید قرارداد بازیکنانش دست به کار شد.",
-      "image": "https://media.sarpoosh.com/images/0510/sp-6b74f8f6db6b31f88aa55b74-m001.jpg",
-      "link": "https://www.sarpoosh.com/football/football-transfers/iran/football-transfers1405100124.html",
-      "source": "سرپوش",
-      "source_domain": "sarpoosh.com",
-      "published": "2026-12-26T16:30:43+00:00"
     },
     {
       "title": "بازیکنانی که به جای دروازهبان مقابل پنالتی ایستادند؛ از بنگر تا مازیار",
@@ -106,6 +88,15 @@
       "link": "https://footballi.net/news/video",
       "source": "فوتبالی",
       "source_domain": "footballi.net",
+      "published": ""
+    },
+    {
+      "title": "شبی مهم در انتظار مهدی طارمی؛ «در غیاب رونالدو، مرد اول میدان باش»",
+      "description": "الوصل در دیداری معوقه از هفته سوم لیگ نخبگان آسیا در حالی میهمان النصر عربستان است که بدونشک روی ویتوریا حساب ویژهای روی درخشش مهدی طارمی باز کرده است.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/2026122732/%D8%B4%D8%A8%DB%8C-%D9%85%D9%87%D9%85-%D8%AF%D8%B1-%D8%A7%D9%86%D8%AA%D8%B8%D8%A7%D8%B1-%D9%85%D9%87%D8%AF%DB%8C-%D8%B7%D8%A7%D8%B1%D9%85%DB%8C-%D8%AF%D8%B1-%D8%BA%DB%8C%D8%A7%D8%A8-%D8%B1%D9%88%D9%86%D8%A7%D9%84%D8%AF%D9%88-%D9%85%D8%B1%D8%AF-%D8%A7%D9%88%D9%84-%D9%85%DB%8C%D8%AF%D8%A7%D9%86-%D8%A8%D8%A7%D8%B4",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
       "published": ""
     },
     {
@@ -136,19 +127,19 @@
       "published": ""
     },
     {
-      "title": "پیام روشن محرم در آخرین بازی نیمفصل؛ پایان زودهنگام یک بازگشت",
-      "description": "آرمین سهرابیان را باید یکی از بازیکنان مازاد سپاهان در پنجره زمستانی قلمداد کرد که اگر خواهان تغییر شرایط خود باشد، راهی جز جدایی ندارد.",
+      "title": "مستند وین رونی | زندگی زیر نورافکن",
+      "description": "مرور سالهای بازی وین رونی در مستند آمازون پرایم؛ مسیر پدیده شانزدهساله تا تبدیل شدن به بهترین گلزن تاریخ منچستریونایتد",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261226108/%D9%BE%DB%8C%D8%A7%D9%85-%D8%B1%D9%88%D8%B4%D9%86-%D9%85%D8%AD%D8%B1%D9%85-%D8%AF%D8%B1-%D8%A2%D8%AE%D8%B1%DB%8C%D9%86-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%86%DB%8C%D9%85%D9%81%D8%B5%D9%84-%D9%BE%D8%A7%DB%8C%D8%A7%D9%86-%D8%B2%D9%88%D8%AF%D9%87%D9%86%DA%AF%D8%A7%D9%85-%DB%8C%DA%A9-%D8%A8%D8%A7%D8%B2%DA%AF%D8%B4%D8%AA",
+      "link": "https://football360.ir/post/2026122691/%D9%85%D8%B3%D8%AA%D9%86%D8%AF-%D9%88%DB%8C%D9%86-%D8%B1%D9%88%D9%86%DB%8C-%D8%B2%D9%86%D8%AF%DA%AF%DB%8C-%D8%B2%DB%8C%D8%B1-%D9%86%D9%88%D8%B1%D8%A7%D9%81%DA%A9%D9%86",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
     },
     {
-      "title": "مستند وین رونی | زندگی زیر نورافکن",
-      "description": "مرور سالهای بازی وین رونی در مستند آمازون پرایم؛ مسیر پدیده شانزدهساله تا تبدیل شدن به بهترین گلزن تاریخ منچستریونایتد",
+      "title": "پیام روشن محرم در آخرین بازی نیمفصل؛ پایان زودهنگام یک بازگشت",
+      "description": "آرمین سهرابیان را باید یکی از بازیکنان مازاد سپاهان در پنجره زمستانی قلمداد کرد که اگر خواهان تغییر شرایط خود باشد، راهی جز جدایی ندارد.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122691/%D9%85%D8%B3%D8%AA%D9%86%D8%AF-%D9%88%DB%8C%D9%86-%D8%B1%D9%88%D9%86%DB%8C-%D8%B2%D9%86%D8%AF%DA%AF%DB%8C-%D8%B2%DB%8C%D8%B1-%D9%86%D9%88%D8%B1%D8%A7%D9%81%DA%A9%D9%86",
+      "link": "https://football360.ir/post/20261226108/%D9%BE%DB%8C%D8%A7%D9%85-%D8%B1%D9%88%D8%B4%D9%86-%D9%85%D8%AD%D8%B1%D9%85-%D8%AF%D8%B1-%D8%A2%D8%AE%D8%B1%DB%8C%D9%86-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%86%DB%8C%D9%85%D9%81%D8%B5%D9%84-%D9%BE%D8%A7%DB%8C%D8%A7%D9%86-%D8%B2%D9%88%D8%AF%D9%87%D9%86%DA%AF%D8%A7%D9%85-%DB%8C%DA%A9-%D8%A8%D8%A7%D8%B2%DA%AF%D8%B4%D8%AA",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -167,6 +158,15 @@
       "description": "برنامه یک دی ۱۴۰۵؛ کمیته انضباطی بخاطر ورود جیمیجامپ خانم، ورود تماشاگران زن استقلال را ممنوع کرده است. غلام پیروانی به عنوان میهمان روی خط لایو ۳۶۰ آمد و بازیهای لیگ با عباس آقایی آنالیز شد.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/20261222124/%D9%84%D8%A7%DB%8C%D9%88-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1-S2DtV",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "معرفی برندههای دور هفتم فوتبال فانتزی؛ درخشش دستهجمعی برای برد 30 میلیونی",
+      "description": "فرهاد سلیمانی با مجموع 91 امتیاز با تیم «خشت ایران فارس» برنده جایزه 30 میلیون تومانی دور هفتم فوتبال فانتزی لیگ برتر ایران شد.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/2026122731/%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%D8%A8%D8%B1%D9%86%D8%AF%D9%87%D9%87%D8%A7%DB%8C-%D8%AF%D9%88%D8%B1-%D9%87%D9%81%D8%AA%D9%85-%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84-%D9%81%D8%A7%D9%86%D8%AA%D8%B2%DB%8C-%D8%AF%D8%B1%D8%AE%D8%B4%D8%B4-%D8%AF%D8%B3%D8%AA%D9%87%D8%AC%D9%85%D8%B9%DB%8C-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A8%D8%B1%D8%AF-30-%D9%85%DB%8C%D9%84%DB%8C%D9%88%D9%86%DB%8C",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -217,19 +217,10 @@
       "published": ""
     },
     {
-      "title": "پروژه سخت استقلالیها آغاز شد؛ تمدید با آسانی در سایه جذب سردار",
-      "description": "استقلال در کنار بررسی گزینههای نقلوانتقالاتی، برای حفظ مهرههای کلیدی خود نیز دست به کار شده است.",
+      "title": "لیسی: بازی کنار فرناندس مایه افتخار است؛ او به همه ما کمک میکند",
+      "description": "منچستریونایتد در آستانه سال جدید میلادی در قعر جدول ردهبندی رقابتهای لیگ برتر انگلیس قرار گرفته.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122662/%D9%BE%D8%B1%D9%88%DA%98%D9%87-%D8%B3%D8%AE%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84%DB%8C%D9%87%D8%A7-%D8%A2%D8%BA%D8%A7%D8%B2-%D8%B4%D8%AF-%D8%AA%D9%85%D8%AF%DB%8C%D8%AF-%D8%A8%D8%A7-%D8%A2%D8%B3%D8%A7%D9%86%DB%8C-%D8%AF%D8%B1-%D8%B3%D8%A7%DB%8C%D9%87-%D8%AC%D8%B0%D8%A8-%D8%B3%D8%B1%D8%AF%D8%A7%D8%B1",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "بررسی شبیخون پرسپولیس به لیست استقلال؛ عملیات فریب، خراب کردن بازار یا...؟",
-      "description": "مدیران باشگاه پرسپولیس در اقدامی غیرمنتظره برای جذب سردار آزمون و محمدجواد حسیننژاد وارد رقابت با استقلال شدند.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122655/%D8%A8%D8%B1%D8%B1%D8%B3%DB%8C-%D8%B4%D8%A8%DB%8C%D8%AE%D9%88%D9%86-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%D8%A8%D9%87-%D9%84%DB%8C%D8%B3%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D8%B9%D9%85%D9%84%DB%8C%D8%A7%D8%AA-%D9%81%D8%B1%DB%8C%D8%A8-%D8%AE%D8%B1%D8%A7%D8%A8-%DA%A9%D8%B1%D8%AF%D9%86-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%DB%8C%D8%A7",
+      "link": "https://football360.ir/post/20261226106/%D9%84%DB%8C%D8%B3%DB%8C-%D8%A8%D8%A7%D8%B2%DB%8C-%DA%A9%D9%86%D8%A7%D8%B1-%D8%A8%D8%B1%D9%88%D9%86%D9%88-%D9%85%D8%A7%DB%8C%D9%87-%D8%A7%D9%81%D8%AA%D8%AE%D8%A7%D8%B1-%D8%A7%D8%B3%D8%AA-%D8%A7%D9%88-%D8%A8%D9%87-%D9%87%D9%85%D9%87-%D9%85%D8%A7-%DA%A9%D9%85%DA%A9-%D9%85%DB%8C%DA%A9%D9%86%D8%AF",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -257,15 +248,6 @@
       "description": "چلسی تحت هدایت ژابی آلونسو بیش از اندازه به حضور پدرو وابسته بوده.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/20261225166/%D9%86%DB%8C%D8%A7%D8%B2-%D8%AA%DB%8C%D9%85%D9%87%D8%A7%DB%8C-%D9%84%DB%8C%DA%AF-%D8%A8%D8%B1%D8%AA%D8%B1-%D8%AF%D8%B1-%D9%BE%D9%86%D8%AC%D8%B1%D9%87-%D8%B2%D9%85%D8%B3%D8%AA%D8%A7%D9%86-%DA%86%D8%B1%D8%A7-%DA%98%D8%A7%D8%A8%DB%8C-%D8%A8%D9%87-%D9%88%D9%84%D8%A8%DA%A9-%D8%A7%D8%B9%D8%AA%D9%82%D8%A7%D8%AF-%D9%86%D8%AF%D8%A7%D8%B1%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "مرسون: آرسنال باید وینیسیوس را جذب کند؛ او کلید قهرمانی اروپاست",
-      "description": "ستاره سابق آرسنال به جذب بال برزیلی رئال مادرید علاقه دارد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261226101/%D9%85%D8%B1%D8%B3%D9%88%D9%86-%D8%A2%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D8%A8%D8%A7%DB%8C%D8%AF-%D9%88%DB%8C%D9%86%DB%8C%D8%B3%DB%8C%D9%88%D8%B3-%D8%B1%D8%A7-%D8%AC%D8%B0%D8%A8-%DA%A9%D9%86%D8%AF-%D8%A7%D9%88-%DA%A9%D9%84%DB%8C%D8%AF-%D9%82%D9%87%D8%B1%D9%85%D8%A7%D9%86%DB%8C-%D8%A7%D8%B1%D9%88%D9%BE%D8%A7%D8%B3%D8%AA",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
