@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر انگلیس",
   "competition_slug": "english-premier-league",
   "competition_logo": "https://img.thesports.com/football/competition/ec6a685bcbc7413d9165918787e889fd.png",
-  "updated": "2026-12-27T18:11:46.947776+00:00",
+  "updated": "2026-12-27T19:18:03.004761+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=english-premier-league",
   "teams": [
@@ -229,17 +229,17 @@
       "team_logo": "https://img.thesports.com/football/team/8f05da8e406345e0a12aa11ea8ce6506.png",
       "team_slug": "nottingham-forest",
       "team_url": "/football/team/nottingham-forest/v2y8m4zhdx6ql07/",
-      "p": 16,
+      "p": 17,
       "w": 4,
       "d": 6,
-      "l": 6,
+      "l": 7,
       "gf": 17,
-      "ga": 21,
-      "gd": -4,
+      "ga": 23,
+      "gd": -6,
       "pts": 18,
       "promo_color": "",
       "promo_name": "",
-      "form": "WDDDW"
+      "form": "DDDWL"
     },
     {
       "pos": 14,
@@ -297,6 +297,24 @@
     },
     {
       "pos": 17,
+      "team": "Manchester United",
+      "team_logo": "https://img.thesports.com/football/team/85f3bc66effc4225b0efb602bb5e85e3.png",
+      "team_slug": "manchester-united",
+      "team_url": "/football/team/manchester-united/l965mkyh98gr1ge/",
+      "p": 17,
+      "w": 3,
+      "d": 5,
+      "l": 9,
+      "gf": 23,
+      "ga": 35,
+      "gd": -12,
+      "pts": 14,
+      "promo_color": "",
+      "promo_name": "",
+      "form": "LWLLW"
+    },
+    {
+      "pos": 18,
       "team": "Fulham",
       "team_logo": "https://img.thesports.com/football/team/01ac732387904b048bc6982a4f45670f.png",
       "team_slug": "fulham",
@@ -309,12 +327,12 @@
       "ga": 27,
       "gd": -12,
       "pts": 13,
-      "promo_color": "",
-      "promo_name": "",
+      "promo_color": "#B1A7A7",
+      "promo_name": "Relegation",
       "form": "DDLLL"
     },
     {
-      "pos": 18,
+      "pos": 19,
       "team": "Ipswich Town",
       "team_logo": "https://img.thesports.com/football/team/08a5f0316b334cf59f2f76e2266e90c3.png",
       "team_slug": "ipswich-town",
@@ -332,7 +350,7 @@
       "form": "LLLLD"
     },
     {
-      "pos": 19,
+      "pos": 20,
       "team": "Crystal Palace",
       "team_logo": "https://img.thesports.com/football/team/6c4a14d88b0c4ffc950b06ac67257e97.png",
       "team_slug": "crystal-palace",
@@ -348,24 +366,6 @@
       "promo_color": "#B1A7A7",
       "promo_name": "Relegation",
       "form": "LLDWD"
-    },
-    {
-      "pos": 20,
-      "team": "Manchester United",
-      "team_logo": "https://img.thesports.com/football/team/85f3bc66effc4225b0efb602bb5e85e3.png",
-      "team_slug": "manchester-united",
-      "team_url": "/football/team/manchester-united/l965mkyh98gr1ge/",
-      "p": 16,
-      "w": 2,
-      "d": 5,
-      "l": 9,
-      "gf": 21,
-      "ga": 35,
-      "gd": -14,
-      "pts": 11,
-      "promo_color": "#B1A7A7",
-      "promo_name": "Relegation",
-      "form": "LLWLL"
     }
   ]
 }
