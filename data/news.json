@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T05:24:22.591678+00:00",
+  "updated": "2026-12-28T06:43:11.806330+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 39,
+  "total": 37,
   "news": [
     {
       "title": "تراکتور و نمایندگان استان کرمان در لیگ برتر؛ 50-50",
@@ -46,33 +46,6 @@
       "published": "2026-12-27T22:01:21+00:00"
     },
     {
-      "title": "آرسنال دیگر نفوذناپذیر نیست؛ کابوس کلینشیت برای توپچیها",
-      "description": "پایگاه خبری فوتبالی – آرسنال با دریافت گل مقابل کریستال پالاس، روند نگرانکننده دفاعی خود را ادامه داد و برای نهمین مسابقه متوالی در تمامی رقابتها نتوانست کلینشیت کند؛ آماری که برای نخستین بار از سال ۲۰۲۳ برای توپچیها تکرار میشود.به گزارش فوتبالی، شاگردان میکل آرتتا در دیدار مقابل کریستال پالاس در هفته هفدهم لیگ برتر انگلیس، در حالی که با گل کای هاورتز از حریف پیش افتاده بودند، در دقیقه ۸۰ با ضربه سر اکسل دیساسی دروازه خود را بازشده دیدند تا این مسابقه نیز بدون ثبت کلینشیت برای آنها به پای...,لیگ",
-      "image": "https://cdn.oddrun.ir/news/800/images/OXD0neZxxQhz9KLxMCHm45tJFjXqXw3Yk0c2dDBe.jpg",
-      "link": "https://footballi.net/news/r/1085234/%D8%A2%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D8%AF%DB%8C%DA%AF%D8%B1-%D9%86%D9%81%D9%88%D8%B0%D9%86%D8%A7%D9%BE%D8%B0%DB%8C%D8%B1-%D9%86%DB%8C%D8%B3%D8%AA-%DA%A9%D8%A7%D8%A8%D9%88%D8%B3-%DA%A9%D9%84%DB%8C%D9%86-%D8%B4%DB%8C%D8%AA-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%AA%D9%88%D9%BE%DA%86%DB%8C-%D9%87%D8%A7",
-      "source": "فوتبالی",
-      "source_domain": "footballi.net",
-      "published": "2026-12-27T21:25:00+00:00"
-    },
-    {
-      "title": "کریستال پالاس ۱-۱ آرسنال؛ توپچیها در لحظات پایانی پیروزی را از دست دادند",
-      "description": "پایگاه خبری فوتبالی – تیم فوتبال آرسنال در هفته هفدهم رقابتهای لیگ برتر انگلیس، در دیداری خارج از خانه مقابل کریستال پالاس با تساوی یک بر یک متوقف شد تا دو امتیاز ارزشمند را در مسیر رقابت برای قهرمانی از دست بدهد.به گزارش فوتبالی، این مسابقه در ورزشگاه سلهرست پارک برگزار شد و شاگردان میکل آرتتا که به دنبال تثبیت جایگاه خود در صدر جدول بودند، نتوانستند برتری خود را تا پایان مسابقه حفظ کنند. کریستال پالاس نیز با وجود قرار داشتن در منطقه سقوط، نمایش قابل قبولی ارائه داد و در نهایت با گل دیرهنگام ا.",
-      "image": "https://cdn.oddrun.ir/news/800/images/XJYsX96u669V0TlxrB3yr8c9lL9zx3BB57ZiR1Rh.jpg",
-      "link": "https://footballi.net/news/r/1085233/%DA%A9%D8%B1%DB%8C%D8%B3%D8%AA%D8%A7%D9%84-%D9%BE%D8%A7%D9%84%D8%A7%D8%B3-%DB%B1-%DB%B1-%D8%A2%D8%B1%D8%B3%D9%86%D8%A7%D9%84-%D8%AA%D9%88%D9%BE%DA%86%DB%8C-%D9%87%D8%A7-%D8%AF%D8%B1-%D9%84%D8%AD%D8%B8%D8%A7%D8%AA-%D9%BE%D8%A7%DB%8C%D8%A7%D9%86%DB%8C-%D9%BE%DB%8C%D8%B1%D9%88%D8%B2%DB%8C-%D8%B1%D8%A7-%D8%A7%D8%B2-%D8%AF%D8%B3%D8%AA-%D8%AF%D8%A7%D8%AF%D9%86%D8%AF",
-      "source": "فوتبالی",
-      "source_domain": "footballi.net",
-      "published": "2026-12-27T21:17:55+00:00"
-    },
-    {
-      "title": "منچستریونایتد بالاخره طلسم کلینشیت را شکست",
-      "description": "پایگاه خبری فوتبالی – منچستریونایتد پس از مدتها انتظار، سرانجام دروازه خود را در فصل جاری لیگ برتر انگلیس بسته نگه داشت و با ثبت نخستین کلینشیت لیگ خود، به رکوردی عجیب در فوتبال انگلیس پایان داد.به گزارش فوتبالی، شیاطین سرخ در جریان پیروزی مقابل ناتینگهام فارست موفق شدند بدون دریافت گل زمین مسابقه را ترک کنند تا نامشان بهعنوان نودودومین و آخرین تیم در چهار سطح نخست فوتبال انگلیس که در فصل ۲۰۲۶/۲۷ موفق به ثبت کلینشیت شده است، به ثبت برسد.نکته جالب توجه اینکه منچستریونایتد پیش از این مسابقه، د...,",
-      "image": "https://cdn.oddrun.ir/news/800/images/UDc9whKJcsVVzbLf81T2xsEJNj72ZlT0Qmx9UZLn.jpg",
-      "link": "https://footballi.net/news/r/1085231/%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1%DB%8C%D9%88%D9%86%D8%A7%DB%8C%D8%AA%D8%AF-%D8%A8%D8%A7%D9%84%D8%A7%D8%AE%D8%B1%D9%87-%D8%B7%D9%84%D8%B3%D9%85-%DA%A9%D9%84%DB%8C%D9%86-%D8%B4%DB%8C%D8%AA-%D8%B1%D8%A7-%D8%B4%DA%A9%D8%B3%D8%AA",
-      "source": "فوتبالی",
-      "source_domain": "footballi.net",
-      "published": "2026-12-27T20:52:07+00:00"
-    },
-    {
       "title": "گلزنی مهدی طارمی مقابل النصر؛ بازگشت به پرسپولیس، سختتر شد(ویدیو)",
       "description": "پایگاه خبری فوتبالی- مهدی طارمی مقابل النصر عربستان در لیگ نخبگان آسیا موفق به گلزنی شد تا بار دیگر کیفیت فنی خود را نشان بدهد.به گزارش فوتبالی، النصر و الوصل در دیداری معوقه از لیگ نخبگان آسیا مقابل یکدیگر قرار گرفتند و این دیدار درنهایت با نتیجه دو بر صفر به سود الوصل به پایان رسید. کریستیانو رونالدو، ستاره النصر در این مسابقه حساس حضور نداشت و درنهایت زردهای ریاض در روزی که میزبان بودند، شکست خوردند.گل مهدی طارمی به النصرمهدی طارمی، بازیکن ایرانی الوصل در این مسابقه موفق به گلزنی شد. طارمی در",
       "image": "https://cdn.oddrun.ir/news/800/images/NtRj9uJU0s7KpgIMCzaU11RPIAriDPolFl0kpprl.jpg",
@@ -100,21 +73,39 @@
       "published": "2026-12-27T13:40:54+00:00"
     },
     {
-      "title": "آرتتا در واکنش به شایعه جذب وینیسیوس از آرسنال چه خواست؟",
-      "description": "سرمربی آرسنال در آستانه دیدار با کریستال پالاس گفت اگر بازیکن مناسبی در دسترس باشد، باشگاه باید برای تقویت تیم در ژانویه جاهطلبی نشان دهد.",
-      "image": "https://media.sarpoosh.com/images/0510/sp-aa21ed1bb852f97149a3ae5b-m001.jpg",
-      "link": "https://www.sarpoosh.com/football/football-transfers/world/football-transfers1405100171.html",
-      "source": "سرپوش",
-      "source_domain": "sarpoosh.com",
-      "published": "2026-12-27T10:54:02+00:00"
-    },
-    {
       "title": "ویدیوهای فوتبال | فوتبالی",
       "description": "ویدیوهای فوتبال؛ گلها، خلاصه بازیها و لحظات جذاب ورزشی را در فوتبالی تماشا کنید.",
       "image": "https://assets.oddrun.ir/desktop/assets/shared-application/images/favicons/android-chrome-192x192.png",
       "link": "https://footballi.net/news/video",
       "source": "فوتبالی",
       "source_domain": "footballi.net",
+      "published": ""
+    },
+    {
+      "title": "تغییر سیستم یا انتخاب تعیینکننده سهراب؛ استقلال با سردار به چه شکلی درمیآید؟",
+      "description": "سردار آزمون با پیوستن به استقلال مشغله جالبی را در خط حمله برای سهراب بختیاریزاده به وجود میآورد.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/2026122771/%D8%AA%D8%BA%DB%8C%DB%8C%D8%B1-%D8%B3%DB%8C%D8%B3%D8%AA%D9%85-%DB%8C%D8%A7-%D8%A7%D9%86%D8%AA%D8%AE%D8%A7%D8%A8-%D8%AA%D8%B9%DB%8C%DB%8C%D9%86%DA%A9%D9%86%D9%86%D8%AF%D9%87-%D8%B3%D9%87%D8%B1%D8%A7%D8%A8-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D8%A8%D8%A7-%D8%B3%D8%B1%D8%AF%D8%A7%D8%B1-%D8%A8%D9%87-%DA%86%D9%87-%D8%B4%DA%A9%D9%84%DB%8C-%D8%AF%D8%B1%D9%85%DB%8C%D8%A2%DB%8C%D8%AF",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "پایان زودهنگام ماجرای رضا در سپاهان؛ نه فنی پسندیده شد نه رفتاری!",
+      "description": "ماجراجویی رضا جعفری در سپاهان خیلی زودتر از انتظارات به پایان رسیده است.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/2026122783/%D9%BE%D8%A7%DB%8C%D8%A7%D9%86-%D8%B2%D9%88%D8%AF%D9%87%D9%86%DA%AF%D8%A7%D9%85-%D9%85%D8%A7%D8%AC%D8%B1%D8%A7%DB%8C-%D8%B1%D8%B6%D8%A7-%D8%AF%D8%B1-%D8%B3%D9%BE%D8%A7%D9%87%D8%A7%D9%86-%D9%86%D9%87-%D9%81%D9%86%DB%8C-%D9%BE%D8%B3%D9%86%D8%AF%DB%8C%D8%AF%D9%87-%D8%B4%D8%AF-%D9%86%D9%87-%D8%B1%D9%81%D8%AA%D8%A7%D8%B1%DB%8C",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "بررسی احتمال صعود آبیپوشان به دور حذفی؛ مسیر صعود از تاشکند میگذرد",
+      "description": "استقلال در فاصله 2 هفته به پایان دور گروهی لیگ نخبگان آسیا، شانس بالایی برای صعود به مرحله حذفی دارد.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261227141/%D8%A8%D8%B1%D8%B1%D8%B3%DB%8C-%D8%A7%D8%AD%D8%AA%D9%85%D8%A7%D9%84-%D8%B5%D8%B9%D9%88%D8%AF-%D8%A2%D8%A8%DB%8C%D9%BE%D9%88%D8%B4%D8%A7%D9%86-%D8%A8%D9%87-%D8%AF%D9%88%D8%B1-%D8%AD%D8%B0%D9%81%DB%8C-%D9%85%D8%B3%DB%8C%D8%B1-%D8%B5%D8%B9%D9%88%D8%AF-%D8%A7%D8%B2-%D8%AA%D8%A7%D8%B4%DA%A9%D9%86%D8%AF-%D9%85%DB%8C%DA%AF%D8%B0%D8%B1%D8%AF",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
       "published": ""
     },
     {
@@ -149,24 +140,6 @@
       "description": "مرور سالهای بازی وین رونی در مستند آمازون پرایم؛ مسیر پدیده شانزدهساله تا تبدیل شدن به بهترین گلزن تاریخ منچستریونایتد",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/2026122691/%D9%85%D8%B3%D8%AA%D9%86%D8%AF-%D9%88%DB%8C%D9%86-%D8%B1%D9%88%D9%86%DB%8C-%D8%B2%D9%86%D8%AF%DA%AF%DB%8C-%D8%B2%DB%8C%D8%B1-%D9%86%D9%88%D8%B1%D8%A7%D9%81%DA%A9%D9%86",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "ایده جنجالی تاج علیه درخواست استقلالیها؛ این «لوح تقدیر» برای شما!",
-      "description": "یک سناریو جدید و جنجالی درباره تعیینتکلیف سرنوشت لیگ بیستوپنجم روی میز آمده است.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122738/%D8%A7%DB%8C%D8%AF%D9%87-%D8%AC%D9%86%D8%AC%D8%A7%D9%84%DB%8C-%D8%AA%D8%A7%D8%AC-%D8%B9%D9%84%DB%8C%D9%87-%D8%AF%D8%B1%D8%AE%D9%88%D8%A7%D8%B3%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84%DB%8C%D9%87%D8%A7-%D8%A7%DB%8C%D9%86-%D9%84%D9%88%D8%AD-%D8%AA%D9%82%D8%AF%DB%8C%D8%B1-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%B4%D9%85%D8%A7",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "ستاره مورد علاقه نکونام؛ خرید خارجی تراکتور مشخص شد",
-      "description": "آنطور که رسانههای ازبکستانی فاش کردهاند هافبک تیم نفتچی قرار است به تراکتور برود.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122765/%D8%B3%D8%AA%D8%A7%D8%B1%D9%87-%D9%85%D9%88%D8%B1%D8%AF-%D8%B9%D9%84%D8%A7%D9%82%D9%87-%D9%86%DA%A9%D9%88%D9%86%D8%A7%D9%85-%D8%AE%D8%B1%DB%8C%D8%AF-%D8%AE%D8%A7%D8%B1%D8%AC%DB%8C-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%D9%85%D8%B4%D8%AE%D8%B5-%D8%B4%D8%AF",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -226,6 +199,15 @@
       "published": ""
     },
     {
+      "title": "نیاز تیمهای لیگ برتر در پنجره زمستان؛ دفاع نفوذپذیر استون ویلا",
+      "description": "6 گل از مجموع گلهای دریافتی استون ویلا در فصل جاری، روی ارسالها به ثمر رسیدهاند.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261225162/%D9%86%DB%8C%D8%A7%D8%B2-%D8%AA%DB%8C%D9%85%D9%87%D8%A7%DB%8C-%D9%84%DB%8C%DA%AF-%D8%A8%D8%B1%D8%AA%D8%B1-%D8%AF%D8%B1-%D9%BE%D9%86%D8%AC%D8%B1%D9%87-%D8%B2%D9%85%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D9%84%DA%AF%D9%88%DB%8C-%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA-%D8%A8%D8%B1%D9%86%D8%AA%D9%81%D9%88%D8%B1%D8%AF",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
       "title": "پوچتینو: به بازگرداندن اتحاد نیاز داریم؛ رشفورد بازیکن بسیار مهمی است",
       "description": "منچستریونایتد موفق به کسب برد شد.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
@@ -262,6 +244,15 @@
       "published": ""
     },
     {
+      "title": "حریم خصوصی | خبرگزاری اسپورت پرشین",
+      "description": "سیاست حریم خصوصی خبرگزاری اسپورت پرشین؛ چه دادههایی از طریق فرم تماس، خبرنامه و کوکیها جمعآوری میشود، چقدر نگهداری میشود و چگونه میتوانید به دادههای خود",
+      "image": "https://sportpersian.com/img/og-default.png",
+      "link": "https://sportpersian.com/privacy",
+      "source": "اسپورت پرشین",
+      "source_domain": "sportpersian.com",
+      "published": ""
+    },
+    {
       "title": "لایو ۳۶۰ با عادل فردوسیپور | هزاران چَشم، هزاران خَشم!",
       "description": "برنامه ۲۳ آذر ۱۴۰۵؛ هوشنگ نصیرزاده و رسول باختر دو کارشناس حقوقی، پرونده فجر-تراکتور و تبعات شکایت پرسپولیس از AFC را بررسی کردند. حسین عمادی مدیر فجرسپاسی و رضا جاودانی از اعضای کمیته انضباطی هم روی خط برنامه آمدند. یادگار رستمی، میهمان لایو ۳۶۰ بود.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
@@ -277,15 +268,6 @@
       "link": "https://football360.ir/post/20261207172/%D9%84%D8%A7%DB%8C%D9%88-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%D8%B9%D8%A7%D8%AF%D9%84-%D9%81%D8%B1%D8%AF%D9%88%D8%B3%DB%8C%D9%BE%D9%88%D8%B1-ZdXnV",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "حریم خصوصی | خبرگزاری اسپورت پرشین",
-      "description": "سیاست حریم خصوصی خبرگزاری اسپورت پرشین؛ چه دادههایی از طریق فرم تماس، خبرنامه و کوکیها جمعآوری میشود، چقدر نگهداری میشود و چگونه میتوانید به دادههای خود",
-      "image": "https://sportpersian.com/img/og-default.png",
-      "link": "https://sportpersian.com/privacy",
-      "source": "اسپورت پرشین",
-      "source_domain": "sportpersian.com",
       "published": ""
     },
     {
