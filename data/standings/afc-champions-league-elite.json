@@ -3,7 +3,7 @@
   "competition_fa": "لیگ نخبگان آسیا",
   "competition_slug": "afc-champions-league-elite",
   "competition_logo": "https://img.thesports.com/football/competition/bbe73e02dfd0737b98d16465ae014d9e.png",
-  "updated": "2026-12-28T10:07:40.006270+00:00",
+  "updated": "2026-12-28T11:25:46.417755+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=afc-champions-league-elite",
   "teams": [
@@ -21,8 +21,9 @@
       "ga": 6,
       "gd": 11,
       "pts": 14,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "DDWWW"
     },
     {
       "pos": 2,
@@ -38,8 +39,9 @@
       "ga": 5,
       "gd": 10,
       "pts": 13,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WWWDL"
     },
     {
       "pos": 3,
@@ -55,8 +57,9 @@
       "ga": 6,
       "gd": 4,
       "pts": 13,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WLWDW"
     },
     {
       "pos": 4,
@@ -72,8 +75,9 @@
       "ga": 12,
       "gd": 5,
       "pts": 12,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "LWWWW"
     },
     {
       "pos": 5,
@@ -89,8 +93,9 @@
       "ga": 11,
       "gd": 4,
       "pts": 12,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WWWWL"
     },
     {
       "pos": 6,
@@ -106,8 +111,9 @@
       "ga": 6,
       "gd": 6,
       "pts": 11,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WWDLW"
     },
     {
       "pos": 7,
@@ -123,8 +129,9 @@
       "ga": 5,
       "gd": 3,
       "pts": 11,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WLWDD"
     },
     {
       "pos": 8,
@@ -140,8 +147,9 @@
       "ga": 12,
       "gd": -6,
       "pts": 9,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WWLLL"
     },
     {
       "pos": 9,
@@ -158,7 +166,8 @@
       "gd": 1,
       "pts": 8,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DWLWL"
     },
     {
       "pos": 10,
@@ -175,7 +184,8 @@
       "gd": -3,
       "pts": 7,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LWLWL"
     },
     {
       "pos": 11,
@@ -192,7 +202,8 @@
       "gd": -2,
       "pts": 6,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LLDDD"
     },
     {
       "pos": 12,
@@ -209,7 +220,8 @@
       "gd": -8,
       "pts": 6,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LWLWL"
     },
     {
       "pos": 13,
@@ -226,7 +238,8 @@
       "gd": -1,
       "pts": 5,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LDDLW"
     },
     {
       "pos": 14,
@@ -243,7 +256,8 @@
       "gd": -6,
       "pts": 5,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DLLLW"
     },
     {
       "pos": 15,
@@ -260,7 +274,8 @@
       "gd": -7,
       "pts": 2,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DLDLL"
     },
     {
       "pos": 16,
@@ -277,7 +292,8 @@
       "gd": -11,
       "pts": 0,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LLLLL"
     },
     {
       "pos": 1,
@@ -293,8 +309,9 @@
       "ga": 6,
       "gd": 4,
       "pts": 15,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WWWLW"
     },
     {
       "pos": 2,
@@ -310,8 +327,9 @@
       "ga": 2,
       "gd": 13,
       "pts": 14,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WWDWD"
     },
     {
       "pos": 3,
@@ -327,8 +345,9 @@
       "ga": 4,
       "gd": 11,
       "pts": 13,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WDWWW"
     },
     {
       "pos": 4,
@@ -344,8 +363,9 @@
       "ga": 7,
       "gd": 6,
       "pts": 11,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WDDWL"
     },
     {
       "pos": 5,
@@ -361,8 +381,9 @@
       "ga": 5,
       "gd": 5,
       "pts": 11,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WWLDW"
     },
     {
       "pos": 6,
@@ -378,8 +399,9 @@
       "ga": 13,
       "gd": 4,
       "pts": 10,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "DLWWL"
     },
     {
       "pos": 7,
@@ -395,8 +417,9 @@
       "ga": 4,
       "gd": 3,
       "pts": 10,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "WWDWL"
     },
     {
       "pos": 8,
@@ -412,8 +435,9 @@
       "ga": 8,
       "gd": -1,
       "pts": 10,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#a2e76f",
+      "promo_name": "Qualified",
+      "form": "LDWLW"
     },
     {
       "pos": 9,
@@ -430,7 +454,8 @@
       "gd": -2,
       "pts": 7,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WDLLL"
     },
     {
       "pos": 10,
@@ -447,7 +472,8 @@
       "gd": -3,
       "pts": 7,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DLLWL"
     },
     {
       "pos": 11,
@@ -464,7 +490,8 @@
       "gd": -6,
       "pts": 7,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LWDWL"
     },
     {
       "pos": 12,
@@ -481,7 +508,8 @@
       "gd": -2,
       "pts": 6,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LDDLW"
     },
     {
       "pos": 13,
@@ -498,7 +526,8 @@
       "gd": -3,
       "pts": 5,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LDLDW"
     },
     {
       "pos": 14,
@@ -515,7 +544,8 @@
       "gd": -7,
       "pts": 4,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LLWLD"
     },
     {
       "pos": 15,
@@ -532,7 +562,8 @@
       "gd": -7,
       "pts": 4,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LLDLW"
     },
     {
       "pos": 16,
@@ -549,7 +580,8 @@
       "gd": -15,
       "pts": 0,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LLLLL"
     }
   ]
 }

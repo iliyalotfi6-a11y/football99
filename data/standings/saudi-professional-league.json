@@ -3,7 +3,7 @@
   "competition_fa": "لیگ حرفه‌ای عربستان",
   "competition_slug": "saudi-professional-league",
   "competition_logo": "https://img.thesports.com/football/competition/9115e93d22380b87e231573b0a796f27.png",
-  "updated": "2026-12-28T10:07:40.847491+00:00",
+  "updated": "2026-12-28T11:25:47.911716+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=saudi-professional-league",
   "teams": [
@@ -21,8 +21,9 @@
       "ga": 12,
       "gd": 33,
       "pts": 43,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#FF0000",
+      "promo_name": "AFC Champions League Elite League Stage",
+      "form": "WWDWW"
     },
     {
       "pos": 2,
@@ -38,8 +39,9 @@
       "ga": 17,
       "gd": 20,
       "pts": 40,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#FF0000",
+      "promo_name": "AFC Champions League Elite League Stage",
+      "form": "LWWWW"
     },
     {
       "pos": 3,
@@ -55,8 +57,9 @@
       "ga": 15,
       "gd": 27,
       "pts": 37,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#FF0000",
+      "promo_name": "AFC Champions League Elite League Stage",
+      "form": "WWLWW"
     },
     {
       "pos": 4,
@@ -72,8 +75,9 @@
       "ga": 24,
       "gd": 16,
       "pts": 34,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#0000FF",
+      "promo_name": "AFC Champions League Elite Playoff",
+      "form": "WWWDW"
     },
     {
       "pos": 5,
@@ -89,8 +93,9 @@
       "ga": 18,
       "gd": 13,
       "pts": 33,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#0000FF",
+      "promo_name": "AFC Champions League Elite Playoff",
+      "form": "WDDWD"
     },
     {
       "pos": 6,
@@ -106,8 +111,9 @@
       "ga": 23,
       "gd": 8,
       "pts": 24,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#FFA500",
+      "promo_name": "AFC Champions League 2 Group Stage",
+      "form": "WWLWD"
     },
     {
       "pos": 7,
@@ -124,7 +130,8 @@
       "gd": 3,
       "pts": 23,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WLLDL"
     },
     {
       "pos": 8,
@@ -141,7 +148,8 @@
       "gd": -5,
       "pts": 23,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WWDDW"
     },
     {
       "pos": 9,
@@ -158,7 +166,8 @@
       "gd": -3,
       "pts": 22,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DLLWL"
     },
     {
       "pos": 10,
@@ -175,7 +184,8 @@
       "gd": -2,
       "pts": 20,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LDLDW"
     },
     {
       "pos": 11,
@@ -192,7 +202,8 @@
       "gd": -12,
       "pts": 16,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WLDLL"
     },
     {
       "pos": 12,
@@ -209,7 +220,8 @@
       "gd": -6,
       "pts": 15,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WLWDL"
     },
     {
       "pos": 13,
@@ -226,7 +238,8 @@
       "gd": -12,
       "pts": 14,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LDLWL"
     },
     {
       "pos": 14,
@@ -243,7 +256,8 @@
       "gd": -9,
       "pts": 13,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LLWLL"
     },
     {
       "pos": 15,
@@ -260,7 +274,8 @@
       "gd": -25,
       "pts": 13,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LLDLL"
     },
     {
       "pos": 16,
@@ -276,8 +291,9 @@
       "ga": 24,
       "gd": -13,
       "pts": 12,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#B1A7A7",
+      "promo_name": "Relegation",
+      "form": "DLWDW"
     },
     {
       "pos": 17,
@@ -293,8 +309,9 @@
       "ga": 32,
       "gd": -18,
       "pts": 9,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#B1A7A7",
+      "promo_name": "Relegation",
+      "form": "LWLLL"
     },
     {
       "pos": 18,
@@ -310,8 +327,9 @@
       "ga": 24,
       "gd": -15,
       "pts": 5,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#B1A7A7",
+      "promo_name": "Relegation",
+      "form": "LLDDL"
     }
   ]
 }
