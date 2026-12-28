@@ -3,7 +3,7 @@
   "competition_fa": "لالیگا اسپانیا",
   "competition_slug": "spanish-la-liga",
   "competition_logo": "https://img.thesports.com/football/competition/3f3a136c558e4aefa30f173ea58e8490.png",
-  "updated": "2026-12-28T13:44:53.712586+00:00",
+  "updated": "2026-12-28T14:56:49.270768+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=spanish-la-liga",
   "teams": [
@@ -21,8 +21,9 @@
       "ga": 18,
       "gd": 53,
       "pts": 51,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#fa8072",
+      "promo_name": "Champions League league stage",
+      "form": "WWWWW"
     },
     {
       "pos": 2,
@@ -38,8 +39,9 @@
       "ga": 14,
       "gd": 33,
       "pts": 43,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#fa8072",
+      "promo_name": "Champions League league stage",
+      "form": "LWDWW"
     },
     {
       "pos": 3,
@@ -55,8 +57,9 @@
       "ga": 22,
       "gd": 17,
       "pts": 38,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#fa8072",
+      "promo_name": "Champions League league stage",
+      "form": "WLLDW"
     },
     {
       "pos": 4,
@@ -72,8 +75,9 @@
       "ga": 25,
       "gd": 4,
       "pts": 31,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#fa8072",
+      "promo_name": "Champions League league stage",
+      "form": "DLWDL"
     },
     {
       "pos": 5,
@@ -89,8 +93,9 @@
       "ga": 23,
       "gd": 9,
       "pts": 29,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#41c3ff",
+      "promo_name": "Europa League league stage",
+      "form": "DWWDW"
     },
     {
       "pos": 6,
@@ -106,8 +111,9 @@
       "ga": 18,
       "gd": 10,
       "pts": 27,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#57A87B",
+      "promo_name": "UEFA ECL Playoffs",
+      "form": "WDWDW"
     },
     {
       "pos": 7,
@@ -124,7 +130,8 @@
       "gd": 8,
       "pts": 27,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LWWWW"
     },
     {
       "pos": 8,
@@ -141,7 +148,8 @@
       "gd": -9,
       "pts": 25,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LLLWL"
     },
     {
       "pos": 9,
@@ -158,7 +166,8 @@
       "gd": 3,
       "pts": 24,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WWDDW"
     },
     {
       "pos": 10,
@@ -175,7 +184,8 @@
       "gd": 2,
       "pts": 21,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WDDDW"
     },
     {
       "pos": 11,
@@ -192,7 +202,8 @@
       "gd": -11,
       "pts": 21,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WWLLW"
     },
     {
       "pos": 12,
@@ -209,7 +220,8 @@
       "gd": -15,
       "pts": 21,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WWLDL"
     },
     {
       "pos": 13,
@@ -226,7 +238,8 @@
       "gd": -7,
       "pts": 19,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LLWDL"
     },
     {
       "pos": 14,
@@ -243,7 +256,8 @@
       "gd": -15,
       "pts": 19,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WDWLL"
     },
     {
       "pos": 15,
@@ -260,7 +274,8 @@
       "gd": -10,
       "pts": 17,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WDWDL"
     },
     {
       "pos": 16,
@@ -277,7 +292,8 @@
       "gd": -17,
       "pts": 16,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LDLLW"
     },
     {
       "pos": 17,
@@ -294,7 +310,8 @@
       "gd": -7,
       "pts": 14,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LLLDL"
     },
     {
       "pos": 18,
@@ -310,8 +327,9 @@
       "ga": 31,
       "gd": -9,
       "pts": 13,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#B1A7A7",
+      "promo_name": "Relegation",
+      "form": "DLLDL"
     },
     {
       "pos": 19,
@@ -327,8 +345,9 @@
       "ga": 28,
       "gd": -11,
       "pts": 12,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#B1A7A7",
+      "promo_name": "Relegation",
+      "form": "DLLDL"
     },
     {
       "pos": 20,
@@ -344,8 +363,9 @@
       "ga": 43,
       "gd": -28,
       "pts": 5,
-      "promo_color": "",
-      "promo_name": ""
+      "promo_color": "#B1A7A7",
+      "promo_name": "Relegation",
+      "form": "LLLLL"
     }
   ]
 }

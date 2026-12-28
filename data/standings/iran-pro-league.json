@@ -3,7 +3,7 @@
   "competition_fa": "لیگ برتر ایران",
   "competition_slug": "iran-pro-league",
   "competition_logo": "https://img.thesports.com/football/competition/613992f25f20f204d13e4b690e25d840.png",
-  "updated": "2026-12-28T13:44:53.514159+00:00",
+  "updated": "2026-12-28T14:56:49.031949+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=iran-pro-league",
   "teams": [
@@ -22,7 +22,8 @@
       "gd": 20,
       "pts": 36,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WDWWW"
     },
     {
       "pos": 2,
@@ -39,7 +40,8 @@
       "gd": 15,
       "pts": 34,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WWWDW"
     },
     {
       "pos": 3,
@@ -56,7 +58,8 @@
       "gd": 17,
       "pts": 31,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DWLLD"
     },
     {
       "pos": 4,
@@ -73,7 +76,8 @@
       "gd": 12,
       "pts": 31,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LDDWW"
     },
     {
       "pos": 5,
@@ -90,7 +94,8 @@
       "gd": 6,
       "pts": 28,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DDDDD"
     },
     {
       "pos": 6,
@@ -107,7 +112,8 @@
       "gd": 2,
       "pts": 24,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LWDWW"
     },
     {
       "pos": 7,
@@ -124,7 +130,8 @@
       "gd": 3,
       "pts": 23,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DDDWL"
     },
     {
       "pos": 8,
@@ -141,7 +148,8 @@
       "gd": 2,
       "pts": 23,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DDWLD"
     },
     {
       "pos": 9,
@@ -158,7 +166,8 @@
       "gd": -1,
       "pts": 23,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DDDDD"
     },
     {
       "pos": 10,
@@ -175,7 +184,8 @@
       "gd": -8,
       "pts": 20,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DDLDL"
     },
     {
       "pos": 11,
@@ -192,7 +202,8 @@
       "gd": -4,
       "pts": 18,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LDDDD"
     },
     {
       "pos": 12,
@@ -209,7 +220,8 @@
       "gd": -1,
       "pts": 17,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "WWLDL"
     },
     {
       "pos": 13,
@@ -226,7 +238,8 @@
       "gd": -4,
       "pts": 17,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "DLWLD"
     },
     {
       "pos": 14,
@@ -243,7 +256,8 @@
       "gd": -7,
       "pts": 17,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LWDDD"
     },
     {
       "pos": 15,
@@ -260,7 +274,8 @@
       "gd": -10,
       "pts": 16,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LDLDD"
     },
     {
       "pos": 16,
@@ -277,7 +292,8 @@
       "gd": -11,
       "pts": 12,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LWLDD"
     },
     {
       "pos": 17,
@@ -294,7 +310,8 @@
       "gd": -15,
       "pts": 9,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LLLLL"
     },
     {
       "pos": 18,
@@ -311,7 +328,8 @@
       "gd": -16,
       "pts": 9,
       "promo_color": "",
-      "promo_name": ""
+      "promo_name": "",
+      "form": "LDDDD"
     }
   ]
 }
