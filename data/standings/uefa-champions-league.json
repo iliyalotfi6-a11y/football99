@@ -3,7 +3,7 @@
   "competition_fa": "لیگ قهرمانان اروپا",
   "competition_slug": "uefa-champions-league",
   "competition_logo": "https://img.thesports.com/football/competition/631756c938574d2095e62448ec2e741b.png",
-  "updated": "2026-12-28T12:26:57.617532+00:00",
+  "updated": "2026-12-28T13:45:19.386426+00:00",
   "provider": "SportScore",
   "source": "https://sportscore.com/api/widget/standings/?sport=football&slug=uefa-champions-league",
   "teams": [
@@ -21,9 +21,8 @@
       "ga": 10,
       "gd": 12,
       "pts": 18,
-      "promo_color": "#8200FF",
-      "promo_name": "Advancing to the Round of 16",
-      "form": "WWWWW"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 2,
@@ -39,9 +38,8 @@
       "ga": 8,
       "gd": 12,
       "pts": 15,
-      "promo_color": "#8200FF",
-      "promo_name": "Advancing to the Round of 16",
-      "form": "WLWWW"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 3,
@@ -57,9 +55,8 @@
       "ga": 8,
       "gd": 15,
       "pts": 14,
-      "promo_color": "#8200FF",
-      "promo_name": "Advancing to the Round of 16",
-      "form": "WWWDD"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 4,
@@ -75,9 +72,8 @@
       "ga": 6,
       "gd": 14,
       "pts": 13,
-      "promo_color": "#8200FF",
-      "promo_name": "Advancing to the Round of 16",
-      "form": "LWWWD"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 5,
@@ -93,9 +89,8 @@
       "ga": 6,
       "gd": 4,
       "pts": 13,
-      "promo_color": "#8200FF",
-      "promo_name": "Advancing to the Round of 16",
-      "form": "WWLWD"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 6,
@@ -111,9 +106,8 @@
       "ga": 7,
       "gd": 3,
       "pts": 13,
-      "promo_color": "#8200FF",
-      "promo_name": "Advancing to the Round of 16",
-      "form": "LWWDW"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 7,
@@ -129,9 +123,8 @@
       "ga": 12,
       "gd": 6,
       "pts": 12,
-      "promo_color": "#8200FF",
-      "promo_name": "Advancing to the Round of 16",
-      "form": "WWLWL"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 8,
@@ -147,9 +140,8 @@
       "ga": 6,
       "gd": 4,
       "pts": 11,
-      "promo_color": "#8200FF",
-      "promo_name": "Advancing to the Round of 16",
-      "form": "WLWDD"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 9,
@@ -165,9 +157,8 @@
       "ga": 8,
       "gd": 3,
       "pts": 11,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "WDWDL"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 10,
@@ -183,9 +174,8 @@
       "ga": 8,
       "gd": 5,
       "pts": 10,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "WWLLD"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 11,
@@ -201,9 +191,8 @@
       "ga": 11,
       "gd": 4,
       "pts": 10,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "LWWDL"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 12,
@@ -219,9 +208,8 @@
       "ga": 12,
       "gd": 0,
       "pts": 10,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "LWWWD"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 13,
@@ -237,9 +225,8 @@
       "ga": 8,
       "gd": 3,
       "pts": 9,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "LWWWL"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 14,
@@ -255,9 +242,8 @@
       "ga": 8,
       "gd": 1,
       "pts": 9,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "LLWWW"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 15,
@@ -273,9 +259,8 @@
       "ga": 12,
       "gd": 0,
       "pts": 9,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "WWWLL"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 16,
@@ -291,9 +276,8 @@
       "ga": 16,
       "gd": -3,
       "pts": 9,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "WLLWW"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 17,
@@ -309,9 +293,8 @@
       "ga": 13,
       "gd": -4,
       "pts": 9,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "LDWWD"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 18,
@@ -327,9 +310,8 @@
       "ga": 12,
       "gd": 4,
       "pts": 8,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "DDWLL"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 19,
@@ -345,9 +327,8 @@
       "ga": 6,
       "gd": 1,
       "pts": 8,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "WDLWD"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 20,
@@ -363,9 +344,8 @@
       "ga": 11,
       "gd": 0,
       "pts": 8,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "LLWDD"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 21,
@@ -381,9 +361,8 @@
       "ga": 5,
       "gd": 2,
       "pts": 7,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "WLLLW"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 22,
@@ -399,9 +378,8 @@
       "ga": 12,
       "gd": 0,
       "pts": 7,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "LWWLD"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 23,
@@ -417,9 +395,8 @@
       "ga": 7,
       "gd": 0,
       "pts": 7,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "WDLLL"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 24,
@@ -435,9 +412,8 @@
       "ga": 14,
       "gd": -2,
       "pts": 7,
-      "promo_color": "#459428",
-      "promo_name": "Playoffs",
-      "form": "DLWLW"
+      "promo_color": "",
+      "promo_name": ""
     },
     {
       "pos": 25,
@@ -454,8 +430,7 @@
       "gd": -4,
       "pts": 7,
       "promo_color": "",
-      "promo_name": "",
-      "form": "LWLDW"
+      "promo_name": ""
     },
     {
       "pos": 26,
@@ -472,8 +447,7 @@
       "gd": -4,
       "pts": 7,
       "promo_color": "",
-      "promo_name": "",
-      "form": "WLLWD"
+      "promo_name": ""
     },
     {
       "pos": 27,
@@ -490,8 +464,7 @@
       "gd": -4,
       "pts": 7,
       "promo_color": "",
-      "promo_name": "",
-      "form": "LLDWW"
+      "promo_name": ""
     },
     {
       "pos": 28,
@@ -508,8 +481,7 @@
       "gd": -8,
       "pts": 7,
       "promo_color": "",
-      "promo_name": "",
-      "form": "WLDWL"
+      "promo_name": ""
     },
     {
       "pos": 29,
@@ -526,8 +498,7 @@
       "gd": 2,
       "pts": 6,
       "promo_color": "",
-      "promo_name": "",
-      "form": "LWLDD"
+      "promo_name": ""
     },
     {
       "pos": 30,
@@ -544,8 +515,7 @@
       "gd": -10,
       "pts": 6,
       "promo_color": "",
-      "promo_name": "",
-      "form": "LLLLW"
+      "promo_name": ""
     },
     {
       "pos": 31,
@@ -562,8 +532,7 @@
       "gd": -5,
       "pts": 5,
       "promo_color": "",
-      "promo_name": "",
-      "form": "LWLLD"
+      "promo_name": ""
     },
     {
       "pos": 32,
@@ -580,8 +549,7 @@
       "gd": -3,
       "pts": 4,
       "promo_color": "",
-      "promo_name": "",
-      "form": "LDLLW"
+      "promo_name": ""
     },
     {
       "pos": 33,
@@ -598,8 +566,7 @@
       "gd": -7,
       "pts": 4,
       "promo_color": "",
-      "promo_name": "",
-      "form": "LLLLD"
+      "promo_name": ""
     },
     {
       "pos": 34,
@@ -616,8 +583,7 @@
       "gd": -9,
       "pts": 3,
       "promo_color": "",
-      "promo_name": "",
-      "form": "WLLLL"
+      "promo_name": ""
     },
     {
       "pos": 35,
@@ -634,8 +600,7 @@
       "gd": -11,
       "pts": 3,
       "promo_color": "",
-      "promo_name": "",
-      "form": "WLLLL"
+      "promo_name": ""
     },
     {
       "pos": 36,
@@ -652,8 +617,7 @@
       "gd": -21,
       "pts": 0,
       "promo_color": "",
-      "promo_name": "",
-      "form": "LLLLL"
+      "promo_name": ""
     }
   ]
 }
