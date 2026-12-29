@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T19:09:23.588738+00:00",
+  "updated": "2026-12-29T20:06:48.082915+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 44,
+  "total": 43,
   "news": [
     {
       "title": "هدیه ویژه فرعباسی به خیبر؛ قهرمانی نیمفصل از دست رفت!",
@@ -82,15 +82,6 @@
       "published": "2026-12-29T17:39:12+00:00"
     },
     {
-      "title": "دورتموند به دنبال شکار ستاره ناکام لیورپول",
-      "description": "پایگاه خبری فوتبالی- باشگاه بوروسیا دورتموند در آستانه آغاز پنجره نقل و انتقالات زمستانی، شرایط جذب قرضی جرمی فریمپونگ، مدافع راست هلندی لیورپول را بررسی میکند.به گزارش فوتبالی، به گزارش روزنامه بیلد آلمان، انتقال قرضی فریمپونگ به دورتموند برای نیمفصل دوم به یکی از گزینههای مطرح برای تقویت سمت راست خط دفاعی زنبورها تبدیل شده است. مدافع ۲۶ ساله هلندی که در تابستان ۲۰۲۵ با انتقالی به ارزش حدود ۴۰ میلیون یورو از بایرلورکوزن راهی لیورپول شد، تاکنون نتوانسته جایگاه ثابتی در ترکیب اصلی قرمزهای آنفی...",
-      "image": "https://cdn.oddrun.ir/news/800/images/kki7m1JpZyAJcl74EGpcborDerlf9EY72gATSsLT.jpg",
-      "link": "https://footballi.net/news/r/1085603/%D8%AF%D9%88%D8%B1%D8%AA%D9%85%D9%88%D9%86%D8%AF-%D8%A8%D9%87-%D8%AF%D9%86%D8%A8%D8%A7%D9%84-%D8%B4%DA%A9%D8%A7%D8%B1-%D8%B3%D8%AA%D8%A7%D8%B1%D9%87-%D9%86%D8%A7%DA%A9%D8%A7%D9%85-%D9%84%DB%8C%D9%88%D8%B1%D9%BE%D9%88%D9%84",
-      "source": "فوتبالی",
-      "source_domain": "footballi.net",
-      "published": "2026-12-29T16:59:30+00:00"
-    },
-    {
       "title": "خیبر و پرسپولیس؛ بهترین تیمهای پنج هفته اخیر!",
       "description": "پایگاه خبری فوتبالی- خیبر در کنار پرسپولیس بهترین نتایج پنج بازی اخیر لیگ را کسب کردند.به گزارش فوتبالی، خیبر در حالی در آخرین بازی نیمفصل به مصاف استقلال رفت که در چهار بازی قبلی خود نتایج خوبی کسب کرده و ۱۰ امتیاز گرفته بود. این در حالی بود که در این چهار بازی، سه بازی خیبر بیرون از خانه برگزار شد و همین امر کار را برای آنها دشوارتر کرده بود. اما شاگردان فراز کمالوند در این چند هفته بهترین نتایج ممکن را به دست آوردند و با این روند خوب به مصاف استقلال رفتند.از طرف دیگر، بازی امروز در شرایطی بر.",
       "image": "https://cdn.oddrun.ir/news/800/images/E9PXPJA0y9jG1004DOVtRRldmNY0KteAgMmT6EY0.jpg",
@@ -136,6 +127,15 @@
       "published": ""
     },
     {
+      "title": "کامبک تارتار علیه مخالفان؛ و ناگهان صدرنشینی در پایان نیمفصل",
+      "description": "پرسپولیس با وجود انتقادات شدیدی که به مهدی تارتار میشد، توانست نیمفصل اول را در رتبه نخست به پایان برساند.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261229129/%DA%A9%D8%A7%D9%85%D8%A8%DA%A9-%D8%AA%D8%A7%D8%B1%D8%AA%D8%A7%D8%B1-%D8%B9%D9%84%DB%8C%D9%87-%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D9%86-%D9%88-%D9%86%D8%A7%DA%AF%D9%87%D8%A7%D9%86-%D8%B5%D8%AF%D8%B1%D9%86%D8%B4%DB%8C%D9%86%DB%8C-%D8%AF%D8%B1-%D9%BE%D8%A7%DB%8C%D8%A7%D9%86-%D9%86%DB%8C%D9%85%D9%81%D8%B5%D9%84",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
       "title": "تحلیل داوری خیبر - استقلال و مس - تراکتور؛ چشم داور، دور!",
       "description": "",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
@@ -163,6 +163,15 @@
       "published": ""
     },
     {
+      "title": "فان ۳۶۰ با ژوله | قسمت دوازدهم: انکار به جای درمان تروما!",
+      "description": "",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/2026122859/%D9%81%D8%A7%D9%86-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%DA%98%D9%88%D9%84%D9%87-%D9%82%D8%B3%D9%85%D8%AA-%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85-%D8%A7%D9%86%DA%A9%D8%A7%D8%B1-%D8%A8%D9%87-%D8%AC%D8%A7%DB%8C-%D8%AF%D8%B1%D9%85%D8%A7%D9%86-%D8%AA%D8%B1%D9%88%D9%85%D8%A7",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
       "title": "تراکتور میتوانست صدرنشین باشد؛ چه کسی گفت نکونام را اخراج کنید!؟",
       "description": "تراکتور با جواد نکونام دوباره در زمره مدعیان قهرمانی لیگ برتر قرار گرفتند.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
@@ -185,24 +194,6 @@
       "description": "معوقه هفته سیزدهم لیگ برتر ایران فصل ۱۴۰۵/۰۶",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/2026122981/%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AE%DB%8C%D8%A8%D8%B1-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-ijyuO",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "فان ۳۶۰ با ژوله | قسمت دوازدهم: انکار به جای درمان تروما!",
-      "description": "",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122859/%D9%81%D8%A7%D9%86-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%DA%98%D9%88%D9%84%D9%87-%D9%82%D8%B3%D9%85%D8%AA-%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85-%D8%A7%D9%86%DA%A9%D8%A7%D8%B1-%D8%A8%D9%87-%D8%AC%D8%A7%DB%8C-%D8%AF%D8%B1%D9%85%D8%A7%D9%86-%D8%AA%D8%B1%D9%88%D9%85%D8%A7",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "خلاصه بازی مس شهربابک ۰-۱ تراکتور؛ گل هاشمنژاد، برای سومین برد پیاپی",
-      "description": "معوقه هفته سیزدهم لیگ ایران فصل ۱۴۰۵/۰۶",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122983/%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D8%B3-%D8%B4%D9%87%D8%B1%D8%A8%D8%A7%D8%A8%DA%A9-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
