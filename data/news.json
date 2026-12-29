@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T22:52:19.832210+00:00",
+  "updated": "2026-12-29T23:54:44.159369+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 44,
+  "total": 43,
   "news": [
     {
       "title": "استقلال کاشتهزن دیگری جز آزادی نداشت؟",
@@ -73,15 +73,6 @@
       "published": "2026-12-29T21:15:15+00:00"
     },
     {
-      "title": "رایان چرکی پرکارترین فوتبالیست جهان در سال ۲۰۲۶!",
-      "description": "پایگاه خبری فوتبالی- رایان چرکی، ستاره فرانسوی منچسترسیتی، با حضور در دیدار مقابل اورتون رکوردی بیسابقه در تاریخ فوتبال فرانسه به نام خود ثبت کرد.به گزارش فوتبالی، به گزارش فوت مرکاتو، منچسترسیتی در چارچوب هفته هجدهم لیگ برتر انگلیس به مصاف اورتون رفت و انزو مارسکا تصمیم گرفت از رایان چرکی در ترکیب اصلی تیمش استفاده کند. هافبک هجومی ۲۳ ساله سیتیزنها با حضور در این مسابقه، هفتاد و چهارمین بازی خود در سال ۲۰۲۶ میلادی را تجربه کرد تا به رکوردی تاریخی دست پیدا کند.بر اساس آمار منتشر شده از سوی رسا..",
-      "image": "https://cdn.oddrun.ir/news/800/images/k2zAvpEwfQXhq1K2vZGcVWJBk2WTCUqVwx843ZZH.jpg",
-      "link": "https://footballi.net/news/r/1085638/%D8%B1%D8%A7%DB%8C%D8%A7%D9%86-%DA%86%D8%B1%DA%A9%DB%8C-%D9%BE%D8%B1%DA%A9%D8%A7%D8%B1%D8%AA%D8%B1%DB%8C%D9%86-%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84%DB%8C%D8%B3%D8%AA-%D8%AC%D9%87%D8%A7%D9%86-%D8%AF%D8%B1-%D8%B3%D8%A7%D9%84-%DB%B2%DB%B0%DB%B2%DB%B6",
-      "source": "فوتبالی",
-      "source_domain": "footballi.net",
-      "published": "2026-12-29T20:36:53+00:00"
-    },
-    {
       "title": "کریخوانی عجیب خیبریها با استقلال در رختکن (ویدیو)",
       "description": "پایگاه خبری فوتبالی- حرکت عجیب مدیران خیبر در رختکن، با انتقادهایی در فضای مجازی مواجه شده است.به گزارش فوتبالی، خیبر خرمآباد امروز با پیروزی دو بر یک بر استقلال، نه تنها به روند خوبش ادامه داد، بلکه صدرنشین و قهرمان نیمفصل اول را هم تعیین کرد. استقلال فقط با شکست دادن این تیم میتوانست صدر جدول را از پرسپولیس پس بگیرد اما حتی مساوی هم در کار نبود و خیبر اولین شکست فصل را به شاگردان سهراب بختیاریزاده تحمیل کرد.اما اتفاق عجیبی که باشگاه خیبر به عنوان میزبان این بازی رقم زد، قبل از بازی و در رخ...,",
       "image": "https://cdn.oddrun.ir/news/800/images/5wOeT9B3yOQszMyo1HFFgPGQJkeUHfE12b8tsYO2.jpg",
@@ -136,15 +127,6 @@
       "published": ""
     },
     {
-      "title": "تحلیل داوری خیبر - استقلال و مس - تراکتور؛ چشم داور، دور!",
-      "description": "",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261229150/%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%D8%AF%D8%A7%D9%88%D8%B1%DB%8C-%D8%AE%DB%8C%D8%A8%D8%B1-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%88-%D9%85%D8%B3-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%DA%86%D8%B4%D9%85-%D8%AF%D8%A7%D9%88%D8%B1-%D8%AF%D9%88%D8%B1",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
       "title": "بعد از 437 روز و دوباره در خرمآباد؛ عیسی بین سرخابیها فرق نگذاشت",
       "description": "مهاجم خیبر فصل قبل به پرسپولیس گل زد و اینبار موفق به باز کردن دروازه استقلال شد.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
@@ -154,10 +136,10 @@
       "published": ""
     },
     {
-      "title": "تاوان فکر کردن به سردار آزمون؛ استقلال پایینتر از پرسپولیس",
-      "description": "استقلال آخرین بازی نیمفصل را با شکست مقابل خیبر خرمآباد به پایان برد.",
+      "title": "تحلیل داوری خیبر - استقلال و مس - تراکتور؛ چشم داور، دور!",
+      "description": "",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/20261229101/%D8%AA%D8%A7%D9%88%D8%A7%D9%86-%D9%81%DA%A9%D8%B1-%DA%A9%D8%B1%D8%AF%D9%86-%D8%A8%D9%87-%D8%B3%D8%B1%D8%AF%D8%A7%D8%B1-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%BE%D8%A7%DB%8C%DB%8C%D9%86%D8%AA%D8%B1-%D8%A7%D8%B2-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3",
+      "link": "https://football360.ir/post/20261229150/%D8%AA%D8%AD%D9%84%DB%8C%D9%84-%D8%AF%D8%A7%D9%88%D8%B1%DB%8C-%D8%AE%DB%8C%D8%A8%D8%B1-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%88-%D9%85%D8%B3-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%DA%86%D8%B4%D9%85-%D8%AF%D8%A7%D9%88%D8%B1-%D8%AF%D9%88%D8%B1",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -167,6 +149,15 @@
       "description": "",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/2026122859/%D9%81%D8%A7%D9%86-%DB%B3%DB%B6%DB%B0-%D8%A8%D8%A7-%DA%98%D9%88%D9%84%D9%87-%D9%82%D8%B3%D9%85%D8%AA-%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85-%D8%A7%D9%86%DA%A9%D8%A7%D8%B1-%D8%A8%D9%87-%D8%AC%D8%A7%DB%8C-%D8%AF%D8%B1%D9%85%D8%A7%D9%86-%D8%AA%D8%B1%D9%88%D9%85%D8%A7",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "تاوان فکر کردن به سردار آزمون؛ استقلال پایینتر از پرسپولیس",
+      "description": "استقلال آخرین بازی نیمفصل را با شکست مقابل خیبر خرمآباد به پایان برد.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261229101/%D8%AA%D8%A7%D9%88%D8%A7%D9%86-%D9%81%DA%A9%D8%B1-%DA%A9%D8%B1%D8%AF%D9%86-%D8%A8%D9%87-%D8%B3%D8%B1%D8%AF%D8%A7%D8%B1-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%BE%D8%A7%DB%8C%DB%8C%D9%86%D8%AA%D8%B1-%D8%A7%D8%B2-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
