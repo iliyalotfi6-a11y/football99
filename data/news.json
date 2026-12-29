@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T13:54:11.778846+00:00",
+  "updated": "2026-12-29T15:07:37.843874+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,8 +7,17 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 40,
+  "total": 38,
   "news": [
+    {
+      "title": "خیبر 2-1 استقلال؛ فتح خیبر میسر نشد، طلسم استقلال شکست",
+      "description": "پایگاه خبری فوتبالی – دیدار دو تیم با برتری خیبر به پایان رسید. به گزارش فوتبالی، نیمه اول دیدار دو تیم با برتری نسبی خیبر همراه بود که نتیجه این برتری، به ثمر رساندن 2 گل و پیروزی دو بر صفر در نیمه اول بود. استقلال گرچه در این نیمه فرصتهایی برای گلزنی و کم کردن فاصله داشت، اما کم دقتی و البته دفاع خوب تیم خیبر باعث شد تا شاگردان سهراب بختیاریزاده نتوانند به گل برسند. استقلال گرچه در نیمه دوم عملکرد بهتری داشت، اما این برتری منجر به جبران نتیجه نشد. البته اگر بازیکنان خیبر در نیمه دوم کمی بادق..",
+      "image": "https://cdn.oddrun.ir/news/800/images/hqFw19S7bmr4r3mzj6qTLj3GjiYrBoNjgD3IVwkU.jpg",
+      "link": "https://footballi.net/news/r/1085518/%D8%AE%DB%8C%D8%A8%D8%B1-2-1-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%81%D8%AA%D8%AD-%D8%AE%DB%8C%D8%A8%D8%B1-%D9%85%DB%8C%D8%B3%D8%B1-%D9%86%D8%B4%D8%AF%D8%8C-%D8%B7%D9%84%D8%B3%D9%85-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D8%B4%DA%A9%D8%B3%D8%AA",
+      "source": "فوتبالی",
+      "source_domain": "footballi.net",
+      "published": "2026-12-29T14:11:41+00:00"
+    },
     {
       "title": "کمیته انضباطی آلومینیوم و تراکتور را جریمه کرد",
       "description": "پایگاه خبری فوتبالی- کمیته انضباطی رای تخلفات دیدار تیم های آلومینیوم اراک و تراکتور تبریز را صادر کرد.به گزارش فوتبالی و به نقل از سایت رسمی فدراسیون فوتبال، رای تخلفات تیم آلومینیوم اراک و تراکتور تبریز به شرح زیر است:,کمیته انضباطی,تراکتور,آلومینیوم اراک,جریمه,لیگ برتر ایران",
@@ -46,33 +55,6 @@
       "published": "2026-12-29T12:11:33+00:00"
     },
     {
-      "title": "استقلال در جمع کمشانسترین مدعیان قهرمانی لیگ نخبگان",
-      "description": "پایگاه خبری فوتبالی- سایت آماری «فوتبال رنکد» در تازهترین پیشبینی خود، شانس قهرمانی استقلال در لیگ نخبگان آسیا را تنها ۰.۲ درصد اعلام کرد.به گزارش فوتبالی، سایت آماری «FootballRanked» شانس تیمهای حاضر در لیگ نخبگان آسیا برای کسب عنوان قهرمانی را بررسی کرده که بر اساس این پیشبینی، الهلال عربستان با ۳۷ درصد در صدر قرار دارد.پس از الهلال، القادسیه با احتمال ۱۷.۴ درصد و النصر با ۱۷ درصد، دومین و سومین شانس قهرمانی این رقابتها هستند.در این ردهبندی ۱۵ تیمی از شرق و غرب آسیا، استقلال با احتمال ۰....,اس",
-      "image": "https://cdn.oddrun.ir/news/800/images/TeHR9XjqvfV7rxyakiTnxFbcuiVPA59Ed8QIOR2p.jpg",
-      "link": "https://footballi.net/news/r/1085522/%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D8%AF%D8%B1-%D8%AC%D9%85%D8%B9-%DA%A9%D9%85-%D8%B4%D8%A7%D9%86%D8%B3-%D8%AA%D8%B1%DB%8C%D9%86-%D9%85%D8%AF%D8%B9%DB%8C%D8%A7%D9%86-%D9%82%D9%87%D8%B1%D9%85%D8%A7%D9%86%DB%8C-%D9%84%DB%8C%DA%AF-%D9%86%D8%AE%D8%A8%DA%AF%D8%A7%D9%86",
-      "source": "فوتبالی",
-      "source_domain": "footballi.net",
-      "published": "2026-12-29T12:09:24+00:00"
-    },
-    {
-      "title": "گزارش زنده؛ خیبر 2-0 استقلال",
-      "description": "پایگاه خبری فوتبالی – نیمه اول دیدار دو تیم با برتری خیبر به پایان رسید. به گزارش فوتبالی، نیمه اول دیدار دو تیم با برتری نسبی خیبر همراه بود که نتیجه این برتری، به ثمر رساندن 2 گل و پیروزی دو بر صفر در نیمه اول بود. استقلال گرچه در این نیمه فرصتهایی برای گلزنی و کم کردن فاصله داشت، اما کم دقتی و البته دفاع خوب تیم خیبر باعث شد تا شاگردان سهراب بختیاریزاده نتوانند به گل برسند. فراز کمالوند و سهراب بختیاریزاده ترکیب بازیکنان خود برای دیدار معوقه از هفته سیزدهم را اعلام کردند که بر اساس آن، باز...",
-      "image": "https://cdn.oddrun.ir/news/800/images/FTqAbL9s4zZYaHuBr7wIIVShmJrwBknULoLef5JP.jpg",
-      "link": "https://footballi.net/news/r/1085518/%DA%AF%D8%B2%D8%A7%D8%B1%D8%B4-%D8%B2%D9%86%D8%AF%D9%87-%D8%AE%DB%8C%D8%A8%D8%B1-2-0-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84",
-      "source": "فوتبالی",
-      "source_domain": "footballi.net",
-      "published": "2026-12-29T11:55:41+00:00"
-    },
-    {
-      "title": "شرکی به دنبال جدایی زمستانی از منچسترسیتی؟",
-      "description": "پایگاه خبری فوتبالی - رایان شرکی، ستاره فرانسوی منچسترسیتی، پس از نیمکتنشینیهای متوالی در ترکیب تیم انزو مارسکا، احتمال جدایی از این باشگاه در نقلوانتقالات زمستانی را بررسی میکند.به گزارش فوتبالی، روزنامه اکیپ فرانسه از تغییر موضع هافبک هجومی سیتیزنها درباره آیندهاش در ورزشگاه اتحاد خبر داده است. شرکی که تا چند روز پیش حتی حاضر به بررسی احتمال جدایی از منچسترسیتی نبود، پس از دیدار مقابل نیوکاسل در باکسینگدی، به فکر ترک این تیم در ماه ژانویه افتاده است. او در جریان پیروزی ۱-۲ سیتی مقابل کل...,منچ",
-      "image": "https://cdn.oddrun.ir/news/800/images/uthTgLzvdTIV0mpauifneadxBYzIKv3KPOcj4Pls.jpg",
-      "link": "https://footballi.net/news/r/1085498/%D8%B4%D8%B1%DA%A9%DB%8C-%D8%A8%D9%87-%D8%AF%D9%86%D8%A8%D8%A7%D9%84-%D8%AC%D8%AF%D8%A7%DB%8C%DB%8C-%D8%B2%D9%85%D8%B3%D8%AA%D8%A7%D9%86%DB%8C-%D8%A7%D8%B2-%D9%85%D9%86%DA%86%D8%B3%D8%AA%D8%B1%D8%B3%DB%8C%D8%AA%DB%8C",
-      "source": "فوتبالی",
-      "source_domain": "footballi.net",
-      "published": "2026-12-29T10:09:57+00:00"
-    },
-    {
       "title": "تراکتور به فیفا نامه زد؛ دعوا بر سر الحاقیه فسخ به کجا رسید؟",
       "description": "باشگاه تراکتور میگوید حتی در صورت اثبات اصالت امضاها، الحاقیههای ثبتنشده در سازمان لیگ اعتبار ندارند. این اختلاف در روزهای پرحاشیه پایان نیمفصل بالا گرفته است.",
       "image": "https://media.sarpoosh.com/images/0510/sp-f1a52e11d55f02479ded7298-m001.png",
@@ -91,6 +73,15 @@
       "published": ""
     },
     {
+      "title": "تکرار عجیب سناریوی شوم خیبر علیه شکستناپذیرها؛ استقلال به سرنوشت فولاد دچار شد",
+      "description": "استقلال نیز همانند فولاد تنها باختش در نیمفصل اول را مقابل خیبر متحمل شد و گلزنان هر 2 مسابقه نیز مشترک بودند.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261229105/%D8%AA%DA%A9%D8%B1%D8%A7%D8%B1-%D8%B9%D8%AC%DB%8C%D8%A8-%D8%B3%D9%86%D8%A7%D8%B1%DB%8C%D9%88%DB%8C-%D8%B4%D9%88%D9%85-%D8%AE%DB%8C%D8%A8%D8%B1-%D8%B9%D9%84%DB%8C%D9%87-%D8%B4%DA%A9%D8%B3%D8%AA%D9%86%D8%A7%D9%BE%D8%B0%DB%8C%D8%B1%D9%87%D8%A7-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D8%A8%D9%87-%D8%B3%D8%B1%D9%86%D9%88%D8%B4%D8%AA-%D9%81%D9%88%D9%84%D8%A7%D8%AF-%D8%AF%DA%86%D8%A7%D8%B1-%D8%B4%D8%AF",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
       "title": "لایو ۳۶۰ با عادل فردوسیپور | شروع از نقطه پایان!",
       "description": "برنامه ۷ دی ۱۴۰۵؛ یک اشتباه بزرگ، عارفه سیدکاظمی در لیگ زنان را به صدر اخبار فرستاد. فرشاد احمدزاده و امید حامدیفر، ستارههای فولاد میهمان عادل فردوسیپور بودند. فاکتورسازی فدراسیون و شکایت تراکتور از مسئولان سابق باشگاه هم بررسی شدند",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
@@ -100,37 +91,10 @@
       "published": ""
     },
     {
-      "title": "آخرین وضعیت خط آتش پرسپولیس؛ گره خورده به زلف مهدی و شهریار",
-      "description": "مهدی تارتار در شرایطی به دنبال تقویت خط حمله پرسپولیس است که امید به جذب یک ستاره پُرآوازه دارد.",
+      "title": "خلاصه بازی مس شهربابک ۰-۱ تراکتور",
+      "description": "معوقه هفته سیزدهم لیگ ایران فصل ۱۴۰۵/۰۶",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122921/%D8%A2%D8%AE%D8%B1%DB%8C%D9%86-%D9%88%D8%B6%D8%B9%DB%8C%D8%AA-%D8%AE%D8%B7-%D8%A2%D8%AA%D8%B4-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%DA%AF%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%AF%D9%87-%D8%A8%D9%87-%D8%B2%D9%84%D9%81-%D9%85%D9%87%D8%AF%DB%8C-%D9%88-%D8%B4%D9%87%D8%B1%DB%8C%D8%A7%D8%B1",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "محرم به دنبال رو کردن یک محبیِ دیگر در سپاهان؛ زوج حزباوی یافت شد؟",
-      "description": "تقویت ساختار دفاعی سپاهان، یکی از اولویتهای محرم نویدکیا در بازار زمستانه است و او به چشم به خرید مدافع بلندقامت و جوان خیبر دارد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122920/%D9%85%D8%AD%D8%B1%D9%85-%D8%A8%D9%87-%D8%AF%D9%86%D8%A8%D8%A7%D9%84-%D8%B1%D9%88-%DA%A9%D8%B1%D8%AF%D9%86-%DB%8C%DA%A9-%D9%85%D8%AD%D8%A8%DB%8C-%D8%AF%DB%8C%DA%AF%D8%B1-%D8%AF%D8%B1-%D8%B3%D9%BE%D8%A7%D9%87%D8%A7%D9%86-%D8%B2%D9%88%D8%AC-%D8%AD%D8%B2%D8%A8%D8%A7%D9%88%DB%8C-%DB%8C%D8%A7%D9%81%D8%AA-%D8%B4%D8%AF",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "مذاکرات استقلال و «سردار» در حساسترین نقطه؛ آبیها و چالش فشار از بالا!",
-      "description": "هواداران استقلال بعد از سفر مدیران باشگاه به امارات، چشمانتظار دریافت خبر نهایی انتقال سردار آزمون به تیمشان هستند که البته در این مسیر چالشهایی هم به وجود آمده است.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122916/%D9%85%D8%B0%D8%A7%DA%A9%D8%B1%D8%A7%D8%AA-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%88-%D8%B3%D8%B1%D8%AF%D8%A7%D8%B1-%D8%AF%D8%B1-%D8%AD%D8%B3%D8%A7%D8%B3%D8%AA%D8%B1%DB%8C%D9%86-%D9%86%D9%82%D8%B7%D9%87-%D8%A2%D8%A8%DB%8C%D9%87%D8%A7-%D9%88-%DA%86%D8%A7%D9%84%D8%B4-%D9%81%D8%B4%D8%A7%D8%B1-%D8%A7%D8%B2-%D8%A8%D8%A7%D9%84%D8%A7",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "قطبی و ماموریت دگرگونی ملوان در بازار زمستانه؛ قوی سپید چهره عوض میکند",
-      "description": "به نظر میرسد که ملوان یکی از پُررفتوآمدترین تیمها در بازار نقلوانتقالات زمستانه خواهد بود.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122918/%D9%82%D8%B7%D8%A8%DB%8C-%D9%88-%D9%85%D8%A7%D9%85%D9%88%D8%B1%DB%8C%D8%AA-%D8%AF%DA%AF%D8%B1%DA%AF%D9%88%D9%86%DB%8C-%D9%85%D9%84%D9%88%D8%A7%D9%86-%D8%AF%D8%B1-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%B2%D9%85%D8%B3%D8%AA%D8%A7%D9%86%D9%87-%D9%82%D9%88%DB%8C-%D8%B3%D9%BE%DB%8C%D8%AF-%DA%86%D9%87%D8%B1%D9%87-%D8%B9%D9%88%D8%B6-%D9%85%DB%8C%DA%A9%D9%86%D8%AF",
+      "link": "https://football360.ir/post/2026122983/%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D9%85%D8%B3-%D8%B4%D9%87%D8%B1%D8%A8%D8%A7%D8%A8%DA%A9-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -145,6 +109,42 @@
       "published": ""
     },
     {
+      "title": "خیبر 2-1 استقلال؛ سهراب در قلعه فلکالافلاک زمینگیر شد",
+      "description": "اولین شکست استقلال در خانه خیبریها رقم خورد.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261229102/%D8%AE%DB%8C%D8%A8%D8%B1-2-1-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D8%B3%D9%87%D8%B1%D8%A7%D8%A8-%D8%AF%D8%B1-%D9%82%D9%84%D8%B9%D9%87-%D9%81%D9%84%DA%A9%D8%A7%D9%84%D8%A7%D9%81%D9%84%D8%A7%DA%A9-%D8%B2%D9%85%DB%8C%D9%86%DA%AF%DB%8C%D8%B1-%D8%B4%D8%AF",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "خلاصه بازی خیبر ۲-۱ استقلال؛ شوک فراز، به سهرابِ نباز!",
+      "description": "معوقه هفته سیزدهم لیگ برتر ایران فصل ۱۴۰۵/۰۶",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/2026122981/%D8%AE%D9%84%D8%A7%D8%B5%D9%87-%D8%A8%D8%A7%D8%B2%DB%8C-%D8%AE%DB%8C%D8%A8%D8%B1-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-ijyuO",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "تاوان فکر کردن به سردار آزمون؛ استقلال پایینتر از پرسپولیس",
+      "description": "استقلال آخرین بازی نیمفصل را با شکست مقابل خیبر خرمآباد به پایان برد.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/20261229101/%D8%AA%D8%A7%D9%88%D8%A7%D9%86-%D9%81%DA%A9%D8%B1-%DA%A9%D8%B1%D8%AF%D9%86-%D8%A8%D9%87-%D8%B3%D8%B1%D8%AF%D8%A7%D8%B1-%D8%A2%D8%B2%D9%85%D9%88%D9%86-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%BE%D8%A7%DB%8C%DB%8C%D9%86%D8%AA%D8%B1-%D8%A7%D8%B2-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "آخرین وضعیت خط آتش پرسپولیس؛ گره خورده به زلف مهدی و شهریار",
+      "description": "مهدی تارتار در شرایطی به دنبال تقویت خط حمله پرسپولیس است که امید به جذب یک ستاره پُرآوازه دارد.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/2026122921/%D8%A2%D8%AE%D8%B1%DB%8C%D9%86-%D9%88%D8%B6%D8%B9%DB%8C%D8%AA-%D8%AE%D8%B7-%D8%A2%D8%AA%D8%B4-%D9%BE%D8%B1%D8%B3%D9%BE%D9%88%D9%84%DB%8C%D8%B3-%DA%AF%D8%B1%D9%87-%D8%AE%D9%88%D8%B1%D8%AF%D9%87-%D8%A8%D9%87-%D8%B2%D9%84%D9%81-%D9%85%D9%87%D8%AF%DB%8C-%D9%88-%D8%B4%D9%87%D8%B1%DB%8C%D8%A7%D8%B1",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
       "title": "گفتوگوی کریستیانو رونالدو و کیلین امباپه برای اولین بار | «اگه سرعت امباپه رو داشتم، 2000 تا گل میزدم»",
       "description": "در حاشیه اهدای جوایز Globe Soccer در دبی",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
@@ -154,19 +154,10 @@
       "published": ""
     },
     {
-      "title": "بدهبستان استقلال و آلومینیوم ادامه دارد؛ مغضوب سهراب در مسیر تیمِ پیروز",
-      "description": "مهران احمدی احتمالاً اولین خرید زمستانه آلومینیوم خواهد بود و بهزودی جمع آبیپوشان پایتخت را ترک میکند.",
+      "title": "مس شهربابک 0-1 تراکتور؛ نکونام به استقلال رسید",
+      "description": "تراکتور با تکگل مهدی هاشمنژاد از سد مس شهربابک گذشت تا نیمفصل نخست را با ۳۴ امتیاز و حضور در رتبه سوم جدول به پایان برساند.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122919/%D8%A8%D8%AF%D9%87%D8%A8%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%88-%D8%A2%D9%84%D9%88%D9%85%DB%8C%D9%86%DB%8C%D9%88%D9%85-%D8%A7%D8%AF%D8%A7%D9%85%D9%87-%D8%AF%D8%A7%D8%B1%D8%AF-%D9%85%D8%BA%D8%B6%D9%88%D8%A8-%D8%B3%D9%87%D8%B1%D8%A7%D8%A8-%D8%AF%D8%B1-%D9%85%D8%B3%DB%8C%D8%B1-%D8%AA%DB%8C%D9%85-%D9%BE%DB%8C%D8%B1%D9%88%D8%B2",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "نیمفصل باورنکردنی استقلال؛ «خیبر» خامه روی کیک سهراب میشود؟",
-      "description": "استقلال فارغ از کسب هر نتیجهای برابر خیبر، نیمفصلی فراتر از حد انتظار را با سهراب بختیاریزاده پشت سر گذاشت.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122875/%D9%86%DB%8C%D9%85%D9%81%D8%B5%D9%84-%D8%A8%D8%A7%D9%88%D8%B1%D9%86%DA%A9%D8%B1%D8%AF%D9%86%DB%8C-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D8%AE%DB%8C%D8%A8%D8%B1-%D8%AE%D8%A7%D9%85%D9%87-%D8%B1%D9%88%DB%8C-%DA%A9%DB%8C%DA%A9-%D8%B3%D9%87%D8%B1%D8%A7%D8%A8-%D9%85%DB%8C%D8%B4%D9%88%D8%AF",
+      "link": "https://football360.ir/post/20261229111/%D9%85%D8%B3-%D8%B4%D9%87%D8%B1%D8%A8%D8%A7%D8%A8%DA%A9-0-1-%D8%AA%D8%B1%D8%A7%DA%A9%D8%AA%D9%88%D8%B1-%D9%86%DA%A9%D9%88%D9%86%D8%A7%D9%85-%D8%AF%D8%B1-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%DB%8C%D8%AA%D8%B1%DB%8C%D9%86-%D8%AD%D8%A7%D9%84%D8%AA-%D9%85%D9%85%DA%A9%D9%86",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
@@ -181,37 +172,28 @@
       "published": ""
     },
     {
+      "title": "بدهبستان استقلال و آلومینیوم ادامه دارد؛ مغضوب سهراب در مسیر تیمِ پیروز",
+      "description": "مهران احمدی احتمالاً اولین خرید زمستانه آلومینیوم خواهد بود و بهزودی جمع آبیپوشان پایتخت را ترک میکند.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/2026122919/%D8%A8%D8%AF%D9%87%D8%A8%D8%B3%D8%AA%D8%A7%D9%86-%D8%A7%D8%B3%D8%AA%D9%82%D9%84%D8%A7%D9%84-%D9%88-%D8%A2%D9%84%D9%88%D9%85%DB%8C%D9%86%DB%8C%D9%88%D9%85-%D8%A7%D8%AF%D8%A7%D9%85%D9%87-%D8%AF%D8%A7%D8%B1%D8%AF-%D9%85%D8%BA%D8%B6%D9%88%D8%A8-%D8%B3%D9%87%D8%B1%D8%A7%D8%A8-%D8%AF%D8%B1-%D9%85%D8%B3%DB%8C%D8%B1-%D8%AA%DB%8C%D9%85-%D9%BE%DB%8C%D8%B1%D9%88%D8%B2",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
+      "title": "قطبی و ماموریت دگرگونی ملوان در بازار زمستانه؛ قوی سپید چهره عوض میکند",
+      "description": "به نظر میرسد که ملوان یکی از پُررفتوآمدترین تیمها در بازار نقلوانتقالات زمستانه خواهد بود.",
+      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
+      "link": "https://football360.ir/post/2026122918/%D9%82%D8%B7%D8%A8%DB%8C-%D9%88-%D9%85%D8%A7%D9%85%D9%88%D8%B1%DB%8C%D8%AA-%D8%AF%DA%AF%D8%B1%DA%AF%D9%88%D9%86%DB%8C-%D9%85%D9%84%D9%88%D8%A7%D9%86-%D8%AF%D8%B1-%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1-%D8%B2%D9%85%D8%B3%D8%AA%D8%A7%D9%86%D9%87-%D9%82%D9%88%DB%8C-%D8%B3%D9%BE%DB%8C%D8%AF-%DA%86%D9%87%D8%B1%D9%87-%D8%B9%D9%88%D8%B6-%D9%85%DB%8C%DA%A9%D9%86%D8%AF",
+      "source": "فوتبال ۳۶۰",
+      "source_domain": "football360.ir",
+      "published": ""
+    },
+    {
       "title": "بازگشت «1+2» خارجی به فوتبال ایران؛ «گریگول» و «وحدت» در راه فولادشهر",
       "description": "ذوبیها به دنبال آن هستند تا عمق ترکیب خود را با حضور بازیکنان خارجی تقویت کنند تا بلکه بتوانند روند نتیجهگیری خود در نیمه دوم فصل را تغییر بدهند.",
       "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
       "link": "https://football360.ir/post/2026122917/%D8%A8%D8%A7%D8%B2%DA%AF%D8%B4%D8%AA-2-%D8%AE%D8%A7%D8%B1%D8%AC%DB%8C-%D8%A8%D9%87-%D9%81%D9%88%D8%AA%D8%A8%D8%A7%D9%84-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%DA%AF%D8%B1%DB%8C%DA%AF%D9%88%D9%84-%D9%88-%D9%88%D8%AD%D8%AF%D8%AA-%D8%AF%D8%B1-%D8%B1%D8%A7%D9%87-%D9%81%D9%88%D9%84%D8%A7%D8%AF%D8%B4%D9%87%D8%B1",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "فراز به دنبال رکوردزنی با جوانها؛ معمای ترکیب خیبر در روز خداحافظی کاپیتان",
-      "description": "لرتباران به دنبال آن هستند تا یک پایان رویایی برای نیمفصل موفق خود با هدایت فراز کمالوند رقم بزنند.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122915/%D9%81%D8%B1%D8%A7%D8%B2-%D8%A8%D9%87-%D8%AF%D9%86%D8%A8%D8%A7%D9%84-%D8%B1%DA%A9%D9%88%D8%B1%D8%AF%D8%B2%D9%86%DB%8C-%D8%A8%D8%A7-%D8%AC%D9%88%D8%A7%D9%86%D9%87%D8%A7-%D9%85%D8%B9%D9%85%D8%A7%DB%8C-%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8-%D8%AE%DB%8C%D8%A8%D8%B1-%D8%AF%D8%B1-%D8%B1%D9%88%D8%B2-%D8%AE%D8%AF%D8%A7%D8%AD%D8%A7%D9%81%D8%B8%DB%8C-%DA%A9%D8%A7%D9%BE%DB%8C%D8%AA%D8%A7%D9%86",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "معرفی برندههای پیشبینی هفته دوازدهم لیگ برتر ایران؛ پیروزی به کمک ناکامی سرخابیها",
-      "description": "برندههای هفته دوازدهم مسابقه پیشبینی لیگ برتر فوتبال ایران در سایت و اپلیکیشن «فوتبال 360» مشخص شد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122914/%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%D8%A8%D8%B1%D9%86%D8%AF%D9%87%D9%87%D8%A7%DB%8C-%D9%BE%DB%8C%D8%B4%D8%A8%DB%8C%D9%86%DB%8C-%D9%87%D9%81%D8%AA%D9%87-%D8%AF%D9%88%D8%A7%D8%B2%D8%AF%D9%87%D9%85-%D9%84%DB%8C%DA%AF-%D8%A8%D8%B1%D8%AA%D8%B1-%D8%A7%DB%8C%D8%B1%D8%A7%D9%86-%D9%BE%DB%8C%D8%B1%D9%88%D8%B2%DB%8C-%D8%A8%D9%87-%DA%A9%D9%85%DA%A9-%D9%86%D8%A7%DA%A9%D8%A7%D9%85%DB%8C-%D8%B3%D8%B1%D8%AE%D8%A7%D8%A8%DB%8C%D9%87%D8%A7",
-      "source": "فوتبال ۳۶۰",
-      "source_domain": "football360.ir",
-      "published": ""
-    },
-    {
-      "title": "دستان بسته سهراب در آخرین دوئل نیمفصل؛ در انتظار متفاوتترین ترکیب ممکن!",
-      "description": "غیبت 4 مهره اثرگذار استقلال باعث شده تا سهراب بختیاریزاده برای چینش ترکیب اولیه تیمش با چالشی جدی مواجه باشد.",
-      "image": "https://static.football360.ir/content-2/new-desktop-logo.svg",
-      "link": "https://football360.ir/post/2026122913/%D8%AF%D8%B3%D8%AA%D8%A7%D9%86-%D8%A8%D8%B3%D8%AA%D9%87-%D8%B3%D9%87%D8%B1%D8%A7%D8%A8-%D8%AF%D8%B1-%D8%A2%D8%AE%D8%B1%DB%8C%D9%86-%D8%AF%D9%88%D8%A6%D9%84-%D9%86%DB%8C%D9%85%D9%81%D8%B5%D9%84-%D8%AF%D8%B1-%D8%A7%D9%86%D8%AA%D8%B8%D8%A7%D8%B1-%D9%85%D8%AA%D9%81%D8%A7%D9%88%D8%AA%D8%AA%D8%B1%DB%8C%D9%86-%D8%AA%D8%B1%DA%A9%DB%8C%D8%A8-%D9%85%D9%85%DA%A9%D9%86",
       "source": "فوتبال ۳۶۰",
       "source_domain": "football360.ir",
       "published": ""
