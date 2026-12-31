@@ -16,36 +16,36 @@ NEWS ERROR: سرپوش - XML or text declaration not at start of entity: line 6,
 NEWS RESULT: هیچ خبر تازه‌ای دریافت نشد؛ فایل قبلی حفظ شد.
 
 نتیجه جدول‌ها: 10 از 10 لیگ موفق شدند.
-OK roster: آتلانتا یونایتد — 32 بازیکن
-OK roster: آستین اف‌سی — 27 بازیکن
-OK roster: شارلوت اف‌سی — 30 بازیکن
+OK roster: آتلانتا یونایتد — 29 بازیکن
+OK roster: آستین اف‌سی — 24 بازیکن
+OK roster: شارلوت اف‌سی — 23 بازیکن
 OK roster: شیکاگو فایر — 28 بازیکن
 OK roster: کلرادو رپیدز — 33 بازیکن
-OK roster: کلمبوس کرو — 31 بازیکن
+OK roster: کلمبوس کرو — 29 بازیکن
 OK roster: دی‌سی یونایتد — 21 بازیکن
-OK roster: اف‌سی سینسیناتی — 29 بازیکن
-OK roster: اف‌سی دالاس — 32 بازیکن
+OK roster: اف‌سی سینسیناتی — 26 بازیکن
+OK roster: اف‌سی دالاس — 29 بازیکن
 OK roster: هیوستون دینامو — 23 بازیکن
 OK roster: اینتر میامی — 31 بازیکن
-OK roster: لس‌آنجلس اف‌سی — 31 بازیکن
+OK roster: لس‌آنجلس اف‌سی — 26 بازیکن
 OK roster: لس‌آنجلس گلکسی — 23 بازیکن
-OK roster: مینسوتا یونایتد — 28 بازیکن
-OK roster: سی‌اف مونترآل — 25 بازیکن
-OK roster: نشویل اس‌سی — 28 بازیکن
-OK roster: نیوانگلند رولوشن — 36 بازیکن
-OK roster: نیویورک سیتی اف‌سی — 35 بازیکن
-OK roster: نیویورک رد بولز — 28 بازیکن
+OK roster: مینسوتا یونایتد — 26 بازیکن
+OK roster: سی‌اف مونترآل — 29 بازیکن
+OK roster: نشویل اس‌سی — 25 بازیکن
+OK roster: نیوانگلند رولوشن — 32 بازیکن
+OK roster: نیویورک سیتی اف‌سی — 27 بازیکن
+OK roster: نیویورک رد بولز — 33 بازیکن
 OK roster: اورلاندو سیتی — 27 بازیکن
 OK roster: فیلادلفیا یونیون — 31 بازیکن
-OK roster: پورتلند تیمبرز — 28 بازیکن
-OK roster: رئال سالت لیک — 38 بازیکن
-OK roster: سن‌دیگو اف‌سی — 29 بازیکن
+OK roster: پورتلند تیمبرز — 29 بازیکن
+OK roster: رئال سالت لیک — 42 بازیکن
+OK roster: سن‌دیگو اف‌سی — 23 بازیکن
 OK roster: سن‌خوزه ارث‌کوئیکز — 27 بازیکن
 OK roster: سیاتل ساوندرز — 33 بازیکن
-OK roster: اسپورتینگ کانزاس‌سیتی — 32 بازیکن
-OK roster: سن‌لوئیس سیتی — 32 بازیکن
+OK roster: اسپورتینگ کانزاس‌سیتی — 27 بازیکن
+OK roster: سن‌لوئیس سیتی — 27 بازیکن
 OK roster: تورنتو اف‌سی — 28 بازیکن
-OK roster: ونکوور وایتکپس — 31 بازیکن
+OK roster: ونکوور وایتکپس — 29 بازیکن
 OK roster: ابها — 28 بازیکن
 OK roster: الاهلی — 34 بازیکن
 OK roster: الاتفاق — 35 بازیکن
@@ -64,90 +64,88 @@ OK roster: الشباب — 34 بازیکن
 OK roster: التعاون — 36 بازیکن
 OK roster: ال‌درعیه — 31 بازیکن
 OK roster: نئوم اس‌سی — 29 بازیکن
-ROSTER RESULT: 48 تیم تأیید شد؛ 1482 بازیکن وارد بانک محلی شد.
-PLAYER PROFILE ENRICHMENT: PLAYER ENRICHMENT: 5581 player records; resolving exact names
-WIKIDATA V2: 1935 names reused from teams.json; 3021 new names
-WIKIDATA V2 SEARCH: 60/3021 new names
-WIKIDATA V2 SEARCH: 120/3021 new names
-WIKIDATA V2 SEARCH: 180/3021 new names
-WIKIDATA V2 SEARCH: 240/3021 new names
-WIKIDATA V2 SEARCH: 300/3021 new names
-WIKIDATA V2 SEARCH: 360/3021 new names
-WIKIDATA V2 SEARCH: 420/3021 new names
-WIKIDATA V2 SEARCH: 480/3021 new names
-WIKIDATA V2 SEARCH: 540/3021 new names
-WIKIDATA V2 SEARCH: 600/3021 new names
-WIKIDATA V2 SEARCH: 660/3021 new names
-WIKIDATA V2 SEARCH: 720/3021 new names
-WIKIDATA V2 SEARCH: 780/3021 new names
-WIKIDATA V2 SEARCH: 840/3021 new names
-WIKIDATA V2 SEARCH: 900/3021 new names
-WIKIDATA V2 SEARCH: 960/3021 new names
-WIKIDATA V2 SEARCH: 1020/3021 new names
-WIKIDATA V2 SEARCH: 1080/3021 new names
-WIKIDATA V2 SEARCH: 1140/3021 new names
-WIKIDATA V2 SEARCH: 1200/3021 new names
-WIKIDATA V2 SEARCH: 1260/3021 new names
-WIKIDATA V2 SEARCH: 1320/3021 new names
-WIKIDATA V2 SEARCH: 1380/3021 new names
-WIKIDATA V2 SEARCH: 1440/3021 new names
-WIKIDATA V2 SEARCH: 1500/3021 new names
-WIKIDATA V2 SEARCH: 1560/3021 new names
-WIKIDATA V2 SEARCH: 1620/3021 new names
-WIKIDATA V2 SEARCH: 1680/3021 new names
-WIKIDATA V2 SEARCH: 1740/3021 new names
-WIKIDATA V2 SEARCH: 1800/3021 new names
-WIKIDATA V2 SEARCH: 1860/3021 new names
-WIKIDATA V2 SEARCH: 1920/3021 new names
-WIKIDATA V2 SEARCH: 1980/3021 new names
-WIKIDATA V2 SEARCH: 2040/3021 new names
-WIKIDATA V2 SEARCH: 2100/3021 new names
-WIKIDATA V2 SEARCH: 2160/3021 new names
-WIKIDATA V2 SEARCH: 2220/3021 new names
-WIKIDATA V2 SEARCH: 2280/3021 new names
-WIKIDATA V2 SEARCH: 2340/3021 new names
-WIKIDATA V2 SEARCH: 2400/3021 new names
-WIKIDATA V2 SEARCH: 2460/3021 new names
-WIKIDATA V2 SEARCH: 2520/3021 new names
-WIKIDATA V2 SEARCH: 2580/3021 new names
-WIKIDATA V2 SEARCH: 2640/3021 new names
-WIKIDATA V2 SEARCH: 2700/3021 new names
-WIKIDATA V2 SEARCH: 2760/3021 new names
-WIKIDATA V2 SEARCH: 2820/3021 new names
-WIKIDATA V2 SEARCH: 2880/3021 new names
-WIKIDATA V2 SEARCH: 2940/3021 new names
-WIKIDATA V2 SEARCH: 3000/3021 new names
-WIKIDATA V2 SEARCH: 3021/3021 new names
-WIKIDATA V2 FACTS: 100/2808 entities
-WIKIDATA V2 FACTS: 200/2808 entities
-WIKIDATA V2 FACTS: 300/2808 entities
-WIKIDATA V2 FACTS: 400/2808 entities
-WIKIDATA V2 FACTS: 500/2808 entities
-WIKIDATA V2 FACTS: 600/2808 entities
-WIKIDATA V2 FACTS: 700/2808 entities
-WIKIDATA V2 FACTS: 800/2808 entities
-WIKIDATA V2 FACTS: 900/2808 entities
-WIKIDATA V2 FACTS: 1000/2808 entities
-WIKIDATA V2 FACTS: 1100/2808 entities
-WIKIDATA V2 FACTS: 1200/2808 entities
-WIKIDATA V2 FACTS: 1300/2808 entities
-WIKIDATA V2 FACTS: 1400/2808 entities
-WIKIDATA V2 FACTS: 1500/2808 entities
-WIKIDATA V2 FACTS: 1600/2808 entities
-WIKIDATA V2 FACTS: 1700/2808 entities
-WIKIDATA V2 FACTS: 1800/2808 entities
-WIKIDATA V2 FACTS: 1900/2808 entities
-WIKIDATA V2 FACTS: 2000/2808 entities
-WIKIDATA V2 FACTS: 2100/2808 entities
-WIKIDATA V2 FACTS: 2200/2808 entities
-WIKIDATA V2 FACTS: 2300/2808 entities
-WIKIDATA V2 FACTS: 2400/2808 entities
-WIKIDATA V2 FACTS: 2500/2808 entities
-WIKIDATA V2 FACTS: 2600/2808 entities
-WIKIDATA V2 FACTS: 2700/2808 entities
-WIKIDATA V2 FACTS: 2800/2808 entities
-WIKIDATA V2 FACTS: 2808/2808 entities
-WIKIDATA V2 FACTS: 100/130 entities
-WIKIDATA V2 FACTS: 130/130 entities
-PLAYER PROFILE FIELD COVERAGE: {"jerseyNumber": {"filled": 1477, "total": 5581, "percent": 26.5}, "nationality": {"filled": 3276, "total": 5581, "percent": 58.7}, "birthDate": {"filled": 3701, "total": 5581, "percent": 66.3}, "age": {"filled": 3697, "total": 5581, "percent": 66.2}, "height": {"filled": 2988, "total": 5581, "percent": 53.5}, "preferredFoot": {"filled": 48, "total": 5581, "percent": 0.9}, "status": {"filled": 0, "total": 5581, "percent": 0.0}}
-{"checkedPlayers": 5581, "matchedPlayers": 3168, "recordsUpdated": 873, "fieldCoverage": {"jerseyNumber": {"filled": 1477, "total": 5581, "percent": 26.5}, "nationality": {"filled": 3276, "total": 5581, "percent": 58.7}, "birthDate": {"filled": 3701, "total": 5581, "percent": 66.3}, "age": {"filled": 3697, "total": 5581, "percent": 66.2}, "height": {"filled": 2988, "total": 5581, "percent": 53.5}, "preferredFoot": {"filled": 48, "total": 5581, "percent": 0.9}, "status": {"filled": 0, "total": 5581, "percent": 0.0}}}
+ROSTER RESULT: 48 تیم تأیید شد؛ 1435 بازیکن وارد بانک محلی شد.
+PLAYER PROFILE ENRICHMENT: PLAYER ENRICHMENT: 5534 player records; resolving exact names
+WIKIDATA V2: 1935 names reused from teams.json; 2974 new names
+WIKIDATA V2 SEARCH: 60/2974 new names
+WIKIDATA V2 SEARCH: 120/2974 new names
+WIKIDATA V2 SEARCH: 180/2974 new names
+WIKIDATA V2 SEARCH: 240/2974 new names
+WIKIDATA V2 SEARCH: 300/2974 new names
+WIKIDATA V2 SEARCH: 360/2974 new names
+WIKIDATA V2 SEARCH: 420/2974 new names
+WIKIDATA V2 SEARCH: 480/2974 new names
+WIKIDATA V2 SEARCH: 540/2974 new names
+WIKIDATA V2 SEARCH: 600/2974 new names
+WIKIDATA V2 SEARCH: 660/2974 new names
+WIKIDATA V2 SEARCH: 720/2974 new names
+WIKIDATA V2 SEARCH: 780/2974 new names
+WIKIDATA V2 SEARCH: 840/2974 new names
+WIKIDATA V2 SEARCH: 900/2974 new names
+WIKIDATA V2 SEARCH: 960/2974 new names
+WIKIDATA V2 SEARCH: 1020/2974 new names
+WIKIDATA V2 SEARCH: 1080/2974 new names
+WIKIDATA V2 SEARCH: 1140/2974 new names
+WIKIDATA V2 SEARCH: 1200/2974 new names
+WIKIDATA V2 SEARCH: 1260/2974 new names
+WIKIDATA V2 SEARCH: 1320/2974 new names
+WIKIDATA V2 SEARCH: 1380/2974 new names
+WIKIDATA V2 SEARCH: 1440/2974 new names
+WIKIDATA V2 SEARCH: 1500/2974 new names
+WIKIDATA V2 SEARCH: 1560/2974 new names
+WIKIDATA V2 SEARCH: 1620/2974 new names
+WIKIDATA V2 SEARCH: 1680/2974 new names
+WIKIDATA V2 SEARCH: 1740/2974 new names
+WIKIDATA V2 SEARCH: 1800/2974 new names
+WIKIDATA V2 SEARCH: 1860/2974 new names
+WIKIDATA V2 SEARCH: 1920/2974 new names
+WIKIDATA V2 SEARCH: 1980/2974 new names
+WIKIDATA V2 SEARCH: 2040/2974 new names
+WIKIDATA V2 SEARCH: 2100/2974 new names
+WIKIDATA V2 SEARCH: 2160/2974 new names
+WIKIDATA V2 SEARCH: 2220/2974 new names
+WIKIDATA V2 SEARCH: 2280/2974 new names
+WIKIDATA V2 SEARCH: 2340/2974 new names
+WIKIDATA V2 SEARCH: 2400/2974 new names
+WIKIDATA V2 SEARCH: 2460/2974 new names
+WIKIDATA V2 SEARCH: 2520/2974 new names
+WIKIDATA V2 SEARCH: 2580/2974 new names
+WIKIDATA V2 SEARCH: 2640/2974 new names
+WIKIDATA V2 SEARCH: 2700/2974 new names
+WIKIDATA V2 SEARCH: 2760/2974 new names
+WIKIDATA V2 SEARCH: 2820/2974 new names
+WIKIDATA V2 SEARCH: 2880/2974 new names
+WIKIDATA V2 SEARCH: 2940/2974 new names
+WIKIDATA V2 SEARCH: 2974/2974 new names
+WIKIDATA V2 FACTS: 100/2772 entities
+WIKIDATA V2 FACTS: 200/2772 entities
+WIKIDATA V2 FACTS: 300/2772 entities
+WIKIDATA V2 FACTS: 400/2772 entities
+WIKIDATA V2 FACTS: 500/2772 entities
+WIKIDATA V2 FACTS: 600/2772 entities
+WIKIDATA V2 FACTS: 700/2772 entities
+WIKIDATA V2 FACTS: 800/2772 entities
+WIKIDATA V2 FACTS: 900/2772 entities
+WIKIDATA V2 FACTS: 1000/2772 entities
+WIKIDATA V2 FACTS: 1100/2772 entities
+WIKIDATA V2 FACTS: 1200/2772 entities
+WIKIDATA V2 FACTS: 1300/2772 entities
+WIKIDATA V2 FACTS: 1400/2772 entities
+WIKIDATA V2 FACTS: 1500/2772 entities
+WIKIDATA V2 FACTS: 1600/2772 entities
+WIKIDATA V2 FACTS: 1700/2772 entities
+WIKIDATA V2 FACTS: 1800/2772 entities
+WIKIDATA V2 FACTS: 1900/2772 entities
+WIKIDATA V2 FACTS: 2000/2772 entities
+WIKIDATA V2 FACTS: 2100/2772 entities
+WIKIDATA V2 FACTS: 2200/2772 entities
+WIKIDATA V2 FACTS: 2300/2772 entities
+WIKIDATA V2 FACTS: 2400/2772 entities
+WIKIDATA V2 FACTS: 2500/2772 entities
+WIKIDATA V2 FACTS: 2600/2772 entities
+WIKIDATA V2 FACTS: 2700/2772 entities
+WIKIDATA V2 FACTS: 2772/2772 entities
+WIKIDATA V2 FACTS: 100/129 entities
+WIKIDATA V2 FACTS: 129/129 entities
+PLAYER PROFILE FIELD COVERAGE: {"jerseyNumber": {"filled": 1430, "total": 5534, "percent": 25.8}, "nationality": {"filled": 3228, "total": 5534, "percent": 58.3}, "birthDate": {"filled": 3653, "total": 5534, "percent": 66.0}, "age": {"filled": 3649, "total": 5534, "percent": 65.9}, "height": {"filled": 2943, "total": 5534, "percent": 53.2}, "preferredFoot": {"filled": 48, "total": 5534, "percent": 0.9}, "status": {"filled": 0, "total": 5534, "percent": 0.0}}
+{"checkedPlayers": 5534, "matchedPlayers": 3132, "recordsUpdated": 837, "fieldCoverage": {"jerseyNumber": {"filled": 1430, "total": 5534, "percent": 25.8}, "nationality": {"filled": 3228, "total": 5534, "percent": 58.3}, "birthDate": {"filled": 3653, "total": 5534, "percent": 66.0}, "age": {"filled": 3649, "total": 5534, "percent": 65.9}, "height": {"filled": 2943, "total": 5534, "percent": 53.2}, "preferredFoot": {"filled": 48, "total": 5534, "percent": 0.9}, "status": {"filled": 0, "total": 5534, "percent": 0.0}}}
