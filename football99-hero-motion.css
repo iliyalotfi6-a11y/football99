@@ -1,0 +1,20 @@
+/* Football 99 branded hero ball — refined, slow, continuous motion */
+.hero-visual{perspective:1100px;transform-style:preserve-3d}
+.hero-ball{position:relative;display:grid;place-items:center;width:clamp(190px,23vw,270px);aspect-ratio:1;z-index:3;font-size:0;line-height:1;border-radius:50%;overflow:hidden;isolation:isolate;transform:translate3d(0,0,0) rotateZ(-8deg);animation:f99BallFlight 8.8s cubic-bezier(.42,0,.24,1) infinite;filter:drop-shadow(0 30px 23px rgba(0,0,0,.48));will-change:transform}
+.hero-ball img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;transform:scale(1.09);animation:f99BallTurn 18s cubic-bezier(.45,.05,.55,.95) infinite;backface-visibility:hidden}
+.hero-ball:before{content:"";position:absolute;inset:0;z-index:2;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 29% 18%,rgba(255,255,255,.52),transparent 22%),radial-gradient(ellipse at 72% 82%,rgba(0,0,0,.68),transparent 52%),linear-gradient(112deg,rgba(255,255,255,.16),transparent 35%,rgba(0,0,0,.22) 88%);box-shadow:inset -17px -20px 34px rgba(0,0,0,.34),inset 9px 8px 18px rgba(255,255,255,.22),0 0 0 1px rgba(222,255,192,.35)}
+.hero-ball-gloss{position:absolute;inset:3%;z-index:3;border-radius:50%;pointer-events:none;background:linear-gradient(145deg,rgba(255,255,255,.17),transparent 26% 72%,rgba(0,0,0,.12));mix-blend-mode:screen}
+.hero-orbit{animation:f99OrbitDrift 13s ease-in-out infinite;transform-origin:center;will-change:transform,opacity}
+.orbit-b{animation-delay:-6.5s}
+.stadium-glow{animation:f99GlowPulse 7s ease-in-out infinite}
+.stadium-ring{animation:f99RingTurn 34s linear infinite}
+.ring-two{animation-direction:reverse;animation-duration:43s}
+.pitch-art{animation:f99PitchBreath 10s ease-in-out infinite}
+@keyframes f99BallFlight{0%,100%{transform:translate3d(0,2px,0) rotateZ(-8deg) rotateX(1deg)}24%{transform:translate3d(5px,-5px,0) rotateZ(-3deg) rotateX(-2deg)}52%{transform:translate3d(0,-10px,0) rotateZ(2deg) rotateX(1deg)}78%{transform:translate3d(-5px,-4px,0) rotateZ(-3deg) rotateX(-1deg)}}
+@keyframes f99BallTurn{0%,100%{transform:scale(1.09) rotate(0deg)}50%{transform:scale(1.09) rotate(3deg)}}
+@keyframes f99OrbitDrift{0%,100%{transform:rotate(-36deg) scale(1);opacity:.72}50%{transform:rotate(-29deg) scale(1.045);opacity:1}}
+@keyframes f99GlowPulse{0%,100%{opacity:.68;transform:scale(.97)}50%{opacity:1;transform:scale(1.04)}}
+@keyframes f99RingTurn{from{rotate:0deg}to{rotate:360deg}}
+@keyframes f99PitchBreath{0%,100%{filter:brightness(.92);transform:perspective(500px) rotateX(58deg) rotateZ(-28deg)}50%{filter:brightness(1.12);transform:perspective(500px) rotateX(58deg) rotateZ(-25deg)}}
+@media(max-width:760px){.hero-ball{width:clamp(166px,48vw,205px);animation-duration:9.6s}.hero-ball:before{box-shadow:inset -12px -14px 25px rgba(0,0,0,.34),inset 7px 6px 13px rgba(255,255,255,.2),0 0 0 1px rgba(222,255,192,.35)}.hero-orbit{animation-duration:16s}}
+@media(prefers-reduced-motion:reduce){.hero-ball,.hero-ball img,.hero-orbit,.stadium-glow,.stadium-ring,.pitch-art{animation:none!important}.hero-ball{transform:rotate(-5deg)}}
