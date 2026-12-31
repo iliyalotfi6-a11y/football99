@@ -33,3 +33,10 @@
 .standings .mini-crest{width:21px;height:21px;min-width:21px;border-radius:6px;overflow:hidden}
 .standings .mini-crest img,.standings .club img,.table-scroll .club img{display:block;width:15px!important;height:15px!important;max-width:15px;max-height:15px;object-fit:contain}
 .standings .club{gap:7px}
+
+/* تصویر واقعی خبر منتخب در کارت صفحهٔ اصلی */
+.news-visual.has-real-image{background:#07170e;isolation:isolate}
+.news-visual.has-real-image:before,.news-visual.has-real-image:after{display:none}
+.news-visual .news-feature-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;border:0;border-radius:0;z-index:1}
+.news-visual.has-real-image .news-visual-top,.news-visual.has-real-image .news-visual-bottom,.news-visual.has-real-image .news-graphic-ball,.news-visual.has-real-image .news-graphic-lines{display:none}
+@media(max-width:700px){.news-visual.has-real-image{min-height:240px}.news-visual .news-feature-image{object-fit:cover}}
