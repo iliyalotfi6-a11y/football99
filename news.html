@@ -12,12 +12,13 @@
 </head>
 <body>
 <div class="news-shell">
-<header class="news-top"><a class="brand" href="./index.html"><span class="brand-mark">99</span><span>FOOTBALL <b>99</b><small>THE GAME. THE STORY.</small></span></a><span class="top-label">NEWSROOM / F99</span></header>
+<header class="news-top"><a class="brand" href="./index.html"><span class="brand-mark">99</span><span>FOOTBALL <b>99</b><small>THE GAME. THE STORY.</small></span></a><div class="news-top-actions"><span class="top-label">NEWSROOM / F99</span><button class="news-back" type="button" id="newsBack" aria-label="بازگشت به صفحهٔ قبل"><span aria-hidden="true">→</span> بازگشت</button></div></header>
 <main id="article" class="article-wrap" aria-live="polite">
 <div class="loading"><span></span>در حال آماده‌سازی روایت خبر…</div>
 </main>
 <footer class="news-footer"><span>FOOTBALL 99</span><span>FOOTBALL IS A LANGUAGE</span><span>EST. 2026</span></footer>
 </div>
+<script>document.getElementById("newsBack").addEventListener("click",function(){if(window.history.length>1){window.history.back();}else{window.location.href="./index.html";}});</script>
 <script src="./news-detail.js"></script>
 </body>
 </html>
