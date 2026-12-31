@@ -1539,12 +1539,8 @@ return statusMatch&&leagueMatch;
 });
 
 if(!allMatchesExpanded){
-const seen=new Set();
-list=list.filter(m=>{
-if(seen.has(m.slug))return false;
-seen.add(m.slug);
-return true;
-}).slice(0,5);
+// پیش از باز شدن فهرست کامل، دقیقاً پنج مسابقهٔ نخست نمایش داده می‌شود.
+list=list.slice(0,5);
 }
 
 el.innerHTML=list.length
