@@ -1,0 +1,138 @@
+/* Football 99 — refined hero stage and calmer homepage rhythm. */
+.hero-area {
+  min-height: 0;
+  padding: clamp(42px, 5vw, 72px) 0 28px;
+  background:
+    radial-gradient(ellipse at 68% 46%, rgba(181, 232, 91, .10), transparent 34%),
+    radial-gradient(ellipse at 18% 82%, rgba(63, 105, 69, .14), transparent 38%),
+    #0b1510;
+}
+.hero-layout {
+  grid-template-columns: minmax(0, 1.02fr) minmax(340px, .98fr) 142px;
+  gap: clamp(18px, 2.5vw, 34px);
+  min-height: 500px;
+}
+.hero-copy { max-width: 610px; }
+.hero-copy h1 { line-height: 1.43; }
+.hero-visual {
+  height: clamp(390px, 38vw, 500px);
+  border: 1px solid rgba(211, 239, 179, .08);
+  border-radius: 48% 48% 42% 42%;
+  background: radial-gradient(ellipse at 50% 48%, rgba(182, 232, 99, .10), transparent 55%);
+}
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 72%;
+  height: 15%;
+  left: 14%;
+  bottom: 13%;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .42);
+  filter: blur(18px);
+}
+.stadium-glow { width: 90%; height: 86%; opacity: .9; }
+.stadium-ring { border-color: rgba(205, 239, 162, .12); }
+.ring-one { width: min(88%, 410px); height: min(88%, 410px); }
+.ring-two { width: min(104%, 480px); height: min(57%, 270px); }
+.pitch-art {
+  width: min(78%, 365px);
+  height: min(92%, 430px);
+  border-color: rgba(207, 240, 178, .36);
+  box-shadow: 0 0 0 14px rgba(185,224,142,.025), 0 0 0 34px rgba(185,224,142,.018), 0 0 38px rgba(190,235,135,.06);
+}
+.hero-ball {
+  width: clamp(158px, 16vw, 210px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  z-index: 3;
+  font-size: 0;
+  line-height: 0;
+  transform: rotate(-18deg);
+  background:
+    radial-gradient(circle at 30% 23%, rgba(255,255,255,.98) 0 7%, transparent 28%),
+    radial-gradient(circle at 68% 78%, rgba(0,0,0,.62), transparent 42%),
+    repeating-conic-gradient(from 8deg at 50% 50%, #f6f7f2 0deg 24deg, #171b18 25deg 39deg, #f7f8f4 40deg 62deg, #d6d9d3 63deg 70deg);
+  border: 5px solid rgba(255,255,255,.72);
+  box-shadow: inset -18px -20px 30px rgba(0,0,0,.44), inset 10px 10px 18px rgba(255,255,255,.7), 0 28px 34px rgba(0,0,0,.48), 0 0 48px rgba(195,240,111,.12);
+  animation: f99BallFloat 7s ease-in-out infinite;
+}
+.hero-ball::before {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 18deg, transparent 0deg 52deg, rgba(20,24,21,.94) 53deg 76deg, transparent 77deg 124deg);
+  opacity: .9;
+  clip-path: polygon(50% 0, 93% 25%, 100% 70%, 68% 100%, 22% 92%, 0 48%, 17% 12%);
+}
+.hero-ball::after {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: linear-gradient(132deg, rgba(255,255,255,.48), transparent 35% 65%, rgba(0,0,0,.24));
+  pointer-events: none;
+}
+@keyframes f99BallFloat {
+  0%, 100% { transform: translateY(0) rotate(-18deg); }
+  50% { transform: translateY(-11px) rotate(-8deg); }
+}
+.hero-orbit { border-color: rgba(207, 241, 161, .25); }
+.hero-visual-label {
+  z-index: 4;
+  bottom: 2px;
+  left: 4%;
+  padding: 10px 14px;
+  border-left: 2px solid var(--green);
+  background: linear-gradient(90deg, rgba(10,20,14,.78), transparent);
+}
+.hero-visual-label b { font-size: clamp(26px, 3vw, 36px); }
+.hero-side-note { right: 2%; }
+.hero-rail { border-right-color: rgba(255,255,255,.10); }
+.hero-rail a { padding: 20px 13px; }
+.hero-rail a:hover { padding-right: 17px; }
+.hero-bottom-mark { margin-top: 20px; }
+.quick-strip { box-shadow: 0 8px 22px rgba(22,35,25,.035); }
+.quick-strip-inner { min-height: 88px; }
+.quick-strip-inner > a { padding-inline: clamp(13px, 2vw, 24px); }
+#home > .section { padding-block: clamp(52px, 5.2vw, 72px); }
+#home > .section + .section { border-top: 1px solid rgba(112,137,108,.13); }
+.section-heading { margin-bottom: 24px; }
+.content-grid, .lower-grid, .league-strip, .score-grid { min-width: 0; }
+@media (max-width: 1100px) {
+  .hero-layout { grid-template-columns: minmax(0,1fr) minmax(300px,.9fr); }
+  .hero-rail { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .hero-area { padding: 34px 0 20px; }
+  .hero-layout { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .hero-copy { max-width: none; }
+  .hero-visual {
+    width: min(100%, 470px);
+    height: 320px;
+    margin: 20px auto 0;
+    border-radius: 24px;
+  }
+  .hero-ball { width: 148px; }
+  .pitch-art { width: 230px; height: 280px; }
+  .ring-one { width: 250px; height: 250px; }
+  .ring-two { width: 300px; height: 170px; }
+  .hero-visual-label { bottom: 5px; left: 8px; }
+  .hero-visual-label b { font-size: 27px; }
+  .hero-side-note { top: 16px; right: 12px; }
+  .hero-rail { margin-top: 18px; }
+  .quick-strip-inner { min-height: 72px; }
+  #home > .section { padding-block: 43px; }
+  .section-heading { align-items: flex-start; }
+}
+@media (max-width: 390px) {
+  .hero-visual { height: 285px; }
+  .hero-ball { width: 130px; }
+  .hero-rail a { padding-inline: 5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-ball { animation: none; }
+}
