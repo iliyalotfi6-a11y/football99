@@ -17,7 +17,7 @@ const paragraphs=String(body).split(/\n{2,}|(?<=[.!؟])\s{2,}/).map(t=>t.trim())
 host.innerHTML=`<div class="article-kicker">FOOTBALL 99 <span>／</span> روایت فوتبال</div>
 <h1 class="article-title">${esc(headline)}</h1>
 <div class="article-meta"><span>${esc(source)}</span>${date?'<i class="meta-dot"></i><time>'+esc(date)+'</time>':''}<i class="meta-dot"></i><span>اخبار فوتبال</span></div>
-${safeImage?'<img class="hero-image" src="'+esc(safeImage)+'" alt="تصویر خبر: '+esc(headline)+'" loading="eager" decoding="async">':'<section class="f99-signature-card" aria-label="تصویر اختصاصی Football 99"><div class="f99-card-frame"><div class="f99-card-top"><span>F99 / EXCLUSIVE FEED</span><b>99</b></div><div class="f99-card-watermark" aria-hidden="true">99</div><img class="f99-card-ball" src="./images/football99-signature-ball.png" alt="توپ اختصاصی Football 99"><div class="f99-card-bottom"><strong>THE GAME</strong><span>NEVER STOPS</span></div></div></section>'}
+<figure class="f99-newsroom-hero"><img src="./images/football99-newsroom-hero.png" alt="طرح اختصاصی فوتبال ۹۹ با توپ مشکی و سبز در استادیوم"></figure>
 <div class="article-body">${paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')}</div>
 <div class="article-rule"></div><div class="article-source"><span>روایت‌شده در <strong>Football 99</strong></span><span>${esc(source)}</span></div>`;
 document.title=headline+' | Football 99';
