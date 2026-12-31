@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T03:06:50.850673+00:00",
+  "updated": "2026-12-31T04:07:38.341113+00:00",
   "provider": "Football99 News Collector",
   "sources": [
     "فوتبالی",
@@ -7,7 +7,7 @@
     "اسپورت پرشین",
     "سرپوش"
   ],
-  "total": 42,
+  "total": 40,
   "news": [
     {
       "title": "بحران جدید و عجیب در تراکتور؛ خط حمله خالی میشود!",
@@ -116,24 +116,6 @@
       "source": "فوتبالی",
       "source_domain": "footballi.net",
       "published": "2026-12-30T09:17:12+00:00"
-    },
-    {
-      "title": "قرارداد آزمون با استقلال دو فصل و نیمه میشود؟",
-      "description": "در آستانه مذاکرات مدیران استقلال با شباب الاهلی، گزارش تازهای از احتمال افزایش مدت قرارداد سردار آزمون با آبیپوشان خبر میدهد.",
-      "image": "https://media.sarpoosh.com/images/0510/sp-4b617e780283d8df65bf07dc-m001.jpg",
-      "link": "https://www.sarpoosh.com/football/legionnaires-transfers/legionnaires-transfers1405100355.html",
-      "source": "سرپوش",
-      "source_domain": "sarpoosh.com",
-      "published": "2026-12-30T09:03:53+00:00"
-    },
-    {
-      "title": "ناگفتههای پوچتینو از دخالت ترامپ در جام جهانی！",
-      "description": "سرمربی پیشین تیم ملی آمریکا از تأثیر جنجال تعلیق محرومیت فولارین بالوگان بر تیمش گفت و نقش وکلای فدراسیون فوتبال آمریکا را در تصمیم فیفا توضیح داد.",
-      "image": "https://media.sarpoosh.com/images/0510/sp-34f980b21f604333cdbc9d13-m001.jpg",
-      "link": "https://www.sarpoosh.com/football/worldcup/worldcup1405100354.html",
-      "source": "سرپوش",
-      "source_domain": "sarpoosh.com",
-      "published": "2026-12-30T09:03:16+00:00"
     },
     {
       "title": "ویدیوهای فوتبال | فوتبالی",
