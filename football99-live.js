@@ -409,6 +409,19 @@ if(h)h.textContent=n.title_fa||n.title;
 if(p)p.textContent=n.summary_fa||n.description_fa||n.summary||n.description||'برای این خبر توضیحات بیشتری ثبت نشده است.';
 if(meta)meta.innerHTML=`<span>${esc(n.source||'اخبار فوتبال')}</span><span>•</span><span>${esc(n.date||n.pubDate||n.published||'')}</span>`;
 if(feature){
+const visual=$('.news-visual',feature);
+if(visual){
+const rawImage=n.image||n.image_url||n.thumbnail||n.imageUrl||'';
+let imageUrl='';
+try{const u=new URL(rawImage,location.href);if(['https:','http:'].includes(u.protocol))imageUrl=u.href;}catch(_){}
+visual.querySelectorAll('.news-feature-image').forEach(img=>img.remove());
+visual.classList.toggle('has-real-image',!!imageUrl);
+if(imageUrl){
+const img=document.createElement('img');
+img.className='news-feature-image';img.src=imageUrl;img.alt=n.title_fa||n.title||'تصویر خبر';img.loading='eager';img.decoding='async';
+visual.prepend(img);
+}
+}
 feature.classList.add('f99-news-clickable');
 feature.setAttribute('role','link');
 feature.setAttribute('tabindex','0');
