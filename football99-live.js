@@ -2471,6 +2471,29 @@ await f99LoadManualContent();
 setupSearch();
 setupLeagueCards();
 setupFilters();
+// با ورود به مرکز مسابقات، پیش‌نمایش پنج مسابقه به‌صورت خودکار نمایش داده شود.
+function showMatchCenterPreview(){
+ const section=document.getElementById('matches');
+ if(!section)return;
+ allMatchesExpanded=false;
+ filter='all';
+ leagueFilter='all';
+ const showAll=document.getElementById('showAllMatches');
+ if(showAll){showAll.hidden=false;showAll.setAttribute('aria-expanded','false');}
+ const leagueFilters=document.querySelector('.score-league-filters');
+ const statusFilters=document.querySelector('.score-status-filters');
+ if(leagueFilters)leagueFilters.hidden=true;
+ if(statusFilters)statusFilters.hidden=true;
+ document.querySelectorAll('.filter[data-filter]').forEach(x=>x.classList.toggle('active',x.dataset.filter==='all'));
+ document.querySelectorAll('.filter[data-league-filter]').forEach(x=>x.classList.toggle('active',x.dataset.leagueFilter==='all'));
+ renderScores();
+}
+document.addEventListener('click',e=>{
+ const link=e.target.closest('a[href="#matches"],a[href$="#matches"]');
+ if(link)setTimeout(showMatchCenterPreview,0);
+});
+window.addEventListener('hashchange',()=>{if(location.hash==='#matches')showMatchCenterPreview();});
+if(location.hash==='#matches')showMatchCenterPreview();
 setupFavorites();
 setupMatchDetails();
 ensurePlayerLeadersUI();
