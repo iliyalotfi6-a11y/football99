@@ -8,16 +8,13 @@ function render(item){
 if(!item){host.innerHTML='<section class="error-state"><h1>این خبر پیدا نشد</h1><p>ممکن است خبر از فهرست سایت حذف یا به‌روزرسانی شده باشد.</p></section>';return;}
 const headline=item.title_fa||item.title||'خبر فوتبال';
 const body=item.full_text_fa||item.content_fa||item.article_fa||item.description_fa||item.description||item.summary_fa||item.summary||'برای این خبر متن تکمیلی در پایگاه داده ثبت نشده است.';
-const image=item.image||item.image_url||item.thumbnail||'';
 const source=item.source||item.source_domain||'Football 99';
 const date=item.date||item.pubDate||item.published||'';
-let safeImage='';
-try{const u=new URL(image,location.href);if(['https:','http:'].includes(u.protocol))safeImage=u.href;}catch(_){}
 const paragraphs=String(body).split(/\n{2,}|(?<=[.!؟])\s{2,}/).map(t=>t.trim()).filter(Boolean);
 host.innerHTML=`<div class="article-kicker">FOOTBALL 99 <span>／</span> روایت فوتبال</div>
 <h1 class="article-title">${esc(headline)}</h1>
 <div class="article-meta"><span>${esc(source)}</span>${date?'<i class="meta-dot"></i><time>'+esc(date)+'</time>':''}<i class="meta-dot"></i><span>اخبار فوتبال</span></div>
-${safeImage?`<img class="hero-image" src="${esc(safeImage)}" alt="${esc(headline)}" loading="eager" referrerpolicy="no-referrer" onerror="this.remove()">`:''}
+<section class="f99-signature-card" aria-label="کارت اختصاصی Football 99"><div class="f99-card-frame"></div><span class="f99-card-code">F99 / EXCLUSIVE FEED</span><span class="f99-card-number">99</span><span class="f99-card-watermark">99</span><img class="f99-card-ball" src="./images/football99-signature-ball.png" alt="توپ اختصاصی Football 99" loading="eager"><span class="f99-card-left">THE GAME</span><span class="f99-card-right">NEVER STOPS</span></section>
 <div class="article-body">${paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')}</div>
 <div class="article-rule"></div><div class="article-source"><span>روایت‌شده در <strong>Football 99</strong></span><span>${esc(source)}</span></div>`;
 document.title=headline+' | Football 99';
