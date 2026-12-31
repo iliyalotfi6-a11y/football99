@@ -389,56 +389,35 @@ el.innerHTML=news.length
 :'<span>خبر معتبر فوتبال برای نمایش ثبت نشده است</span>';
 }
 
+function openF99News(item){
+try{sessionStorage.setItem('f99.openNews',JSON.stringify(item));}catch(_){}
+const title=item?.title_fa||item?.title||'';
+location.href='./news.html?title='+encodeURIComponent(title);
+}
+
 function renderNews(){
 const list=$('#newsItems');
-
-const valid=news.filter(n=>
-(n.title_fa||n.title)&&(n.__f99Manual||safeLink(n.url||n.link)!=='#')
-);
-
+const valid=news.filter(n=>(n.title_fa||n.title)&&(n.__f99Manual||safeLink(n.url||n.link)!=='#'));
 if(!list)return;
-
 if(!valid.length){
-list.innerHTML=`
-<div class="news-row">
-<div class="news-index">—</div>
-<div>
-<h4>خبر معتبری برای نمایش ثبت نشده است</h4>
-<small>دادهٔ محلی اخبار</small>
-</div>
-</div>`;
+list.innerHTML=`<div class="news-row"><div class="news-index">—</div><div><h4>خبر معتبری برای نمایش ثبت نشده است</h4><small>دادهٔ محلی اخبار</small></div></div>`;
 return;
 }
-
 const n=valid[0];
-const h=$('.news-copy h3');
-const p=$('.news-copy p');
-const meta=$('.news-meta');
-
+const h=$('.news-copy h3'),p=$('.news-copy p'),meta=$('.news-meta'),feature=$('.news-feature');
 if(h)h.textContent=n.title_fa||n.title;
-
-if(p)p.textContent=
-n.summary_fa||n.description_fa||n.summary||n.description||
-'خلاصه‌ای برای این خبر ثبت نشده است.';
-
-if(meta){
-meta.innerHTML=`
-<span>${esc(n.source||'اخبار فوتبال')}</span>
-<span>•</span>
-<span>${esc(n.date||n.pubDate||'')}</span>`;
+if(p)p.textContent=n.summary_fa||n.description_fa||n.summary||n.description||'برای این خبر توضیحات بیشتری ثبت نشده است.';
+if(meta)meta.innerHTML=`<span>${esc(n.source||'اخبار فوتبال')}</span><span>•</span><span>${esc(n.date||n.pubDate||n.published||'')}</span>`;
+if(feature){
+feature.classList.add('f99-news-clickable');
+feature.setAttribute('role','link');
+feature.setAttribute('tabindex','0');
+feature.setAttribute('aria-label','خواندن خبر: '+(n.title_fa||n.title));
+feature.onclick=()=>openF99News(n);
+feature.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openF99News(n);}};
 }
-
-list.innerHTML=valid.slice(1,6).map((x,i)=>{
-const content=`<div class="news-index">${String(i+2).padStart(2,'0')}</div>
-<div>
-<h4>${esc(x.title_fa||x.title)}</h4>
-<small>${esc(x.source||'اخبار فوتبال')} · ${esc(x.date||x.pubDate||'')}</small>
-</div>`;
-return x.__f99Manual
- ?`<div class="news-row f99-manual-news">${content}</div>`
- :`<a class="news-row" href="${esc(safeLink(x.url||x.link))}" target="_blank" rel="noopener">${content}</a>`;
-}).join('');
-
+list.innerHTML=valid.slice(1,9).map((x,i)=>`<a class="news-row f99-news-link" href="./news.html?title=${encodeURIComponent(x.title_fa||x.title)}" data-f99-news-index="${i+1}"><div class="news-index">${String(i+2).padStart(2,'0')}</div><div><h4>${esc(x.title_fa||x.title)}</h4><small>${esc(x.source||'اخبار فوتبال')} · ${esc(x.date||x.pubDate||x.published||'')}</small></div></a>`).join('');
+$$('.f99-news-link',list).forEach(a=>a.addEventListener('click',()=>{const item=valid[Number(a.dataset.f99NewsIndex)+0];if(item){try{sessionStorage.setItem('f99.openNews',JSON.stringify(item));}catch(_){}}}));
 renderTicker();
 }
 
