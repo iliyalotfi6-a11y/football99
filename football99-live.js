@@ -2493,7 +2493,19 @@ document.addEventListener('click',e=>{
  if(link)setTimeout(showMatchCenterPreview,0);
 });
 window.addEventListener('hashchange',()=>{if(location.hash==='#matches')showMatchCenterPreview();});
+// پیش‌نمایش پنج مسابقه حالت پیش‌فرض مرکز مسابقات است؛ نیازی به لمس دکمه نیست.
+showMatchCenterPreview();
 if(location.hash==='#matches')showMatchCenterPreview();
+// اگر کاربر بعداً با پیمایش صفحه وارد مرکز مسابقات شد، پیش‌نمایش دوباره فعال می‌ماند.
+const matchCenterSection=document.getElementById('matches');
+if(matchCenterSection&&'IntersectionObserver' in window){
+ const matchCenterObserver=new IntersectionObserver(entries=>{
+  if(entries.some(entry=>entry.isIntersecting)){
+   if(!allMatchesExpanded)renderScores();
+  }
+ },{threshold:0.08});
+ matchCenterObserver.observe(matchCenterSection);
+}
 setupFavorites();
 setupMatchDetails();
 ensurePlayerLeadersUI();
