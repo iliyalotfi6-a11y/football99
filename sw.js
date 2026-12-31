@@ -2,7 +2,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'football99-pwa-';
-const CACHE_VERSION = 'shell-aa3bd31cbfae';
+const CACHE_VERSION = 'shell-ffc73eccc62c';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 const OFFLINE_URL = './offline.html';
 const CORE_FILES = [
