@@ -297,3 +297,70 @@ html[data-f99-theme="forest"] body :where(a,button) { color:inherit; }
 html[data-f99-theme="light"] body :where(a,button) { color:inherit; }
 /* Preserve signature green accent and status indicators. */
 html[data-f99-theme] body :where(.f99-accent,.f99-status,.tag,.news-index,[class*="badge"],[class*="status"],[class*="live"]):not(button) { }
+
+
+/* ============================================================
+   Football 99 — complete theme and contrast pass (2027-01-01)
+   Keep the selected theme consistent across the page canvas,
+   section wrappers, dynamically inserted content and controls.
+   ============================================================ */
+html[data-f99-theme="forest"] {
+  --f99-page:#101813; --f99-surface:#17231b; --f99-surface-raised:#1d2b21;
+  --f99-border:#344735; --f99-text:#f1f5ed; --f99-muted:#b7c3b3;
+  color-scheme:dark;
+}
+html[data-f99-theme="light"] {
+  --f99-page:#f5f7f1; --f99-surface:#ffffff; --f99-surface-raised:#edf2e8;
+  --f99-border:#d8e1d3; --f99-text:#17231c; --f99-muted:#596957;
+  color-scheme:light;
+}
+html[data-f99-theme] body,
+html[data-f99-theme] body .site-shell,
+html[data-f99-theme] body #home,
+html[data-f99-theme] body main {
+  background-color:var(--f99-page)!important;
+  color:var(--f99-text)!important;
+}
+html[data-f99-theme] body :is(.section,.quick-strip,.matches-section,.news-section,.leagues-section,.data-section,.team-week-section,.clubs-section,.site-footer) {
+  background-color:var(--f99-page)!important;
+  color:var(--f99-text)!important;
+  border-color:var(--f99-border)!important;
+}
+/* The content wrappers stay transparent so the page canvas remains continuous. */
+html[data-f99-theme] body :is(.wrap,.content-grid,.lower-grid,.league-strip,.match-list,.matches-list) {background-color:transparent!important;}
+/* Standard cards and panels use one surface palette in both modes. */
+html[data-f99-theme] body :is(.panel,.news-feature,.news-list,.news-row,.league-card,.match-card,.f99-match-card,.f99-match-empty,.f99u-match,.event,.event-list,.team-week-card,.club-card,.f99pro-card,.f99pro-kpis>div,.f99-player-profile-panel,.f99-player-profile-section,.f99-player-profile-facts>div,.f99-team-card,.f99-player-group,.f99-team-match,.f99-player-row,.f99-player-fact,.f99-player-note,.f99-match-dialog,.f99u-dialog,.search-box,.search-overlay,.match-toolbar,.match-filter,.match-filters,.table-scroll,.standings-panel,.events-panel) {
+  background-color:var(--f99-surface)!important;
+  color:var(--f99-text)!important;
+  border-color:var(--f99-border)!important;
+}
+html[data-f99-theme] body :is(.panel,.news-feature,.news-list,.news-row,.league-card,.match-card,.f99-match-card,.f99-match-empty,.f99u-match,.event,.event-list,.team-week-card,.club-card,.f99pro-card,.f99-player-profile-panel,.f99-player-profile-section,.f99-team-card,.f99-player-group,.f99-team-match,.f99-player-row,.f99-player-fact,.f99-player-note,.f99-match-dialog,.f99u-dialog,.search-box) :is(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,li,td,th,label,a,div) {
+  color:var(--f99-text)!important;
+}
+html[data-f99-theme] body :is(.section-heading p,.panel-kicker,.news-meta,.news-row small,.f99-team-muted,.f99-match-meta,.match-meta,.muted,.text-muted,.footer-bottom,.site-footer p) {color:var(--f99-muted)!important;}
+/* Table cells and dynamically generated match rows. */
+html[data-f99-theme] body :is(table,thead,tbody,tr,td,th) {border-color:var(--f99-border)!important;}
+html[data-f99-theme] body :is(table,td,th) {color:var(--f99-text)!important;}
+/* Form fields, menus and placeholders. */
+html[data-f99-theme] body :is(input,select,textarea) {
+  background:var(--f99-surface-raised)!important;color:var(--f99-text)!important;
+  border-color:var(--f99-border)!important;caret-color:var(--f99-text)!important;
+}
+html[data-f99-theme] body input::placeholder,
+html[data-f99-theme] body textarea::placeholder {color:var(--f99-muted)!important;opacity:1;}
+html[data-f99-theme] body option {background:var(--f99-surface)!important;color:var(--f99-text)!important;}
+/* Explicit theme-aware colors for navigation and footer surfaces. */
+html[data-f99-theme] body :is(.masthead,.topbar,.ticker,.site-footer,.f99-mobile-dock) {border-color:var(--f99-border)!important;}
+html[data-f99-theme="forest"] body :is(.masthead,.topbar,.ticker,.site-footer,.f99-mobile-dock) {background-color:#111a14!important;color:#f1f5ed!important;}
+html[data-f99-theme="light"] body :is(.masthead,.topbar,.ticker,.site-footer,.f99-mobile-dock) {background-color:#e8eee1!important;color:#17231c!important;}
+html[data-f99-theme] body :is(.mainnav a,.toplinks a,.footer-col a,.f99-mobile-dock a) {color:var(--f99-text)!important;}
+/* Keep branded artwork and meaningful status/accent colors intact. */
+html[data-f99-theme] body .news-visual,
+html[data-f99-theme] body .news-visual :is(*,span,b,strong) {color:#f1f5ed!important;}
+html[data-f99-theme] body :is(.f99-accent,.f99-status,.tag,.news-index,.live,.upcoming,.finished,[class*="badge"],[class*="status"],[class*="live-dot"],[class*="pulse"]) {color:inherit;}
+html[data-f99-theme] body :is(.section-eyebrow,.panel-mark,.league-card-index,.ticker-label) {color:#8eae55!important;}
+html[data-f99-theme] body a:focus-visible,
+html[data-f99-theme] body button:focus-visible,
+html[data-f99-theme] body input:focus-visible,
+html[data-f99-theme] body select:focus-visible,
+html[data-f99-theme] body textarea:focus-visible {outline:2px solid #9bc85a!important;outline-offset:2px;}
