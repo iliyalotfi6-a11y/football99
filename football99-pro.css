@@ -58,3 +58,67 @@ html[data-f99-theme="light"] .f99u-modal .f99u-profile-hero{background:#edf4e2!i
 @media(max-width:850px){.f99pro-main-grid,.f99pro-discovery-grid{grid-template-columns:1fr}.f99pro-section{padding:52px 0}}
 @media(max-width:560px){.f99pro-heading{align-items:center}.f99pro-heading-mark{width:48px;height:48px;border-radius:15px}.f99pro-heading p{font-size:10px}.f99pro-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.f99pro-kpis>div{padding:12px}.f99pro-kpis b{font-size:19px}.f99pro-card{padding:15px}.f99pro-feature-news{grid-template-columns:88px minmax(0,1fr);gap:10px}.f99pro-feature-news>img,.f99pro-news-placeholder{width:88px;height:88px}.f99pro-feature-news h4{font-size:11px}.f99pro-feature-news p{font-size:9px}.f99pro-favorite-row{align-items:flex-start;flex-direction:column}.f99pro-favorite-row>div:last-child{width:100%}.f99pro-favorite-row button{flex:1}.f99pro-footer-note{align-items:flex-start;flex-direction:column;gap:5px}}
 @media(prefers-reduced-motion:reduce){.f99pro-match-shortcut,.f99pro-discovery-item{transition:none!important}}
+
+/* Global Football 99 theme synchronization: every main section and dynamically rendered panel */
+html[data-f99-theme="forest"] body,
+html[data-f99-theme="forest"] .quick-strip,
+html[data-f99-theme="forest"] .section,
+html[data-f99-theme="forest"] .news-section,
+html[data-f99-theme="forest"] .leagues-section,
+html[data-f99-theme="forest"] .data-section,
+html[data-f99-theme="forest"] .team-week-section,
+html[data-f99-theme="forest"] .clubs-section,
+html[data-f99-theme="forest"] .f99pro-section,
+html[data-f99-theme="forest"] .site-footer{background:#111a14!important;color:#f1f5ed!important}
+html[data-f99-theme="forest"] .quick-strip,
+html[data-f99-theme="forest"] .section,
+html[data-f99-theme="forest"] .news-section,
+html[data-f99-theme="forest"] .leagues-section,
+html[data-f99-theme="forest"] .data-section,
+html[data-f99-theme="forest"] .team-week-section,
+html[data-f99-theme="forest"] .clubs-section{border-color:#29382b!important}
+html[data-f99-theme="forest"] .panel,
+html[data-f99-theme="forest"] .league-card,
+html[data-f99-theme="forest"] .news-feature,
+html[data-f99-theme="forest"] .f99pro-card,
+html[data-f99-theme="forest"] .f99pro-kpis>div,
+html[data-f99-theme="forest"] .section-counter,
+html[data-f99-theme="forest"] .f99-player-profile-section,
+html[data-f99-theme="forest"] .f99-player-profile-facts>div{background:#19251d!important;color:#f1f5ed!important;border-color:#344735!important}
+html[data-f99-theme="forest"] .f99pro-heading h2,
+html[data-f99-theme="forest"] .section-heading h2,
+html[data-f99-theme="forest"] .team-week-intro h2,
+html[data-f99-theme="forest"] .panel h3,
+html[data-f99-theme="forest"] .f99pro-card h3,
+html[data-f99-theme="forest"] .f99pro-kpis b,
+html[data-f99-theme="forest"] .news-feature h3,
+html[data-f99-theme="forest"] .league-card h3{color:#f1f5ed!important}
+html[data-f99-theme="forest"] .f99pro-heading p,
+html[data-f99-theme="forest"] .section-heading p,
+html[data-f99-theme="forest"] .panel p,
+html[data-f99-theme="forest"] .f99pro-card small,
+html[data-f99-theme="forest"] .f99pro-kpis small,
+html[data-f99-theme="forest"] .site-footer p,
+html[data-f99-theme="forest"] .footer-col a,
+html[data-f99-theme="forest"] .footer-bottom{color:#aab7a8!important}
+html[data-f99-theme="forest"] .f99pro-match-shortcut,
+html[data-f99-theme="forest"] .f99pro-discovery-item,
+html[data-f99-theme="forest"] .f99pro-personal-tabs button{background:#202e24!important;color:#eaf1e5!important;border-color:#3a5039!important}
+html[data-f99-theme="forest"] .club-banner{background:linear-gradient(120deg,#19251d,#263a2a)!important}
+html[data-f99-theme="forest"] .site-footer{border-top:1px solid #344735!important}
+html[data-f99-theme="forest"] .f99-match-dialog,
+html[data-f99-theme="forest"] .f99-player-profile-panel,
+html[data-f99-theme="forest"] .f99u-modal .f99u-dialog{background:#19251d!important;color:#f1f5ed!important}
+html[data-f99-theme="forest"] .f99-match-dialog :is(h2,h3,b,strong,td,th),
+html[data-f99-theme="forest"] .f99-player-profile-panel :is(h2,h3,b,strong,td,th),
+html[data-f99-theme="forest"] .f99u-modal .f99u-dialog :is(h2,h3,b,strong,td,th){color:#f1f5ed!important}
+/* Light mode must also cover the dynamically inserted dashboard and legacy sections. */
+html[data-f99-theme="light"] body,
+html[data-f99-theme="light"] .f99pro-section,
+html[data-f99-theme="light"] .section,
+html[data-f99-theme="light"] .quick-strip,
+html[data-f99-theme="light"] .site-footer{background:#f7f8f3!important;color:#17231c!important}
+html[data-f99-theme="light"] .panel,
+html[data-f99-theme="light"] .league-card,
+html[data-f99-theme="light"] .f99pro-card,
+html[data-f99-theme="light"] .f99pro-kpis>div{background:#fff!important;color:#17231c!important;border-color:#dfe5dc!important}
