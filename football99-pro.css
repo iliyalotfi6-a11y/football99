@@ -266,3 +266,34 @@ html[data-f99-theme="forest"] .quick-strip {
   color:#f1f5ed!important;
 }
 html[data-f99-theme="forest"] .wrap { background-color:transparent!important; }
+
+
+/* Football 99 — unified theme contract across static and dynamically rendered areas.
+   Theme is selected once on <html data-f99-theme="forest|light"> by football99-pro.js. */
+html[data-f99-theme="forest"] { color-scheme: dark; --f99-page:#101813; --f99-surface:#17231b; --f99-surface-raised:#1d2b21; --f99-border:#344735; --f99-text:#f1f5ed; --f99-muted:#b7c3b3; }
+html[data-f99-theme="light"] { color-scheme: light; --f99-page:#f5f7f1; --f99-surface:#ffffff; --f99-surface-raised:#edf2e8; --f99-border:#d8e1d3; --f99-text:#17231c; --f99-muted:#596957; }
+html[data-f99-theme="forest"] body,
+html[data-f99-theme="light"] body { background:var(--f99-page)!important; color:var(--f99-text)!important; }
+/* Text nodes in every section, including injected cards and panels, inherit a readable theme color. */
+html[data-f99-theme="forest"] body :where(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,i,li,td,th,label,dt,dd,figcaption,blockquote,summary,legend,output),
+html[data-f99-theme="forest"] body :where(div,section,article,header,footer,nav,aside,main,form,fieldset) { color:var(--f99-text); }
+html[data-f99-theme="light"] body :where(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,i,li,td,th,label,dt,dd,figcaption,blockquote,summary,legend,output),
+html[data-f99-theme="light"] body :where(div,section,article,header,footer,nav,aside,main,form,fieldset) { color:var(--f99-text); }
+/* Catch hard-coded inline/legacy text colors as well, while preserving meaningful accent/status colors. */
+html[data-f99-theme="forest"] body :where(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,i,li,td,th,label,dt,dd,figcaption,blockquote,summary,legend,output):not(.f99-accent):not(.f99-status):not(.tag):not(.news-index):not(.live):not(.upcoming):not(.finished),
+html[data-f99-theme="forest"] body :where(div,section,article,header,footer,nav,aside,main,form,fieldset) { color:var(--f99-text)!important; }
+html[data-f99-theme="light"] body :where(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,i,li,td,th,label,dt,dd,figcaption,blockquote,summary,legend,output):not(.f99-accent):not(.f99-status):not(.tag):not(.news-index):not(.live):not(.upcoming):not(.finished),
+html[data-f99-theme="light"] body :where(div,section,article,header,footer,nav,aside,main,form,fieldset) { color:var(--f99-text)!important; }
+/* Shared surfaces used by legacy, profile, match, news, table and dynamically-created components. */
+html[data-f99-theme="forest"] body :where([class*="-card"],[class*="-panel"],[class*="-box"],[class*="-list"],[class*="-item"],[class*="-toolbar"],[class*="-row"],[class*="-table-wrap"],[class*="-widget"],[class*="-tile"]):not(.news-visual),
+html[data-f99-theme="forest"] body :where(table,thead,tbody,tr,td,th) { background-color:var(--f99-surface)!important; border-color:var(--f99-border)!important; }
+html[data-f99-theme="light"] body :where([class*="-card"],[class*="-panel"],[class*="-box"],[class*="-list"],[class*="-item"],[class*="-toolbar"],[class*="-row"],[class*="-table-wrap"],[class*="-widget"],[class*="-tile"]):not(.news-visual),
+html[data-f99-theme="light"] body :where(table,thead,tbody,tr,td,th) { background-color:var(--f99-surface)!important; border-color:var(--f99-border)!important; }
+/* Form controls must also remain legible in both themes. */
+html[data-f99-theme="forest"] body :where(input,select,textarea) { background:var(--f99-surface-raised)!important;color:var(--f99-text)!important;border-color:var(--f99-border)!important; }
+html[data-f99-theme="light"] body :where(input,select,textarea) { background:var(--f99-surface)!important;color:var(--f99-text)!important;border-color:var(--f99-border)!important; }
+html[data-f99-theme] body :where(img,svg,video,canvas) { color:inherit; }
+html[data-f99-theme="forest"] body :where(a,button) { color:inherit; }
+html[data-f99-theme="light"] body :where(a,button) { color:inherit; }
+/* Preserve signature green accent and status indicators. */
+html[data-f99-theme] body :where(.f99-accent,.f99-status,.tag,.news-index,[class*="badge"],[class*="status"],[class*="live"]):not(button) { }
