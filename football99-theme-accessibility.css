@@ -1,0 +1,38 @@
+/* Football 99 — accessible semantic theme layer. Loaded last on purpose. */
+html[data-f99-theme="forest"]{
+ color-scheme:dark;
+ --f99-bg:#101813;--f99-surface:#19251d;--f99-raised:#223126;--f99-text:#f4f7f1;
+ --f99-muted:#c2cfbf;--f99-border:#405442;--f99-accent:#c8f169;--f99-accent-text:#17220e;
+ --f99-link:#d5f58e;--f99-input:#202d23;
+}
+html[data-f99-theme="light"]{
+ color-scheme:light;
+ --f99-bg:#f3f7f0;--f99-surface:#fff;--f99-raised:#e8f0e3;--f99-text:#17231b;
+ --f99-muted:#526253;--f99-border:#cbd8c7;--f99-accent:#477b22;--f99-accent-text:#fff;
+ --f99-link:#315f1b;--f99-input:#fff;
+}
+html[data-f99-theme] body{background:var(--f99-bg)!important;color:var(--f99-text)!important}
+html[data-f99-theme] body :is(header,main,footer,#home,#matches,#news,#leagues,#events,#clubs,
+.matches-section,.news-section,.leagues-section,.data-section,.team-week-section,.clubs-section,
+.quick-strip,.f99pro-section,.wrap){background-color:var(--f99-bg)!important;color:var(--f99-text)!important}
+/* Text-bearing elements: preserve semantic green accents and muted secondary copy. */
+html[data-f99-theme] body :is(h1,h2,h3,h4,h5,h6,p,li,td,th,label,dt,dd,figcaption,legend,summary,blockquote){color:var(--f99-text)!important}
+html[data-f99-theme] body :is(small,.muted,.text-muted,.f99pro-muted,.f99pro-caption,.f99pro-heading p,.news-meta,.match-meta){color:var(--f99-muted)!important}
+html[data-f99-theme] body a{color:var(--f99-link)}
+html[data-f99-theme] body :is(.tag,.news-index,.f99-accent,.f99pro-kpi strong,.f99-match-score,.f99-match-minute){color:var(--f99-accent)!important}
+/* Component surfaces. Avoid painting generic wrappers or every nested div. */
+html[data-f99-theme] body :is(.f99pro-card,.f99pro-kpis>div,.f99pro-profile-extra,.f99pro-profile-sub,
+.f99-favorites-panel,.f99-team-compare-panel,.f99-player-profile-panel,.f99-match-dialog,
+.f99u-modal .f99u-dialog,.f99-match-card,.f99-match-empty,.f99u-match,.news-row,.news-copy,
+.match-toolbar,.news-list,.league-card,.team-card,.player-card,.table-wrap,.standings-table,
+.modal-content,.dialog-content,.dropdown-menu,.popover,.tooltip,.filter-panel,.search-panel,
+[class$="-card"],[class$="-panel"],[class$="-dialog"],[class$="-popover"],[class$="-dropdown"]){
+ background:var(--f99-surface)!important;color:var(--f99-text)!important;border-color:var(--f99-border)!important
+}
+html[data-f99-theme] body :is(input,select,textarea){background:var(--f99-input)!important;color:var(--f99-text)!important;border:1px solid var(--f99-border)!important}
+html[data-f99-theme] body :is(input,textarea)::placeholder{color:var(--f99-muted)!important;opacity:1}
+html[data-f99-theme] body :is(button,.button,.btn,[role="button"]){color:var(--f99-text)}
+html[data-f99-theme] body :is(.primary,.btn-primary,.f99-primary,.active-filter,[aria-pressed="true"]){background:var(--f99-accent)!important;color:var(--f99-accent-text)!important;border-color:var(--f99-accent)!important}
+html[data-f99-theme] body :is(table,thead,tbody,tr,td,th){border-color:var(--f99-border)!important}
+html[data-f99-theme] body :is(.news-visual,.news-visual *){color:#f4f7f1!important}
+html[data-f99-theme] body :is(.live,.status-live,.finished,.upcoming){font-weight:700}
