@@ -152,6 +152,7 @@
       if (existingContent && existingContent.id !== "f99-team-content") {
         existingContent.id = "f99-team-content";
       }
+      section.hidden = false;
       section.classList.remove("hidden");
       return section;
     }
@@ -368,6 +369,7 @@
     const section = ensureProfile();
     const content = $("#f99-team-content", section);
     const requestId = ++activeRequest;
+    section.hidden = false;
     section.classList.remove("hidden");
     section.classList.add("active");
     content.innerHTML = '<p class="f99-team-muted">در حال خواندن اطلاعات محلی تیم...</p>';
@@ -382,6 +384,8 @@
         return;
       }
       activeTeam = team;
+      const title = $("#f99-team-title", section);
+      if (title) title.textContent = "پروفایل باشگاه · " + (team.nameFa || team.name || "تیم");
       content.innerHTML = renderTeam(team);
     } catch (error) {
       console.error("[Football 99] Team profile error:", error);
@@ -437,6 +441,8 @@
       const index = Number(playerButton.dataset.playerIndex);
       const player = activeTeam?.players?.[index];
       if (player && activeTeam && content) {
+        const title = $("#f99-team-title", section);
+        if (title) title.textContent = "پروفایل بازیکن · " + (player.name || player.fullName || player.displayName || "بازیکن");
         content.innerHTML = renderPlayer(player, activeTeam);
         const photo = content.querySelector(".f99-player-photo");
         if (photo) photo.addEventListener("error", () => {
@@ -453,7 +459,11 @@
     if (event.target?.closest?.(".f99-player-back")) {
       const section = $("#f99-team-profile");
       const content = $("#f99-team-content", section);
-      if (activeTeam && content) content.innerHTML = renderTeam(activeTeam);
+      if (activeTeam && content) {
+        const title = $("#f99-team-title", section);
+        if (title) title.textContent = "پروفایل باشگاه · " + (activeTeam.nameFa || activeTeam.name || "تیم");
+        content.innerHTML = renderTeam(activeTeam);
+      }
       return;
     }
     const navButton = event.target && typeof event.target.closest === "function"
