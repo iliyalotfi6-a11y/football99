@@ -196,3 +196,46 @@ html[data-f99-theme="forest"] body a,
 html[data-f99-theme="forest"] body button,
 html[data-f99-theme="light"] body a,
 html[data-f99-theme="light"] body button{color:inherit;}
+
+/* Complete theme coverage for the match centre, newsroom and remaining home sections. */
+html[data-f99-theme="forest"] body .matches-section,
+html[data-f99-theme="forest"] body .news-section,
+html[data-f99-theme="forest"] body .quick-strip,
+html[data-f99-theme="forest"] body .leagues-section,
+html[data-f99-theme="forest"] body .data-section,
+html[data-f99-theme="forest"] body .clubs-section,
+html[data-f99-theme="forest"] body .team-week-section{
+  background:#111a14!important;color:#f1f5ed!important;border-color:#29382b!important;
+}
+html[data-f99-theme="forest"] body .matches-section :is(.match-toolbar,.match-toolbar-title,.match-toolbar-tag),
+html[data-f99-theme="forest"] body .matches-section :is(.f99-match-card,.f99-match-empty,.f99u-match),
+html[data-f99-theme="forest"] body .news-section :is(.news-row,.news-copy),
+html[data-f99-theme="forest"] body .news-section .news-list{
+  background-color:#19251d!important;color:#f1f5ed!important;border-color:#344735!important;
+}
+html[data-f99-theme="forest"] body .matches-section :is(.match-toolbar-title,.match-toolbar-title b,.match-toolbar-title small,.match-toolbar-tag,.f99-match-team,.f99-match-meta,.f99-match-empty),
+html[data-f99-theme="forest"] body .news-section :is(.news-row h4,.news-row small,.news-copy h3,.news-copy p,.news-meta,.news-readmore){color:#f1f5ed!important;}
+html[data-f99-theme="forest"] body .matches-section :is(.f99-match-title,.f99-match-score,.f99-match-minute),
+html[data-f99-theme="forest"] body .news-section :is(.tag,.news-index){color:#c8f169!important;}
+
+html[data-f99-theme="light"] body .matches-section,
+html[data-f99-theme="light"] body .news-section,
+html[data-f99-theme="light"] body .quick-strip,
+html[data-f99-theme="light"] body .leagues-section,
+html[data-f99-theme="light"] body .data-section,
+html[data-f99-theme="light"] body .clubs-section,
+html[data-f99-theme="light"] body .team-week-section{
+  background:#f7f8f3!important;color:#17231c!important;border-color:#dfe5dc!important;
+}
+html[data-f99-theme="light"] body .matches-section :is(.match-toolbar,.match-toolbar-title,.match-toolbar-tag),
+html[data-f99-theme="light"] body .matches-section :is(.f99-match-card,.f99-match-empty,.f99u-match),
+html[data-f99-theme="light"] body .news-section :is(.news-row,.news-copy),
+html[data-f99-theme="light"] body .news-section .news-list{
+  background-color:#fff!important;color:#17231c!important;border-color:#dfe5dc!important;
+}
+html[data-f99-theme="light"] body .matches-section :is(.match-toolbar-title,.match-toolbar-title b,.match-toolbar-title small,.match-toolbar-tag,.f99-match-team,.f99-match-meta,.f99-match-empty),
+html[data-f99-theme="light"] body .news-section :is(.news-row h4,.news-row small,.news-copy h3,.news-copy p,.news-meta,.news-readmore){color:#17231c!important;}
+html[data-f99-theme="light"] body .matches-section :is(.f99-match-title,.f99-match-score,.f99-match-minute),
+html[data-f99-theme="light"] body .news-section :is(.tag,.news-index){color:#58772e!important;}
+/* Preserve the branded newsroom artwork in both themes. */
+html[data-f99-theme] body .news-visual{color:#f1f5ed!important;}
