@@ -239,3 +239,30 @@ html[data-f99-theme="light"] body .matches-section :is(.f99-match-title,.f99-mat
 html[data-f99-theme="light"] body .news-section :is(.tag,.news-index){color:#58772e!important;}
 /* Preserve the branded newsroom artwork in both themes. */
 html[data-f99-theme] body .news-visual{color:#f1f5ed!important;}
+
+/* Full-page canvas synchronization: dark theme must cover the spaces BETWEEN cards too. */
+html[data-f99-theme="forest"],
+html[data-f99-theme="forest"] body,
+html[data-f99-theme="forest"] #home,
+html[data-f99-theme="forest"] main,
+html[data-f99-theme="forest"] main > section,
+html[data-f99-theme="forest"] #matches,
+html[data-f99-theme="forest"] #news,
+html[data-f99-theme="forest"] #leagues,
+html[data-f99-theme="forest"] #events,
+html[data-f99-theme="forest"] #team-of-week-section,
+html[data-f99-theme="forest"] #clubs {
+  background-color:#111a14!important;
+  color:#f1f5ed!important;
+}
+html[data-f99-theme="forest"] .matches-section,
+html[data-f99-theme="forest"] .news-section,
+html[data-f99-theme="forest"] .leagues-section,
+html[data-f99-theme="forest"] .data-section,
+html[data-f99-theme="forest"] .team-week-section,
+html[data-f99-theme="forest"] .clubs-section,
+html[data-f99-theme="forest"] .quick-strip {
+  background-color:#111a14!important;
+  color:#f1f5ed!important;
+}
+html[data-f99-theme="forest"] .wrap { background-color:transparent!important; }
