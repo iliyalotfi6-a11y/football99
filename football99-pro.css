@@ -182,3 +182,17 @@ html[data-f99-theme="light"] #f99-team-profile .f99-team-muted{color:#687863!imp
 html[data-f99-theme="light"] #f99-team-profile .f99-player-back,html[data-f99-theme="light"] #f99-team-profile .f99-team-back{background:#eaf2df;color:#4f6b2c;border-color:#cbdcba}
 @media(max-width:640px){#f99-team-profile #f99-team-content{padding:13px}#f99-team-profile .panel-head{padding:15px}#f99-team-profile .f99-team-hero,#f99-team-profile .f99-player-hero{padding:18px;gap:13px}#f99-team-profile .f99-team-hero>img{width:66px;height:66px;flex-basis:66px}#f99-team-profile .f99-team-columns{grid-template-columns:1fr}#f99-team-profile .f99-player-photo,#f99-team-profile .f99-player-photo-fallback{width:84px;height:84px;flex-basis:84px}#f99-team-profile .f99-team-player-grid{grid-template-columns:1fr 1fr}#f99-team-profile .f99-player-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:390px){#f99-team-profile .f99-team-player-grid{grid-template-columns:1fr}#f99-team-profile .f99-player-facts{grid-template-columns:1fr 1fr}#f99-team-profile .f99-player-profile-head{align-items:flex-start}}
+
+/* Global text contrast normalization for both site themes.
+   Keep branded accent controls, icons and status colors intact. */
+html[data-f99-theme="forest"] body :is(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,i,li,td,th,label,dt,dd,figcaption,blockquote):not(.f99-accent):not(.f99-status):not(.f99pro-theme-toggle):not(.f99-team-section>h3):not(.f99-player-group>h3){
+  color: #f1f5ed;
+}
+html[data-f99-theme="light"] body :is(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,i,li,td,th,label,dt,dd,figcaption,blockquote):not(.f99-accent):not(.f99-status):not(.f99pro-theme-toggle){
+  color: #17231c;
+}
+/* Preserve explicitly branded links and interactive control labels. */
+html[data-f99-theme="forest"] body a,
+html[data-f99-theme="forest"] body button,
+html[data-f99-theme="light"] body a,
+html[data-f99-theme="light"] body button{color:inherit;}
