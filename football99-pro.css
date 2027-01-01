@@ -268,99 +268,51 @@ html[data-f99-theme="forest"] .quick-strip {
 html[data-f99-theme="forest"] .wrap { background-color:transparent!important; }
 
 
-/* Football 99 — unified theme contract across static and dynamically rendered areas.
-   Theme is selected once on <html data-f99-theme="forest|light"> by football99-pro.js. */
-html[data-f99-theme="forest"] { color-scheme: dark; --f99-page:#101813; --f99-surface:#17231b; --f99-surface-raised:#1d2b21; --f99-border:#344735; --f99-text:#f1f5ed; --f99-muted:#b7c3b3; }
-html[data-f99-theme="light"] { color-scheme: light; --f99-page:#f5f7f1; --f99-surface:#ffffff; --f99-surface-raised:#edf2e8; --f99-border:#d8e1d3; --f99-text:#17231c; --f99-muted:#596957; }
-html[data-f99-theme="forest"] body,
-html[data-f99-theme="light"] body { background:var(--f99-page)!important; color:var(--f99-text)!important; }
-/* Text nodes in every section, including injected cards and panels, inherit a readable theme color. */
-html[data-f99-theme="forest"] body :where(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,i,li,td,th,label,dt,dd,figcaption,blockquote,summary,legend,output),
-html[data-f99-theme="forest"] body :where(div,section,article,header,footer,nav,aside,main,form,fieldset) { color:var(--f99-text); }
-html[data-f99-theme="light"] body :where(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,i,li,td,th,label,dt,dd,figcaption,blockquote,summary,legend,output),
-html[data-f99-theme="light"] body :where(div,section,article,header,footer,nav,aside,main,form,fieldset) { color:var(--f99-text); }
-/* Catch hard-coded inline/legacy text colors as well, while preserving meaningful accent/status colors. */
-html[data-f99-theme="forest"] body :where(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,i,li,td,th,label,dt,dd,figcaption,blockquote,summary,legend,output):not(.f99-accent):not(.f99-status):not(.tag):not(.news-index):not(.live):not(.upcoming):not(.finished),
-html[data-f99-theme="forest"] body :where(div,section,article,header,footer,nav,aside,main,form,fieldset) { color:var(--f99-text)!important; }
-html[data-f99-theme="light"] body :where(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,i,li,td,th,label,dt,dd,figcaption,blockquote,summary,legend,output):not(.f99-accent):not(.f99-status):not(.tag):not(.news-index):not(.live):not(.upcoming):not(.finished),
-html[data-f99-theme="light"] body :where(div,section,article,header,footer,nav,aside,main,form,fieldset) { color:var(--f99-text)!important; }
-/* Shared surfaces used by legacy, profile, match, news, table and dynamically-created components. */
-html[data-f99-theme="forest"] body :where([class*="-card"],[class*="-panel"],[class*="-box"],[class*="-list"],[class*="-item"],[class*="-toolbar"],[class*="-row"],[class*="-table-wrap"],[class*="-widget"],[class*="-tile"]):not(.news-visual),
-html[data-f99-theme="forest"] body :where(table,thead,tbody,tr,td,th) { background-color:var(--f99-surface)!important; border-color:var(--f99-border)!important; }
-html[data-f99-theme="light"] body :where([class*="-card"],[class*="-panel"],[class*="-box"],[class*="-list"],[class*="-item"],[class*="-toolbar"],[class*="-row"],[class*="-table-wrap"],[class*="-widget"],[class*="-tile"]):not(.news-visual),
-html[data-f99-theme="light"] body :where(table,thead,tbody,tr,td,th) { background-color:var(--f99-surface)!important; border-color:var(--f99-border)!important; }
-/* Form controls must also remain legible in both themes. */
-html[data-f99-theme="forest"] body :where(input,select,textarea) { background:var(--f99-surface-raised)!important;color:var(--f99-text)!important;border-color:var(--f99-border)!important; }
-html[data-f99-theme="light"] body :where(input,select,textarea) { background:var(--f99-surface)!important;color:var(--f99-text)!important;border-color:var(--f99-border)!important; }
-html[data-f99-theme] body :where(img,svg,video,canvas) { color:inherit; }
-html[data-f99-theme="forest"] body :where(a,button) { color:inherit; }
-html[data-f99-theme="light"] body :where(a,button) { color:inherit; }
-/* Preserve signature green accent and status indicators. */
-html[data-f99-theme] body :where(.f99-accent,.f99-status,.tag,.news-index,[class*="badge"],[class*="status"],[class*="live"]):not(button) { }
-
-
-/* ============================================================
-   Football 99 — complete theme and contrast pass (2027-01-01)
-   Keep the selected theme consistent across the page canvas,
-   section wrappers, dynamically inserted content and controls.
-   ============================================================ */
+/* Football 99 — contrast-first global theme layer.
+   Avoid forcing colors onto layout containers: doing so previously erased contrast
+   inside nested cards. Set page canvas, component surfaces and text separately. */
 html[data-f99-theme="forest"] {
-  --f99-page:#101813; --f99-surface:#17231b; --f99-surface-raised:#1d2b21;
-  --f99-border:#344735; --f99-text:#f1f5ed; --f99-muted:#b7c3b3;
   color-scheme:dark;
+  --f99-page:#101813; --f99-surface:#19251d; --f99-surface-raised:#223126;
+  --f99-border:#405442; --f99-text:#f5f7f2; --f99-muted:#c1cbbd;
+  --f99-link:#d2f58a;
 }
 html[data-f99-theme="light"] {
-  --f99-page:#f5f7f1; --f99-surface:#ffffff; --f99-surface-raised:#edf2e8;
-  --f99-border:#d8e1d3; --f99-text:#17231c; --f99-muted:#596957;
   color-scheme:light;
+  --f99-page:#f4f6f0; --f99-surface:#ffffff; --f99-surface-raised:#e9efe4;
+  --f99-border:#cbd6c5; --f99-text:#17231c; --f99-muted:#4d5d4e;
+  --f99-link:#365b20;
 }
-html[data-f99-theme] body,
-html[data-f99-theme] body .site-shell,
-html[data-f99-theme] body #home,
-html[data-f99-theme] body main {
-  background-color:var(--f99-page)!important;
-  color:var(--f99-text)!important;
-}
-html[data-f99-theme] body :is(.section,.quick-strip,.matches-section,.news-section,.leagues-section,.data-section,.team-week-section,.clubs-section,.site-footer) {
-  background-color:var(--f99-page)!important;
-  color:var(--f99-text)!important;
-  border-color:var(--f99-border)!important;
-}
-/* The content wrappers stay transparent so the page canvas remains continuous. */
-html[data-f99-theme] body :is(.wrap,.content-grid,.lower-grid,.league-strip,.match-list,.matches-list) {background-color:transparent!important;}
-/* Standard cards and panels use one surface palette in both modes. */
-html[data-f99-theme] body :is(.panel,.news-feature,.news-list,.news-row,.league-card,.match-card,.f99-match-card,.f99-match-empty,.f99u-match,.event,.event-list,.team-week-card,.club-card,.f99pro-card,.f99pro-kpis>div,.f99-player-profile-panel,.f99-player-profile-section,.f99-player-profile-facts>div,.f99-team-card,.f99-player-group,.f99-team-match,.f99-player-row,.f99-player-fact,.f99-player-note,.f99-match-dialog,.f99u-dialog,.search-box,.search-overlay,.match-toolbar,.match-filter,.match-filters,.table-scroll,.standings-panel,.events-panel) {
+html[data-f99-theme] body { background:var(--f99-page)!important; color:var(--f99-text)!important; }
+html[data-f99-theme] body :where(main,#home,#matches,#news,#leagues,#events,#clubs,#team-of-week-section,
+.matches-section,.news-section,.leagues-section,.data-section,.team-week-section,.clubs-section,
+.quick-strip,.f99pro-section) { background-color:var(--f99-page)!important; color:var(--f99-text); }
+/* Readable foregrounds: text elements only, never blanket-color div/section wrappers. */
+html[data-f99-theme] body :where(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,i,li,td,th,label,dt,dd,
+figcaption,blockquote,summary,legend,output,.match-meta,.news-meta) { color:var(--f99-text); }
+html[data-f99-theme] body :where(a) { color:var(--f99-link); }
+html[data-f99-theme] body :where(button) { color:var(--f99-text); }
+html[data-f99-theme] body :where(.f99-accent,.f99-status,.tag,.news-index,[class*="badge"],[class*="status"],.live,.upcoming,.finished) { color:var(--f99-link); }
+/* Common component surfaces, including dynamically injected content. */
+html[data-f99-theme] body :where(.f99pro-card,.f99pro-kpis>div,.f99pro-profile-extra,.f99pro-profile-sub,
+.f99-favorites-panel,.f99-team-compare-panel,.f99-player-profile-panel,.f99-match-dialog,
+.f99u-modal .f99u-dialog,.f99-match-card,.f99-match-empty,.f99u-match,.news-row,.news-copy,
+.match-toolbar,.news-list,.league-card,.team-card,.player-card,.table-wrap,.standings-table,
+.modal-content,.dialog-content,.dropdown-menu,.popover,.tooltip,.filter-panel,.search-panel,
+[class*="-card"],[class*="-panel"],[class*="-dialog"],[class*="-popover"],[class*="-dropdown"]):not(.news-visual) {
   background-color:var(--f99-surface)!important;
-  color:var(--f99-text)!important;
   border-color:var(--f99-border)!important;
 }
-html[data-f99-theme] body :is(.panel,.news-feature,.news-list,.news-row,.league-card,.match-card,.f99-match-card,.f99-match-empty,.f99u-match,.event,.event-list,.team-week-card,.club-card,.f99pro-card,.f99-player-profile-panel,.f99-player-profile-section,.f99-team-card,.f99-player-group,.f99-team-match,.f99-player-row,.f99-player-fact,.f99-player-note,.f99-match-dialog,.f99u-dialog,.search-box) :is(h1,h2,h3,h4,h5,h6,p,span,small,b,strong,em,li,td,th,label,a,div) {
-  color:var(--f99-text)!important;
+html[data-f99-theme] body :where(input,select,textarea) {
+  background:var(--f99-surface-raised)!important; color:var(--f99-text)!important;
+  border-color:var(--f99-border)!important;
 }
-html[data-f99-theme] body :is(.section-heading p,.panel-kicker,.news-meta,.news-row small,.f99-team-muted,.f99-match-meta,.match-meta,.muted,.text-muted,.footer-bottom,.site-footer p) {color:var(--f99-muted)!important;}
-/* Table cells and dynamically generated match rows. */
-html[data-f99-theme] body :is(table,thead,tbody,tr,td,th) {border-color:var(--f99-border)!important;}
-html[data-f99-theme] body :is(table,td,th) {color:var(--f99-text)!important;}
-/* Form fields, menus and placeholders. */
-html[data-f99-theme] body :is(input,select,textarea) {
-  background:var(--f99-surface-raised)!important;color:var(--f99-text)!important;
-  border-color:var(--f99-border)!important;caret-color:var(--f99-text)!important;
-}
-html[data-f99-theme] body input::placeholder,
-html[data-f99-theme] body textarea::placeholder {color:var(--f99-muted)!important;opacity:1;}
-html[data-f99-theme] body option {background:var(--f99-surface)!important;color:var(--f99-text)!important;}
-/* Explicit theme-aware colors for navigation and footer surfaces. */
-html[data-f99-theme] body :is(.masthead,.topbar,.ticker,.site-footer,.f99-mobile-dock) {border-color:var(--f99-border)!important;}
-html[data-f99-theme="forest"] body :is(.masthead,.topbar,.ticker,.site-footer,.f99-mobile-dock) {background-color:#111a14!important;color:#f1f5ed!important;}
-html[data-f99-theme="light"] body :is(.masthead,.topbar,.ticker,.site-footer,.f99-mobile-dock) {background-color:#e8eee1!important;color:#17231c!important;}
-html[data-f99-theme] body :is(.mainnav a,.toplinks a,.footer-col a,.f99-mobile-dock a) {color:var(--f99-text)!important;}
-/* Keep branded artwork and meaningful status/accent colors intact. */
-html[data-f99-theme] body .news-visual,
-html[data-f99-theme] body .news-visual :is(*,span,b,strong) {color:#f1f5ed!important;}
-html[data-f99-theme] body :is(.f99-accent,.f99-status,.tag,.news-index,.live,.upcoming,.finished,[class*="badge"],[class*="status"],[class*="live-dot"],[class*="pulse"]) {color:inherit;}
-html[data-f99-theme] body :is(.section-eyebrow,.panel-mark,.league-card-index,.ticker-label) {color:#8eae55!important;}
-html[data-f99-theme] body a:focus-visible,
-html[data-f99-theme] body button:focus-visible,
-html[data-f99-theme] body input:focus-visible,
-html[data-f99-theme] body select:focus-visible,
-html[data-f99-theme] body textarea:focus-visible {outline:2px solid #9bc85a!important;outline-offset:2px;}
+html[data-f99-theme] body :where(input,select,textarea)::placeholder { color:var(--f99-muted)!important; opacity:1; }
+html[data-f99-theme] body :where(table,thead,tbody,tr,td,th) { border-color:var(--f99-border)!important; }
+html[data-f99-theme="forest"] body :where(.f99pro-heading p,.f99pro-caption,.f99pro-muted,.f99pro-feature-news p,
+.f99pro-feature-news small,.f99pro-kpis small,.f99pro-favorite-row small,.f99pro-profile-chart small) { color:var(--f99-muted)!important; }
+html[data-f99-theme="light"] body :where(.f99pro-heading p,.f99pro-caption,.f99pro-muted,.f99pro-feature-news p,
+.f99pro-feature-news small,.f99pro-kpis small,.f99pro-favorite-row small,.f99pro-profile-chart small) { color:var(--f99-muted)!important; }
+/* Keep branded artwork and meaningful image colors untouched. */
+html[data-f99-theme] body .news-visual { color:#f5f7f2!important; }
+html[data-f99-theme] body :where(img,svg,video,canvas) { color:inherit; }
