@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T01:14:58Z",
+  "updatedAt": "2027-01-01T02:37:47Z",
   "sourcePolicy": "local_only",
   "description": "بانک محلی پروفایل باشگاه‌ها برای فصل ۲۰۲۶/۲۷؛ اطلاعات ناموجود حدس زده نشده و مربیان/مدیران ذخیره نمی‌شوند.",
   "leagues": {
@@ -38377,18 +38377,6 @@
           "honorsNote": "اطلاعات افتخارات هنوز با منبع معتبر تکمیل نشده است.",
           "players": [
             {
-              "name": "Elías Baez",
-              "position": "Defender",
-              "number": "3",
-              "nationality": "Argentina",
-              "dateOfBirth": "2004-10-18",
-              "age": 22,
-              "height": 175,
-              "providerId": "361498",
-              "birthDate": "2004-10-18",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Enea Mihaj",
               "position": "Defender",
               "number": "4",
@@ -38498,6 +38486,33 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q109718626"
             },
             {
+              "name": "Braden Tyler Dunham",
+              "position": "Defender",
+              "providerId": "5337707",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
+              "name": "Elías Baez",
+              "position": "Defender",
+              "nationality": "Argentina",
+              "dateOfBirth": "2004-10-18",
+              "age": 22,
+              "height": 175,
+              "providerId": "361498",
+              "birthDate": "2004-10-18",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
+              "name": "Kaiden Moore",
+              "position": "Defender",
+              "nationality": "USA",
+              "dateOfBirth": "2007-05-11",
+              "age": 19,
+              "providerId": "416551",
+              "birthDate": "2007-05-11",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Miguel Almirón",
               "position": "Forward",
               "number": "10",
@@ -38561,6 +38576,23 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q86327307",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q86327307"
+            },
+            {
+              "name": "Ashton Gordon",
+              "position": "Forward",
+              "nationality": "Jamaica",
+              "dateOfBirth": "2007-04-14",
+              "age": 19,
+              "height": 170,
+              "providerId": "293136",
+              "birthDate": "2007-04-14",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
+              "name": "Italo Jenkins",
+              "position": "Forward",
+              "providerId": "5339453",
+              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Lucas Hoyos",
@@ -38751,6 +38783,19 @@
               "number": "78",
               "providerId": "3135787",
               "profileSource": "ESPN public soccer API"
+            },
+            {
+              "name": "Adyn Torres",
+              "position": "Midfielder",
+              "nationality": "Puerto Rico",
+              "dateOfBirth": "2007-11-13",
+              "age": 19,
+              "height": 175,
+              "providerId": "380821",
+              "birthDate": "2007-11-13",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q131123769",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q131123769"
             }
           ],
           "matches": {
@@ -38763,7 +38808,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "آتلانتا یونایتد باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18418/roster?limit=500"
         },
         {
@@ -39083,6 +39128,12 @@
               "providerId": "287466",
               "birthDate": "1998-03-23",
               "profileSource": "ESPN public soccer API"
+            },
+            {
+              "name": "Matthew Van Horn",
+              "position": "Midfielder",
+              "providerId": "5339454",
+              "profileSource": "ESPN public soccer API"
             }
           ],
           "matches": {
@@ -39095,7 +39146,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "آستین اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/20906/roster?limit=500"
         },
         {
@@ -39455,7 +39506,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "شارلوت اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/21300/roster?limit=500"
         },
         {
@@ -39854,7 +39905,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "شیکاگو فایر باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/182/roster?limit=500"
         },
         {
@@ -40046,6 +40097,18 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q57409030"
             },
             {
+              "name": "Alex Harris",
+              "position": "Forward",
+              "number": "16",
+              "nationality": "USA",
+              "dateOfBirth": "2005-02-16",
+              "age": 21,
+              "height": 180,
+              "providerId": "179245",
+              "birthDate": "2005-02-16",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Mamadou Billo Diop",
               "position": "Forward",
               "number": "26",
@@ -40058,20 +40121,6 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q138678550",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q138678550"
-            },
-            {
-              "name": "Kimani Stewart-Baynes",
-              "position": "Forward",
-              "number": "27",
-              "nationality": "Canada",
-              "dateOfBirth": "2005-01-17",
-              "age": 21,
-              "height": 175,
-              "providerId": "380601",
-              "birthDate": "2005-01-17",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q124636007",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q124636007"
             },
             {
               "name": "Donavan Phillip",
@@ -40116,6 +40165,19 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q126211413"
             },
             {
+              "name": "Sydney Wathuta",
+              "position": "Forward",
+              "nationality": "Canada",
+              "dateOfBirth": "2004-06-11",
+              "age": 22,
+              "height": 190,
+              "providerId": "381753",
+              "birthDate": "2004-06-11",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q131578969",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q131578969"
+            },
+            {
               "name": "Zack Steffen",
               "position": "Goalkeeper",
               "number": "1",
@@ -40156,18 +40218,16 @@
               "profileSource": "ESPN public soccer API"
             },
             {
-              "name": "Bryan Dowd",
+              "name": "Zackory Campagnolo",
               "position": "Goalkeeper",
-              "number": "61",
               "nationality": "USA",
-              "dateOfBirth": "2002-03-08",
-              "age": 24,
+              "dateOfBirth": "2007-03-12",
+              "age": 19,
               "height": 190,
-              "providerId": "299187",
-              "birthDate": "2002-03-08",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q125179316",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q125179316"
+              "placeOfBirth": "USA",
+              "providerId": "376512",
+              "birthDate": "2007-03-12",
+              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Hamzat Ojediran",
@@ -40222,32 +40282,6 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q124646076",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q124646076"
-            },
-            {
-              "name": "Ali Fadal",
-              "position": "Midfielder",
-              "number": "15",
-              "nationality": "Ghana",
-              "dateOfBirth": "2004-01-14",
-              "age": 22,
-              "height": 180,
-              "providerId": "377767",
-              "birthDate": "2004-01-14",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q124843673",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q124843673"
-            },
-            {
-              "name": "Alex Harris",
-              "position": "Midfielder",
-              "number": "16",
-              "nationality": "Scotland",
-              "dateOfBirth": "1994-08-31",
-              "age": 32,
-              "height": 178,
-              "providerId": "179245",
-              "birthDate": "1994-08-31",
-              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Ted Ku-Dipietro",
@@ -40320,7 +40354,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "کلرادو رپیدز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/184/roster?limit=500"
         },
         {
@@ -40469,20 +40503,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q14371131"
             },
             {
-              "name": "Santiago Rodríguez",
-              "position": "Forward",
-              "number": "8",
-              "nationality": "Argentina",
-              "dateOfBirth": "1997-08-23",
-              "age": 29,
-              "height": 170,
-              "providerId": "83178",
-              "birthDate": "1997-08-23",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q61855443",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q61855443"
-            },
-            {
               "name": "Wessam Abou Ali",
               "position": "Forward",
               "number": "9",
@@ -40495,32 +40515,6 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q51880273",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q51880273"
-            },
-            {
-              "name": "Anass Zaroury",
-              "position": "Forward",
-              "number": "21",
-              "nationality": "Morocco",
-              "dateOfBirth": "2000-11-07",
-              "age": 26,
-              "height": 175,
-              "providerId": "323725",
-              "birthDate": "2000-11-07",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q105203860",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q105203860"
-            },
-            {
-              "name": "Gonzalo Tapia",
-              "position": "Forward",
-              "number": "33",
-              "nationality": "Chile",
-              "dateOfBirth": "1996-02-24",
-              "age": 30,
-              "height": 178,
-              "providerId": "297128",
-              "birthDate": "1996-02-24",
-              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Kevin Gbamblé",
@@ -40562,6 +40556,30 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q2072675",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q2072675"
+            },
+            {
+              "name": "Anass Zaroury",
+              "position": "Forward",
+              "nationality": "Morocco",
+              "dateOfBirth": "2000-11-07",
+              "age": 26,
+              "height": 175,
+              "providerId": "323725",
+              "birthDate": "2000-11-07",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q105203860",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q105203860"
+            },
+            {
+              "name": "Gonzalo Tapia",
+              "position": "Forward",
+              "nationality": "Chile",
+              "dateOfBirth": "2002-02-18",
+              "age": 24,
+              "height": 178,
+              "providerId": "297128",
+              "birthDate": "2002-02-18",
+              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Nicholas Hagen",
@@ -40634,6 +40652,20 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q66093677"
             },
             {
+              "name": "Santiago Rodríguez",
+              "position": "Midfielder",
+              "number": "8",
+              "nationality": "Uruguay",
+              "dateOfBirth": "2000-01-08",
+              "age": 26,
+              "height": 173,
+              "providerId": "83178",
+              "birthDate": "2000-01-08",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q61855443",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q61855443"
+            },
+            {
               "name": "Brais Méndez",
               "position": "Midfielder",
               "number": "10",
@@ -40700,18 +40732,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q111599063"
             },
             {
-              "name": "Laurtaro Giaccone",
-              "position": "Midfielder",
-              "number": "26",
-              "nationality": "Argentina",
-              "dateOfBirth": "2001-02-01",
-              "age": 25,
-              "height": 173,
-              "providerId": "309474",
-              "birthDate": "2001-02-01",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Johann Chirinos",
               "position": "Midfielder",
               "number": "40",
@@ -40734,6 +40754,28 @@
               "nationality": "United States",
               "wikidataId": "Q140676506",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q140676506"
+            },
+            {
+              "name": "Laurtaro Giaccone",
+              "position": "Midfielder",
+              "nationality": "Argentina",
+              "dateOfBirth": "2001-02-01",
+              "age": 25,
+              "height": 173,
+              "providerId": "309474",
+              "birthDate": "2001-02-01",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
+              "name": "Zach Zengue",
+              "position": "Midfielder",
+              "nationality": "USA",
+              "dateOfBirth": "2004-01-30",
+              "age": 22,
+              "height": 175,
+              "providerId": "381750",
+              "birthDate": "2004-01-30",
+              "profileSource": "ESPN public soccer API"
             }
           ],
           "matches": {
@@ -40756,7 +40798,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "کلمبوس کرو باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/183/roster?limit=500"
         },
         {
@@ -40891,6 +40933,17 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q137673282"
             },
             {
+              "name": "Richard Aman",
+              "position": "Defender",
+              "nationality": "USA",
+              "dateOfBirth": "2004-03-16",
+              "age": 22,
+              "height": 173,
+              "providerId": "361319",
+              "birthDate": "2004-03-16",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "João Peglow",
               "position": "Forward",
               "number": "7",
@@ -40973,6 +41026,12 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q141737193",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q141737193"
+            },
+            {
+              "name": "Isaiah Chisolm",
+              "position": "Forward",
+              "providerId": "5338636",
+              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Sean Johnson",
@@ -41062,6 +41121,19 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q124632173",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q124632173"
+            },
+            {
+              "name": "Hakim Karamoko",
+              "position": "Midfielder",
+              "nationality": "USA",
+              "dateOfBirth": "2005-11-01",
+              "age": 21,
+              "height": 183,
+              "providerId": "360526",
+              "birthDate": "2005-11-01",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q134173440",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q134173440"
             }
           ],
           "matches": {
@@ -41074,7 +41146,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "دی‌سی یونایتد باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/193/roster?limit=500"
         },
         {
@@ -41315,6 +41387,19 @@
               "profileSource": "ESPN public soccer API"
             },
             {
+              "name": "Paul Walters",
+              "position": "Goalkeeper",
+              "nationality": "USA",
+              "dateOfBirth": "2004-04-11",
+              "age": 22,
+              "height": 190,
+              "providerId": "357785",
+              "birthDate": "2004-04-11",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q141048992",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q141048992"
+            },
+            {
               "name": "Evander",
               "position": "Midfielder",
               "number": "10",
@@ -41422,6 +41507,19 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q79634899",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q79634899"
+            },
+            {
+              "name": "Stiven Jimenez",
+              "position": "Midfielder",
+              "nationality": "Mexico",
+              "dateOfBirth": "2007-06-24",
+              "age": 19,
+              "height": 173,
+              "providerId": "353751",
+              "birthDate": "2007-06-24",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q119839002",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q119839002"
             }
           ],
           "matches": {
@@ -41444,7 +41542,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اف‌سی سینسیناتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18267/roster?limit=500"
         },
         {
@@ -41877,7 +41975,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اف‌سی دالاس باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/185/roster?limit=500"
         },
         {
@@ -42230,7 +42328,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "هیوستون دینامو باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/6077/roster?limit=500"
         },
         {
@@ -42358,17 +42456,28 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q140001229"
             },
             {
-              "name": "Maximiliano Falcón",
+              "name": "Noah Allen",
               "position": "Defender",
-              "nationality": "Uruguay",
-              "dateOfBirth": "1997-05-01",
-              "age": 29,
-              "height": 178,
-              "providerId": "310279",
-              "birthDate": "1997-05-01",
+              "nationality": "Greece",
+              "dateOfBirth": "2004-04-28",
+              "age": 22,
+              "height": 175,
+              "providerId": "316344",
+              "birthDate": "2004-04-28",
               "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q89274392",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q89274392"
+              "wikidataId": "Q101771882",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q101771882"
+            },
+            {
+              "name": "Tomás Avilés",
+              "position": "Defender",
+              "nationality": "Argentina",
+              "dateOfBirth": "2004-02-03",
+              "age": 22,
+              "height": 185,
+              "providerId": "358595",
+              "birthDate": "2004-02-03",
+              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Luis Suárez",
@@ -42646,6 +42755,17 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q138678591"
             },
             {
+              "name": "David Ruiz",
+              "position": "Midfielder",
+              "nationality": "Honduras",
+              "dateOfBirth": "2004-02-08",
+              "age": 22,
+              "height": 180,
+              "providerId": "229289",
+              "birthDate": "2004-02-08",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Yannick Bright",
               "position": "Midfielder",
               "nationality": "Italy",
@@ -42669,7 +42789,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اینتر میامی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/20232/roster?limit=500"
         },
         {
@@ -42704,6 +42824,20 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q58740795",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q58740795"
+            },
+            {
+              "name": "Ryan Porteous",
+              "position": "Defender",
+              "number": "5",
+              "nationality": "Scotland",
+              "dateOfBirth": "1999-03-25",
+              "age": 27,
+              "height": 188,
+              "providerId": "239175",
+              "birthDate": "1999-03-25",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q35564918",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q35564918"
             },
             {
               "name": "Sergi Palencia",
@@ -42787,20 +42921,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q135478771"
             },
             {
-              "name": "Ryan Porteous",
-              "position": "Forward",
-              "number": "5",
-              "nationality": "Scotland",
-              "dateOfBirth": "1997-10-01",
-              "age": 29,
-              "height": 170,
-              "providerId": "239175",
-              "birthDate": "1997-10-01",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q35564918",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q35564918"
-            },
-            {
               "name": "Son Heung-Min",
               "position": "Forward",
               "number": "7",
@@ -42869,19 +42989,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q97291662"
             },
             {
-              "name": "Thayllon",
-              "position": "Forward",
-              "number": "43",
-              "nationality": "Brazil",
-              "dateOfBirth": "2006-08-18",
-              "age": 20,
-              "providerId": "400909",
-              "birthDate": "2006-08-18",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q104813224",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q104813224"
-            },
-            {
               "name": "Marius Aiyenero",
               "position": "Forward",
               "number": "47",
@@ -42920,6 +43027,18 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q21620919"
             },
             {
+              "name": "Thayllon",
+              "position": "Forward",
+              "nationality": "Brazil",
+              "dateOfBirth": "2006-08-18",
+              "age": 20,
+              "providerId": "400909",
+              "birthDate": "2006-08-18",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q104813224",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q104813224"
+            },
+            {
               "name": "Cabral Carter",
               "position": "Goalkeeper",
               "number": "31",
@@ -42932,6 +43051,16 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q139253830",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q139253830"
+            },
+            {
+              "name": "Ethan Scally",
+              "position": "Goalkeeper",
+              "providerId": "5336029",
+              "profileSource": "ESPN public soccer API",
+              "birthDate": "2008-06-08",
+              "age": 18,
+              "wikidataId": "Q136706483",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q136706483"
             },
             {
               "name": "Igor Jesus",
@@ -43059,7 +43188,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "لس‌آنجلس اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18966/roster?limit=500"
         },
         {
@@ -43393,7 +43522,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "لس‌آنجلس گلکسی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/187/roster?limit=500"
         },
         {
@@ -43499,18 +43628,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q110997967"
             },
             {
-              "name": "Joaquín Pereyra",
-              "position": "Defender",
-              "number": "26",
-              "nationality": "Argentina",
-              "dateOfBirth": "1998-12-01",
-              "age": 28,
-              "height": 180,
-              "providerId": "233943",
-              "birthDate": "1998-12-01",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Jefferson Díaz",
               "position": "Defender",
               "number": "28",
@@ -43537,6 +43654,32 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q134469371",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q134469371"
+            },
+            {
+              "name": "Britton Fischer",
+              "position": "Defender",
+              "nationality": "USA",
+              "dateOfBirth": "2004-02-25",
+              "age": 22,
+              "height": 193,
+              "providerId": "318912",
+              "birthDate": "2004-02-25",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q106962125",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q106962125"
+            },
+            {
+              "name": "Devin Padelford",
+              "position": "Defender",
+              "nationality": "USA",
+              "dateOfBirth": "2003-01-03",
+              "age": 23,
+              "height": 183,
+              "providerId": "337030",
+              "birthDate": "2003-01-03",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q119293594",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q119293594"
             },
             {
               "name": "Tomás Chancalay",
@@ -43661,6 +43804,19 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q138511051"
             },
             {
+              "name": "Kenyel Michel",
+              "position": "Forward",
+              "nationality": "Costa Rica",
+              "dateOfBirth": "2004-09-17",
+              "age": 22,
+              "height": 170,
+              "providerId": "352169",
+              "birthDate": "2004-09-17",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q136932262",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q136932262"
+            },
+            {
               "name": "Alec Smir",
               "position": "Goalkeeper",
               "number": "1",
@@ -43743,6 +43899,18 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q15148032"
             },
             {
+              "name": "Joaquín Pereyra",
+              "position": "Midfielder",
+              "number": "26",
+              "nationality": "Argentina",
+              "dateOfBirth": "1998-12-01",
+              "age": 28,
+              "height": 180,
+              "providerId": "233943",
+              "birthDate": "1998-12-01",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Owen Gene",
               "position": "Midfielder",
               "number": "30",
@@ -43781,7 +43949,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "مینسوتا یونایتد باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/17362/roster?limit=500"
         },
         {
@@ -44202,7 +44370,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سی‌اف مونترآل باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9720/roster?limit=500"
         },
         {
@@ -44265,20 +44433,6 @@
               "profileSource": "ESPN public soccer API"
             },
             {
-              "name": "Owen Presthus",
-              "position": "Defender",
-              "number": "17",
-              "nationality": "USA",
-              "dateOfBirth": "2006-02-21",
-              "age": 20,
-              "height": 178,
-              "providerId": "391430",
-              "birthDate": "2006-02-21",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q139789952",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q139789952"
-            },
-            {
               "name": "Thomas Williams",
               "position": "Defender",
               "number": "21",
@@ -44333,6 +44487,19 @@
               "profileSource": "ESPN public soccer API"
             },
             {
+              "name": "Owen Presthus",
+              "position": "Defender",
+              "nationality": "USA",
+              "dateOfBirth": "2006-02-21",
+              "age": 20,
+              "height": 178,
+              "providerId": "391430",
+              "birthDate": "2006-02-21",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q139789952",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q139789952"
+            },
+            {
               "name": "Cristian Espinoza",
               "position": "Forward",
               "number": "7",
@@ -44359,20 +44526,6 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q34982765",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q34982765"
-            },
-            {
-              "name": "Elias Saad",
-              "position": "Forward",
-              "number": "11",
-              "nationality": "Tunisia",
-              "dateOfBirth": "1999-12-27",
-              "age": 27,
-              "height": 185,
-              "providerId": "323950",
-              "birthDate": "1999-12-27",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q115803591",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q115803591"
             },
             {
               "name": "Zidane Yañez",
@@ -44411,6 +44564,19 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q99314924",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q99314924"
+            },
+            {
+              "name": "Elias Saad",
+              "position": "Forward",
+              "nationality": "Tunisia",
+              "dateOfBirth": "1999-12-27",
+              "age": 27,
+              "height": 185,
+              "providerId": "323950",
+              "birthDate": "1999-12-27",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q115803591",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q115803591"
             },
             {
               "name": "Xavier Valdez",
@@ -44508,20 +44674,6 @@
               "profileSource": "ESPN public soccer API"
             },
             {
-              "name": "Matthew Corcoran",
-              "position": "Midfielder",
-              "number": "16",
-              "nationality": "USA",
-              "dateOfBirth": "2006-02-17",
-              "age": 20,
-              "height": 183,
-              "providerId": "318341",
-              "birthDate": "2006-02-17",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q106616173",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q106616173"
-            },
-            {
               "name": "Alex Muyl",
               "position": "Midfielder",
               "number": "19",
@@ -44560,6 +44712,30 @@
               "nationality": "Senegal",
               "wikidataId": "Q135284243",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q135284243"
+            },
+            {
+              "name": "Charles-Emile Brunet",
+              "position": "Midfielder",
+              "nationality": "Canada",
+              "dateOfBirth": "2003-11-26",
+              "age": 23,
+              "height": 173,
+              "providerId": "419163",
+              "birthDate": "2003-11-26",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q139731881",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q139731881"
+            },
+            {
+              "name": "Isaiah Jones",
+              "position": "Midfielder",
+              "nationality": "Sierra Leone",
+              "dateOfBirth": "2006-04-08",
+              "age": 20,
+              "height": 178,
+              "providerId": "294280",
+              "birthDate": "2006-04-08",
+              "profileSource": "ESPN public soccer API"
             }
           ],
           "matches": {
@@ -44572,7 +44748,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نشویل اس‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/18986/roster?limit=500"
         },
         {
@@ -45035,7 +45211,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نیوانگلند رولوشن باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/189/roster?limit=500"
         },
         {
@@ -45257,6 +45433,17 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q124646116"
             },
             {
+              "name": "Julián Fernández",
+              "position": "Forward",
+              "nationality": "Argentina",
+              "dateOfBirth": "2004-01-30",
+              "age": 22,
+              "height": 183,
+              "providerId": "335238",
+              "birthDate": "2004-01-30",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Greg Ranjitsingh",
               "position": "Goalkeeper",
               "number": "18",
@@ -45417,7 +45604,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نیویورک سیتی اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/17606/roster?limit=500"
         },
         {
@@ -45522,45 +45709,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q132175329"
             },
             {
-              "name": "Cameron Harper",
-              "position": "Defender",
-              "number": "17",
-              "nationality": "Scotland",
-              "dateOfBirth": "2001-11-10",
-              "age": 25,
-              "height": 183,
-              "placeOfBirth": "Sacramento, USA",
-              "providerId": "270302",
-              "birthDate": "2001-11-10",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
-              "name": "Juan González",
-              "position": "Defender",
-              "number": "20",
-              "nationality": "Colombia",
-              "dateOfBirth": "2004-07-27",
-              "age": 22,
-              "height": 183,
-              "providerId": "338899",
-              "birthDate": "2004-07-27",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
-              "name": "Tim Parker",
-              "position": "Defender",
-              "number": "26",
-              "nationality": "USA",
-              "dateOfBirth": "1993-02-23",
-              "age": 33,
-              "height": 188,
-              "providerId": "217009",
-              "birthDate": "1993-02-23",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q19901593",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q19901593"
-            },
-            {
               "name": "Connor Faello",
               "position": "Defender",
               "number": "45",
@@ -45586,34 +45734,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q133199157"
             },
             {
-              "name": "Devin Padelford",
-              "position": "Defender",
-              "number": "59",
-              "nationality": "USA",
-              "dateOfBirth": "2003-01-03",
-              "age": 23,
-              "height": 183,
-              "providerId": "337030",
-              "birthDate": "2003-01-03",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q119293594",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q119293594"
-            },
-            {
-              "name": "Cade Cowell",
-              "position": "Forward",
-              "number": "7",
-              "nationality": "USA",
-              "dateOfBirth": "2003-10-14",
-              "age": 23,
-              "height": 183,
-              "providerId": "285698",
-              "birthDate": "2003-10-14",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q64738479",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q64738479"
-            },
-            {
               "name": "Jorge Ruvalcaba",
               "position": "Forward",
               "number": "11",
@@ -45628,18 +45748,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q110546828"
             },
             {
-              "name": "Eric Maxim Choupo-Moting",
-              "position": "Forward",
-              "number": "13",
-              "nationality": "Cameroon",
-              "dateOfBirth": "1989-03-23",
-              "age": 37,
-              "height": 190,
-              "providerId": "102254",
-              "birthDate": "1989-03-23",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Julian Hall",
               "position": "Forward",
               "number": "16",
@@ -45652,6 +45760,19 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q119120265",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q119120265"
+            },
+            {
+              "name": "Cameron Harper",
+              "position": "Forward",
+              "number": "17",
+              "nationality": "USA",
+              "dateOfBirth": "2001-11-19",
+              "age": 25,
+              "height": 175,
+              "placeOfBirth": "Sacramento, USA",
+              "providerId": "270302",
+              "birthDate": "2001-11-19",
+              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Mohammed Sofo",
@@ -45715,6 +45836,30 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q134370722"
             },
             {
+              "name": "Serge Ngoma",
+              "position": "Forward",
+              "nationality": "USA",
+              "dateOfBirth": "2005-07-09",
+              "age": 21,
+              "height": 178,
+              "providerId": "308083",
+              "birthDate": "2005-07-09",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
+              "name": "Wiktor Bogacz",
+              "position": "Forward",
+              "nationality": "Poland",
+              "dateOfBirth": "2004-07-14",
+              "age": 22,
+              "height": 193,
+              "providerId": "391469",
+              "birthDate": "2004-07-14",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q128796112",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q128796112"
+            },
+            {
               "name": "Anthony Marcucci",
               "position": "Goalkeeper",
               "number": "1",
@@ -45739,44 +45884,6 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q19958114",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q19958114"
-            },
-            {
-              "name": "John McCarthy",
-              "position": "Goalkeeper",
-              "number": "77",
-              "nationality": "USA",
-              "dateOfBirth": "1992-07-04",
-              "age": 34,
-              "height": 185,
-              "providerId": "217162",
-              "birthDate": "1992-07-04",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
-              "name": "David Ruiz",
-              "position": "Midfielder",
-              "number": "8",
-              "nationality": "Honduras",
-              "dateOfBirth": "2004-02-08",
-              "age": 22,
-              "height": 180,
-              "providerId": "229289",
-              "birthDate": "2004-02-08",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
-              "name": "Emil Forsberg",
-              "position": "Midfielder",
-              "number": "10",
-              "nationality": "Sweden",
-              "dateOfBirth": "1991-10-23",
-              "age": 35,
-              "height": 178,
-              "providerId": "148641",
-              "birthDate": "1991-10-23",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q5371234",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q5371234"
             },
             {
               "name": "Adri Mehmeti",
@@ -45845,20 +45952,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q119120331"
             },
             {
-              "name": "Nathan Worth",
-              "position": "Midfielder",
-              "number": "80",
-              "nationality": "USA",
-              "dateOfBirth": "2007-02-26",
-              "age": 19,
-              "height": 173,
-              "providerId": "343042",
-              "birthDate": "2007-02-26",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q112720721",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q112720721"
-            },
-            {
               "name": "Pedro Castro",
               "position": "Midfielder",
               "number": "88",
@@ -45876,7 +45969,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "نیویورک رد بولز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/190/roster?limit=500"
         },
         {
@@ -46261,7 +46354,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اورلاندو سیتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/12011/roster?limit=500"
         },
         {
@@ -46514,6 +46607,19 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q135222911"
             },
             {
+              "name": "Edward Davis",
+              "position": "Forward",
+              "nationality": "USA",
+              "dateOfBirth": "2006-06-17",
+              "age": 20,
+              "height": 183,
+              "providerId": "338175",
+              "birthDate": "2006-06-17",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q135096993",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q135096993"
+            },
+            {
               "name": "Stas Korzeniowski",
               "position": "Forward",
               "nationality": "USA",
@@ -46605,34 +46711,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q107705543"
             },
             {
-              "name": "Alejandro Bedoya",
-              "position": "Midfielder",
-              "number": "11",
-              "nationality": "USA",
-              "dateOfBirth": "1987-04-29",
-              "age": 39,
-              "height": 183,
-              "providerId": "134066",
-              "birthDate": "1987-04-29",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q1362545",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q1362545"
-            },
-            {
-              "name": "Jeremy Rafanello",
-              "position": "Midfielder",
-              "number": "14",
-              "nationality": "USA",
-              "dateOfBirth": "2000-04-14",
-              "age": 26,
-              "height": 183,
-              "providerId": "274002",
-              "birthDate": "2000-04-14",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q54614245",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q54614245"
-            },
-            {
               "name": "Ben Bender",
               "position": "Midfielder",
               "number": "16",
@@ -46699,6 +46777,19 @@
               "providerId": "403750",
               "birthDate": "2008-03-17",
               "profileSource": "ESPN public soccer API"
+            },
+            {
+              "name": "Christopher Olney",
+              "position": "Midfielder",
+              "nationality": "USA",
+              "dateOfBirth": "2006-12-16",
+              "age": 20,
+              "height": 175,
+              "providerId": "365852",
+              "birthDate": "2006-12-16",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q130768812",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q130768812"
             }
           ],
           "matches": {
@@ -46721,7 +46812,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "فیلادلفیا یونیون باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/10739/roster?limit=500"
         },
         {
@@ -47145,7 +47236,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "پورتلند تیمبرز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9723/roster?limit=500"
         },
         {
@@ -47623,20 +47714,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q122808666"
             },
             {
-              "name": "Colin Guske",
-              "position": "Midfielder",
-              "number": "25",
-              "nationality": "USA",
-              "dateOfBirth": "2007-01-29",
-              "age": 19,
-              "height": 183,
-              "providerId": "388445",
-              "birthDate": "2007-01-29",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q133825153",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q133825153"
-            },
-            {
               "name": "Griffin Dillon",
               "position": "Midfielder",
               "number": "27",
@@ -47738,7 +47815,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "رئال سالت لیک باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/4771/roster?limit=500"
         },
         {
@@ -48085,7 +48162,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سن‌دیگو اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/22529/roster?limit=500"
         },
         {
@@ -48218,6 +48295,12 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q133968491"
             },
             {
+              "name": "Alejandro Cano Salazar",
+              "position": "Defender",
+              "providerId": "3097110",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Jack Maher",
               "position": "Defender",
               "nationality": "USA",
@@ -48229,6 +48312,12 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q43379435",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q43379435"
+            },
+            {
+              "name": "Tomo Kamil Allen",
+              "position": "Defender",
+              "providerId": "3141155",
+              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Ousseni Bouda",
@@ -48311,6 +48400,25 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q66809448",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q66809448"
+            },
+            {
+              "name": "Cristian Arango",
+              "position": "Forward",
+              "nationality": "Colombia",
+              "dateOfBirth": "1995-03-09",
+              "age": 31,
+              "height": 178,
+              "providerId": "186385",
+              "birthDate": "1995-03-09",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q16147082",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q16147082"
+            },
+            {
+              "name": "Samson Kpardeh",
+              "position": "Forward",
+              "providerId": "5339449",
+              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Angus Gunn",
@@ -48474,6 +48582,12 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q141076131",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q141076131"
+            },
+            {
+              "name": "Zachary Bohane",
+              "position": "Midfielder",
+              "providerId": "3141165",
+              "profileSource": "ESPN public soccer API"
             }
           ],
           "matches": {
@@ -48496,7 +48610,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سن‌خوزه ارث‌کوئیکز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/191/roster?limit=500"
         },
         {
@@ -48559,18 +48673,6 @@
               "profileSource": "ESPN public soccer API"
             },
             {
-              "name": "Kim Kee-Hee",
-              "position": "Defender",
-              "number": "20",
-              "nationality": "South Korea",
-              "dateOfBirth": "1989-07-13",
-              "age": 37,
-              "height": 188,
-              "providerId": "175922",
-              "birthDate": "1989-07-13",
-              "profileSource": "ESPN public soccer API"
-            },
-            {
               "name": "Jackson Ragen",
               "position": "Defender",
               "number": "25",
@@ -48583,18 +48685,6 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q42295813",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q42295813"
-            },
-            {
-              "name": "Yeimar Gómez",
-              "position": "Defender",
-              "number": "28",
-              "nationality": "Colombia",
-              "dateOfBirth": "1992-06-30",
-              "age": 34,
-              "height": 188,
-              "providerId": "206682",
-              "birthDate": "1992-06-30",
-              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Antino Lopez",
@@ -48648,6 +48738,19 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q140700965",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q140700965"
+            },
+            {
+              "name": "Cody Baker",
+              "position": "Defender",
+              "nationality": "USA",
+              "dateOfBirth": "2004-01-07",
+              "age": 22,
+              "height": 178,
+              "providerId": "318520",
+              "birthDate": "2004-01-07",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q106844401",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q106844401"
             },
             {
               "name": "Dejan Joveljic",
@@ -48826,20 +48929,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q19519224"
             },
             {
-              "name": "Caden Clark",
-              "position": "Midfielder",
-              "number": "8",
-              "nationality": "USA",
-              "dateOfBirth": "2003-05-27",
-              "age": 23,
-              "height": 180,
-              "providerId": "302991",
-              "birthDate": "2003-05-27",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q97495167",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q97495167"
-            },
-            {
               "name": "Albert Rusnák",
               "position": "Midfielder",
               "number": "11",
@@ -48891,18 +48980,6 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q135706241",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q135706241"
-            },
-            {
-              "name": "Nikola Petkovic",
-              "position": "Midfielder",
-              "number": "44",
-              "nationality": "Serbia",
-              "dateOfBirth": "2003-02-23",
-              "age": 23,
-              "height": 180,
-              "providerId": "322064",
-              "birthDate": "2003-02-23",
-              "profileSource": "ESPN public soccer API"
             },
             {
               "name": "Peter Kingston",
@@ -48971,7 +49048,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سیاتل ساوندرز باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9726/roster?limit=500"
         },
         {
@@ -49156,6 +49233,18 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q133544738"
             },
             {
+              "name": "Jayden Reid",
+              "position": "Defender",
+              "number": "99",
+              "nationality": "USA",
+              "dateOfBirth": "2001-08-29",
+              "age": 25,
+              "height": 180,
+              "providerId": "303894",
+              "birthDate": "2001-08-29",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Capita",
               "position": "Forward",
               "number": "7",
@@ -49249,16 +49338,17 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q30080523"
             },
             {
-              "name": "Jayden Reid",
+              "name": "Ryan Schewe",
               "position": "Goalkeeper",
-              "number": "99",
-              "nationality": "Scotland",
-              "dateOfBirth": "2008-02-19",
-              "age": 18,
-              "height": 180,
-              "providerId": "303894",
-              "birthDate": "2008-02-19",
-              "profileSource": "ESPN public soccer API"
+              "nationality": "USA",
+              "dateOfBirth": "2002-03-08",
+              "age": 24,
+              "height": 193,
+              "providerId": "319016",
+              "birthDate": "2002-03-08",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q124987960",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q124987960"
             },
             {
               "name": "Lasse Berg Johnsen",
@@ -49355,6 +49445,19 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q138607905",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q138607905"
+            },
+            {
+              "name": "Cielo Tschantret",
+              "position": "Midfielder",
+              "nationality": "USA",
+              "dateOfBirth": "2006-02-22",
+              "age": 20,
+              "height": 183,
+              "providerId": "388191",
+              "birthDate": "2006-02-22",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q139564854",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q139564854"
             }
           ],
           "matches": {
@@ -49367,7 +49470,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "اسپورتینگ کانزاس‌سیتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/186/roster?limit=500"
         },
         {
@@ -49768,7 +49871,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "سن‌لوئیس سیتی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/21812/roster?limit=500"
         },
         {
@@ -50185,7 +50288,7 @@
           "conference": "شرق",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "تورنتو اف‌سی باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس شرق است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/7318/roster?limit=500"
         },
         {
@@ -50494,20 +50597,6 @@
               "wikidataUrl": "https://www.wikidata.org/wiki/Q105756349"
             },
             {
-              "name": "Sebastián Ramírez",
-              "position": "Midfielder",
-              "number": "15",
-              "nationality": "Colombia",
-              "dateOfBirth": "2006-02-09",
-              "age": 20,
-              "height": 183,
-              "providerId": "384244",
-              "birthDate": "2006-02-09",
-              "profileSource": "ESPN public soccer API",
-              "wikidataId": "Q142084904",
-              "wikidataUrl": "https://www.wikidata.org/wiki/Q142084904"
-            },
-            {
               "name": "Andrés Cubas",
               "position": "Midfielder",
               "number": "20",
@@ -50587,6 +50676,43 @@
               "profileSource": "ESPN public soccer API",
               "wikidataId": "Q104903364",
               "wikidataUrl": "https://www.wikidata.org/wiki/Q104903364"
+            },
+            {
+              "name": "Emrick Fotsing",
+              "position": "Midfielder",
+              "nationality": "Canada",
+              "dateOfBirth": "2007-09-27",
+              "age": 19,
+              "height": 180,
+              "providerId": "416910",
+              "birthDate": "2007-09-27",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q133830469",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q133830469"
+            },
+            {
+              "name": "Liam Mackenzie",
+              "position": "Midfielder",
+              "nationality": "Canada",
+              "dateOfBirth": "2007-03-15",
+              "age": 19,
+              "height": 180,
+              "providerId": "371467",
+              "birthDate": "2007-03-15",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
+              "name": "Sebastián Ramírez",
+              "position": "Midfielder",
+              "nationality": "Colombia",
+              "dateOfBirth": "2006-02-09",
+              "age": 20,
+              "height": 183,
+              "providerId": "384244",
+              "birthDate": "2006-02-09",
+              "profileSource": "ESPN public soccer API",
+              "wikidataId": "Q142084904",
+              "wikidataUrl": "https://www.wikidata.org/wiki/Q142084904"
             }
           ],
           "matches": {
@@ -50609,7 +50735,7 @@
           "conference": "غرب",
           "competitionLabel": "لیگ MLS آمریکا",
           "profileIntro": "ونکوور وایتکپس باشگاهی حاضر در لیگ MLS آمریکا و کنفرانس غرب است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/usa.1/teams/9727/roster?limit=500"
         }
       ],
@@ -50620,7 +50746,7 @@
       ],
       "profileDataNote": "مشخصات شهر، ورزشگاه و سال تأسیس بر اساس فهرست‌های عمومی فصل ۲۰۲۶ / ۲۰۲۶–۲۷ تکمیل شده‌اند؛ ترکیب بازیکنان و افتخارات فقط پس از تأیید منبع مستقل افزوده می‌شوند.",
       "rosterProvider": "ESPN public soccer API",
-      "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+      "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
       "rosterTeamsVerified": 30
     },
     "saudi-professional-league": {
@@ -51020,7 +51146,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "ابها باشگاهی از Abha و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21833/roster?limit=500"
         },
         {
@@ -51500,7 +51626,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الاهلی باشگاهی از Jeddah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/8346/roster?limit=500"
         },
         {
@@ -51985,7 +52111,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الاتفاق باشگاهی از Dammam و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/8363/roster?limit=500"
         },
         {
@@ -52420,7 +52546,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الفيصلی باشگاهی از Harmah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21446/roster?limit=500"
         },
         {
@@ -52867,7 +52993,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الفتح باشگاهی از Al Ahsa و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/13033/roster?limit=500"
         },
         {
@@ -53315,7 +53441,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الفیحا باشگاهی از Al Majma’ah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21827/roster?limit=500"
         },
         {
@@ -53747,7 +53873,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الحزم باشگاهی از Ar Rass و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21964/roster?limit=500"
         },
         {
@@ -54043,6 +54169,17 @@
               "profileSource": "ESPN public soccer API"
             },
             {
+              "name": "Kaio",
+              "position": "Forward",
+              "nationality": "Brazil",
+              "dateOfBirth": "2004-02-15",
+              "age": 22,
+              "height": 168,
+              "providerId": "347456",
+              "birthDate": "2004-02-15",
+              "profileSource": "ESPN public soccer API"
+            },
+            {
               "name": "Mohammed Al-Yami",
               "position": "Goalkeeper",
               "number": "17",
@@ -54254,7 +54391,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الهلال باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/929/roster?limit=500"
         },
         {
@@ -54727,7 +54864,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الاتحاد باشگاهی از Jeddah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/2276/roster?limit=500"
         },
         {
@@ -55227,7 +55364,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الخلیج باشگاهی از Saihat و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21829/roster?limit=500"
         },
         {
@@ -55637,7 +55774,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الخلود باشگاهی از Ar Rass و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/22028/roster?limit=500"
         },
         {
@@ -56105,7 +56242,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "النصر باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/817/roster?limit=500"
         },
         {
@@ -56589,7 +56726,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "القادسیه باشگاهی از Khobar و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/22022/roster?limit=500"
         },
         {
@@ -57037,7 +57174,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الریاض باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/21965/roster?limit=500"
         },
         {
@@ -57503,7 +57640,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الشباب باشگاهی از Riyadh و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/793/roster?limit=500"
         },
         {
@@ -57979,7 +58116,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "التعاون باشگاهی از Buraidah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/18459/roster?limit=500"
         },
         {
@@ -58413,7 +58550,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "الدرعیه باشگاهی از Diriyah و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/131746/roster?limit=500"
         },
         {
@@ -58825,7 +58962,7 @@
           "rosterNote": "فهرست بازیکنان ثبت‌شده بر اساس دادهٔ ESPN در 2027-01-01 به‌روزرسانی شده است. شماره، پست و ملیت فقط در صورت ارائه توسط منبع نمایش داده می‌شوند؛ کادر فنی در این فهرست نیست.",
           "competitionLabel": "لیگ حرفه‌ای عربستان",
           "profileIntro": "نئوم اس‌سی باشگاهی از Tabuk و حاضر در لیگ حرفه‌ای عربستان است.",
-          "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+          "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
           "rosterSource": "https://site.api.espn.com/apis/site/v2/sports/soccer/ksa.1/teams/130899/roster?limit=500"
         }
       ],
@@ -58836,7 +58973,7 @@
       ],
       "profileDataNote": "مشخصات شهر، ورزشگاه و سال تأسیس بر اساس فهرست‌های عمومی فصل ۲۰۲۶ / ۲۰۲۶–۲۷ تکمیل شده‌اند؛ ترکیب بازیکنان و افتخارات فقط پس از تأیید منبع مستقل افزوده می‌شوند.",
       "rosterProvider": "ESPN public soccer API",
-      "rosterUpdatedAt": "2027-01-01T01:07:59.358206+00:00",
+      "rosterUpdatedAt": "2027-01-01T02:30:38.303175+00:00",
       "rosterTeamsVerified": 18
     }
   },
@@ -58894,55 +59031,55 @@
     },
     "mlsSaudiRosterSync": {
       "provider": "ESPN public soccer API",
-      "updatedAt": "2027-01-01T01:07:59.358206+00:00",
+      "updatedAt": "2027-01-01T02:30:38.303175+00:00",
       "teamsVerified": 48,
-      "playersImported": 1434,
+      "playersImported": 1452,
       "coachesExcluded": true
     },
     "playerProfileFieldCoverage": {
       "jerseyNumber": {
-        "filled": 1425,
-        "total": 5533,
-        "percent": 25.8
+        "filled": 1397,
+        "total": 5551,
+        "percent": 25.2
       },
       "nationality": {
-        "filled": 3228,
-        "total": 5533,
+        "filled": 3237,
+        "total": 5551,
         "percent": 58.3
       },
       "birthDate": {
-        "filled": 3652,
-        "total": 5533,
+        "filled": 3662,
+        "total": 5551,
         "percent": 66.0
       },
       "age": {
-        "filled": 3648,
-        "total": 5533,
+        "filled": 3658,
+        "total": 5551,
         "percent": 65.9
       },
       "height": {
-        "filled": 2942,
-        "total": 5533,
-        "percent": 53.2
+        "filled": 2950,
+        "total": 5551,
+        "percent": 53.1
       },
       "preferredFoot": {
         "filled": 49,
-        "total": 5533,
+        "total": 5551,
         "percent": 0.9
       },
       "status": {
         "filled": 0,
-        "total": 5533,
+        "total": 5551,
         "percent": 0.0
       }
     },
     "wikidataEnrichment": {
       "source": "Wikidata Query Service v2 (QLever)",
-      "checkedPlayers": 5533,
-      "matchedPlayers": 3132,
-      "recordsUpdated": 838,
+      "checkedPlayers": 5551,
+      "matchedPlayers": 3137,
+      "recordsUpdated": 842,
       "method": "WDQS v2 raw SPARQL POST batches; existing QIDs reused; exact English labels; ambiguous/missing facts left blank",
-      "runAt": "2027-01-01T01:14:58Z"
+      "runAt": "2027-01-01T02:37:47Z"
     }
   },
   "integrationAudit": {
