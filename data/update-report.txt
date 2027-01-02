@@ -19,14 +19,14 @@ NEWS RESULT: هیچ خبر تازه‌ای دریافت نشد؛ فایل قبل
 OK roster: آتلانتا یونایتد — 34 بازیکن
 OK roster: آستین اف‌سی — 25 بازیکن
 OK roster: شارلوت اف‌سی — 24 بازیکن
-OK roster: شیکاگو فایر — 32 بازیکن
+OK roster: شیکاگو فایر — 33 بازیکن
 OK roster: کلرادو رپیدز — 32 بازیکن
 OK roster: کلمبوس کرو — 29 بازیکن
 OK roster: دی‌سی یونایتد — 24 بازیکن
 OK roster: اف‌سی سینسیناتی — 26 بازیکن
 OK roster: اف‌سی دالاس — 29 بازیکن
 OK roster: هیوستون دینامو — 28 بازیکن
-OK roster: اینتر میامی — 33 بازیکن
+OK roster: اینتر میامی — 32 بازیکن
 OK roster: لس‌آنجلس اف‌سی — 27 بازیکن
 OK roster: لس‌آنجلس گلکسی — 24 بازیکن
 OK roster: مینسوتا یونایتد — 29 بازیکن
@@ -147,5 +147,5 @@ WIKIDATA V2 FACTS: 2700/2778 entities
 WIKIDATA V2 FACTS: 2778/2778 entities
 WIKIDATA V2 FACTS: 100/128 entities
 WIKIDATA V2 FACTS: 128/128 entities
-PLAYER PROFILE FIELD COVERAGE: {"jerseyNumber": {"filled": 1383, "total": 5560, "percent": 24.9}, "nationality": {"filled": 3271, "total": 5560, "percent": 58.8}, "birthDate": {"filled": 3666, "total": 5560, "percent": 65.9}, "age": {"filled": 3662, "total": 5560, "percent": 65.9}, "height": {"filled": 2953, "total": 5560, "percent": 53.1}, "preferredFoot": {"filled": 49, "total": 5560, "percent": 0.9}, "status": {"filled": 0, "total": 5560, "percent": 0.0}}
-{"checkedPlayers": 5560, "matchedPlayers": 3138, "recordsUpdated": 843, "fieldCoverage": {"jerseyNumber": {"filled": 1383, "total": 5560, "percent": 24.9}, "nationality": {"filled": 3271, "total": 5560, "percent": 58.8}, "birthDate": {"filled": 3666, "total": 5560, "percent": 65.9}, "age": {"filled": 3662, "total": 5560, "percent": 65.9}, "height": {"filled": 2953, "total": 5560, "percent": 53.1}, "preferredFoot": {"filled": 49, "total": 5560, "percent": 0.9}, "status": {"filled": 0, "total": 5560, "percent": 0.0}}}
+PLAYER PROFILE FIELD COVERAGE: {"jerseyNumber": {"filled": 1385, "total": 5560, "percent": 24.9}, "nationality": {"filled": 3271, "total": 5560, "percent": 58.8}, "birthDate": {"filled": 3666, "total": 5560, "percent": 65.9}, "age": {"filled": 3662, "total": 5560, "percent": 65.9}, "height": {"filled": 2953, "total": 5560, "percent": 53.1}, "preferredFoot": {"filled": 49, "total": 5560, "percent": 0.9}, "status": {"filled": 0, "total": 5560, "percent": 0.0}}
+{"checkedPlayers": 5560, "matchedPlayers": 3138, "recordsUpdated": 843, "fieldCoverage": {"jerseyNumber": {"filled": 1385, "total": 5560, "percent": 24.9}, "nationality": {"filled": 3271, "total": 5560, "percent": 58.8}, "birthDate": {"filled": 3666, "total": 5560, "percent": 65.9}, "age": {"filled": 3662, "total": 5560, "percent": 65.9}, "height": {"filled": 2953, "total": 5560, "percent": 53.1}, "preferredFoot": {"filled": 49, "total": 5560, "percent": 0.9}, "status": {"filled": 0, "total": 5560, "percent": 0.0}}}
